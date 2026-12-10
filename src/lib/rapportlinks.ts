@@ -74,6 +74,26 @@ export async function maakRapportLinks(a: {
   return tokens;
 }
 
+/**
+ * Een extra bestellink voor de QR-code in de pdf. Dezelfde gegevens als de pdf-link en nooit langer geldig dan die.
+ * Het token zelf bewaren we niet, dus bij elke pdf hoort een nieuwe link (de pdf-route is gelimiteerd).
+ */
+export async function maakBestelLinkVoorPdf(pdf: RapportLink): Promise<string | null> {
+  const token = nieuwLinkToken();
+  const rij: RapportLink = { ...pdf, token_hash: hashToken(token), soort: "bestellen", aangemaakt_op: new Date().toISOString(), indicatie: null, dossier_id: null };
+  const c = db();
+  if (!c) {
+    mem().set(rij.token_hash, rij);
+    return token;
+  }
+  const { error } = await c.from("rapport_links").insert(rij);
+  if (error) {
+    console.error("[rapportlinks] bestellink voor pdf opslaan mislukt", error.message);
+    return null;
+  }
+  return token;
+}
+
 /** Zoekt een geldige link van de juiste soort. Onbekend, verlopen of van een andere soort: null. */
 export async function zoekRapportLink(token: string, soort: LinkSoort): Promise<RapportLink | null> {
   if (!TOKEN_VORM.test(token)) return null;

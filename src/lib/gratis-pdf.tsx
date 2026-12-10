@@ -1,9 +1,10 @@
 import "server-only";
-import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import { Document, Image, Link, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import QRCode from "qrcode";
 import { haalTellerstand } from "@/lib/rdw";
 import { aantalInRegister } from "@/lib/rdw-import";
 import { haalRdwVolledig, type RdwVolledig, type Regel } from "@/lib/rdw-volledig";
-import type { RapportLink } from "@/lib/rapportlinks";
+import { maakBestelLinkVoorPdf, type RapportLink } from "@/lib/rapportlinks";
 import { GRATIS_NAAM } from "@/lib/gratis-rapport";
 import type { Tellerstand } from "@/lib/vehicle";
 
@@ -16,8 +17,6 @@ const PLAAT = "#f2c200";
 
 export const PRIJS_TOELICHTING =
   "De prijsindicatie is afgeleid van de marktwaarde volgens specialisten in de branche. Deze wordt berekend uit het actuele aanbod van Nederlandse autobedrijven en de verkopen van de laatste 60 dagen, gecorrigeerd voor bouwjaar en kilometerstand.";
-export const GEEN_TAXATIE =
-  "Dit rapport is geen taxatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst? Kies dan het uitgebreide waarderapport, beoordeeld en ondertekend door een beëdigd taxateur.";
 
 const s = StyleSheet.create({
   pagina: { paddingTop: 0, paddingBottom: 60, fontFamily: "Helvetica", fontSize: 9.5, color: INK, lineHeight: 1.4 },
@@ -40,6 +39,11 @@ const s = StyleSheet.create({
   klein: { fontSize: 8.5, color: ZACHT },
   apk: { paddingVertical: 4, borderBottomWidth: 0.5, borderBottomColor: MIST },
   vet: { fontFamily: "Helvetica-Bold" },
+  qrBlok: { flexDirection: "row", gap: 14, alignItems: "center", borderWidth: 1.5, borderColor: INK, borderLeftWidth: 6, borderLeftColor: PLAAT, borderRadius: 4, padding: 12, marginTop: 4, marginBottom: 4 },
+  qrTekst: { flex: 1 },
+  qrKop: { fontFamily: "Helvetica-Bold", fontSize: 11.5, marginBottom: 4 },
+  qr: { width: 92, height: 92 },
+  link: { color: INK, fontFamily: "Helvetica-Bold", textDecoration: "underline" },
   voet: { position: "absolute", bottom: 24, left: 40, right: 40, fontSize: 7.5, color: ZACHT, borderTopWidth: 0.5, borderTopColor: LIJN, paddingTop: 6, flexDirection: "row", justifyContent: "space-between" },
 });
 
@@ -61,9 +65,9 @@ function Tabel({ rijen }: { rijen: Regel[] }) {
 
 const Leeg = ({ tekst }: { tekst: string }) => <Text style={[s.alinea, s.klein]}>{tekst}</Text>;
 
-type Gegevens = { link: RapportLink; rdw: RdwVolledig | null; teller: Tellerstand | null; inRegister: number | null };
+type Gegevens = { link: RapportLink; rdw: RdwVolledig | null; teller: Tellerstand | null; inRegister: number | null; bestel: { url: string; qr: string } | null };
 
-function GratisDocument({ link, rdw, teller, inRegister }: Gegevens) {
+function GratisDocument({ link, rdw, teller, inRegister, bestel }: Gegevens) {
   const v = link.voertuig;
   const niet = (onderdeel: string) => rdw?.fouten.includes(onderdeel);
   return (
@@ -96,7 +100,31 @@ function GratisDocument({ link, rdw, teller, inRegister }: Gegevens) {
               <Text style={s.klein}>Uitgegaan van een kilometerstand van {link.kilometerstand.toLocaleString("nl-NL")} km, zoals door u opgegeven.</Text>
             ) : null}
           </View>
-          <Text style={[s.alinea, s.klein]}>{GEEN_TAXATIE}</Text>
+          <View style={s.qrBlok} wrap={false}>
+            <View style={s.qrTekst}>
+              <Text style={s.qrKop}>Niet geschikt voor de Belastingdienst of uw verzekeraar</Text>
+              <Text style={s.alinea}>
+                Dit rapport is geen taxatie. Voor de Belastingdienst (bijvoorbeeld de bijtelling van een youngtimer) of uw verzekeraar heeft u het uitgebreide
+                waarderapport nodig: beoordeeld en ondertekend door een beëdigd taxateur, vanaf € 119.
+              </Text>
+              {bestel ? (
+                <Text>
+                  Scan de QR-code: uw kenteken en kilometerstand staan dan al ingevuld. Of ga naar{" "}
+                  <Link src="https://autowaarderapport.nl/uitgebreid-waarderapport" style={s.link}>autowaarderapport.nl/uitgebreid-waarderapport</Link>.
+                </Text>
+              ) : (
+                <Text>
+                  Ga naar <Link src="https://autowaarderapport.nl/uitgebreid-waarderapport" style={s.link}>autowaarderapport.nl/uitgebreid-waarderapport</Link>.
+                </Text>
+              )}
+            </View>
+            {bestel ? (
+              <Link src={bestel.url}>
+                {/* eslint-disable-next-line jsx-a11y/alt-text */}
+                <Image src={bestel.qr} style={s.qr} />
+              </Link>
+            ) : null}
+          </View>
 
           <Text style={s.rubriek}>Basisgegevens</Text>
           {rdw?.basis.length ? <Tabel rijen={rdw.basis} /> : <Leeg tekst="De basisgegevens waren op dit moment niet beschikbaar bij de RDW." />}
@@ -198,12 +226,17 @@ function GratisDocument({ link, rdw, teller, inRegister }: Gegevens) {
   );
 }
 
-export async function maakGratisPdf(link: RapportLink): Promise<Buffer> {
+export async function maakGratisPdf(link: RapportLink, basis = "https://autowaarderapport.nl"): Promise<Buffer> {
+  const bestelToken = await maakBestelLinkVoorPdf(link).catch(() => null);
+  const bestelUrl = bestelToken ? `${basis}/bestellen/${bestelToken}` : null;
+  const bestel = bestelUrl
+    ? { url: bestelUrl, qr: await QRCode.toDataURL(bestelUrl, { errorCorrectionLevel: "M", margin: 1, width: 360, color: { dark: INK, light: "#ffffff" } }) }
+    : null;
   const isRdw = !!link.kenteken && link.voertuig.bron === "rdw";
   const [rdw, teller, inRegister] = await Promise.all([
     isRdw ? haalRdwVolledig(link.kenteken!).catch(() => null) : Promise.resolve(null),
     isRdw ? haalTellerstand(link.kenteken!) : Promise.resolve(null),
     aantalInRegister(link.voertuig.merk, link.voertuig.model, link.voertuig.bouwjaar).catch(() => null),
   ]);
-  return renderToBuffer(<GratisDocument link={link} rdw={rdw} teller={teller} inRegister={inRegister} />);
+  return renderToBuffer(<GratisDocument link={link} rdw={rdw} teller={teller} inRegister={inRegister} bestel={bestel} />);
 }
