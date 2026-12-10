@@ -1,4 +1,5 @@
 "use client";
+import { stapInBeeld } from "@/lib/stap-in-beeld";
 
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
@@ -229,10 +230,7 @@ export function DossierFormulier({
     setBezig(false);
     if (r.status === "fout") return setFout(r.melding ?? "Opslaan lukte niet.");
     setStap(nieuw);
-    requestAnimationFrame(() => {
-      kop.current?.focus();
-      kop.current?.scrollIntoView({ block: "start", behavior: "smooth" });
-    });
+    requestAnimationFrame(() => stapInBeeld(kop.current, kop.current));
   }
 
   async function indienen() {

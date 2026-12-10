@@ -27,7 +27,7 @@ export function AutoKaart({ vehicle, onWijzig }: { vehicle: Vehicle; onWijzig: (
           <p className="font-display text-sm font-bold tracking-[0.08em] text-ink-soft" style={{ fontStretch: "87%" }}>
             {vehicle.kentekenWeergave}
           </p>
-          <h2 id="auto-titel" className="font-display text-2xl font-bold leading-tight">
+          <h2 id="auto-titel" data-stapkop tabIndex={-1} className="font-display text-2xl font-bold leading-tight outline-none">
             {vehicle.merk} {vehicle.model}
           </h2>
           {jaren !== undefined && (

@@ -45,6 +45,9 @@ function layout(titel: string, inhoud: string, voet = "") {
 </table></td></tr></table></body></html>`;
 }
 
+const mailKnop = (href: string, label: string, primair = false) =>
+  `<p style="margin:12px 0"><a href="${esc(href)}" style="display:inline-block;background:${primair ? "#f2c200" : "#15202b"};color:${primair ? "#15202b" : "#fff"};${primair ? "border:2px solid #15202b;" : ""}padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:bold">${esc(label)}</a></p>`;
+
 export type VoertuigKort = { kenteken: string; merk: string; model: string; bouwjaar?: number; catalogusprijs?: number };
 
 const euro = (n: number) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
@@ -59,6 +62,7 @@ export function mailDagwaarde(
   inRegister?: number | null,
   indicatie?: Indicatie | null,
   teller?: Tellerstand | null,
+  links?: { pdf: string; bestellen: string } | null,
 ) {
   const titel = `${GRATIS_NAAM} ${v.merk} ${v.model}`;
   const rijen = [
@@ -71,7 +75,6 @@ export function mailDagwaarde(
     ...(WAARDEMODEL_ACTIEF && indicatie
       ? [
           ["Prijsindicatie", indicatie.laag === indicatie.hoog ? `ongeveer ${euro(indicatie.laag)}` : `${euro(indicatie.laag)} tot ${euro(indicatie.hoog)}`],
-          ...(indicatie.api ? [["Nauwkeurigheid", indicatie.api.nauwkeurigheid === 1 ? "Indicatief (ruwe indicatie)" : indicatie.api.label]] : []),
         ]
       : []),
     ...(inRegister && v.bouwjaar
@@ -86,7 +89,7 @@ export function mailDagwaarde(
   const waardeTekst = !WAARDEMODEL_ACTIEF
     ? `Wilt u weten wat uw auto waard is? Kies dan het <a href="${online}" style="color:#0a3a8f">online waarderapport</a>: daarin vergelijken we uw auto met auto's die nu te koop staan.`
     : indicatie?.api
-      ? `De prijsindicatie is afgeleid van de marktwaarde volgens autokopen.nl: de verwachte vraagprijs bij een autobedrijf, inclusief btw, voor een auto als de uwe (${euro(indicatie.api.marktwaarde)} op ${datum(indicatie.datum)}). Autokopen.nl berekent die uit het actuele aanbod van Nederlandse autobedrijven en de verkopen van de laatste 60 dagen, gecorrigeerd voor bouwjaar en kilometerstand. Vraagprijzen bij een autobedrijf liggen hoger dan wat een auto opbrengt; daarvoor hebben we ${String(indicatie.kortingPct).replace(".", ",")}% afgetrokken. Hoe zekerder de marktwaarde, hoe smaller de bandbreedte. Nauwkeurigheid: ${indicatie.api.label.toLowerCase()}${indicatie.api.nauwkeurigheid === 1 ? "; er zijn weinig vergelijkbare auto's, zie deze waarde als een ruwe indicatie" : ""}. Staat en onderhoud van uw auto zijn niet meegewogen.`
+      ? "De prijsindicatie is afgeleid van de marktwaarde volgens specialisten in de branche. Deze wordt berekend uit het actuele aanbod van Nederlandse autobedrijven en de verkopen van de laatste 60 dagen, gecorrigeerd voor bouwjaar en kilometerstand."
       : indicatie
       ? `De prijsindicatie is gebaseerd op ${indicatie.aantal} vergelijkbare auto's die op ${datum(indicatie.datum)} te koop stonden: hetzelfde merk en model, bouwjaar binnen een jaar, dezelfde brandstof en een vergelijkbare kilometerstand. Vraagprijzen liggen meestal hoger dan wat een auto opbrengt; daarvoor hebben we ${String(indicatie.kortingPct).replace(".", ",")}% van de vraagprijzen afgetrokken. Staat en onderhoud van uw auto zijn niet meegewogen.`
       : `Voor uw auto staan te weinig vergelijkbare auto's te koop voor een betrouwbare indicatie. In het <a href="${online}" style="color:#0a3a8f">online waarderapport</a> zoeken we breder en wegen we de staat en het onderhoud van uw auto mee.`;
@@ -95,9 +98,11 @@ export function mailDagwaarde(
     `<p>Hartelijk dank voor uw aanvraag. Hieronder vindt u de gegevens van uw auto zoals de RDW die kent.</p>${tabel}
 <p>${waardeTekst}</p>
 <p>Dit rapport is geen taxatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst? Kies dan het uitgebreide waarderapport, beoordeeld en ondertekend door een beëdigd taxateur.</p>
-<p><a href="https://www.autowaarderapport.nl/uitgebreid-waarderapport" style="display:inline-block;background:#15202b;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">Bekijk het uitgebreide rapport</a></p>`,
+${links ? mailKnop(links.pdf, "Download hier het uitgebreide gratis rapport") : ""}
+${mailKnop(links?.bestellen ?? "https://autowaarderapport.nl/uitgebreid-waarderapport", "Uitgebreid waarderapport opvragen", true)}
+${links ? `<p style="font-size:14px;color:#46535e">Deze links zijn persoonlijk en 30 dagen geldig. Stuur deze e-mail niet door.</p>` : ""}`,
   );
-  const tekst = `${titel}\n\n${rijen.map(([k, w]) => `${k}: ${w}`).join("\n")}\n\n${waardeTekst.replace(/<[^>]+>/g, "")}${WAARDEMODEL_ACTIEF && indicatie ? "" : ` (${online})`}\n\nDit rapport is geen taxatie.`;
+  const tekst = `${titel}\n\n${rijen.map(([k, w]) => `${k}: ${w}`).join("\n")}\n\n${waardeTekst.replace(/<[^>]+>/g, "")}${WAARDEMODEL_ACTIEF && indicatie ? "" : ` (${online})`}\n\nDit rapport is geen taxatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst? Kies dan het uitgebreide waarderapport, beoordeeld en ondertekend door een beëdigd taxateur.${links ? `\n\nDownload hier het uitgebreide gratis rapport: ${links.pdf}\nUitgebreid waarderapport opvragen: ${links.bestellen}\n\nDeze links zijn persoonlijk en 30 dagen geldig.` : ""}`;
   return { onderwerp: titel, html, tekst };
 }
 

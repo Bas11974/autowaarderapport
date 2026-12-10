@@ -1,4 +1,5 @@
 import { dagwaardeIndicatie } from "@/lib/waardemodel";
+import { WAARDEMODEL_ACTIEF } from "@/lib/gratis-rapport";
 import { aantalInRegister } from "@/lib/rdw-import";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -6,6 +7,7 @@ import { aanmelden } from "@/lib/nieuwsbrief";
 import { mailBevestiging, mailDagwaarde, stuurMail } from "@/lib/mail";
 import { maakDossier } from "@/lib/opslag";
 import { haalTellerstand, zoekKenteken } from "@/lib/rdw";
+import { maakRapportLinks } from "@/lib/rapportlinks";
 
 const Aanvraag = z.object({
   product: z.enum(["gratis", "basis", "uitgebreid", "fysiek"]),
@@ -76,7 +78,15 @@ export async function POST(req: Request) {
       "gratis_rapport",
     ).catch(() => null);
     const teller = d.vehicle.kenteken && d.vehicle.bron === "rdw" ? await haalTellerstand(d.vehicle.kenteken) : null;
-    m = mailDagwaarde(kort, d.kilometerstand, inRegister, indicatie, teller);
+    const tokens = await maakRapportLinks({
+      email: d.email,
+      kenteken: rv?.kentekenWeergave ?? (d.vehicle.kenteken || undefined),
+      kilometerstand: d.kilometerstand,
+      voertuig: { merk: v.merk, model: v.model, bouwjaar: v.bouwjaar, brandstof: rv?.brandstof ?? d.vehicle.brandstof, bron: d.vehicle.bron },
+      indicatie: WAARDEMODEL_ACTIEF && indicatie ? { laag: indicatie.laag, hoog: indicatie.hoog, datum: indicatie.datum } : null,
+    }).catch(() => null);
+    const links = tokens ? { pdf: `${basis}/rapport/${tokens.pdf}`, bestellen: `${basis}/bestellen/${tokens.bestellen}` } : null;
+    m = mailDagwaarde(kort, d.kilometerstand, inRegister, indicatie, teller, links);
   } else {
     m = mailBevestiging(d.product, v, dossierPad ? basis + dossierPad : undefined);
   }

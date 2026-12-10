@@ -7,6 +7,18 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
   serverExternalPackages: ["@react-pdf/renderer"],
+  // Persoonlijke links uit de mail van het gratis autorapport: niet indexeren, geen referrer, niet cachen.
+  async headers() {
+    const prive = [
+      { key: "X-Robots-Tag", value: "noindex, nofollow" },
+      { key: "Referrer-Policy", value: "no-referrer" },
+      { key: "Cache-Control", value: "private, no-store" },
+    ];
+    return [
+      { source: "/rapport/:token*", headers: prive },
+      { source: "/bestellen/:token*", headers: prive },
+    ];
+  },
   // autotaxatieportaal.nl is het domein voor professionals: altijd naar het portaal.
   async redirects() {
     return [

@@ -2,6 +2,8 @@ import { db } from "@/lib/db";
 import { mailDagwaarde, stuurMail } from "@/lib/mail";
 import { dagwaardeIndicatie } from "@/lib/waardemodel";
 import { zoekKenteken } from "@/lib/rdw";
+import { maakRapportLinks } from "@/lib/rapportlinks";
+import { WAARDEMODEL_ACTIEF } from "@/lib/gratis-rapport";
 
 /**
  * Vercel Cron, elke 15 minuten: verwerkt aanvragen die tijdens een RDW-storing binnenkwamen.
@@ -40,11 +42,21 @@ export async function GET(req: Request) {
       { kenteken: v.kenteken, merk: v.merk, model: v.model, bouwjaar: v.bouwjaar, brandstof: v.brandstof, km: r.kilometerstand },
       "wachtrij_rdw",
     ).catch(() => null);
+    const tokens = await maakRapportLinks({
+      email: r.email,
+      kenteken: v.kentekenWeergave,
+      kilometerstand: r.kilometerstand,
+      voertuig: { merk: v.merk, model: v.model, bouwjaar: v.bouwjaar, brandstof: v.brandstof, bron: "rdw" },
+      indicatie: WAARDEMODEL_ACTIEF && indicatie ? { laag: indicatie.laag, hoog: indicatie.hoog, datum: indicatie.datum } : null,
+    }).catch(() => null);
+    const basis = "https://autowaarderapport.nl";
     const m = mailDagwaarde(
       { kenteken: v.kentekenWeergave, merk: v.merk, model: v.model, bouwjaar: v.bouwjaar, catalogusprijs: v.catalogusprijs },
       r.kilometerstand,
       null,
       indicatie,
+      null,
+      tokens ? { pdf: `${basis}/rapport/${tokens.pdf}`, bestellen: `${basis}/bestellen/${tokens.bestellen}` } : null,
     );
     const mail = await stuurMail(r.email, m.onderwerp, m.html, m.tekst);
     if (!mail.verstuurd) {

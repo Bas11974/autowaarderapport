@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { stapInBeeld } from "@/lib/stap-in-beeld";
 import { AutoKaart } from "./AutoKaart";
 import { NieuwsbriefKeuze, type Frequentie } from "./NieuwsbriefKeuze";
 import { Kentekenplaat } from "./Kentekenplaat";
@@ -78,8 +79,19 @@ export function WaardeFlow() {
     requestAnimationFrame(() => plaatRef.current?.focus());
   }
 
+  // Bij elke stapwissel: formulier bovenaan in beeld en focus op de kop van de nieuwe stap.
+  const blokRef = useRef<HTMLDivElement>(null);
+  const eersteStap = useRef(true);
+  useEffect(() => {
+    if (eersteStap.current) {
+      eersteStap.current = false;
+      return;
+    }
+    requestAnimationFrame(() => stapInBeeld(blokRef.current));
+  }, [stap]);
+
   return (
-    <div>
+    <div ref={blokRef} className="scroll-mt-4">
       {stap === "kenteken" && (
         <form onSubmit={zoek} noValidate className="space-y-4">
           <Kentekenplaat
@@ -125,7 +137,7 @@ export function WaardeFlow() {
 
       {stap === "wachtrij" && (
         <div role="status" className="max-w-xl rounded-lg border border-ok/40 bg-white px-6 py-8">
-          <h2 className="font-display text-2xl font-bold">We sturen uw rapport zodra de RDW weer werkt</h2>
+          <h2 data-stapkop tabIndex={-1} className="font-display text-2xl font-bold outline-none">We sturen uw rapport zodra de RDW weer werkt</h2>
           <p className="mt-2 text-ink-soft">
             Zodra de gegevens van {kenteken} weer op te halen zijn, maken wij uw rapport en sturen wij het naar uw
             mailbox. U hoeft niets meer te doen.
@@ -172,7 +184,7 @@ export function WaardeFlow() {
 
       {stap === "klaar" && vehicle && (
         <div role="status" className="rounded-lg border border-ok/40 bg-white px-6 py-8">
-          <h2 className="font-display text-2xl font-bold">Uw aanvraag is ontvangen</h2>
+          <h2 data-stapkop tabIndex={-1} className="font-display text-2xl font-bold outline-none">Uw aanvraag is ontvangen</h2>
           <p className="mt-2 max-w-prose text-ink-soft">
             {product === "gratis"
               ? `Uw ${GRATIS_NAAM_KLEIN} voor uw ${vehicle.merk} ${vehicle.model} staat binnen een paar minuten in uw mailbox.`
@@ -348,7 +360,7 @@ function Gegevens({
         <p className="text-ink-soft">
           {vehicle.merk} {vehicle.model} · {vehicle.kentekenWeergave}
         </p>
-        <h2 className="font-display text-2xl font-bold">{p.naam}</h2>
+        <h2 data-stapkop tabIndex={-1} className="font-display text-2xl font-bold outline-none">{p.naam}</h2>
       </div>
       <Veld label="Kilometerstand" hint="Zoals op de teller, afgerond mag.">
         <input
@@ -431,7 +443,7 @@ function Storing({
 
   return (
     <div className="max-w-xl rounded-lg border border-line bg-white px-6 py-6" role="alert">
-      <h2 className="font-display text-2xl font-bold">De RDW heeft op dit moment een storing</h2>
+      <h2 data-stapkop tabIndex={-1} className="font-display text-2xl font-bold outline-none">De RDW heeft op dit moment een storing</h2>
       <p className="mt-2 text-ink-soft">
         We kunnen de gegevens van {kenteken} nu niet ophalen. Kies hoe u verder wilt.
       </p>
@@ -498,7 +510,7 @@ function HandmatigeInvoer({
 
   return (
     <form onSubmit={verder} noValidate className="max-w-xl space-y-5 rounded-lg border border-line bg-white px-6 py-6">
-      <h2 className="font-display text-2xl font-bold">Vul uw auto zelf in</h2>
+      <h2 data-stapkop tabIndex={-1} className="font-display text-2xl font-bold outline-none">Vul uw auto zelf in</h2>
       <Veld label="Merk">
         <input list="merken" value={merk} onChange={(e) => setMerk(e.target.value)} className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
         <datalist id="merken">

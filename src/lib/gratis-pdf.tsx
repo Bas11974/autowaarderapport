@@ -1,0 +1,211 @@
+import "server-only";
+import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import { haalTellerstand } from "@/lib/rdw";
+import { aantalInRegister } from "@/lib/rdw-import";
+import { haalRdwVolledig, type RdwVolledig, type Regel } from "@/lib/rdw-volledig";
+import type { RapportLink } from "@/lib/rapportlinks";
+import { GRATIS_NAAM } from "@/lib/gratis-rapport";
+import type { Tellerstand } from "@/lib/vehicle";
+
+// Zelfde huisstijl als de mail: inkt, mist, lijn en kentekengeel.
+const INK = "#15202b";
+const ZACHT = "#46535e";
+const LIJN = "#c8d1d8";
+const MIST = "#eef2f4";
+const PLAAT = "#f2c200";
+const EU = "#0a3a8f";
+
+export const PRIJS_TOELICHTING =
+  "De prijsindicatie is afgeleid van de marktwaarde volgens specialisten in de branche. Deze wordt berekend uit het actuele aanbod van Nederlandse autobedrijven en de verkopen van de laatste 60 dagen, gecorrigeerd voor bouwjaar en kilometerstand.";
+export const GEEN_TAXATIE =
+  "Dit rapport is geen taxatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst? Kies dan het uitgebreide waarderapport, beoordeeld en ondertekend door een beëdigd taxateur.";
+
+const s = StyleSheet.create({
+  pagina: { paddingTop: 0, paddingBottom: 60, fontFamily: "Helvetica", fontSize: 9.5, color: INK, lineHeight: 1.4 },
+  balk: { backgroundColor: PLAAT, paddingVertical: 12, paddingHorizontal: 40, flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 24 },
+  merk: { fontFamily: "Helvetica-Bold", fontSize: 14 },
+  balkRechts: { fontSize: 8.5 },
+  inhoud: { paddingHorizontal: 40 },
+  titel: { fontFamily: "Helvetica-Bold", fontSize: 22, lineHeight: 1.2 },
+  ondertitel: { fontSize: 10, color: ZACHT, marginTop: 4, marginBottom: 14 },
+  plaat: { alignSelf: "flex-start", backgroundColor: PLAAT, borderWidth: 1.5, borderColor: INK, borderRadius: 3, paddingVertical: 3, paddingHorizontal: 10, fontFamily: "Helvetica-Bold", fontSize: 14, letterSpacing: 1, marginBottom: 14 },
+  waardeBlok: { borderWidth: 1.5, borderColor: INK, borderRadius: 4, padding: 14, marginBottom: 8 },
+  label: { fontSize: 8, color: ZACHT, textTransform: "uppercase", letterSpacing: 0.6 },
+  waardeGroot: { fontFamily: "Helvetica-Bold", fontSize: 20, lineHeight: 1.3, marginTop: 4, marginBottom: 8 },
+  rubriek: { fontFamily: "Helvetica-Bold", fontSize: 11, backgroundColor: MIST, paddingVertical: 5, paddingHorizontal: 8, marginTop: 16, marginBottom: 6 },
+  subkop: { fontFamily: "Helvetica-Bold", fontSize: 9.5, marginTop: 6, marginBottom: 2 },
+  rij: { flexDirection: "row", paddingVertical: 2.5, borderBottomWidth: 0.5, borderBottomColor: MIST },
+  sleutel: { width: "40%", color: ZACHT },
+  waarde: { width: "60%" },
+  alinea: { marginBottom: 5 },
+  klein: { fontSize: 8.5, color: ZACHT },
+  apk: { paddingVertical: 4, borderBottomWidth: 0.5, borderBottomColor: MIST },
+  vet: { fontFamily: "Helvetica-Bold" },
+  voet: { position: "absolute", bottom: 24, left: 40, right: 40, fontSize: 7.5, color: ZACHT, borderTopWidth: 0.5, borderTopColor: LIJN, paddingTop: 6, flexDirection: "row", justifyContent: "space-between" },
+});
+
+const euro = (n: number) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+const vandaag = () => new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Amsterdam" });
+
+function Tabel({ rijen }: { rijen: Regel[] }) {
+  return (
+    <View>
+      {rijen.map(([k, w]) => (
+        <View key={k} style={s.rij} wrap={false}>
+          <Text style={s.sleutel}>{k}</Text>
+          <Text style={s.waarde}>{w}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const Leeg = ({ tekst }: { tekst: string }) => <Text style={[s.alinea, s.klein]}>{tekst}</Text>;
+
+type Gegevens = { link: RapportLink; rdw: RdwVolledig | null; teller: Tellerstand | null; inRegister: number | null };
+
+function GratisDocument({ link, rdw, teller, inRegister }: Gegevens) {
+  const v = link.voertuig;
+  const niet = (onderdeel: string) => rdw?.fouten.includes(onderdeel);
+  return (
+    <Document title={`${GRATIS_NAAM} ${v.merk} ${v.model}`} author="AutoWaardeRapport" language="nl">
+      <Page size="A4" style={s.pagina}>
+        <View style={s.balk} fixed>
+          <Text style={s.merk}>AutoWaardeRapport</Text>
+          <Text style={s.balkRechts}>autowaarderapport.nl</Text>
+        </View>
+        <View style={s.inhoud}>
+          <Text style={s.titel}>{`${GRATIS_NAAM} ${v.merk} ${v.model}`}</Text>
+          <Text style={s.ondertitel}>Opgemaakt op {vandaag()} met gegevens uit RDW Open Data</Text>
+          {rdw?.kentekenWeergave || link.kenteken ? <Text style={s.plaat}>{rdw?.kentekenWeergave ?? link.kenteken}</Text> : null}
+
+          <View style={s.waardeBlok} wrap={false}>
+            <Text style={s.label}>Prijsindicatie</Text>
+            <Text style={s.waardeGroot}>
+              {link.indicatie
+                ? link.indicatie.laag === link.indicatie.hoog
+                  ? `ongeveer ${euro(link.indicatie.laag)}`
+                  : `${euro(link.indicatie.laag)} tot ${euro(link.indicatie.hoog)}`
+                : "Geen indicatie beschikbaar"}
+            </Text>
+            <Text style={s.alinea}>
+              {link.indicatie
+                ? PRIJS_TOELICHTING
+                : "Voor uw auto is te weinig marktinformatie beschikbaar voor een betrouwbare indicatie. In het online waarderapport zoeken we breder en wegen we de staat en het onderhoud van uw auto mee."}
+            </Text>
+            {link.kilometerstand ? (
+              <Text style={s.klein}>Uitgegaan van een kilometerstand van {link.kilometerstand.toLocaleString("nl-NL")} km, zoals door u opgegeven.</Text>
+            ) : null}
+          </View>
+          <Text style={[s.alinea, s.klein]}>{GEEN_TAXATIE}</Text>
+
+          <Text style={s.rubriek}>Basisgegevens</Text>
+          {rdw?.basis.length ? <Tabel rijen={rdw.basis} /> : <Leeg tekst="De basisgegevens waren op dit moment niet beschikbaar bij de RDW." />}
+
+          <Text style={s.rubriek}>Brandstof en emissie</Text>
+          {rdw?.brandstof.length ? (
+            rdw.brandstof.map((b, i) => (
+              <View key={i}>
+                {rdw.brandstof.length > 1 ? <Text style={s.subkop}>Brandstof {i + 1}</Text> : null}
+                <Tabel rijen={b} />
+              </View>
+            ))
+          ) : (
+            <Leeg tekst={niet("brandstof en emissie") ? "Niet beschikbaar bij de RDW op dit moment." : "Geen gegevens geregistreerd."} />
+          )}
+
+          <Text style={s.rubriek}>Assen</Text>
+          {rdw?.assen.length ? (
+            rdw.assen.map((a, i) => (
+              <View key={i}>
+                <Tabel rijen={a} />
+              </View>
+            ))
+          ) : (
+            <Leeg tekst={niet("assen") ? "Niet beschikbaar bij de RDW op dit moment." : "Geen gegevens geregistreerd."} />
+          )}
+
+          <Text style={s.rubriek}>Carrosserie</Text>
+          {rdw?.carrosserie.length ? <Tabel rijen={rdw.carrosserie} /> : <Leeg tekst={niet("carrosserie") ? "Niet beschikbaar bij de RDW op dit moment." : "Geen gegevens geregistreerd."} />}
+
+          <Text style={s.rubriek}>Tellerstandoordeel</Text>
+          {teller ? (
+            <View>
+              <Tabel rijen={[["Oordeel RDW", teller.oordeel], ...(teller.jaar ? ([["Laatste registratie", String(teller.jaar)]] as Regel[]) : [])]} />
+              {teller.toelichting ? <Text style={[s.alinea, { marginTop: 4 }]}>{teller.toelichting}</Text> : null}
+            </View>
+          ) : (
+            <Leeg tekst="Geen tellerstandoordeel beschikbaar." />
+          )}
+
+          <Text style={s.rubriek}>APK-historie</Text>
+          {rdw?.apk?.length ? (
+            rdw.apk.map((m, i) => (
+              <View key={i} style={s.apk} wrap={false}>
+                <Text>
+                  <Text style={s.vet}>{m.datum}</Text>
+                  {m.soort ? `  ${m.soort}` : ""}
+                  {m.vervaldatum ? `  (geldig tot ${m.vervaldatum})` : ""}
+                </Text>
+                {m.gebreken.length ? (
+                  m.gebreken.map((g, j) => (
+                    <Text key={j} style={s.klein}>
+                      {`•  ${g}`}
+                    </Text>
+                  ))
+                ) : (
+                  <Text style={s.klein}>Geen gebreken geregistreerd.</Text>
+                )}
+              </View>
+            ))
+          ) : (
+            <Leeg tekst={rdw?.apk === null ? "De APK-historie was op dit moment niet beschikbaar bij de RDW." : "Geen keuringen geregistreerd in RDW Open Data."} />
+          )}
+
+          <Text style={s.rubriek}>Terugroepacties</Text>
+          {rdw?.terugroep?.length ? (
+            rdw.terugroep.map((t, i) => (
+              <View key={i} style={s.apk} wrap={false}>
+                <Text>
+                  <Text style={s.vet}>{t.referentie}</Text>
+                  {`  ${t.status}`}
+                  {t.publicatie ? `  (gepubliceerd ${t.publicatie})` : ""}
+                </Text>
+                {t.defect ? <Text style={s.klein}>Defect: {t.defect}</Text> : null}
+                {t.herstel ? <Text style={s.klein}>Herstel: {t.herstel}</Text> : null}
+              </View>
+            ))
+          ) : (
+            <Leeg tekst={rdw?.terugroep === null ? "De terugroepacties waren op dit moment niet beschikbaar bij de RDW." : "Er zijn geen terugroepacties bekend voor dit kenteken."} />
+          )}
+
+          <Text style={s.rubriek}>Nog op kenteken in Nederland</Text>
+          {inRegister && v.bouwjaar ? (
+            <Tabel rijen={[[`${v.merk} ${v.model}, bouwjaar ${v.bouwjaar - 5} tot ${v.bouwjaar + 5}`, inRegister.toLocaleString("nl-NL")]]} />
+          ) : (
+            <Leeg tekst="Voor dit model is geen telling beschikbaar." />
+          )}
+
+          <Text style={[s.alinea, s.klein, { marginTop: 18 }]}>
+            Bron voertuiggegevens: RDW Open Data, opgevraagd op {vandaag()}. AutoWaardeRapport is niet verantwoordelijk voor fouten in de gegevens van de RDW.
+          </Text>
+          <Text style={[s.klein, { color: EU }]}>Uitgebreid waarderapport, ondertekend door een beëdigd taxateur: autowaarderapport.nl/uitgebreid-waarderapport</Text>
+        </View>
+        <View style={s.voet} fixed>
+          <Text>AutoWaardeRapport, een dienst van Oude Luttikhuys BV, Enschede. KvK 08122060.</Text>
+          <Text render={({ pageNumber, totalPages }) => `Pagina ${pageNumber} van ${totalPages}`} />
+        </View>
+      </Page>
+    </Document>
+  );
+}
+
+export async function maakGratisPdf(link: RapportLink): Promise<Buffer> {
+  const isRdw = !!link.kenteken && link.voertuig.bron === "rdw";
+  const [rdw, teller, inRegister] = await Promise.all([
+    isRdw ? haalRdwVolledig(link.kenteken!).catch(() => null) : Promise.resolve(null),
+    isRdw ? haalTellerstand(link.kenteken!) : Promise.resolve(null),
+    aantalInRegister(link.voertuig.merk, link.voertuig.model, link.voertuig.bouwjaar).catch(() => null),
+  ]);
+  return renderToBuffer(<GratisDocument link={link} rdw={rdw} teller={teller} inRegister={inRegister} />);
+}
