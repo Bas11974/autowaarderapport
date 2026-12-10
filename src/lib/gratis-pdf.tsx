@@ -13,7 +13,6 @@ const ZACHT = "#46535e";
 const LIJN = "#c8d1d8";
 const MIST = "#eef2f4";
 const PLAAT = "#f2c200";
-const EU = "#0a3a8f";
 
 export const PRIJS_TOELICHTING =
   "De prijsindicatie is afgeleid van de marktwaarde volgens specialisten in de branche. Deze wordt berekend uit het actuele aanbod van Nederlandse autobedrijven en de verkopen van de laatste 60 dagen, gecorrigeerd voor bouwjaar en kilometerstand.";
@@ -189,7 +188,6 @@ function GratisDocument({ link, rdw, teller, inRegister }: Gegevens) {
           <Text style={[s.alinea, s.klein, { marginTop: 18 }]}>
             Bron voertuiggegevens: RDW Open Data, opgevraagd op {vandaag()}. AutoWaardeRapport is niet verantwoordelijk voor fouten in de gegevens van de RDW.
           </Text>
-          <Text style={[s.klein, { color: EU }]}>Uitgebreid waarderapport, ondertekend door een beëdigd taxateur: autowaarderapport.nl/uitgebreid-waarderapport</Text>
         </View>
         <View style={s.voet} fixed>
           <Text>AutoWaardeRapport, een dienst van Oude Luttikhuys BV, Enschede. KvK 08122060.</Text>
