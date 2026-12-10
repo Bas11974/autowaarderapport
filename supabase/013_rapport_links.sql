@@ -42,3 +42,4 @@ begin
 end;
 $$;
 revoke all on function public.tel_rapport_link_hit(text, timestamptz) from public, anon, authenticated;
+grant execute on function public.tel_rapport_link_hit(text, timestamptz) to service_role;
