@@ -1,0 +1,171 @@
+import { BEELDEN, type Beeld } from "./beelden";
+import { WAARDEMODEL_ACTIEF } from "./gratis-rapport";
+
+export type Pagina = {
+  pad: string; // zonder leidende slash
+  titel: string;
+  metaTitel: string;
+  beschrijving: string;
+  beeld: Beeld;
+  alineas: string[];
+  cta: { label: string; href: string };
+};
+
+const KENTEKEN_CTA = { label: "Vul uw kenteken in", href: "/#kenteken" };
+
+export const PAGINAS: Pagina[] = [
+  {
+    pad: "dagwaarde-rapport",
+    ...(WAARDEMODEL_ACTIEF
+      ? {
+          titel: "Gratis autorapport met prijsindicatie op kenteken",
+          metaTitel: "Gratis autorapport op kenteken: RDW-gegevens en prijsindicatie",
+          beschrijving:
+            "Vul uw kenteken in en ontvang gratis de RDW-gegevens, het tellerstandoordeel en een prijsindicatie van uw auto, als er genoeg vergelijkbare auto's zijn.",
+          alineas: [
+            "Met het gratis autorapport heeft u de belangrijkste gegevens van uw auto op een rij. We halen ze op bij de RDW: merk en uitvoering, bouwjaar, nieuwprijs, het tellerstandoordeel en hoeveel auto's van hetzelfde model er nog op kenteken staan in Nederland.",
+            "Daarnaast krijgt u een prijsindicatie: een bandbreedte van wat uw auto ongeveer opbrengt. Die is gebaseerd op de marktwaarde volgens autokopen.nl, berekend uit het actuele aanbod van Nederlandse autobedrijven en de verkopen van de laatste 60 dagen, gecorrigeerd voor bouwjaar en kilometerstand. Vraagprijzen bij een autobedrijf liggen hoger dan wat een auto opbrengt; daar corrigeren we voor. Hoe zekerder de waarde, hoe smaller de bandbreedte.",
+            "Er staat niet altijd een prijsindicatie in het rapport. Bij zeldzame auto's, klassiekers en bijzondere uitvoeringen zijn er vaak te weinig vergelijkbare auto's. Dan leest u dat in het rapport en kunt u kiezen voor het online waarderapport.",
+            "De indicatie is geen taxatie. Voor uw verzekeraar of de Belastingdienst heeft u een rapport nodig dat een beëdigd taxateur ondertekent.",
+          ],
+        }
+      : {
+          titel: "Gratis autorapport op kenteken",
+          metaTitel: "Gratis autorapport op kenteken: RDW-gegevens en nieuwprijs",
+          beschrijving: "Vul uw kenteken in en ontvang gratis een autorapport met de RDW-gegevens, de nieuwprijs en het tellerstandoordeel van uw auto.",
+          alineas: [
+            "Met het gratis autorapport heeft u de belangrijkste gegevens van uw auto op een rij. We halen ze op bij de RDW: merk en uitvoering, bouwjaar, nieuwprijs, het tellerstandoordeel en hoeveel auto's van hetzelfde model en ongeveer hetzelfde bouwjaar er nog op kenteken staan in Nederland.",
+            "Het gratis autorapport bevat geen waarde. Wilt u weten wat uw auto waard is, kies dan het online waarderapport: daarin vergelijken we uw auto met auto's die nu te koop staan en krijgt u een verkoopadvies-, handels- en inruilprijs.",
+            "Voor uw verzekeraar of de Belastingdienst heeft u een rapport nodig dat een beëdigd taxateur ondertekent: het uitgebreide waarderapport of een taxatie op locatie.",
+          ],
+        }),
+    beeld: BEELDEN.oldtimerAlt,
+    cta: KENTEKEN_CTA,
+  },
+  {
+    pad: "waarderapport",
+    titel: "Online waarderapport",
+    metaTitel: "Online waarderapport voor uw auto: verkoop-, handels- en inruilprijs",
+    beschrijving: "Online waarderapport met verkoopadviesprijs, handelsprijs en inruilprijs, gebaseerd op vergelijkbare auto's die te koop staan.",
+    beeld: BEELDEN.rapporten,
+    alineas: [
+      "Het online waarderapport vergelijkt uw auto met vergelijkbare auto's die nu te koop staan in Nederland, Duitsland en België. Kilometerstand, onderhoud en staat wegen mee.",
+      "U krijgt een verkoopadviesprijs, een handelsprijs en een inruilprijs, met de auto's waarop de waarde is gebaseerd. Handig als u gaat verkopen, inruilen of onderhandelen.",
+    ],
+    cta: KENTEKEN_CTA,
+  },
+  {
+    pad: "uitgebreid-waarderapport",
+    titel: "Uitgebreid waarderapport, ondertekend door een taxateur",
+    metaTitel: "Uitgebreid online waarderapport voor verzekering en WEV",
+    beschrijving: "Uitgebreid waarderapport op basis van uw foto's, met advertenties en veilingresultaten, beoordeeld en ondertekend door een beëdigd taxateur.",
+    beeld: BEELDEN.fotoTelefoon,
+    alineas: [
+      "U beantwoordt vragen over de staat van uw auto en maakt foto's volgens een duidelijke instructie. Een beëdigd taxateur beoordeelt het rapport, past het waar nodig aan en ondertekent het.",
+      "Het rapport bevat een actuele marktvergelijking van het voertuig. U ontvangt het binnen 3 werkdagen, of de volgende werkdag met spoed.",
+    ],
+    cta: KENTEKEN_CTA,
+  },
+  {
+    pad: "youngtimerregeling",
+    titel: "Youngtimerregeling",
+    metaTitel: "Youngtimerregeling 2026 en 2027: leeftijdsgrens en bijtelling",
+    beschrijving: "Wat is de youngtimerregeling, welke leeftijdsgrens geldt in 2026 en wat verandert er vanaf 2027? Uitleg en actueel nieuws.",
+    beeld: BEELDEN.youngtimer,
+    alineas: [
+      "Met de youngtimerregeling betaalt u over een oudere auto van de zaak 35% bijtelling over de waarde in het economisch verkeer, in plaats van over de oorspronkelijke cataloguswaarde. In 2026 geldt de regeling voor auto's van 16 jaar en ouder.",
+      "De Tweede Kamer stemde op 12 november 2026 in met een stapsgewijze verhoging van de leeftijdsgrens: 17 jaar in 2027, 18 jaar in 2028, 19 jaar in 2029 en 20 jaar vanaf 2030. In 2028 tot en met 2030 gaat de bijtelling wel omhoog van 35% naar 45% van de waarde in het economisch verkeer, en vanaf 2031 wordt die 36%.",
+      "De Eerste Kamer stemt half december 2026 over het Belastingplan 2027. Pas daarna is de regeling definitief. We werken deze pagina bij zodra de uitslag bekend is.",
+      "Voor de waarde in het economisch verkeer heeft u een taxatierapport van een onafhankelijk taxateur nodig.",
+    ],
+    cta: { label: "Vraag een WEV-rapport aan", href: "/#kenteken" },
+  },
+  {
+    pad: "bijtelling",
+    titel: "Bijtelling auto van de zaak",
+    metaTitel: "Bijtelling auto van de zaak: regels, percentages en youngtimers",
+    beschrijving: "Hoe werkt de bijtelling voor een auto van de zaak, wanneer telt de waarde in het economisch verkeer en wat betekent dat voor youngtimers?",
+    beeld: BEELDEN.bijtelling,
+    alineas: [
+      "Rijdt u privé in een auto van de zaak, dan telt een deel van de waarde op bij uw inkomen: de bijtelling. Het percentage dat gold bij de eerste toelating blijft 60 maanden aan de auto verbonden.",
+      "Voor youngtimers geldt een uitzondering: dan betaalt u 35% over de waarde in het economisch verkeer. Die waarde onderbouwt u met een taxatierapport.",
+    ],
+    cta: { label: "Vraag een WEV-rapport aan", href: "/#kenteken" },
+  },
+  {
+    pad: "pseudo-eindheffing",
+    titel: "Pseudo-eindheffing",
+    metaTitel: "Pseudo-eindheffing auto van de zaak: uitleg en nieuws",
+    beschrijving: "Uitleg over de pseudo-eindheffing voor fossiele auto's van de zaak en de wijzigingen uit het Belastingplan 2027.",
+    beeld: BEELDEN.pseudoEindheffing,
+    alineas: [
+      "Vanaf 1 januari 2027 betaalt een werkgever 12% per jaar over de cataloguswaarde van een personenauto met CO2-uitstoot die een werknemer ook privé gebruikt. Bij een cataloguswaarde van € 40.000 is dat € 4.800 per jaar, bovenop de bijtelling van de werknemer. De werkgever mag die kosten niet doorberekenen.",
+      "De heffing geldt niet voor volledig elektrische auto's, bestelauto's en auto's die alleen zakelijk worden gebruikt. Voor auto's die vóór 2027 al beschikbaar waren, geldt overgangsrecht.",
+      "In het Belastingplan 2027 zijn uitzonderingen toegevoegd voor demonstratieauto's van autobedrijven en voor auto's die maximaal 14 dagen per maand beschikbaar zijn. De Eerste Kamer stemt daar half december 2026 over.",
+    ],
+    cta: { label: "Bekijk de waarde van uw auto", href: "/#kenteken" },
+  },
+  {
+    pad: "greentimer",
+    titel: "Greentimerregeling",
+    metaTitel: "Greentimerregeling: lagere bijtelling voor gebruikte elektrische auto's",
+    beschrijving: "Wat houdt de voorgestelde greentimerregeling in voor elektrische auto's van 5 tot 8 jaar oud, en wanneer gaat die in?",
+    beeld: BEELDEN.greentimer,
+    alineas: [
+      "Het kabinet werkt aan een greentimerregeling: een lagere bijtelling voor volledig elektrische auto's van 5 tot 8 jaar oud met een oorspronkelijke catalogusprijs onder € 65.000. Volgens de plannen gaat die in 2029 in.",
+      "De bijtelling wordt dan berekend over de oorspronkelijke cataloguswaarde, niet over de dagwaarde. Voor de bijtelling zelf is dus geen taxatie nodig. De regeling is nog niet definitief.",
+    ],
+    cta: { label: "Bekijk de waarde van uw auto", href: "/#kenteken" },
+  },
+  {
+    pad: "portaal",
+    titel: "Voor accountants, dealers en adviseurs",
+    metaTitel: "Taxatieportaal voor accountants, dealers en adviseurs",
+    beschrijving: "Vraag taxaties aan voor uw klanten: vul kenteken en klantgegevens in, uw klant plant zelf de afspraak. Vergoeding per uitgevoerde taxatie.",
+    beeld: BEELDEN.portaal,
+    alineas: [
+      "In het portaal maakt u een aanvraag aan met het kenteken en de gegevens van uw klant. Uw klant krijgt een mail met een link om zelf de afspraak in te plannen en te betalen.",
+      "U volgt de status van elke aanvraag in het portaal. Aanmelden is gratis en u zit nergens aan vast.",
+      "Handig als uw klant een youngtimer of oldtimer van de zaak rijdt, een auto uit de onderneming haalt, een auto inbrengt in de bv of een waardering nodig heeft voor de Belastingdienst.",
+    ],
+    cta: { label: "Meld u gratis aan", href: "/portaal/aanmelden" },
+  },
+  {
+    pad: "mijn-garage",
+    titel: "Mijn Garage",
+    metaTitel: "Mijn Garage: uw autodossier en hertaxatie voor € 9 per maand",
+    beschrijving: "Bewaar facturen, APK-rapporten en foto's van uw auto, volg de marktwaarde en krijg elke 2 jaar een ondertekend hertaxatierapport.",
+    beeld: BEELDEN.garage,
+    alineas: [
+      "Mijn Garage is uw digitale autodossier. U bewaart facturen, APK-rapporten, restauratiefoto's en eerdere rapporten op één plek, en ziet actuele advertenties en veilingresultaten voor uw model.",
+      "Elke 2 jaar krijgt u een bijgewerkt, ondertekend waarderapport. U betaalt € 9 per maand of € 99 per jaar, en € 9 per maand voor elke volgende auto.",
+      "U kunt nu al gratis beginnen: zet uw auto's in uw garage, houd kilometerstand en taxatiedatum bij en zie wanneer u opnieuw moet laten taxeren. Het abonnement start zodra de betalingen open zijn.",
+    ],
+    cta: { label: "Begin met Mijn Garage", href: "/inloggen?doel=garage" },
+  },
+];
+
+export const TAXATIE_PAGINAS: Pagina[] = [
+  {
+    pad: "taxatie/camper",
+    titel: "Camper taxatie",
+    metaTitel: "Camper laten taxeren voor verzekering",
+    beschrijving: "Laat uw camper taxeren voor uw verzekering, online of op locatie.",
+    beeld: BEELDEN.camper,
+    alineas: [
+      "Ook voor een klassieke of zelfgebouwde camper heeft u voor de verzekering een onderbouwde waarde nodig. Inbouw, opbouw en staat wegen mee.",
+    ],
+    cta: KENTEKEN_CTA,
+  },
+  {
+    pad: "taxatie/motor",
+    titel: "Motor taxatie",
+    metaTitel: "Klassieke motor taxeren en dagwaarde motor berekenen",
+    beschrijving: "Bereken de dagwaarde van uw motor of laat een klassieke motor taxeren voor uw verzekering.",
+    beeld: BEELDEN.motor,
+    alineas: [
+      "Vul het kenteken van uw motor in voor een eerste indicatie van de dagwaarde. Voor de verzekering van een klassieke motor laat u een rapport ondertekenen door een taxateur.",
+    ],
+    cta: KENTEKEN_CTA,
+  },
+];

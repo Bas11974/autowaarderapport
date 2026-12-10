@@ -1,0 +1,91 @@
+# Informatiepagina's klassiekers: planning en werkwijze
+
+Afgesproken met Bas op 25 november 2026: de modelpagina's (/dagwaarde/...) stap voor stap uitbreiden tot informatiepagina's,
+beginnend bij de populairste klassiekers. 5 pagina's per dag, met telkens een uur ertussen (eerste van de dag rond 09:13).
+
+## Werkwijze per pagina (één per run)
+
+1. Neem de eerste regel met status `open` hieronder.
+2. Onderzoek met WebSearch/WebFetch (voorkeur: persomgeving en museum van het merk, Wikipedia als aanvulling, gespecialiseerde clubs,
+   Auto motor und sport, Auto Bild, Hagerty, Classic Driver, Bring a Trailer voor veilingen). Alleen feiten die je bij een bron vindt;
+   twijfel = weglaten. Productieaantallen en veilingbedragen altijd met bron.
+3. Schrijf `src/lib/modelinfo/{sleutel-met-streepjes}.ts` volgens `types.ts` en het voorbeeld `volkswagen-kever.ts`
+   en registreer het in `index.ts`. Op de site "u", natuurlijk Nederlands, geen em dashes, geen superlatieven.
+   - kerncijfers, historie (3 tot 5 delen), tijdlijn van oud naar nieuw (inclusief latere generaties of opvolgers),
+     carrosserievormen, motoren (cc, pk, bouwjaren), herkenning per bouwjaar (facelifts), actiemodellen met aantallen,
+     mijlpalen, veilingrecords (alleen met bron en datum), 3 tot 4 extra FAQ's, bronnenlijst.
+   - autokopen: controleer in de ingebouwde browser https://autokopen.nl/auto/{merk}/{model} (zo nodig ?year_min=&year_max=
+     om andere generaties uit te sluiten, zoals de nieuwe Fiat 500). Lees aantal (h1) en mediaan (JSON-LD Dataset).
+     Alleen opnemen als er minimaal 2 te koop staan; zet de momentopname met datum.
+   - video: alleen een YouTube-video van een officieel kanaal (merk, museum, Volkswagen Classic enz.) waarvan je de
+     watch-URL in zoekresultaten vindt. Niet gevonden: veld weglaten en melden.
+   - beelden: 3 Midjourney-prompts (Engels, `--ar 16:9 --style raw --v 7`, Nederlandse omgeving, geen mensen, geen tekst of
+     logo's). Slot 1 = hoofdbeeld, 2 = bij carrosserie, 3 = detail.
+4. Controleer of de generatie in `modellen.ts` staat en of `RDW_ZOEK` klopt; nieuw model: toevoegen (batch 3) met RDW-patroon.
+5. `npx tsc --noEmit`, `npx next build`, lokaal de pagina bekijken (Playwright, geen pageerrors, alle secties zichtbaar),
+   deploy met `NODE_USE_ENV_PROXY=1 vercel deploy --prod --yes`, controleer de live pagina.
+6. Zet hieronder de status op `klaar JJJJ-MM-DD` en stuur Bas een kort bericht: pagina-link, wat erin staat,
+   twijfelpunten die zijn weggelaten, of er een video is, en dat de prompts klaarstaan in /beheer/modelinfo.
+7. Plan de volgende run met send_later: over 60 minuten als er vandaag minder dan 5 klaar zijn, anders morgen 09:13
+   (Europe/Amsterdam). Is de lijst leeg: niets meer plannen en Bas melden.
+
+## Volgorde
+
+| # | Sleutel | Status |
+|---|---------|--------|
+| 1 | volkswagen/kever | klaar 2026-11-25 |
+| 2 | fiat/500/klassiek | klaar 2026-11-25 |
+| 3 | citroen/2cv | klaar 2026-11-25 |
+| 4 | volkswagen/transporter/t1 | klaar 2026-11-25 |
+| 5 | citroen/ds | klaar 2026-11-25 |
+| 6 | mercedes-benz/w123 | klaar 2026-11-26 |
+| 7 | porsche/911/g-model | klaar 2026-11-26 |
+| 8 | volkswagen/transporter/t2 | klaar 2026-11-26 |
+| 9 | volkswagen/golf/mk1 | klaar 2026-11-26 |
+| 10 | mercedes-benz/sl/r107 | klaar 2026-11-26 |
+| 11 | land-rover/defender | klaar 2026-11-27 |
+| 12 | volvo/p1800 | klaar 2026-11-27 |
+| 13 | mazda/mx-5/na | klaar 2026-11-27 |
+| 14 | bmw/3-serie/e30 | klaar 2026-11-27 |
+| 15 | alfa-romeo/spider/105-115 | klaar 2026-11-27 |
+| 16 | mg/b | klaar 2026-11-28 |
+| 17 | ford/mustang/eerste-generatie | klaar 2026-11-28 |
+| 18 | jaguar/e-type | klaar 2026-11-28 |
+| 19 | renault/4 | klaar 2026-11-28 |
+| 20 | volvo/240 | klaar 2026-11-28 |
+| 21 | mercedes-benz/g-klasse/w460-w463 | klaar 2026-11-29 |
+| 22 | porsche/911/964 | klaar 2026-11-29 |
+| 23 | porsche/911/993 | klaar 2026-11-29 |
+| 24 | mercedes-benz/e-klasse/w124 | klaar 2026-11-29 |
+| 25 | mercedes-benz/190/w201 | klaar 2026-11-29 |
+| 26 | opel/manta/b | klaar 2026-11-30 |
+| 27 | saab/900/classic | klaar 2026-11-30 |
+| 28 | peugeot/205/gti | klaar 2026-11-30 |
+| 29 | triumph/spitfire | klaar 2026-11-30 |
+| 30 | volkswagen/transporter/t3 | klaar 2026-11-30 |
+| 31 | toyota/land-cruiser/j40-j60-j70 | klaar 2026-12-01 |
+| 32 | alfa-romeo/gt/bertone-105 | klaar 2026-12-01 |
+| 33 | volkswagen/golf/mk2 | klaar 2026-12-01 |
+| 34 | mercedes-benz/s-klasse/w126 | klaar 2026-12-01 |
+| 35 | porsche/944 | klaar 2026-12-01 |
+| 36 | lancia/fulvia | klaar 2026-12-02 |
+| 37 | saab/96 | klaar 2026-12-02 |
+| 38 | ford/escort/mk1-mk2 | klaar 2026-12-02 |
+| 39 | opel/gt | klaar 2026-12-02 |
+| 40 | jaguar/xj/series | klaar 2026-12-02 |
+| 41 | audi/quattro/ur-quattro | klaar 2026-12-03 |
+| 42 | porsche/928 | klaar 2026-12-03 |
+| 43 | toyota/celica/a20-a30 | klaar 2026-12-03 |
+| 44 | volvo/940 | klaar 2026-12-03 |
+| 45 | volkswagen/corrado | klaar 2026-12-03 |
+| 46 | bmw/5-serie/e34 | klaar 2026-12-04 |
+| 47 | bmw/3-serie/e36 | klaar 2026-12-04 |
+| 48 | bmw/z3 | klaar 2026-12-04 |
+| 49 | porsche/boxster/986 | klaar 2026-12-04 |
+| 50 | bmw/3-serie/e46 | klaar 2026-12-04 |
+| 51 | bmw/5-serie/e39 | klaar 2026-12-05 |
+| 52 | mini/classic (nieuw) | klaar 2026-12-05 |
+| 53 | nieuw: Volvo Amazon | open |
+| 54 | nieuw: Volkswagen Karmann Ghia | open |
+| 55 | nieuw: DAF 33/44/55 | open |
+| 56 | nieuw: Porsche 356 | open |

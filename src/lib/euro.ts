@@ -1,0 +1,2 @@
+export const euro = (n?: number | null) =>
+  n === undefined || n === null ? "" : new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);

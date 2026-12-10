@@ -1,0 +1,553 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { AutoKaart } from "./AutoKaart";
+import { NieuwsbriefKeuze, type Frequentie } from "./NieuwsbriefKeuze";
+import { Kentekenplaat } from "./Kentekenplaat";
+import { PRODUCTEN, type ProductId } from "@/lib/producten";
+import { GRATIS_NAAM_KLEIN } from "@/lib/gratis-rapport";
+import { isGeldigKentekenFormaat, kentekenMetStreepjes, normaliseerKenteken, type Vehicle } from "@/lib/vehicle";
+
+type Stap = "kenteken" | "storing" | "handmatig" | "keuze" | "gegevens" | "klaar" | "wachtrij";
+
+const MERKEN = [
+  "Alfa Romeo", "Audi", "BMW", "Citroën", "Fiat", "Ford", "Honda", "Jaguar", "Land Rover", "Lancia",
+  "Mazda", "Mercedes-Benz", "MG", "Mini", "Nissan", "Opel", "Peugeot", "Porsche", "Renault", "Saab",
+  "Toyota", "Triumph", "Volkswagen", "Volvo",
+];
+
+export function WaardeFlow() {
+  const [stap, setStap] = useState<Stap>("kenteken");
+  const [kenteken, setKenteken] = useState("");
+  const [fout, setFout] = useState<string | null>(null);
+  const [bezig, setBezig] = useState(false);
+  const [vehicle, setVehicle] = useState<Vehicle | null>(null);
+  const [product, setProduct] = useState<Keuze>("gratis");
+  const [dossierPad, setDossierPad] = useState<string | null>(null);
+  const plaatRef = useRef<HTMLInputElement>(null);
+  // Elke kentekenzoekopdracht krijgt een nummer. Kiest iemand intussen voor zelf invullen,
+  // dan negeren we het late antwoord van de RDW, zodat de invoer niet wordt weggegooid.
+  const zoekNr = useRef(0);
+
+  function naarHandmatig() {
+    zoekNr.current++;
+    setBezig(false);
+    setFout(null);
+    setStap("handmatig");
+  }
+
+  async function zoek(e: React.FormEvent) {
+    e.preventDefault();
+    setFout(null);
+    if (!isGeldigKentekenFormaat(kenteken)) {
+      setFout("Een Nederlands kenteken heeft 6 letters en cijfers, bijvoorbeeld 12-ABC-3.");
+      plaatRef.current?.focus();
+      return;
+    }
+    setBezig(true);
+    const nr = ++zoekNr.current;
+    try {
+      const res = await fetch(`/api/kenteken/${normaliseerKenteken(kenteken)}`);
+      const data = await res.json();
+      if (nr !== zoekNr.current) return;
+      if (data.status === "gevonden") {
+        setVehicle(data.vehicle);
+        setKenteken(data.vehicle.kentekenWeergave);
+        setStap("keuze");
+      } else if (data.status === "niet_gevonden") {
+        setFout("Dit kenteken staat niet in het register van de RDW. Controleer het, of vul uw auto zelf in.");
+      } else if (data.status === "fout") {
+        setStap("storing");
+      } else {
+        setFout(data.melding ?? "Het ophalen lukte niet. Probeer het opnieuw of vul uw auto zelf in.");
+      }
+    } catch {
+      if (nr === zoekNr.current) setFout("Geen verbinding. Controleer uw internet en probeer het opnieuw.");
+    } finally {
+      if (nr === zoekNr.current) setBezig(false);
+    }
+  }
+
+  function opnieuw() {
+    zoekNr.current++;
+    setBezig(false);
+    setVehicle(null);
+    setKenteken("");
+    setFout(null);
+    setStap("kenteken");
+    requestAnimationFrame(() => plaatRef.current?.focus());
+  }
+
+  return (
+    <div>
+      {stap === "kenteken" && (
+        <form onSubmit={zoek} noValidate className="space-y-4">
+          <Kentekenplaat
+            ref={plaatRef}
+            value={kenteken}
+            onChange={setKenteken}
+            disabled={bezig}
+            invalid={!!fout}
+            describedBy={fout ? "kenteken-fout" : undefined}
+          />
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button
+              type="submit"
+              disabled={bezig}
+              className="rounded-md bg-ink px-7 py-3.5 text-lg font-semibold text-white hover:bg-ink/90 disabled:opacity-60"
+            >
+              {bezig ? "Gegevens ophalen bij de RDW…" : "Bekijk de waarde"}
+            </button>
+            <button
+              type="button"
+              onClick={naarHandmatig}
+              className="rounded-md bg-white/90 text-left px-3 py-2 font-medium text-eu underline underline-offset-4 shadow-[0_1px_4px_rgba(21,32,43,0.15)] hover:bg-white"
+            >
+              Geen Nederlands kenteken? Vul uw auto zelf in
+            </button>
+          </div>
+          {fout && (
+            <p id="kenteken-fout" role="alert" className="max-w-xl text-alert">
+              {fout}
+            </p>
+          )}
+        </form>
+      )}
+
+      {stap === "storing" && (
+        <Storing
+          kenteken={kenteken}
+          onHandmatig={naarHandmatig}
+          onLater={() => setStap("wachtrij")}
+          onOpnieuw={() => setStap("kenteken")}
+        />
+      )}
+
+      {stap === "wachtrij" && (
+        <div role="status" className="max-w-xl rounded-lg border border-ok/40 bg-white px-6 py-8">
+          <h2 className="font-display text-2xl font-bold">We sturen uw rapport zodra de RDW weer werkt</h2>
+          <p className="mt-2 text-ink-soft">
+            Zodra de gegevens van {kenteken} weer op te halen zijn, maken wij uw rapport en sturen wij het naar uw
+            mailbox. U hoeft niets meer te doen.
+          </p>
+          <button type="button" onClick={opnieuw} className="mt-6 block text-eu underline underline-offset-4">
+            Nog een auto opzoeken
+          </button>
+        </div>
+      )}
+
+      {stap === "handmatig" && (
+        <HandmatigeInvoer
+          beginKenteken={kenteken}
+          onAnnuleer={opnieuw}
+          onKlaar={(v) => {
+            setVehicle(v);
+            setStap("keuze");
+          }}
+        />
+      )}
+
+      {stap === "keuze" && vehicle && (
+        <div className="space-y-8">
+          <AutoKaart vehicle={vehicle} onWijzig={opnieuw} />
+          <ProductKeuze
+            gekozen={product}
+            onKies={setProduct}
+            onVerder={() => setStap("gegevens")}
+          />
+        </div>
+      )}
+
+      {stap === "gegevens" && vehicle && (
+        <Gegevens
+          vehicle={vehicle}
+          product={product as ProductId}
+          onTerug={() => setStap("keuze")}
+          onKlaar={(pad) => {
+            setDossierPad(pad ?? null);
+            setStap("klaar");
+          }}
+        />
+      )}
+
+      {stap === "klaar" && vehicle && (
+        <div role="status" className="rounded-lg border border-ok/40 bg-white px-6 py-8">
+          <h2 className="font-display text-2xl font-bold">Uw aanvraag is ontvangen</h2>
+          <p className="mt-2 max-w-prose text-ink-soft">
+            {product === "gratis"
+              ? `Uw ${GRATIS_NAAM_KLEIN} voor uw ${vehicle.merk} ${vehicle.model} staat binnen een paar minuten in uw mailbox.`
+              : dossierPad
+                ? "Volgende stap: vul de vragenlijst in en upload foto's van uw auto. De link staat ook in uw mail, zodat u later verder kunt."
+                : "We sturen u een bevestiging per mail met de volgende stap."}
+          </p>
+          {dossierPad && (
+            <a href={dossierPad} className="mt-5 inline-block rounded-md bg-ink px-7 py-3.5 text-lg font-semibold text-white hover:bg-ink/90">
+              Naar de vragenlijst
+            </a>
+          )}
+          <button type="button" onClick={opnieuw} className="mt-6 block text-eu underline underline-offset-4">
+            Nog een auto opzoeken
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Vijfde keuze naast de rapporten: de auto verkopen via partner ikwilvanmijnautoaf.nl (we sturen door, we bewaren niets). */
+type Keuze = ProductId | "verkopen";
+const VERKOOP_URL =
+  "https://www.ikwilvanmijnautoaf.nl/auto-verkopen?utm_source=autowaarderapport&utm_medium=referral&utm_campaign=keuze";
+const VERKOPEN = {
+  id: "verkopen" as const,
+  naam: "Deze auto verkopen",
+  prijs: "Gratis",
+  levertijd: "Bij onze partner",
+  voorWie: "U bent benieuwd naar de waarde omdat u hem wilt verkopen.",
+  bevat: ["Bied uw auto gratis aan bij onze partner ikwilvanmijnautoaf.nl", "Ontvang gratis een inkoopbod"],
+  ondertekend: false,
+};
+
+function ProductKeuze({
+  gekozen,
+  onKies,
+  onVerder,
+}: {
+  gekozen: Keuze;
+  onKies: (p: Keuze) => void;
+  onVerder: () => void;
+}) {
+  return (
+    <fieldset>
+      <legend className="font-display text-2xl font-bold">Welk rapport wilt u?</legend>
+      <div className="mt-4 divide-y divide-line overflow-hidden rounded-lg border border-line bg-white">
+        {[...PRODUCTEN, VERKOPEN].map((p) => {
+          const actief = gekozen === p.id;
+          return (
+            <label
+              key={p.id}
+              className={`grid cursor-pointer grid-cols-[auto_1fr] gap-x-4 gap-y-1 px-5 py-4 sm:grid-cols-[auto_1fr_auto] ${
+                actief ? "bg-plate/15" : "hover:bg-mist/60"
+              }`}
+            >
+              <input
+                type="radio"
+                name="product"
+                value={p.id}
+                checked={actief}
+                onChange={() => onKies(p.id)}
+                className="mt-1.5 h-5 w-5 accent-ink"
+              />
+              <span>
+                <span className="block text-lg font-semibold">
+                  {p.naam}
+                  {p.ondertekend && (
+                    <span className="ml-2 align-middle text-sm font-normal text-ok">ondertekend door taxateur</span>
+                  )}
+                </span>
+                <span className="block text-ink-soft">{p.voorWie}</span>
+                {actief && (
+                  <ul className="mt-2 list-disc space-y-0.5 pl-5 text-[0.95rem]">
+                    {p.bevat.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </span>
+              <span className="col-start-2 sm:col-start-3 sm:text-right">
+                <span className="block font-display text-xl font-bold">{p.prijs}</span>
+                <span className="block text-sm text-ink-soft">{p.levertijd}</span>
+              </span>
+            </label>
+          );
+        })}
+      </div>
+      {gekozen === "verkopen" ? (
+        <>
+          <a
+            href={VERKOOP_URL}
+            target="_blank"
+            rel="noopener"
+            className="mt-6 inline-block rounded-md bg-plate px-7 py-3.5 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep"
+          >
+            Naar ikwilvanmijnautoaf.nl
+          </a>
+          <p className="mt-2 text-sm text-ink-soft">U gaat naar de site van onze partner. Daar vult u uw kenteken in; wij geven geen gegevens door.</p>
+        </>
+      ) : (
+        <button
+          type="button"
+          onClick={onVerder}
+          className="mt-6 rounded-md bg-plate px-7 py-3.5 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep"
+        >
+          {gekozen === "fysiek" ? "Afspraak aanvragen" : "Verder"}
+        </button>
+      )}
+    </fieldset>
+  );
+}
+
+function Gegevens({
+  vehicle,
+  product,
+  onTerug,
+  onKlaar,
+}: {
+  vehicle: Vehicle;
+  product: ProductId;
+  onTerug: () => void;
+  onKlaar: (dossierPad?: string) => void;
+}) {
+  const [km, setKm] = useState("");
+  const [email, setEmail] = useState("");
+  const [frequentie, setFrequentie] = useState<Frequentie>("geen");
+  const [fout, setFout] = useState<string | null>(null);
+  const [bezig, setBezig] = useState(false);
+  const p = PRODUCTEN.find((x) => x.id === product)!;
+
+  async function verstuur(e: React.FormEvent) {
+    e.preventDefault();
+    const kilometerstand = Number(km.replace(/\D/g, ""));
+    if (!km || !Number.isFinite(kilometerstand)) return setFout("Vul de kilometerstand in zoals die op de teller staat.");
+    if (!/^\S+@\S+\.\S+$/.test(email)) return setFout("Vul een geldig e-mailadres in.");
+    setFout(null);
+    setBezig(true);
+    try {
+      const res = await fetch("/api/aanvraag", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          product,
+          email,
+          nieuwsbrief: frequentie !== "geen",
+          frequentie: frequentie === "geen" ? undefined : frequentie,
+          kilometerstand,
+          vehicle: {
+            kenteken: vehicle.kenteken,
+            merk: vehicle.merk,
+            model: vehicle.model,
+            bouwjaar: vehicle.bouwjaar,
+            brandstof: vehicle.brandstof,
+            bron: vehicle.bron,
+          },
+        }),
+      });
+      if (!res.ok) throw new Error();
+      const data = (await res.json().catch(() => ({}))) as { dossier?: string };
+      onKlaar(data.dossier);
+    } catch {
+      setFout("Versturen lukte niet. Probeer het opnieuw.");
+    } finally {
+      setBezig(false);
+    }
+  }
+
+  return (
+    <form onSubmit={verstuur} noValidate className="max-w-xl space-y-6 rounded-lg border border-line bg-white px-6 py-6">
+      <div>
+        <p className="text-ink-soft">
+          {vehicle.merk} {vehicle.model} · {vehicle.kentekenWeergave}
+        </p>
+        <h2 className="font-display text-2xl font-bold">{p.naam}</h2>
+      </div>
+      <Veld label="Kilometerstand" hint="Zoals op de teller, afgerond mag.">
+        <input
+          inputMode="numeric"
+          value={km}
+          onChange={(e) => setKm(e.target.value)}
+          placeholder="bijv. 148000"
+          className="w-full rounded-md border border-line px-3 py-2.5 text-lg"
+        />
+      </Veld>
+      <Veld label="E-mailadres" hint={product === "gratis" ? "Hier sturen we uw rapport naartoe." : "Voor uw bevestiging en rapport."}>
+        <input
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="w-full rounded-md border border-line px-3 py-2.5 text-lg"
+        />
+      </Veld>
+      <NieuwsbriefKeuze waarde={frequentie} onKies={setFrequentie} />
+      {fout && (
+        <p role="alert" className="text-alert">
+          {fout}
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-6">
+        <button
+          type="submit"
+          disabled={bezig}
+          className="rounded-md bg-ink px-7 py-3.5 text-lg font-semibold text-white hover:bg-ink/90 disabled:opacity-60"
+        >
+          {bezig ? "Bezig met versturen…" : product === "gratis" ? "Stuur mijn rapport" : "Vraag het rapport aan"}
+        </button>
+        <button type="button" onClick={onTerug} className="text-eu underline underline-offset-4">
+          Ander rapport kiezen
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function Storing({
+  kenteken,
+  onHandmatig,
+  onLater,
+  onOpnieuw,
+}: {
+  kenteken: string;
+  onHandmatig: () => void;
+  onLater: () => void;
+  onOpnieuw: () => void;
+}) {
+  const [email, setEmail] = useState("");
+  const [km, setKm] = useState("");
+  const [frequentie, setFrequentie] = useState<Frequentie>("geen");
+  const [fout, setFout] = useState<string | null>(null);
+  const [bezig, setBezig] = useState(false);
+
+  async function zetInWachtrij(e: React.FormEvent) {
+    e.preventDefault();
+    const kilometerstand = Number(km.replace(/\D/g, ""));
+    if (!km || !Number.isFinite(kilometerstand)) return setFout("Vul de kilometerstand in zoals die op de teller staat.");
+    if (!/^\S+@\S+\.\S+$/.test(email)) return setFout("Vul een geldig e-mailadres in.");
+    setFout(null);
+    setBezig(true);
+    try {
+      const res = await fetch("/api/wachtrij", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kenteken: normaliseerKenteken(kenteken), email, kilometerstand, nieuwsbrief: frequentie !== "geen", frequentie: frequentie === "geen" ? undefined : frequentie }),
+      });
+      if (!res.ok) throw new Error();
+      onLater();
+    } catch {
+      setFout("Versturen lukte niet. Probeer het opnieuw.");
+    } finally {
+      setBezig(false);
+    }
+  }
+
+  return (
+    <div className="max-w-xl rounded-lg border border-line bg-white px-6 py-6" role="alert">
+      <h2 className="font-display text-2xl font-bold">De RDW heeft op dit moment een storing</h2>
+      <p className="mt-2 text-ink-soft">
+        We kunnen de gegevens van {kenteken} nu niet ophalen. Kies hoe u verder wilt.
+      </p>
+
+      <form onSubmit={zetInWachtrij} noValidate className="mt-6 space-y-4 border-t border-line pt-5">
+        <h3 className="text-lg font-semibold">Stuur mijn {GRATIS_NAAM_KLEIN} later</h3>
+        <Veld label="Kilometerstand">
+          <input inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} placeholder="bijv. 148000" className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
+        </Veld>
+        <Veld label="E-mailadres" hint="U ontvangt het rapport zodra de RDW weer werkt.">
+          <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
+        </Veld>
+        <NieuwsbriefKeuze waarde={frequentie} onKies={setFrequentie} />
+        {fout && <p className="text-alert">{fout}</p>}
+        <button type="submit" disabled={bezig} className="rounded-md bg-ink px-6 py-3 text-lg font-semibold text-white hover:bg-ink/90 disabled:opacity-60">
+          {bezig ? "Bezig met versturen…" : "Stuur mijn rapport later"}
+        </button>
+      </form>
+
+      <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5">
+        <button type="button" onClick={onHandmatig} className="text-eu underline underline-offset-4">
+          Vul uw auto zelf in
+        </button>
+        <button type="button" onClick={onOpnieuw} className="text-eu underline underline-offset-4">
+          Opnieuw proberen
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function HandmatigeInvoer({
+  beginKenteken = "",
+  onAnnuleer,
+  onKlaar,
+}: {
+  beginKenteken?: string;
+  onAnnuleer: () => void;
+  onKlaar: (v: Vehicle) => void;
+}) {
+  const [merk, setMerk] = useState("");
+  const [model, setModel] = useState("");
+  const [bouwjaar, setBouwjaar] = useState("");
+  const [brandstof, setBrandstof] = useState("Benzine");
+  const [kenteken, setKenteken] = useState(beginKenteken);
+  const [fout, setFout] = useState<string | null>(null);
+
+  function verder(e: React.FormEvent) {
+    e.preventDefault();
+    const jaar = Number(bouwjaar);
+    if (!merk.trim() || !model.trim()) return setFout("Vul merk en model in.");
+    if (!jaar || jaar < 1885 || jaar > new Date().getFullYear() + 1) return setFout("Vul een geldig bouwjaar in.");
+    const k = normaliseerKenteken(kenteken);
+    onKlaar({
+      kenteken: k,
+      kentekenWeergave: k.length === 6 ? kentekenMetStreepjes(k) : k || "Zonder Nederlands kenteken",
+      bron: "handmatig",
+      merk: merk.trim(),
+      model: model.trim(),
+      bouwjaar: jaar,
+      brandstof,
+    });
+  }
+
+  return (
+    <form onSubmit={verder} noValidate className="max-w-xl space-y-5 rounded-lg border border-line bg-white px-6 py-6">
+      <h2 className="font-display text-2xl font-bold">Vul uw auto zelf in</h2>
+      <Veld label="Merk">
+        <input list="merken" value={merk} onChange={(e) => setMerk(e.target.value)} className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
+        <datalist id="merken">
+          {MERKEN.map((m) => (
+            <option key={m} value={m} />
+          ))}
+        </datalist>
+      </Veld>
+      <Veld label="Model en uitvoering" hint="Bijvoorbeeld 911 Carrera 3.2 of Golf GTI">
+        <input value={model} onChange={(e) => setModel(e.target.value)} className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
+      </Veld>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Veld label="Bouwjaar">
+          <input inputMode="numeric" maxLength={4} value={bouwjaar} onChange={(e) => setBouwjaar(e.target.value)} className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
+        </Veld>
+        <Veld label="Brandstof">
+          <select value={brandstof} onChange={(e) => setBrandstof(e.target.value)} className="w-full rounded-md border border-line bg-white px-3 py-2.5 text-lg">
+            {["Benzine", "Diesel", "Elektrisch", "Hybride", "LPG"].map((b) => (
+              <option key={b}>{b}</option>
+            ))}
+          </select>
+        </Veld>
+      </div>
+      <Veld label="Kenteken (optioneel)" hint="Buitenlands kenteken of chassisnummer mag ook.">
+        <input value={kenteken} onChange={(e) => setKenteken(e.target.value.toUpperCase())} className="w-full rounded-md border border-line px-3 py-2.5 text-lg uppercase" />
+      </Veld>
+      {fout && (
+        <p role="alert" className="text-alert">
+          {fout}
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-6">
+        <button type="submit" className="rounded-md bg-ink px-7 py-3.5 text-lg font-semibold text-white hover:bg-ink/90">
+          Verder
+        </button>
+        <button type="button" onClick={onAnnuleer} className="text-eu underline underline-offset-4">
+          Toch kenteken invoeren
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function Veld({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="block font-semibold">{label}</span>
+      {hint && <span className="block text-sm text-ink-soft">{hint}</span>}
+      <span className="mt-1.5 block">{children}</span>
+    </label>
+  );
+}

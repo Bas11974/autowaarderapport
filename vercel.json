@@ -1,0 +1,23 @@
+{
+  "regions": [
+    "fra1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/wachtrij",
+      "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/nieuwsbrief?periode=week",
+      "schedule": "0 7 * * 1"
+    },
+    {
+      "path": "/api/cron/nieuwsbrief?periode=maand",
+      "schedule": "0 7 1 * *"
+    },
+    {
+      "path": "/api/cron/rdw-import",
+      "schedule": "23 3 * * *"
+    }
+  ]
+}

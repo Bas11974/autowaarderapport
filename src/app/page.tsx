@@ -1,69 +1,149 @@
 import Image from "next/image";
+import Link from "next/link";
+import { BEELDEN } from "@/lib/beelden";
+import { WaardeFlow } from "@/components/WaardeFlow";
+import { PRODUCTEN } from "@/lib/producten";
+import { GRATIS_LIDWOORD, GRATIS_NAAM_KLEIN } from "@/lib/gratis-rapport";
+
+const FAQ: [string, string][] = [
+  [
+    "Hoe bepaal ik de dagwaarde van mijn auto?",
+    "Vul uw kenteken in. We halen de gegevens op bij de RDW, zoals bouwjaar, uitvoering en nieuwprijs. Voor een onderbouwde waarde kiest u het online waarderapport: daarin vergelijken we uw auto met vergelijkbare auto's die nu te koop staan, rekening houdend met kilometerstand en staat.",
+  ],
+  [
+    `Is ${GRATIS_LIDWOORD} ${GRATIS_NAAM_KLEIN} geschikt voor mijn verzekeraar?`,
+    "Nee. Het gratis rapport en het online waarderapport zijn indicatief. Verzekeraars en de Belastingdienst vragen een rapport van een onafhankelijk taxateur. Kies daarvoor het uitgebreide waarderapport of een taxatie op locatie; die worden ondertekend door een beëdigd taxateur.",
+  ],
+  [
+    "Wat is het verschil tussen dagwaarde, handelsprijs en inruilprijs?",
+    "De verkoopadviesprijs is wat u redelijkerwijs krijgt als u de auto zelf verkoopt. De handelsprijs is wat een autobedrijf ervoor betaalt om hem door te verkopen. De inruilprijs is wat u krijgt bij inruil op een andere auto. Inruilen levert meestal het minst op.",
+  ],
+  [
+    "Wanneer heb ik een WEV-taxatie nodig?",
+    "Als u een youngtimer zakelijk rijdt, betaalt u bijtelling over de waarde in het economisch verkeer (WEV) in plaats van over de nieuwprijs. Die waarde moet u kunnen onderbouwen met een taxatierapport van een onafhankelijk taxateur.",
+  ],
+  [
+    "Hoe vaak moet ik mijn klassieker opnieuw laten taxeren?",
+    "De meeste verzekeraars vragen elke twee tot drie jaar een nieuw rapport. Met Mijn Garage krijgt u elke twee jaar automatisch een bijgewerkt, ondertekend rapport.",
+  ],
+];
 
 export default function Home() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <>
+      <section className="relative overflow-hidden border-b border-line bg-[#c9d6df]">
+        {/* Desktop: foto als achtergrond, de auto staat onder de invoer in de lege lucht */}
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src={BEELDEN.hero.src}
+          alt=""
           priority
+          placeholder="blur"
+          sizes="100vw"
+          className="absolute inset-0 hidden h-full w-full object-cover object-bottom md:block"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+        <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-12 md:pb-[clamp(18rem,30vw,26rem)] md:pt-14">
+          <h1 className="font-display text-[clamp(2.4rem,6vw,4.5rem)] font-extrabold leading-[1.02] tracking-tight">
+            Wat is uw auto waard?
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-4 max-w-2xl text-xl text-ink/80">
+            Vul uw kenteken in. U ziet direct uw auto zoals de RDW hem kent, en kiest daarna of u een gratis
+            indicatie wilt of een onderbouwd waarderapport, bijvoorbeeld voor uw verzekeraar, de Belastingdienst
+            of de verkoop.
           </p>
+          <div className="mt-8">
+            <WaardeFlow />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        {/* Mobiel: de foto onder de invoer */}
+        <Image
+          src={BEELDEN.hero.src}
+          alt={BEELDEN.hero.alt}
+          placeholder="blur"
+          sizes="100vw"
+          className="block h-auto w-full md:hidden"
+        />
+      </section>
+
+      <section aria-labelledby="hoe" className="mx-auto max-w-6xl px-5 pt-20">
+        <h2 id="hoe" className="font-display text-3xl font-bold">Zo komen we tot een waarde</h2>
+        <ol className="mt-8 grid gap-8 md:grid-cols-3">
+          {[
+            ["Kenteken", "We halen bouwjaar, uitvoering, nieuwprijs en APK op uit het register van de RDW."],
+            ["Marktonderzoek", "We zoeken vergelijkbare auto's die te koop staan in Nederland, Duitsland en België, en veilingresultaten van dezelfde uitvoering."],
+            ["Uw auto", "Kilometerstand, onderhoud en staat bepalen waar uw auto binnen die markt valt. Bij het uitgebreide rapport kijkt een taxateur mee."],
+          ].map(([titel, tekst], i) => (
+            <li key={titel} className="border-t-[3px] border-ink pt-4">
+              <p className="font-display text-sm font-bold text-ink-soft">Stap {i + 1}</p>
+              <h3 className="mt-1 text-xl font-semibold">{titel}</h3>
+              <p className="mt-2 text-ink-soft">{tekst}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="rapporten" aria-labelledby="rapporten-titel" className="mx-auto max-w-6xl px-5 pt-24">
+        <h2 id="rapporten-titel" className="font-display text-3xl font-bold">Vier rapporten, van indicatie tot taxatie</h2>
+        <div className="mt-8 overflow-x-auto rounded-lg border border-line bg-white">
+          <table className="w-full min-w-[720px] text-left">
+            <thead className="border-b border-line bg-mist/60 text-sm text-ink-soft">
+              <tr>
+                <th scope="col" className="px-5 py-3 font-semibold">Rapport</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Wanneer kiest u dit</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Geschikt voor verzekeraar en Belastingdienst</th>
+                <th scope="col" className="px-5 py-3 text-right font-semibold">Prijs</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {PRODUCTEN.map((p) => (
+                <tr key={p.id}>
+                  <th scope="row" className="px-5 py-4 align-top font-semibold">
+                    {p.naam}
+                    <span className="block text-sm font-normal text-ink-soft">{p.levertijd}</span>
+                  </th>
+                  <td className="px-5 py-4 align-top text-ink-soft">{p.voorWie}</td>
+                  <td className="px-5 py-4 align-top">{p.ondertekend ? "Ja, ondertekend door taxateur" : "Nee, indicatief"}</td>
+                  <td className="whitespace-nowrap px-5 py-4 text-right align-top font-display text-lg font-bold">{p.prijs}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </main>
-    </div>
+        <p className="mt-4 text-ink-soft">
+          De uitgebreide rapporten en de taxaties op locatie worden verzorgd door de beëdigde taxateurs van{" "}
+          <Link href="/taxateurs/mtn" className="text-eu underline underline-offset-4">
+            Motorvoertuigentaxaties Nederland
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section aria-labelledby="faq" className="mx-auto max-w-3xl px-5 pt-24">
+        <h2 id="faq" className="font-display text-3xl font-bold">Veelgestelde vragen</h2>
+        <div className="mt-6 divide-y divide-line border-y border-line">
+          {FAQ.map(([q, a]) => (
+            <details key={q} className="group py-4">
+              <summary className="cursor-pointer list-none text-lg font-semibold marker:hidden">
+                <span className="mr-3 inline-block w-4 text-ink-soft group-open:rotate-90">›</span>
+                {q}
+              </summary>
+              <p className="mt-3 pl-7 text-ink-soft">{a}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-6">
+          <Link href="/veelgestelde-vragen" className="text-eu underline underline-offset-4">
+            Alle vragen over waarde, taxatie en bijtelling
+          </Link>
+        </p>
+      </section>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+    </>
   );
 }
