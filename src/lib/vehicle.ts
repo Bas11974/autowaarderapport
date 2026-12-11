@@ -6,6 +6,7 @@ export type Vehicle = {
   merk: string;
   model: string;
   inrichting?: string;
+  europeseCategorie?: string; // M1, N1, N2, N3, L3e, O2 ...
   brandstof?: string;
   kleur?: string;
   bouwjaar?: number;

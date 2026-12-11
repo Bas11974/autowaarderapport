@@ -14,6 +14,8 @@ export type TaxatiePagina = {
   faq: { q: string; a: string }[];
 };
 
+import { euro, incl, TARIEFLIJST } from "@/lib/tarieven";
+
 const img = (id: string) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=70`;
 
@@ -23,13 +25,25 @@ const WA =
 const tabel = (rijen: string) =>
   `<table style="margin:1.5rem auto;max-width:720px;width:100%;border-collapse:collapse">${rijen}</table>`;
 
+
+const TH = `style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd"`;
+/** Tarieven voor een taxatie op locatie per soort voertuig, uit src/lib/tarieven.ts. */
+const tarieftabel = () =>
+  tabel(
+    `<tr><th ${TH}>Voertuig</th><th ${TH}>Prijs incl. btw</th><th ${TH}>Excl. btw</th></tr>` +
+      TARIEFLIJST.map(
+        (t) =>
+          `<tr><td style="padding:.5rem">${t.soort}</td><td style="padding:.5rem">${t.ex === null ? "Op aanvraag" : euro(incl(t.ex))}</td><td style="padding:.5rem">${t.ex === null ? "" : euro(t.ex)}</td></tr>`,
+      ).join(""),
+  );
+
 export const taxatiePaginas: TaxatiePagina[] = [
   // 1. OLDTIMER
   {
     slug: "/taxatie/oldtimer",
     metaTitle: "Oldtimer taxatie voor verzekering en verkoop | AutoWaardeRapport",
     metaDescription:
-      "Oldtimer laten taxeren door een beëdigd taxateur. Taxatie op locatie vanaf €199, met een ondertekend rapport voor uw verzekering. Zo werkt het en dit kost het.",
+      "Oldtimer laten taxeren door een beëdigd taxateur. Taxatie op locatie voor €217,80, met een ondertekend rapport voor uw verzekering. Zo werkt het en dit kost het.",
     excerpt:
       "Een oldtimer heeft geen dagwaarde in de gewone zin. Met een taxatierapport legt u de waarde vast, zodat u bij diefstal of total loss weet waar u aan toe bent.",
     h1: "Oldtimer taxatie",
@@ -74,8 +88,8 @@ export const taxatiePaginas: TaxatiePagina[] = [
 ${tabel(`
 <tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Rapport</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Prijs</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Geschikt voor oldtimers</th></tr>
 <tr><td style="padding:.5rem">Gratis autorapport</td><td style="padding:.5rem">Gratis</td><td style="padding:.5rem">Alleen als eerste indicatie</td></tr>
-<tr><td style="padding:.5rem">Uitgebreid waarderapport</td><td style="padding:.5rem">€119 (€149 met spoed)</td><td style="padding:.5rem">Voor veelvoorkomende klassiekers in normale staat</td></tr>
-<tr><td style="padding:.5rem">Taxatie op locatie</td><td style="padding:.5rem">Vanaf €199</td><td style="padding:.5rem">Aanbevolen voor verzekering en bijzondere auto's</td></tr>`)}
+<tr><td style="padding:.5rem">Uitgebreid waarderapport</td><td style="padding:.5rem">€121 (€149 met spoed)</td><td style="padding:.5rem">Voor veelvoorkomende klassiekers in normale staat</td></tr>
+<tr><td style="padding:.5rem">Taxatie op locatie</td><td style="padding:.5rem">€217,80</td><td style="padding:.5rem">Aanbevolen voor verzekering en bijzondere auto's</td></tr>`)}
 <p>Alle prijzen en het verschil tussen de rapporten vindt u op de pagina <a href="/taxatie/kosten">wat kost een autotaxatie</a>. Wilt u eerst weten wat uw model ongeveer waard is? Bekijk de <a href="/dagwaarde">dagwaarde per model</a>.</p>
 
 <h2>Taxatie aanvragen</h2>
@@ -94,7 +108,7 @@ ${tabel(`
     slug: "/taxatie/verzekering",
     metaTitle: "Auto laten taxeren voor de verzekering | AutoWaardeRapport",
     metaDescription:
-      "Uw auto laten taxeren voor de verzekering? Lees wanneer een taxatierapport nodig is, hoe lang het geldig is en welk rapport u nodig heeft. Vanaf €119.",
+      "Uw auto laten taxeren voor de verzekering? Lees wanneer een taxatierapport nodig is, hoe lang het geldig is en welk rapport u nodig heeft. Vanaf €121.",
     excerpt:
       "Met een taxatierapport legt u de waarde van uw auto vooraf vast. Zo voorkomt u discussie over de dagwaarde als het misgaat.",
     h1: "Auto laten taxeren voor de verzekering",
@@ -130,8 +144,8 @@ ${tabel(`
 <h2>Welk rapport kiest u?</h2>
 ${tabel(`
 <tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Situatie</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Advies</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Prijs</th></tr>
-<tr><td style="padding:.5rem">Gangbare auto, waarde vastleggen</td><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">€119 (€149 met spoed)</td></tr>
-<tr><td style="padding:.5rem">Oldtimer, zeldzame of aangepaste auto</td><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">Vanaf €199</td></tr>
+<tr><td style="padding:.5rem">Gangbare auto, waarde vastleggen</td><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">€121 (€149 met spoed)</td></tr>
+<tr><td style="padding:.5rem">Oldtimer, zeldzame of aangepaste auto</td><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">Vanaf €217,80</td></tr>
 <tr><td style="padding:.5rem">Eerst een indicatie</td><td style="padding:.5rem"><a href="/dagwaarde-rapport">Gratis autorapport</a></td><td style="padding:.5rem">Gratis</td></tr>`)}
 <p>Bij het uitgebreid waarderapport maakt u zelf foto's volgens een duidelijke instructie. Een beëdigd taxateur beoordeelt ze, past de waarde zo nodig aan en ondertekent het rapport. Het rapport ontvangt u binnen 3 werkdagen, of met spoed de volgende werkdag.</p>
 
@@ -184,8 +198,8 @@ ${tabel(`
 ${tabel(`
 <tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Rapport</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Wanneer</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Prijs</th></tr>
 <tr><td style="padding:.5rem"><a href="/waarderapport">Online waarderapport</a></td><td style="padding:.5rem">Snel zien of de dagwaarde van de verzekeraar klopt</td><td style="padding:.5rem">€39</td></tr>
-<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">Ondertekende onderbouwing voor de verzekeraar</td><td style="padding:.5rem">€119 (€149 met spoed)</td></tr>
-<tr><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">Bijzondere auto, taxateur beoordeelt ter plekke</td><td style="padding:.5rem">Vanaf €199</td></tr>`)}
+<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">Ondertekende onderbouwing voor de verzekeraar</td><td style="padding:.5rem">€121 (€149 met spoed)</td></tr>
+<tr><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">Bijzondere auto, taxateur beoordeelt ter plekke</td><td style="padding:.5rem">Vanaf €217,80</td></tr>`)}
 <p>Heeft u nog foto's van de auto van vóór de schade? Lever die aan. Die helpen om de staat vóór het ongeval te onderbouwen.</p>
 
 <h2>Voorkom discussie: laat de waarde vooraf vastleggen</h2>
@@ -255,7 +269,7 @@ ${tabel(`
     slug: "/taxatie/belastingdienst",
     metaTitle: "WEV-taxatie youngtimer voor de Belastingdienst | AutoWaardeRapport",
     metaDescription:
-      "Youngtimer van de zaak? De bijtelling gaat over de waarde in het economisch verkeer (WEV). Vraag een ondertekend WEV-rapport aan, vanaf €119.",
+      "Youngtimer van de zaak? De bijtelling gaat over de waarde in het economisch verkeer (WEV). Vraag een ondertekend WEV-rapport aan, vanaf €121.",
     excerpt:
       "Voor een youngtimer van de zaak berekent u de bijtelling over de waarde in het economisch verkeer. Die waarde onderbouwt u met een taxatierapport van een onafhankelijk taxateur.",
     h1: "Taxatie voor de Belastingdienst",
@@ -288,8 +302,8 @@ ${tabel(`
 <tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Rapport</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Geschikt voor de Belastingdienst</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Prijs</th></tr>
 <tr><td style="padding:.5rem"><a href="/dagwaarde-rapport">Gratis autorapport</a></td><td style="padding:.5rem">Nee, alleen indicatie</td><td style="padding:.5rem">Gratis</td></tr>
 <tr><td style="padding:.5rem"><a href="/waarderapport">Online waarderapport</a></td><td style="padding:.5rem">Nee, alleen indicatie</td><td style="padding:.5rem">€39</td></tr>
-<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td><td style="padding:.5rem">€119 (€149 met spoed)</td></tr>
-<tr><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td><td style="padding:.5rem">Vanaf €199</td></tr>`)}
+<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td><td style="padding:.5rem">€121 (€149 met spoed)</td></tr>
+<tr><td style="padding:.5rem"><a href="/taxatie/fysiek">WEV-taxatie op locatie</a></td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td><td style="padding:.5rem">€242</td></tr>`)}
 <p>Laat de taxatie uitvoeren rond het moment dat de auto op de zaak komt. Zo sluit de waarde aan bij de datum die voor de bijtelling telt.</p>
 <p><a class="button" href="/#kenteken">Vraag een WEV-rapport aan</a></p>
 `,
@@ -305,12 +319,12 @@ ${tabel(`
     slug: "/taxatie/fysiek",
     metaTitle: "Auto laten taxeren op locatie door een beëdigd taxateur | AutoWaardeRapport",
     metaDescription:
-      "Een beëdigd taxateur komt bij u langs, door heel Nederland. Ondertekend rapport voor verzekeraar en Belastingdienst, vanaf €199. Plan uw taxatie op locatie.",
+      "Een beëdigd taxateur komt bij u langs, door heel Nederland. Ondertekend rapport voor verzekeraar en Belastingdienst, vanaf €217,80. Plan uw taxatie op locatie.",
     excerpt:
       "Bij een taxatie op locatie bekijkt een beëdigd taxateur uw auto bij u thuis of op de zaak. Het rapport wordt geaccepteerd door verzekeraars en de Belastingdienst.",
     h1: "Taxatie op locatie",
     intro:
-      "Een beëdigd taxateur van Motorvoertuigentaxaties Nederland komt bij u langs, bekijkt de auto en legt de waarde vast in een ondertekend rapport. Door heel Nederland, vanaf €199.",
+      "Een beëdigd taxateur van Motorvoertuigentaxaties Nederland komt bij u langs, bekijkt de auto en legt de waarde vast in een ondertekend rapport. Door heel Nederland, vanaf €217,80.",
     image: {
       src: img("1788055649959-8d88e8cbc01f"),
       alt: "Man inspecteert de motor van een rode klassieke auto",
@@ -337,7 +351,9 @@ ${tabel(`
 <p>Legt u het kentekenbewijs, de onderhoudshistorie en eventuele facturen van restauratie of aanpassingen klaar. Dat maakt de onderbouwing sterker.</p>
 
 <h2>Wat kost een taxatie op locatie?</h2>
-<p>Een taxatie op locatie kost vanaf €199. Het rapport wordt geaccepteerd door verzekeraars en de Belastingdienst. Is uw auto een gangbaar model in normale staat? Dan is het <a href="/uitgebreid-waarderapport">uitgebreid waarderapport</a> van €119 vaak voldoende. Alle opties naast elkaar ziet u op <a href="/taxatie/kosten">wat kost een autotaxatie</a>.</p>
+<p>De prijs hangt af van het soort voertuig. Het rapport wordt geaccepteerd door verzekeraars en de Belastingdienst.</p>
+${tarieftabel()}
+<p>Is uw auto een gangbaar model in normale staat? Dan is het <a href="/uitgebreid-waarderapport">uitgebreid waarderapport</a> van €121 vaak voldoende. Alle opties naast elkaar ziet u op <a href="/taxatie/kosten">wat kost een autotaxatie</a>.</p>
 
 <h2>Taxatie op locatie in uw provincie</h2>
 <p>Wij taxeren door heel Nederland. Meer informatie per regio:</p>
@@ -361,9 +377,9 @@ ${tabel(`
     slug: "/taxatie/kosten",
     metaTitle: "Wat kost een autotaxatie? Alle prijzen op een rij | AutoWaardeRapport",
     metaDescription:
-      "Auto laten taxeren: van een gratis indicatie tot een taxatie op locatie vanaf €199. Bekijk wat elk rapport kost, wat u krijgt en wanneer u welk rapport nodig heeft.",
+      "Auto laten taxeren: van een gratis indicatie tot een taxatie op locatie vanaf €217,80. Bekijk wat elk rapport kost, wat u krijgt en wanneer u welk rapport nodig heeft.",
     excerpt:
-      "Een autotaxatie kost bij ons van gratis tot vanaf €199. Welk rapport u nodig heeft, hangt af van het doel: een indicatie, de verzekering, de Belastingdienst of een bijzondere auto.",
+      "Een autotaxatie kost bij ons van gratis tot vanaf €217,80. Welk rapport u nodig heeft, hangt af van het doel: een indicatie, de verzekering, de Belastingdienst of een bijzondere auto.",
     h1: "Wat kost een autotaxatie?",
     intro:
       "Van een gratis indicatie tot een taxatie op locatie. Hieronder ziet u wat elk rapport kost, wat u krijgt en voor welk doel het geschikt is.",
@@ -379,8 +395,12 @@ ${tabel(`
 <tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Rapport</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Prijs</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Levertijd</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Voor verzekeraar en Belastingdienst</th></tr>
 <tr><td style="padding:.5rem"><a href="/dagwaarde-rapport">Gratis autorapport</a></td><td style="padding:.5rem">Gratis</td><td style="padding:.5rem">Direct per e-mail</td><td style="padding:.5rem">Nee, indicatie</td></tr>
 <tr><td style="padding:.5rem"><a href="/waarderapport">Online waarderapport</a></td><td style="padding:.5rem">€39</td><td style="padding:.5rem">Binnen enkele minuten</td><td style="padding:.5rem">Nee, indicatie</td></tr>
-<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">€119 (€149 met spoed)</td><td style="padding:.5rem">Binnen 3 werkdagen, met spoed de volgende werkdag</td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td></tr>
-<tr><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">Vanaf €199</td><td style="padding:.5rem">Op afspraak</td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td></tr>`)}
+<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">€121 (€149 met spoed)</td><td style="padding:.5rem">Binnen 3 werkdagen, met spoed de volgende werkdag</td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td></tr>
+<tr><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">Vanaf €217,80</td><td style="padding:.5rem">Op afspraak</td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td></tr>`)}
+
+<h2>Taxatie op locatie per soort voertuig</h2>
+${tarieftabel()}
+<p>Laat u meerdere voertuigen op hetzelfde adres taxeren? Vraag naar de mogelijkheden; u hoort de prijs vooraf.</p>
 
 <h2>Welk rapport past bij uw situatie?</h2>
 <ul class="checklist">
@@ -400,7 +420,7 @@ ${tabel(`
 <p><a class="button" href="/#kenteken">Vul uw kenteken in</a></p>
 `,
     faq: [
-      { q: "Wat kost het om mijn auto te laten taxeren?", a: "Bij ons van gratis (indicatie) en €39 (online waarderapport) tot €119 voor een ondertekend uitgebreid waarderapport en vanaf €199 voor een taxatie op locatie." },
+      { q: "Wat kost het om mijn auto te laten taxeren?", a: "Bij ons van gratis (indicatie) en €39 (online waarderapport) tot €121 voor een ondertekend uitgebreid waarderapport en vanaf €217,80 voor een taxatie op locatie." },
       { q: "Is er een gratis autotaxatie?", a: "Het gratis autorapport geeft een prijsindicatie op basis van uw kenteken. Het is niet ondertekend en daarom niet geschikt voor verzekeraar of Belastingdienst." },
       { q: "Kan het sneller?", a: "Het uitgebreid waarderapport kunt u met spoed aanvragen voor €149. U ontvangt het dan de volgende werkdag." },
     ],
@@ -481,10 +501,10 @@ for (const p of provincies) {
   taxatiePaginas.push({
     slug: `/taxatie/op-locatie/${p.slug}`,
     metaTitle: `Auto taxatie op locatie in ${p.naam} | AutoWaardeRapport`,
-    metaDescription: `Auto of oldtimer laten taxeren in ${p.naam}? Een beëdigd taxateur komt bij u langs. Ondertekend rapport voor verzekeraar en Belastingdienst, vanaf €199.`,
+    metaDescription: `Auto of oldtimer laten taxeren in ${p.naam}? Een beëdigd taxateur komt bij u langs. Ondertekend rapport voor verzekeraar en Belastingdienst, vanaf €217,80.`,
     excerpt: `Een beëdigd taxateur komt in heel ${p.naam} bij u langs, ook in ${p.plaatsen.split(",")[0]} en omgeving. Voor oldtimers, verzekering, Belastingdienst en BPM.`,
     h1: `Taxatie op locatie in ${p.naam}`,
-    intro: `Een beëdigd taxateur van Motorvoertuigentaxaties Nederland komt in ${p.naam} bij u thuis, op de zaak of in de stalling langs. U ontvangt een ondertekend rapport, vanaf €199.`,
+    intro: `Een beëdigd taxateur van Motorvoertuigentaxaties Nederland komt in ${p.naam} bij u thuis, op de zaak of in de stalling langs. U ontvangt een ondertekend rapport, vanaf €217,80.`,
     image: p.image,
     html: `
 <h2>Taxateur aan huis in ${p.naam}</h2>
@@ -512,12 +532,12 @@ ${p.regioTekst}
   <li><strong>3. Opname:</strong> de taxateur bekijkt de auto en maakt een fotoreportage.</li>
   <li><strong>4. Rapport:</strong> u ontvangt een ondertekend rapport, geaccepteerd door verzekeraars en de Belastingdienst.</li>
 </ul>
-<p>Een taxatie op locatie kost vanaf €199. Bekijk alle prijzen op <a href="/taxatie/kosten">wat kost een autotaxatie</a> of lees meer over <a href="/taxatie/fysiek">taxatie op locatie</a>.</p>
+<p>Een taxatie op locatie kost vanaf €217,80. Bekijk alle prijzen op <a href="/taxatie/kosten">wat kost een autotaxatie</a> of lees meer over <a href="/taxatie/fysiek">taxatie op locatie</a>.</p>
 <p><a class="button" href="/#kenteken">Vul uw kenteken in</a> of stel uw vraag via <a href="${WA}">WhatsApp</a>.</p>
 `,
     faq: [
       { q: `Komt de taxateur ook naar mijn plaats in ${p.naam}?`, a: `Ja. Wij taxeren in heel ${p.naam} en de rest van Nederland, bij u thuis, op de zaak of in de stalling.` },
-      { q: `Wat kost een taxatie op locatie in ${p.naam}?`, a: "Vanaf €199. U hoort de exacte prijs vooraf, bij het maken van de afspraak." },
+      { q: `Wat kost een taxatie op locatie in ${p.naam}?`, a: "Vanaf €217,80. U hoort de exacte prijs vooraf, bij het maken van de afspraak." },
     ],
   });
 }

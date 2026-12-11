@@ -332,7 +332,7 @@ export default async function Page({ params, searchParams }: PageProps<"/taxateu
               >
                 Taxatie aanvragen
               </Link>
-              <p className="mt-3 text-sm text-ink-soft">Taxatie op locatie in heel Nederland, vanaf € 199.</p>
+              <p className="mt-3 text-sm text-ink-soft">Taxatie op locatie in heel Nederland, vanaf €217,80.</p>
             </div>
           </aside>
         </div>

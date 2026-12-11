@@ -1,4 +1,5 @@
 import "server-only";
+import { UITGEBREID_INCL } from "@/lib/tarieven";
 import type { Dossier } from "@/lib/opslag";
 import { PRODUCT_NAAM } from "@/lib/vragenlijst";
 
@@ -11,7 +12,7 @@ export const ADMINISTRATIE = process.env.MONEYBIRD_ADMINISTRATIE || "36844578193
 const API = `${process.env.MONEYBIRD_API_BASIS || "https://moneybird.com/api/v2"}/${ADMINISTRATIE}`;
 
 /** Prijzen inclusief btw. */
-export const PRIJS: Record<Dossier["product"], number> = { basis: 39, uitgebreid: 119 };
+export const PRIJS: Record<Dossier["product"], number> = { basis: 39, uitgebreid: UITGEBREID_INCL };
 
 export function moneybirdActief() {
   return Boolean(TOKEN);

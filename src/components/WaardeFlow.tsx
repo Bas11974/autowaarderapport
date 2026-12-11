@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { stapInBeeld } from "@/lib/stap-in-beeld";
 import { bepaalDoelgroep, type DoelgroepInfo } from "@/lib/doelgroep";
+import { prijsOpLocatie } from "@/lib/tarieven";
 import { AutoKaart } from "./AutoKaart";
 import { NieuwsbriefKeuze, type Frequentie } from "./NieuwsbriefKeuze";
 import { Kentekenplaat } from "./Kentekenplaat";
@@ -167,6 +168,7 @@ export function WaardeFlow() {
           <AutoKaart vehicle={vehicle} onWijzig={opnieuw} />
           <ProductKeuze
             info={bepaalDoelgroep(vehicle)}
+            vehicle={vehicle}
             gekozen={product}
             onKies={setProduct}
             onVerder={() => setStap("gegevens")}
@@ -262,17 +264,20 @@ const AANBEVOLEN_LABEL: Record<"klassieker" | "youngtimer", string> = {
 
 function ProductKeuze({
   info,
+  vehicle,
   gekozen,
   onKies,
   onVerder,
 }: {
   info: DoelgroepInfo;
+  vehicle: Vehicle;
   gekozen: Keuze;
   onKies: (p: Keuze) => void;
   onVerder: () => void;
 }) {
   // De aanbevolen route bovenaan; bij een klassieker direct daarna het uitgebreid waarderapport als lichter alternatief.
   const alle = [...PRODUCTEN, VERKOPEN];
+  const locatie = prijsOpLocatie(vehicle, info);
   const eerst: Keuze[] = info.doelgroep === "klassieker" ? ["fysiek", "uitgebreid"] : info.doelgroep === "youngtimer" ? ["uitgebreid", "fysiek"] : [];
   const volgorde = [...eerst.map((id) => alle.find((p) => p.id === id)!), ...alle.filter((p) => !eerst.includes(p.id))];
   return (
@@ -320,8 +325,8 @@ function ProductKeuze({
                 )}
               </span>
               <span className="col-start-2 sm:col-start-3 sm:text-right">
-                <span className="block font-display text-xl font-bold">{p.prijs}</span>
-                <span className="block text-sm text-ink-soft">{p.levertijd}</span>
+                <span className="block font-display text-xl font-bold">{p.id === "fysiek" ? locatie.tekst : p.prijs}</span>
+                <span className="block text-sm text-ink-soft">{p.id === "fysiek" ? locatie.toelichting : p.levertijd}</span>
               </span>
             </label>
           );

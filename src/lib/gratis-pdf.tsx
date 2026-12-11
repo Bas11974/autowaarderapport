@@ -105,7 +105,7 @@ function GratisDocument({ link, rdw, teller, inRegister, bestel }: Gegevens) {
               <Text style={s.qrKop}>Niet geschikt voor de Belastingdienst of uw verzekeraar</Text>
               <Text style={s.alinea}>
                 Dit rapport is geen taxatie. Voor de Belastingdienst (bijvoorbeeld de bijtelling van een youngtimer) of uw verzekeraar heeft u het uitgebreide
-                waarderapport nodig: beoordeeld en ondertekend door een beëdigd taxateur, vanaf € 119.
+                waarderapport nodig: beoordeeld en ondertekend door een beëdigd taxateur, vanaf € 121.
               </Text>
               {bestel ? (
                 <Text>

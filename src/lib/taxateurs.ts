@@ -127,8 +127,8 @@ export const TAXATEURS: Taxateur[] = [
     diensten: ["verzekering", "wev", "oldtimer", "camper", "motor", "bpm", "online"],
     prijzen: [
       { omschrijving: "Online waarderapport via AutoWaardeRapport", bedrag: 39, btw: "incl" },
-      { omschrijving: "Uitgebreid waarderapport via AutoWaardeRapport, ondertekend door de taxateur", bedrag: 119, btw: "incl" },
-      { omschrijving: "Taxatie op locatie", bedrag: 199, vanaf: true, btw: "incl" },
+      { omschrijving: "Uitgebreid waarderapport via AutoWaardeRapport, ondertekend door de taxateur", bedrag: 121, btw: "incl" },
+      { omschrijving: "Taxatie op locatie", bedrag: 217.8, vanaf: true, btw: "incl" },
     ],
     prijsVanaf: 39,
     levertijd: "Afspraak in overleg",

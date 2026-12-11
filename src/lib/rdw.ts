@@ -118,6 +118,7 @@ export async function zoekKenteken(input: string): Promise<RdwResultaat> {
       kentekenWeergave: kentekenMetStreepjes(kenteken),
       bron: "rdw",
       voertuigsoort: v.voertuigsoort,
+      europeseCategorie: v.europese_voertuigcategorie,
       merk: hoofdletter(v.merk) ?? "Onbekend",
       model: hoofdletter(v.handelsbenaming) ?? "",
       inrichting: hoofdletter(v.inrichting),
