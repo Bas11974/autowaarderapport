@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { stapInBeeld } from "@/lib/stap-in-beeld";
+import { bepaalDoelgroep, type DoelgroepInfo } from "@/lib/doelgroep";
 import { AutoKaart } from "./AutoKaart";
 import { NieuwsbriefKeuze, type Frequentie } from "./NieuwsbriefKeuze";
 import { Kentekenplaat } from "./Kentekenplaat";
@@ -53,6 +54,7 @@ export function WaardeFlow() {
       if (nr !== zoekNr.current) return;
       if (data.status === "gevonden") {
         setVehicle(data.vehicle);
+        setProduct(bepaalDoelgroep(data.vehicle).aanbevolen ?? "gratis");
         setKenteken(data.vehicle.kentekenWeergave);
         setStap("keuze");
       } else if (data.status === "niet_gevonden") {
@@ -154,6 +156,7 @@ export function WaardeFlow() {
           onAnnuleer={opnieuw}
           onKlaar={(v) => {
             setVehicle(v);
+            setProduct(bepaalDoelgroep(v).aanbevolen ?? "gratis");
             setStap("keuze");
           }}
         />
@@ -163,6 +166,7 @@ export function WaardeFlow() {
         <div className="space-y-8">
           <AutoKaart vehicle={vehicle} onWijzig={opnieuw} />
           <ProductKeuze
+            info={bepaalDoelgroep(vehicle)}
             gekozen={product}
             onKies={setProduct}
             onVerder={() => setStap("gegevens")}
@@ -220,21 +224,65 @@ const VERKOPEN = {
   ondertekend: false,
 };
 
+/** Uitleg bovenaan de keuze voor een klassieker of youngtimer, met de aanbevolen route. */
+function DoelgroepUitleg({ info }: { info: DoelgroepInfo }) {
+  if (info.doelgroep === "overig" || info.leeftijd === null) return null;
+  const klassieker = info.doelgroep === "klassieker";
+  return (
+    <section aria-labelledby="doelgroep-kop" className="mb-6 rounded-lg border-2 border-ink border-l-[10px] border-l-plate bg-white px-5 py-4">
+      <h3 id="doelgroep-kop" className="font-display text-xl font-bold">
+        {klassieker ? `Uw auto is ${info.leeftijd} jaar oud: een klassieker` : `Uw auto is ${info.leeftijd} jaar oud: een youngtimer`}
+      </h3>
+      {klassieker ? (
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.98rem] leading-relaxed">
+          <li>Voor een cascoverzekering vragen verzekeraars meestal een taxatierapport. Staat de getaxeerde waarde op uw polis, dan is die het uitgangspunt bij diefstal of total loss.</li>
+          <li>Veel verzekeraars accepteren een rapport tot maximaal 3 jaar oud. Is uw rapport ouder, dan krijgt u bij schade vaak alleen de dagwaarde.</li>
+          <li>Bij een taxatie op locatie beoordeelt een beëdigd taxateur de staat, de originaliteit en de historie ter plekke. Voor een gangbare klassieker in normale staat is het uitgebreid waarderapport vaak voldoende.</li>
+        </ul>
+      ) : (
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.98rem] leading-relaxed">
+          <li>Rijdt u deze auto zakelijk? Met de youngtimerregeling betaalt u bijtelling over de waarde in het economisch verkeer (WEV), niet over de cataloguswaarde. In 2026 is dat 35% voor auto&apos;s van 16 jaar en ouder.</li>
+          <li>Die waarde moet u kunnen onderbouwen met een rapport dat is ondertekend door een taxateur. Een indicatie is niet genoeg.</li>
+          <li>Per 2027 gaat de grens volgens het Belastingplan 2027 naar 17 jaar en daarna stap voor stap naar 20 jaar in 2030. De Eerste Kamer stemt half december 2026; pas daarna is dit definitief. Reed u de auto uiterlijk 31 december 2025 al zakelijk, dan geldt overgangsrecht.</li>
+        </ul>
+      )}
+      <p className="mt-3 text-[0.95rem]">
+        <a href={klassieker ? "/taxatie/oldtimer" : "/taxatie/belastingdienst"} className="font-semibold underline underline-offset-2">
+          {klassieker ? "Meer over de oldtimer taxatie" : "Meer over het WEV-rapport voor de Belastingdienst"}
+        </a>
+      </p>
+    </section>
+  );
+}
+
+const AANBEVOLEN_LABEL: Record<"klassieker" | "youngtimer", string> = {
+  klassieker: "Aanbevolen voor uw verzekering",
+  youngtimer: "Aanbevolen voor de Belastingdienst",
+};
+
 function ProductKeuze({
+  info,
   gekozen,
   onKies,
   onVerder,
 }: {
+  info: DoelgroepInfo;
   gekozen: Keuze;
   onKies: (p: Keuze) => void;
   onVerder: () => void;
 }) {
+  // De aanbevolen route bovenaan; bij een klassieker direct daarna het uitgebreid waarderapport als lichter alternatief.
+  const alle = [...PRODUCTEN, VERKOPEN];
+  const eerst: Keuze[] = info.doelgroep === "klassieker" ? ["fysiek", "uitgebreid"] : info.doelgroep === "youngtimer" ? ["uitgebreid", "fysiek"] : [];
+  const volgorde = [...eerst.map((id) => alle.find((p) => p.id === id)!), ...alle.filter((p) => !eerst.includes(p.id))];
   return (
     <fieldset>
+      <DoelgroepUitleg info={info} />
       <legend className="font-display text-2xl font-bold">Welk rapport wilt u?</legend>
       <div className="mt-4 divide-y divide-line overflow-hidden rounded-lg border border-line bg-white">
-        {[...PRODUCTEN, VERKOPEN].map((p) => {
+        {volgorde.map((p) => {
           const actief = gekozen === p.id;
+          const aanbevolen = info.aanbevolen === p.id && info.doelgroep !== "overig";
           return (
             <label
               key={p.id}
@@ -251,6 +299,11 @@ function ProductKeuze({
                 className="mt-1.5 h-5 w-5 accent-ink"
               />
               <span>
+                {aanbevolen && info.doelgroep !== "overig" && (
+                  <span className="mb-1 inline-block rounded bg-plate px-2 py-0.5 text-sm font-bold text-ink">
+                    {AANBEVOLEN_LABEL[info.doelgroep]}
+                  </span>
+                )}
                 <span className="block text-lg font-semibold">
                   {p.naam}
                   {p.ondertekend && (
