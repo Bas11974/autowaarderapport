@@ -1,5 +1,6 @@
 import "server-only";
 import { normaliseerKenteken, kentekenMetStreepjes } from "@/lib/vehicle";
+import { zin } from "@/lib/rdw";
 
 /**
  * Alle RDW Open Data die per kenteken beschikbaar is, voor de pdf bij het gratis autorapport.
@@ -98,8 +99,8 @@ export async function haalRdwVolledig(input: string): Promise<RdwVolledig | null
     ["Handelsbenaming", hoofd(v.handelsbenaming)],
     ["Type / variant / uitvoering", [v.type, v.variant, v.uitvoering].filter(Boolean).join(" / ") || undefined],
     ["Europese voertuigcategorie", v.europese_voertuigcategorie],
-    ["Inrichting", hoofd(v.inrichting)],
-    ["Kleur", [hoofd(v.eerste_kleur), hoofd(geldig(v.tweede_kleur))].filter(Boolean).join(" / ") || undefined],
+    ["Inrichting", zin(v.inrichting)],
+    ["Kleur", [zin(v.eerste_kleur), zin(geldig(v.tweede_kleur))].filter(Boolean).join(" / ") || undefined],
     ["Datum eerste toelating", datum(v.datum_eerste_toelating)],
     ["Eerste tenaamstelling in Nederland", datum(v.datum_eerste_tenaamstelling_in_nederland)],
     ["Laatste tenaamstelling", datum(v.datum_tenaamstelling)],

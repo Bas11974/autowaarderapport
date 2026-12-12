@@ -42,6 +42,15 @@ function getal(v?: string): number | undefined {
   return Number.isFinite(n) && n > 0 ? n : undefined;
 }
 
+/** Zinsnotatie voor omschrijvingen: "Niet geregistreerd", "Gesloten opbouw". Afkortingen als MPV en LPG blijven staan. */
+export function zin(s?: string): string | undefined {
+  if (!s) return undefined;
+  const t = s.trim();
+  if (/^[A-Z0-9]{2,4}$/.test(t)) return t;
+  const l = t.toLowerCase();
+  return l.charAt(0).toUpperCase() + l.slice(1);
+}
+
 function hoofdletter(s?: string): string | undefined {
   if (!s) return undefined;
   return s
@@ -103,7 +112,7 @@ export async function zoekKenteken(input: string): Promise<RdwResultaat> {
     if (!v) return { status: "niet_gevonden" };
 
     const brandstof = brandstoffen
-      .map((b) => hoofdletter(b.brandstof_omschrijving))
+      .map((b) => zin(b.brandstof_omschrijving))
       .filter(Boolean)
       .join(" / ");
     const vermogen = brandstoffen
@@ -121,9 +130,9 @@ export async function zoekKenteken(input: string): Promise<RdwResultaat> {
       europeseCategorie: v.europese_voertuigcategorie,
       merk: hoofdletter(v.merk) ?? "Onbekend",
       model: hoofdletter(v.handelsbenaming) ?? "",
-      inrichting: hoofdletter(v.inrichting),
+      inrichting: zin(v.inrichting),
       brandstof: brandstof || undefined,
-      kleur: hoofdletter(v.eerste_kleur),
+      kleur: zin(v.eerste_kleur),
       bouwjaar: eersteToelating ? Number(eersteToelating.slice(0, 4)) : undefined,
       datumEersteToelating: eersteToelating,
       datumEersteTenaamstellingNL: eersteNL,
