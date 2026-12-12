@@ -29,7 +29,7 @@ export const FAQ_GROEPEN: FaqGroep[] = [
       ["Hoe lang is een taxatierapport geldig?", "Dat bepaalt uw verzekeraar. De meeste vragen elke twee tot drie jaar een nieuw rapport."],
       ["Hoe snel ontvang ik mijn rapport?", "Het online waarderapport binnen enkele minuten. Het uitgebreide rapport binnen 3 werkdagen, met spoed de volgende werkdag. Bij een taxatie op locatie maakt u een afspraak met de taxateur."],
       ["Wie voert de taxaties uit?", "De beëdigde taxateurs van Motorvoertuigentaxaties Nederland. Zij controleren en ondertekenen de uitgebreide waarderapporten en komen voor een taxatie op locatie in heel Nederland bij u langs."],
-      ["Wat kost een taxatie?", "Het online waarderapport kost € 39, het uitgebreide rapport € 121 (spoed € 149) en een taxatie op locatie vanaf €217,80."],
+      ["Wat kost een taxatie?", "Het online waarderapport kost € 39, het uitgebreide rapport € 121 (spoed € 150) en een taxatie op locatie vanaf €217,80."],
     ],
   },
   {

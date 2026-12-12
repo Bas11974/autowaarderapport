@@ -18,11 +18,17 @@ export const EX_BTW = {
   buscamper: 250,
   alkoof: 350, // ook semi-alkoof
   vrachtwagen: 350,
+  auto: 200, // gewone auto op locatie
+  bestelauto: 200,
 } as const;
+
+/** Meerprijs spoed voor het uitgebreid waarderapport, inclusief btw. */
+export const SPOED_MEERPRIJS_INCL = 29;
 
 /** Laagste prijs op locatie, voor 'vanaf'-teksten. */
 export const OP_LOCATIE_VANAF = incl(Math.min(EX_BTW.klassieker, EX_BTW.youngtimerWev, EX_BTW.motor, EX_BTW.buscamper, EX_BTW.vrachtwagen));
 export const UITGEBREID_INCL = incl(EX_BTW.online);
+export const UITGEBREID_SPOED_INCL = UITGEBREID_INCL + SPOED_MEERPRIJS_INCL;
 
 /** Tarieflijst voor de prijzenpagina's, in de volgorde waarin we hem tonen. null = op aanvraag. */
 export const TARIEFLIJST: { soort: string; ex: number | null }[] = [
@@ -32,7 +38,9 @@ export const TARIEFLIJST: { soort: string; ex: number | null }[] = [
   { soort: "Buscamper", ex: EX_BTW.buscamper },
   { soort: "Semi-alkoof- of alkoofcamper", ex: EX_BTW.alkoof },
   { soort: "Vrachtwagen", ex: EX_BTW.vrachtwagen },
-  { soort: "Andere auto, bestelauto of caravan", ex: null },
+  { soort: "Andere auto", ex: EX_BTW.auto },
+  { soort: "Bestelauto", ex: EX_BTW.bestelauto },
+  { soort: "Caravan", ex: null },
 ];
 
 export type LocatiePrijs = { tekst: string; toelichting: string };
@@ -49,5 +57,7 @@ export function prijsOpLocatie(v: Vehicle, info: DoelgroepInfo): LocatiePrijs {
   if (cat === "N2" || cat === "N3") return vast(EX_BTW.vrachtwagen, "Vrachtwagen, incl. btw");
   if (info.doelgroep === "klassieker") return vast(EX_BTW.klassieker, "Incl. btw, afspraak bij u in de buurt");
   if (info.doelgroep === "youngtimer") return vast(EX_BTW.youngtimerWev, "WEV-taxatie, incl. btw");
+  if (cat === "N1" || /bedrijfsauto/.test(soort)) return vast(EX_BTW.bestelauto, "Bestelauto, incl. btw");
+  if (/personenauto/.test(soort) || cat === "M1") return vast(EX_BTW.auto, "Incl. btw, afspraak bij u in de buurt");
   return { tekst: "Op aanvraag", toelichting: "U hoort de prijs vooraf" };
 }

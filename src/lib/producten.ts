@@ -1,4 +1,4 @@
-import { euro, OP_LOCATIE_VANAF, UITGEBREID_INCL } from "@/lib/tarieven";
+import { euro, OP_LOCATIE_VANAF, UITGEBREID_INCL, UITGEBREID_SPOED_INCL } from "@/lib/tarieven";
 import { GRATIS_NAAM, WAARDEMODEL_ACTIEF } from "./gratis-rapport";
 
 export type ProductId = "gratis" | "basis" | "uitgebreid" | "fysiek";
@@ -42,7 +42,7 @@ export const PRODUCTEN: Product[] = [
     id: "uitgebreid",
     naam: "Uitgebreid waarderapport",
     prijs: euro(UITGEBREID_INCL),
-    levertijd: "Binnen 3 werkdagen, spoed € 149",
+    levertijd: `Binnen 3 werkdagen, spoed ${euro(UITGEBREID_SPOED_INCL)}`,
     voorWie: "U heeft een rapport nodig voor uw verzekeraar of de Belastingdienst.",
     bevat: [
       "Alles uit het online rapport",
