@@ -16,7 +16,7 @@ export const EX_BTW = {
   youngtimerWev: 200, // WEV-taxatie youngtimer op locatie
   motor: 180, // motor of bromfiets op locatie
   buscamper: 250,
-  alkoof: 350,
+  alkoof: 350, // ook semi-alkoof
   vrachtwagen: 350,
 } as const;
 
@@ -30,7 +30,7 @@ export const TARIEFLIJST: { soort: string; ex: number | null }[] = [
   { soort: "Youngtimer, WEV-taxatie voor de Belastingdienst", ex: EX_BTW.youngtimerWev },
   { soort: "Motor of bromfiets", ex: EX_BTW.motor },
   { soort: "Buscamper", ex: EX_BTW.buscamper },
-  { soort: "Alkoofcamper", ex: EX_BTW.alkoof },
+  { soort: "Semi-alkoof- of alkoofcamper", ex: EX_BTW.alkoof },
   { soort: "Vrachtwagen", ex: EX_BTW.vrachtwagen },
   { soort: "Andere auto, bestelauto of caravan", ex: null },
 ];
@@ -45,7 +45,7 @@ export function prijsOpLocatie(v: Vehicle, info: DoelgroepInfo): LocatiePrijs {
   const vast = (ex: number, toelichting: string): LocatiePrijs => ({ tekst: euro(incl(ex)), toelichting });
   if (/motorfiets|bromfiets|snorfiets|driewielig/.test(soort)) return vast(EX_BTW.motor, "Incl. btw, afspraak bij u in de buurt");
   if (/kampeerwagen|camper/.test(inrichting))
-    return { tekst: `${euro(incl(EX_BTW.buscamper))} of ${euro(incl(EX_BTW.alkoof))}`, toelichting: "Buscamper of alkoof, incl. btw" };
+    return { tekst: `${euro(incl(EX_BTW.buscamper))} of ${euro(incl(EX_BTW.alkoof))}`, toelichting: "Buscamper of (semi-)alkoof, incl. btw" };
   if (cat === "N2" || cat === "N3") return vast(EX_BTW.vrachtwagen, "Vrachtwagen, incl. btw");
   if (info.doelgroep === "klassieker") return vast(EX_BTW.klassieker, "Incl. btw, afspraak bij u in de buurt");
   if (info.doelgroep === "youngtimer") return vast(EX_BTW.youngtimerWev, "WEV-taxatie, incl. btw");
