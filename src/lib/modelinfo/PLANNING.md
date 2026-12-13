@@ -89,3 +89,48 @@ beginnend bij de populairste klassiekers. 5 pagina's per dag, met telkens een uu
 | 54 | nieuw: Volkswagen Karmann Ghia | open |
 | 55 | nieuw: DAF 33/44/55 | open |
 | 56 | nieuw: Porsche 356 | open |
+
+---
+
+# Fase 2 (vanaf 14 december 2026): categorieën en gedoseerd publiceren
+
+Afgesproken met Bas op 13 december 2026: de modelpagina's krijgen categorieën (segmenten) met een eigen overzicht:
+oldtimers, youngtimers, greentimers, klassieke motoren en klassieke bedrijfswagens. Nieuwe pagina's komen
+gedoseerd online, zodat het geen massa dunne AI-content wordt.
+
+## Ritme
+- **2 nieuwe pagina's per dag**, in één run rond 09:13 (Europe/Amsterdam). Niet meer, ook niet om achterstand in te halen.
+- Volgorde van de segmenten per pagina, steeds doorschuivend: youngtimer, klassieke-motor, greentimer,
+  klassieke-bedrijfswagen, (oldtimer zolang er hierboven nog rijen `open` staan). Pagina 1 van morgen is het segment na
+  het laatste segment van vandaag.
+- Binnen een segment: de eerste rij met status `open` in `segmenten.json` (op rang, dus de meest geregistreerde eerst).
+
+## Werkwijze per pagina
+Volg de werkwijze van fase 1 hierboven (stap 2 tot 5), met deze aanvullingen:
+1. **Generatie kiezen.** De lijst noemt een model; de pagina gaat over één generatie die binnen het segment valt
+   (youngtimer: eerste toelating 2001-2010, klassiek: voor 2002, greentimer: tot en met 2021). Voorbeeld: "BMW 3-serie"
+   wordt de E90 (2005-2012), omdat de E46 al een pagina heeft. Bestaat de generatie al als pagina: neem de volgende
+   generatie binnen het segment, of zet de rij op `overgeslagen (al aanwezig)` en neem de volgende rij.
+2. **Rij in `modellen.ts`** met expliciet segment als 11e veld, batch 3 (al vrijgegeven), categorie `motor` voor motoren
+   en `auto` voor de rest. Voeg een `RDW_ZOEK`-patroon toe als de RDW-namen dat betrouwbaar toelaten.
+3. **Inhoud per segment** (alles met bron, twijfel = weglaten):
+   - youngtimer: generatie, motoren, uitvoeringen, facelifts, bekende zwakke punten, en een korte alinea over de
+     youngtimerregeling (bijtelling over de WEV; verwijs naar /youngtimerregeling en /taxatie/belastingdienst; geen
+     grenzen of percentages noemen die niet in src/lib/fiscaal.ts staan).
+   - greentimer: batterijcapaciteit (bruto/netto), WLTP- of NEDC-actieradius per uitvoering, laadvermogen AC/DC,
+     batterijgarantie van de fabrikant, bekende updates. Noem de greentimerregeling alleen zoals op /greentimer.
+   - klassieke motor: bouwjaren, motor (cc, pk), uitvoeringen, herkenning per bouwjaar, waar u op let.
+   - klassieke bedrijfswagen: generatie, carrosserievarianten (gesloten bestel, pick-up, kipper, dubbele cabine),
+     motoren, waar u op let (roest, ombouw tot camper, originaliteit). Vrachtwagens alleen als er genoeg bronnen zijn.
+4. **3 tot 4 FAQ's** in `faq` van de modelinfo: echte vragen van kopers en eigenaren over dit model. Ze komen
+   automatisch als FAQPage (schema.org JSON-LD) op de pagina. Geen vragen die op elke modelpagina hetzelfde zijn.
+5. **`bijgewerkt`** op de echte datum van schrijven; de sitemap gebruikt die als lastModified.
+6. Zet de rij in `segmenten.json` op `klaar JJJJ-MM-DD` met het pad, bijvoorbeeld `klaar 2026-12-14 bmw/3-serie/e90`.
+7. Bouwen, lokaal controleren (geen pageerrors, FAQ en JSON-LD aanwezig), deployen, naar GitHub pushen, live controleren.
+8. Na beide pagina's: één bericht aan Bas met de twee links, wat er niet in staat omdat de bron ontbrak, en de prompts
+   in /beheer/modelinfo. Plan daarna met send_later de volgende run voor morgen 09:13. Zijn alle lijsten leeg: niets
+   meer plannen en Bas melden.
+
+## Overzichtspagina's
+`/dagwaarde/oldtimers`, `/youngtimers`, `/greentimers`, `/klassieke-motoren`, `/klassieke-bedrijfswagens`.
+Een overzicht verschijnt (en komt in de sitemap) vanaf 3 pagina's in dat segment (`MIN_PER_SEGMENT` in modellen.ts).

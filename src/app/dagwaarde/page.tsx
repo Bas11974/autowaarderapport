@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GENERATIES, merken, naam, pad, type Categorie } from "@/lib/modellen";
+import { GENERATIES, generatiesVanSegment, merken, naam, pad, SEGMENTEN, zichtbareSegmenten, type Categorie } from "@/lib/modellen";
 
 export const metadata: Metadata = {
   title: "Dagwaarde per merk en model",
@@ -18,6 +18,15 @@ export default function Overzicht() {
           Bekijk de populairste klassiekers en youngtimers in Nederland, op basis van RDW-cijfers
         </Link>
       </p>
+      <ul className="mt-8 flex flex-wrap gap-3">
+        {zichtbareSegmenten().map((k) => (
+          <li key={k}>
+            <Link href={`/dagwaarde/${SEGMENTEN[k].slug}`} className="inline-block rounded-md border-2 border-ink bg-white px-4 py-2 font-semibold hover:bg-mist">
+              {SEGMENTEN[k].titel} <span className="font-normal text-ink-soft">({generatiesVanSegment(k).length})</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
       {(Object.keys(KOPPEN) as Categorie[]).map((c) => (
         <section key={c} className="mt-10">
           <h2 className="font-display text-2xl font-bold">{KOPPEN[c]}</h2>

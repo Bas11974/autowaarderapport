@@ -1,0 +1,3332 @@
+{
+ "toelichting": "Wachtrij voor modelpagina's per segment, samengesteld op 13-12-2026 uit RDW Open Data (dataset m9d7-ebf2, gekentekende voertuigen; aantallen = nu nog op kenteken). Youngtimer: personenauto's met eerste toelating 2001-2010 en gemiddelde catalogusprijs vanaf € 35.000, zonder bestelbussen en campers. Greentimer: personenauto's zonder cilinderinhoud (elektrisch of waterstof) met eerste toelating 2010-2021; er zijn maar zo'n 75 modellen met minimaal 20 registraties. Klassieke motor en bedrijfswagen: eerste toelating voor 2002. status: open, klaar JJJJ-MM-DD of overgeslagen (met reden).",
+ "youngtimer": [
+  {
+   "segment": "youngtimer",
+   "rang": 1,
+   "merk": "BMW",
+   "model": "3-serie",
+   "rdwAantal": 38224,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 2,
+   "merk": "Volvo",
+   "model": "V70",
+   "rdwAantal": 27542,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 3,
+   "merk": "Mercedes-Benz",
+   "model": "C-klasse",
+   "rdwAantal": 22578,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 4,
+   "merk": "Audi",
+   "model": "A4",
+   "rdwAantal": 19485,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 5,
+   "merk": "BMW",
+   "model": "5-serie",
+   "rdwAantal": 15795,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 6,
+   "merk": "Saab",
+   "model": "9-3",
+   "rdwAantal": 15025,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 7,
+   "merk": "Mercedes-Benz",
+   "model": "B-klasse",
+   "rdwAantal": 13551,
+   "bouwjaren": "2003-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 8,
+   "merk": "Mercedes-Benz",
+   "model": "E-klasse",
+   "rdwAantal": 12694,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 9,
+   "merk": "Volkswagen",
+   "model": "Passat",
+   "rdwAantal": 11886,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 10,
+   "merk": "Toyota",
+   "model": "RAV4",
+   "rdwAantal": 10673,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 11,
+   "merk": "Audi",
+   "model": "A6",
+   "rdwAantal": 7810,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 12,
+   "merk": "Volkswagen",
+   "model": "Tiguan",
+   "rdwAantal": 7536,
+   "bouwjaren": "2007-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 13,
+   "merk": "Volvo",
+   "model": "S60",
+   "rdwAantal": 7415,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 14,
+   "merk": "Volvo",
+   "model": "XC90",
+   "rdwAantal": 7402,
+   "bouwjaren": "2002-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 15,
+   "merk": "Volvo",
+   "model": "XC70",
+   "rdwAantal": 5751,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 16,
+   "merk": "Mercedes-Benz",
+   "model": "SLK",
+   "rdwAantal": 5156,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 17,
+   "merk": "Porsche",
+   "model": "911",
+   "rdwAantal": 4866,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 18,
+   "merk": "Audi",
+   "model": "TT",
+   "rdwAantal": 4724,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 19,
+   "merk": "Subaru",
+   "model": "Forester",
+   "rdwAantal": 4240,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 20,
+   "merk": "Opel",
+   "model": "Insignia",
+   "rdwAantal": 4181,
+   "bouwjaren": "2008-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 21,
+   "merk": "Honda",
+   "model": "CR-V",
+   "rdwAantal": 4107,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 22,
+   "merk": "Volvo",
+   "model": "S80",
+   "rdwAantal": 3993,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 23,
+   "merk": "Saab",
+   "model": "9-5",
+   "rdwAantal": 3897,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 24,
+   "merk": "Volvo",
+   "model": "C70",
+   "rdwAantal": 3763,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 25,
+   "merk": "Mercedes-Benz",
+   "model": "ML",
+   "rdwAantal": 3513,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 26,
+   "merk": "Audi",
+   "model": "Q5",
+   "rdwAantal": 3362,
+   "bouwjaren": "2008-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 27,
+   "merk": "Volvo",
+   "model": "XC60",
+   "rdwAantal": 3317,
+   "bouwjaren": "2008-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 28,
+   "merk": "Mercedes-Benz",
+   "model": "CLK",
+   "rdwAantal": 3271,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 29,
+   "merk": "Audi",
+   "model": "A5",
+   "rdwAantal": 3111,
+   "bouwjaren": "2007-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 30,
+   "merk": "Ford",
+   "model": "S-Max",
+   "rdwAantal": 3030,
+   "bouwjaren": "2006-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 31,
+   "merk": "Nissan",
+   "model": "X-Trail",
+   "rdwAantal": 2824,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 32,
+   "merk": "Volkswagen",
+   "model": "Eos",
+   "rdwAantal": 2800,
+   "bouwjaren": "2006-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 33,
+   "merk": "Mercedes-Benz",
+   "model": "S-klasse",
+   "rdwAantal": 2726,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 34,
+   "merk": "Porsche",
+   "model": "Cayenne",
+   "rdwAantal": 2705,
+   "bouwjaren": "2002-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 35,
+   "merk": "Renault",
+   "model": "Espace",
+   "rdwAantal": 2668,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 36,
+   "merk": "Hyundai",
+   "model": "Santa Fe",
+   "rdwAantal": 2274,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 37,
+   "merk": "Honda",
+   "model": "Accord",
+   "rdwAantal": 2107,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 38,
+   "merk": "Lexus",
+   "model": "RX",
+   "rdwAantal": 2089,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 39,
+   "merk": "Alfa Romeo",
+   "model": "159",
+   "rdwAantal": 2054,
+   "bouwjaren": "2005-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 40,
+   "merk": "Mercedes-Benz",
+   "model": "SL",
+   "rdwAantal": 1953,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 41,
+   "merk": "Kia",
+   "model": "Sorento",
+   "rdwAantal": 1941,
+   "bouwjaren": "2003-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 42,
+   "merk": "Lexus",
+   "model": "IS",
+   "rdwAantal": 1887,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 43,
+   "merk": "Subaru",
+   "model": "Legacy",
+   "rdwAantal": 1825,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 44,
+   "merk": "Land Rover",
+   "model": "Freelander",
+   "rdwAantal": 1642,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 45,
+   "merk": "Porsche",
+   "model": "Boxster",
+   "rdwAantal": 1565,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 46,
+   "merk": "Land Rover",
+   "model": "Defender",
+   "rdwAantal": 1563,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 47,
+   "merk": "Land Rover",
+   "model": "Range Rover",
+   "rdwAantal": 1534,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 48,
+   "merk": "Ford",
+   "model": "Galaxy",
+   "rdwAantal": 1531,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 49,
+   "merk": "BMW",
+   "model": "7-serie",
+   "rdwAantal": 1513,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 50,
+   "merk": "Jaguar",
+   "model": "XJ",
+   "rdwAantal": 1488,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 51,
+   "merk": "Jaguar",
+   "model": "S-Type",
+   "rdwAantal": 1386,
+   "bouwjaren": "2001-2009",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 52,
+   "merk": "Volkswagen",
+   "model": "Touareg",
+   "rdwAantal": 1345,
+   "bouwjaren": "2002-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 53,
+   "merk": "BMW",
+   "model": "Z4",
+   "rdwAantal": 1333,
+   "bouwjaren": "2003-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 54,
+   "merk": "Opel",
+   "model": "Antara",
+   "rdwAantal": 1318,
+   "bouwjaren": "2006-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 55,
+   "merk": "BMW",
+   "model": "6-serie",
+   "rdwAantal": 1271,
+   "bouwjaren": "2003-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 56,
+   "merk": "Ford",
+   "model": "Mustang",
+   "rdwAantal": 1259,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 57,
+   "merk": "Land Rover",
+   "model": "Discovery",
+   "rdwAantal": 1247,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 58,
+   "merk": "Mercedes-Benz",
+   "model": "CLS",
+   "rdwAantal": 1225,
+   "bouwjaren": "2004-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 59,
+   "merk": "Jaguar",
+   "model": "XK",
+   "rdwAantal": 1213,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 60,
+   "merk": "Toyota",
+   "model": "Land Cruiser",
+   "rdwAantal": 1196,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 61,
+   "merk": "BMW",
+   "model": "X3",
+   "rdwAantal": 1173,
+   "bouwjaren": "2003-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 62,
+   "merk": "Jaguar",
+   "model": "X-Type",
+   "rdwAantal": 1170,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 63,
+   "merk": "BMW",
+   "model": "M3",
+   "rdwAantal": 1156,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 64,
+   "merk": "BMW",
+   "model": "X1",
+   "rdwAantal": 1130,
+   "bouwjaren": "2009-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 65,
+   "merk": "Alfa Romeo",
+   "model": "GT",
+   "rdwAantal": 1117,
+   "bouwjaren": "2003-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 66,
+   "merk": "Chevrolet",
+   "model": "Captiva",
+   "rdwAantal": 1111,
+   "bouwjaren": "2006-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 67,
+   "merk": "Audi",
+   "model": "A8",
+   "rdwAantal": 1060,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 68,
+   "merk": "Audi",
+   "model": "Q7",
+   "rdwAantal": 1039,
+   "bouwjaren": "2005-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 69,
+   "merk": "Peugeot",
+   "model": "406",
+   "rdwAantal": 1005,
+   "bouwjaren": "2001-2006",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 70,
+   "merk": "Land Rover",
+   "model": "Range Rover Sport",
+   "rdwAantal": 997,
+   "bouwjaren": "2005-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 71,
+   "merk": "Škoda",
+   "model": "Superb",
+   "rdwAantal": 996,
+   "bouwjaren": "2002-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 72,
+   "merk": "Chrysler",
+   "model": "300C",
+   "rdwAantal": 989,
+   "bouwjaren": "2004-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 73,
+   "merk": "Chrysler",
+   "model": "Grand Voyager",
+   "rdwAantal": 956,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 74,
+   "merk": "Jeep",
+   "model": "Wrangler",
+   "rdwAantal": 938,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 75,
+   "merk": "Jeep",
+   "model": "Cherokee",
+   "rdwAantal": 921,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 76,
+   "merk": "Mercedes-Benz",
+   "model": "G-klasse",
+   "rdwAantal": 862,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 77,
+   "merk": "Alfa Romeo",
+   "model": "Spider",
+   "rdwAantal": 833,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 78,
+   "merk": "BMW",
+   "model": "X5",
+   "rdwAantal": 811,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 79,
+   "merk": "Nissan",
+   "model": "350Z",
+   "rdwAantal": 792,
+   "bouwjaren": "2002-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 80,
+   "merk": "Jeep",
+   "model": "Grand Cherokee",
+   "rdwAantal": 789,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 81,
+   "merk": "Jaguar",
+   "model": "XF",
+   "rdwAantal": 759,
+   "bouwjaren": "2007-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 82,
+   "merk": "Chrysler",
+   "model": "Voyager",
+   "rdwAantal": 756,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 83,
+   "merk": "Mitsubishi",
+   "model": "Pajero",
+   "rdwAantal": 736,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 84,
+   "merk": "Citroën",
+   "model": "C6",
+   "rdwAantal": 713,
+   "bouwjaren": "2005-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 85,
+   "merk": "Renault",
+   "model": "Koleos",
+   "rdwAantal": 655,
+   "bouwjaren": "2008-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 86,
+   "merk": "Volkswagen",
+   "model": "Sharan",
+   "rdwAantal": 634,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 87,
+   "merk": "Ford",
+   "model": "Kuga",
+   "rdwAantal": 623,
+   "bouwjaren": "2008-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 88,
+   "merk": "Bentley",
+   "model": "Continental",
+   "rdwAantal": 616,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 89,
+   "merk": "Lexus",
+   "model": "GS",
+   "rdwAantal": 615,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 90,
+   "merk": "Maserati",
+   "model": "Quattroporte",
+   "rdwAantal": 578,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 91,
+   "merk": "Audi",
+   "model": "S4",
+   "rdwAantal": 567,
+   "bouwjaren": "2001-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 92,
+   "merk": "Chrysler",
+   "model": "Crossfire",
+   "rdwAantal": 561,
+   "bouwjaren": "2003-2009",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 93,
+   "merk": "Peugeot",
+   "model": "807",
+   "rdwAantal": 548,
+   "bouwjaren": "2002-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 94,
+   "merk": "Nissan",
+   "model": "Murano",
+   "rdwAantal": 530,
+   "bouwjaren": "2003-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 95,
+   "merk": "Mercedes-Benz",
+   "model": "R-klasse",
+   "rdwAantal": 526,
+   "bouwjaren": "2005-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 96,
+   "merk": "Rover",
+   "model": "75",
+   "rdwAantal": 521,
+   "bouwjaren": "2001-2008",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 97,
+   "merk": "Alfa Romeo",
+   "model": "Brera",
+   "rdwAantal": 511,
+   "bouwjaren": "2006-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 98,
+   "merk": "Audi",
+   "model": "S5",
+   "rdwAantal": 501,
+   "bouwjaren": "2007-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 99,
+   "merk": "Porsche",
+   "model": "Cayman",
+   "rdwAantal": 500,
+   "bouwjaren": "2005-2010",
+   "status": "open"
+  },
+  {
+   "segment": "youngtimer",
+   "rang": 100,
+   "merk": "Mazda",
+   "model": "RX-8",
+   "rdwAantal": 498,
+   "bouwjaren": "2003-2010",
+   "status": "open"
+  }
+ ],
+ "greentimer": [
+  {
+   "segment": "greentimer",
+   "rang": 1,
+   "merk": "Tesla",
+   "model": "Model 3",
+   "rdwAantal": 36737,
+   "bouwjaren": "2017-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 2,
+   "merk": "Volkswagen",
+   "model": "ID.3",
+   "rdwAantal": 16521,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 3,
+   "merk": "Kia",
+   "model": "e-Niro",
+   "rdwAantal": 15243,
+   "bouwjaren": "2017-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 4,
+   "merk": "Hyundai",
+   "model": "Kona Electric",
+   "rdwAantal": 15085,
+   "bouwjaren": "2018-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 5,
+   "merk": "Renault",
+   "model": "Zoe",
+   "rdwAantal": 13567,
+   "bouwjaren": "2012-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 6,
+   "merk": "Audi",
+   "model": "e-tron",
+   "rdwAantal": 12141,
+   "bouwjaren": "2018-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 7,
+   "merk": "Nissan",
+   "model": "Leaf",
+   "rdwAantal": 9976,
+   "bouwjaren": "2011-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 8,
+   "merk": "Volkswagen",
+   "model": "e-Golf",
+   "rdwAantal": 9390,
+   "bouwjaren": "2010-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 9,
+   "merk": "Tesla",
+   "model": "Model S",
+   "rdwAantal": 8924,
+   "bouwjaren": "2012-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 10,
+   "merk": "BMW",
+   "model": "i3",
+   "rdwAantal": 8070,
+   "bouwjaren": "2013-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 11,
+   "merk": "Volkswagen",
+   "model": "ID.4",
+   "rdwAantal": 7747,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 12,
+   "merk": "Škoda",
+   "model": "Enyaq iV",
+   "rdwAantal": 7545,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 13,
+   "merk": "Polestar",
+   "model": "2",
+   "rdwAantal": 5917,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 14,
+   "merk": "Peugeot",
+   "model": "e-208",
+   "rdwAantal": 5690,
+   "bouwjaren": "2012-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 15,
+   "merk": "Volvo",
+   "model": "XC40 Recharge",
+   "rdwAantal": 5172,
+   "bouwjaren": "2018-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 16,
+   "merk": "Peugeot",
+   "model": "e-2008",
+   "rdwAantal": 4242,
+   "bouwjaren": "2016-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 17,
+   "merk": "MG",
+   "model": "ZS EV",
+   "rdwAantal": 4226,
+   "bouwjaren": "2019-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 18,
+   "merk": "Ford",
+   "model": "Mustang Mach-E",
+   "rdwAantal": 4172,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 19,
+   "merk": "Tesla",
+   "model": "Model X",
+   "rdwAantal": 4093,
+   "bouwjaren": "2016-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 20,
+   "merk": "Hyundai",
+   "model": "Ioniq Electric",
+   "rdwAantal": 4015,
+   "bouwjaren": "2016-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 21,
+   "merk": "Mini",
+   "model": "Cooper SE",
+   "rdwAantal": 3994,
+   "bouwjaren": "2019-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 22,
+   "merk": "Fiat",
+   "model": "500e",
+   "rdwAantal": 3942,
+   "bouwjaren": "2010-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 23,
+   "merk": "Volkswagen",
+   "model": "e-up!",
+   "rdwAantal": 3941,
+   "bouwjaren": "2013-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 24,
+   "merk": "Opel",
+   "model": "Corsa-e",
+   "rdwAantal": 3725,
+   "bouwjaren": "2011-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 25,
+   "merk": "Audi",
+   "model": "Q4 e-tron",
+   "rdwAantal": 3324,
+   "bouwjaren": "2021-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 26,
+   "merk": "BMW",
+   "model": "iX3",
+   "rdwAantal": 3044,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 27,
+   "merk": "Jaguar",
+   "model": "I-Pace",
+   "rdwAantal": 2710,
+   "bouwjaren": "2018-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 28,
+   "merk": "Opel",
+   "model": "Ampera-e",
+   "rdwAantal": 2625,
+   "bouwjaren": "2017-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 29,
+   "merk": "Škoda",
+   "model": "Citigo e iV",
+   "rdwAantal": 2271,
+   "bouwjaren": "2019-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 30,
+   "merk": "Hyundai",
+   "model": "Ioniq 5",
+   "rdwAantal": 2168,
+   "bouwjaren": "2021-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 31,
+   "merk": "Mazda",
+   "model": "MX-30",
+   "rdwAantal": 2027,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 32,
+   "merk": "Seat",
+   "model": "Mii Electric",
+   "rdwAantal": 2020,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 33,
+   "merk": "Tesla",
+   "model": "Model Y",
+   "rdwAantal": 1849,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 34,
+   "merk": "Kia",
+   "model": "EV6",
+   "rdwAantal": 1783,
+   "bouwjaren": "2021-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 35,
+   "merk": "Mercedes-Benz",
+   "model": "EQA",
+   "rdwAantal": 1753,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 36,
+   "merk": "Mercedes-Benz",
+   "model": "EQC",
+   "rdwAantal": 1717,
+   "bouwjaren": "2019-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 37,
+   "merk": "Kia",
+   "model": "e-Soul",
+   "rdwAantal": 1581,
+   "bouwjaren": "2014-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 38,
+   "merk": "Porsche",
+   "model": "Taycan",
+   "rdwAantal": 1484,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 39,
+   "merk": "Cupra",
+   "model": "Born",
+   "rdwAantal": 1429,
+   "bouwjaren": "2021-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 40,
+   "merk": "Smart",
+   "model": "EQ fortwo",
+   "rdwAantal": 1173,
+   "bouwjaren": "2012-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 41,
+   "merk": "Opel",
+   "model": "Mokka-e",
+   "rdwAantal": 1148,
+   "bouwjaren": "2018-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 42,
+   "merk": "Renault",
+   "model": "Twingo Electric",
+   "rdwAantal": 1121,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 43,
+   "merk": "Citroën",
+   "model": "ë-C4",
+   "rdwAantal": 972,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 44,
+   "merk": "Smart",
+   "model": "EQ forfour",
+   "rdwAantal": 794,
+   "bouwjaren": "2017-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 45,
+   "merk": "Dacia",
+   "model": "Spring",
+   "rdwAantal": 567,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 46,
+   "merk": "Nissan",
+   "model": "e-NV200",
+   "rdwAantal": 545,
+   "bouwjaren": "2014-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 47,
+   "merk": "DS",
+   "model": "DS 3 Crossback E-Tense",
+   "rdwAantal": 536,
+   "bouwjaren": "2019-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 48,
+   "merk": "Mercedes-Benz",
+   "model": "EQV",
+   "rdwAantal": 486,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 49,
+   "merk": "Audi",
+   "model": "e-tron GT",
+   "rdwAantal": 457,
+   "bouwjaren": "2021-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 50,
+   "merk": "Aiways",
+   "model": "U5",
+   "rdwAantal": 439,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 51,
+   "merk": "Opel",
+   "model": "Vivaro-e / Zafira-e Life",
+   "rdwAantal": 422,
+   "bouwjaren": "2012-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 52,
+   "merk": "Mercedes-Benz",
+   "model": "eVito Tourer",
+   "rdwAantal": 390,
+   "bouwjaren": "2019-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 53,
+   "merk": "Toyota",
+   "model": "Mirai",
+   "rdwAantal": 388,
+   "bouwjaren": "2015-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 54,
+   "merk": "Volvo",
+   "model": "C40 Recharge",
+   "rdwAantal": 353,
+   "bouwjaren": "2021-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 55,
+   "merk": "Mercedes-Benz",
+   "model": "B 250 e",
+   "rdwAantal": 345,
+   "bouwjaren": "2015-2018",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 56,
+   "merk": "BMW",
+   "model": "iX",
+   "rdwAantal": 315,
+   "bouwjaren": "2021-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 57,
+   "merk": "Hyundai",
+   "model": "Nexo",
+   "rdwAantal": 308,
+   "bouwjaren": "2018-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 58,
+   "merk": "Citroën",
+   "model": "C-Zero",
+   "rdwAantal": 291,
+   "bouwjaren": "2011-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 59,
+   "merk": "Honda",
+   "model": "e",
+   "rdwAantal": 281,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 60,
+   "merk": "Lexus",
+   "model": "UX 300e",
+   "rdwAantal": 232,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 61,
+   "merk": "Citroën",
+   "model": "ë-Jumpy / ë-SpaceTourer",
+   "rdwAantal": 227,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 62,
+   "merk": "Peugeot",
+   "model": "iOn",
+   "rdwAantal": 187,
+   "bouwjaren": "2010-2020",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 63,
+   "merk": "Toyota",
+   "model": "Proace Electric",
+   "rdwAantal": 171,
+   "bouwjaren": "2020-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 64,
+   "merk": "Peugeot",
+   "model": "e-Partner / e-Rifter",
+   "rdwAantal": 140,
+   "bouwjaren": "2017-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 65,
+   "merk": "Citroën",
+   "model": "ë-Berlingo",
+   "rdwAantal": 126,
+   "bouwjaren": "2017-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 66,
+   "merk": "Peugeot",
+   "model": "e-Expert / e-Traveller",
+   "rdwAantal": 122,
+   "bouwjaren": "2018-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 67,
+   "merk": "Volkswagen",
+   "model": "e-Crafter",
+   "rdwAantal": 121,
+   "bouwjaren": "2010-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 68,
+   "merk": "Mitsubishi",
+   "model": "i-MiEV",
+   "rdwAantal": 116,
+   "bouwjaren": "2010-2020",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 69,
+   "merk": "Tesla",
+   "model": "Roadster",
+   "rdwAantal": 90,
+   "bouwjaren": "2010-2014",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 70,
+   "merk": "BMW",
+   "model": "i4",
+   "rdwAantal": 88,
+   "bouwjaren": "2021-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 71,
+   "merk": "Mercedes-Benz",
+   "model": "EQS",
+   "rdwAantal": 76,
+   "bouwjaren": "2021-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 72,
+   "merk": "Think",
+   "model": "City",
+   "rdwAantal": 54,
+   "bouwjaren": "2010-2014",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 73,
+   "merk": "Chevrolet",
+   "model": "Bolt",
+   "rdwAantal": 38,
+   "bouwjaren": "2016-2019",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 74,
+   "merk": "MG",
+   "model": "Marvel R",
+   "rdwAantal": 34,
+   "bouwjaren": "2021-2021",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 75,
+   "merk": "Ford",
+   "model": "Focus Electric",
+   "rdwAantal": 34,
+   "bouwjaren": "2011-2020",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 76,
+   "merk": "Citroën",
+   "model": "E-Mehari",
+   "rdwAantal": 31,
+   "bouwjaren": "2016-2020",
+   "status": "open"
+  },
+  {
+   "segment": "greentimer",
+   "rang": 77,
+   "merk": "Renault",
+   "model": "Fluence Z.E.",
+   "rdwAantal": 25,
+   "bouwjaren": "2011-2014",
+   "status": "open"
+  }
+ ],
+ "klassieke-motor": [
+  {
+   "segment": "klassieke-motor",
+   "rang": 1,
+   "merk": "Suzuki",
+   "model": "VS Intruder",
+   "rdwAantal": 8483,
+   "bouwjaren": "1984-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 2,
+   "merk": "BMW",
+   "model": "R 1100",
+   "rdwAantal": 7055,
+   "bouwjaren": "1992-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 3,
+   "merk": "Honda",
+   "model": "CB 750",
+   "rdwAantal": 6190,
+   "bouwjaren": "1969-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 4,
+   "merk": "Honda",
+   "model": "CBR 600 F",
+   "rdwAantal": 6151,
+   "bouwjaren": "1987-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 5,
+   "merk": "Honda",
+   "model": "VF 700 / 750",
+   "rdwAantal": 5678,
+   "bouwjaren": "1981-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 6,
+   "merk": "Yamaha",
+   "model": "XJ 600 / FZS 600 Fazer",
+   "rdwAantal": 5279,
+   "bouwjaren": "1984-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 7,
+   "merk": "Yamaha",
+   "model": "XV Virago 700-1100",
+   "rdwAantal": 5180,
+   "bouwjaren": "1980-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 8,
+   "merk": "Suzuki",
+   "model": "GS (1976-1990)",
+   "rdwAantal": 5152,
+   "bouwjaren": "1976-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 9,
+   "merk": "Harley-Davidson",
+   "model": "Electra Glide",
+   "rdwAantal": 4967,
+   "bouwjaren": "1949-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 10,
+   "merk": "Honda",
+   "model": "VT 700 / 750 Shadow",
+   "rdwAantal": 4826,
+   "bouwjaren": "1982-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 11,
+   "merk": "Honda",
+   "model": "VT 1100 Shadow",
+   "rdwAantal": 4812,
+   "bouwjaren": "1985-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 12,
+   "merk": "Honda",
+   "model": "Gold Wing",
+   "rdwAantal": 4739,
+   "bouwjaren": "1975-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 13,
+   "merk": "BMW",
+   "model": "R 50 / R 60 / R 75 (Strich-5 en ouder)",
+   "rdwAantal": 4490,
+   "bouwjaren": "1940-1986",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 14,
+   "merk": "Kawasaki",
+   "model": "VN Vulcan",
+   "rdwAantal": 4298,
+   "bouwjaren": "1985-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 15,
+   "merk": "Suzuki",
+   "model": "GSX 750 / GSX-R 750",
+   "rdwAantal": 4078,
+   "bouwjaren": "1980-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 16,
+   "merk": "Harley-Davidson",
+   "model": "Sportster",
+   "rdwAantal": 3786,
+   "bouwjaren": "1956-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 17,
+   "merk": "Kawasaki",
+   "model": "Z 650 / Z 900 / Z 1000",
+   "rdwAantal": 3783,
+   "bouwjaren": "1961-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 18,
+   "merk": "Honda",
+   "model": "CBR 900 RR Fireblade",
+   "rdwAantal": 3672,
+   "bouwjaren": "1991-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 19,
+   "merk": "BMW",
+   "model": "K 75",
+   "rdwAantal": 3621,
+   "bouwjaren": "1985-1998",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 20,
+   "merk": "Honda",
+   "model": "ST 1100 Pan European",
+   "rdwAantal": 3511,
+   "bouwjaren": "1990-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 21,
+   "merk": "Suzuki",
+   "model": "GSX 600 / GSX-R 600",
+   "rdwAantal": 3478,
+   "bouwjaren": "1987-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 22,
+   "merk": "BMW",
+   "model": "R 100",
+   "rdwAantal": 3299,
+   "bouwjaren": "1968-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 23,
+   "merk": "Honda",
+   "model": "VFR 750",
+   "rdwAantal": 3243,
+   "bouwjaren": "1986-1999",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 24,
+   "merk": "Harley-Davidson",
+   "model": "Heritage Softail",
+   "rdwAantal": 3221,
+   "bouwjaren": "1981-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 25,
+   "merk": "BMW",
+   "model": "K 100",
+   "rdwAantal": 3033,
+   "bouwjaren": "1983-1995",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 26,
+   "merk": "BMW",
+   "model": "K 1100 / K 1200",
+   "rdwAantal": 2971,
+   "bouwjaren": "1992-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 27,
+   "merk": "Yamaha",
+   "model": "XJ 900 Diversion",
+   "rdwAantal": 2931,
+   "bouwjaren": "1983-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 28,
+   "merk": "Honda",
+   "model": "VT 600 Shadow",
+   "rdwAantal": 2898,
+   "bouwjaren": "1987-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 29,
+   "merk": "Honda",
+   "model": "XL 600 V Transalp",
+   "rdwAantal": 2773,
+   "bouwjaren": "1987-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 30,
+   "merk": "Yamaha",
+   "model": "XVS Drag Star",
+   "rdwAantal": 2654,
+   "bouwjaren": "1997-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 31,
+   "merk": "Kawasaki",
+   "model": "GPZ / GPX",
+   "rdwAantal": 2642,
+   "bouwjaren": "1981-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 32,
+   "merk": "Honda",
+   "model": "CB 500",
+   "rdwAantal": 2594,
+   "bouwjaren": "1971-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 33,
+   "merk": "BMW",
+   "model": "R 80",
+   "rdwAantal": 2438,
+   "bouwjaren": "1977-1998",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 34,
+   "merk": "Honda",
+   "model": "CX 500 / 650",
+   "rdwAantal": 2405,
+   "bouwjaren": "1959-1990",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 35,
+   "merk": "Kawasaki",
+   "model": "ZZ-R 600 / 1100",
+   "rdwAantal": 2368,
+   "bouwjaren": "1990-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 36,
+   "merk": "Suzuki",
+   "model": "GSF Bandit",
+   "rdwAantal": 2313,
+   "bouwjaren": "1991-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 37,
+   "merk": "BMW",
+   "model": "R 1150",
+   "rdwAantal": 2254,
+   "bouwjaren": "1999-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 38,
+   "merk": "Yamaha",
+   "model": "XT 500",
+   "rdwAantal": 2237,
+   "bouwjaren": "1976-1992",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 39,
+   "merk": "Harley-Davidson",
+   "model": "Softail",
+   "rdwAantal": 2183,
+   "bouwjaren": "1984-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 40,
+   "merk": "Zündapp",
+   "model": "KS en andere modellen",
+   "rdwAantal": 2140,
+   "bouwjaren": "1929-1995",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 41,
+   "merk": "Suzuki",
+   "model": "GSX 1100 / GSX-R 1100",
+   "rdwAantal": 2138,
+   "bouwjaren": "1970-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 42,
+   "merk": "Yamaha",
+   "model": "XS 650",
+   "rdwAantal": 2016,
+   "bouwjaren": "1970-1990",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 43,
+   "merk": "Yamaha",
+   "model": "FZR 600 / 1000",
+   "rdwAantal": 1963,
+   "bouwjaren": "1982-2000",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 44,
+   "merk": "Yamaha",
+   "model": "YZF-R6",
+   "rdwAantal": 1929,
+   "bouwjaren": "1998-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 45,
+   "merk": "Honda",
+   "model": "NTV 650 Revere / Deauville",
+   "rdwAantal": 1920,
+   "bouwjaren": "1988-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 46,
+   "merk": "Honda",
+   "model": "CBR 1000 F",
+   "rdwAantal": 1875,
+   "bouwjaren": "1987-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 47,
+   "merk": "Kawasaki",
+   "model": "Ninja ZX-6R",
+   "rdwAantal": 1874,
+   "bouwjaren": "1986-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 48,
+   "merk": "Honda",
+   "model": "CB 550",
+   "rdwAantal": 1873,
+   "bouwjaren": "1947-1991",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 49,
+   "merk": "Yamaha",
+   "model": "XV 535 Virago",
+   "rdwAantal": 1867,
+   "bouwjaren": "1983-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 50,
+   "merk": "Moto Guzzi",
+   "model": "California",
+   "rdwAantal": 1850,
+   "bouwjaren": "1971-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 51,
+   "merk": "Harley-Davidson",
+   "model": "Fat Boy",
+   "rdwAantal": 1818,
+   "bouwjaren": "1989-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 52,
+   "merk": "Ducati",
+   "model": "SS Supersport",
+   "rdwAantal": 1800,
+   "bouwjaren": "1963-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 53,
+   "merk": "Honda",
+   "model": "VT 500",
+   "rdwAantal": 1762,
+   "bouwjaren": "1980-1990",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 54,
+   "merk": "Yamaha",
+   "model": "TDM 850",
+   "rdwAantal": 1717,
+   "bouwjaren": "1991-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 55,
+   "merk": "BMW",
+   "model": "F 650",
+   "rdwAantal": 1696,
+   "bouwjaren": "1993-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 56,
+   "merk": "Yamaha",
+   "model": "XT 600 / Ténéré",
+   "rdwAantal": 1680,
+   "bouwjaren": "1983-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 57,
+   "merk": "Honda",
+   "model": "CBX",
+   "rdwAantal": 1675,
+   "bouwjaren": "1978-1993",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 58,
+   "merk": "Suzuki",
+   "model": "LS 650 Savage",
+   "rdwAantal": 1616,
+   "bouwjaren": "1986-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 59,
+   "merk": "Kawasaki",
+   "model": "EN 500 / LTD 450",
+   "rdwAantal": 1601,
+   "bouwjaren": "1984-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 60,
+   "merk": "Honda",
+   "model": "XRV 750 Africa Twin",
+   "rdwAantal": 1592,
+   "bouwjaren": "1988-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 61,
+   "merk": "Kreidler",
+   "model": "Florett RS",
+   "rdwAantal": 1586,
+   "bouwjaren": "1957-1997",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 62,
+   "merk": "Honda",
+   "model": "VFR 800",
+   "rdwAantal": 1572,
+   "bouwjaren": "1997-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 63,
+   "merk": "Yamaha",
+   "model": "YZF-R1",
+   "rdwAantal": 1566,
+   "bouwjaren": "1998-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 64,
+   "merk": "Honda",
+   "model": "CB 400 Four",
+   "rdwAantal": 1503,
+   "bouwjaren": "1975-1999",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 65,
+   "merk": "Kawasaki",
+   "model": "ZXR 750",
+   "rdwAantal": 1500,
+   "bouwjaren": "1989-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 66,
+   "merk": "Ducati",
+   "model": "Monster",
+   "rdwAantal": 1415,
+   "bouwjaren": "1993-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 67,
+   "merk": "Ducati",
+   "model": "916 / 748 / 996",
+   "rdwAantal": 1413,
+   "bouwjaren": "1988-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 68,
+   "merk": "Heinkel",
+   "model": "Tourist 103",
+   "rdwAantal": 1326,
+   "bouwjaren": "1955-1982",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 69,
+   "merk": "Harley-Davidson",
+   "model": "Dyna",
+   "rdwAantal": 1310,
+   "bouwjaren": "1983-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 70,
+   "merk": "Honda",
+   "model": "VTR 1000 F Firestorm",
+   "rdwAantal": 1248,
+   "bouwjaren": "1997-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 71,
+   "merk": "Yamaha",
+   "model": "V-Max",
+   "rdwAantal": 1248,
+   "bouwjaren": "1979-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 72,
+   "merk": "Honda",
+   "model": "XL 500",
+   "rdwAantal": 1236,
+   "bouwjaren": "1975-1987",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 73,
+   "merk": "Kawasaki",
+   "model": "Ninja ZX-9R",
+   "rdwAantal": 1205,
+   "bouwjaren": "1994-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 74,
+   "merk": "Honda",
+   "model": "XR 600",
+   "rdwAantal": 1190,
+   "bouwjaren": "1983-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 75,
+   "merk": "Suzuki",
+   "model": "GT 750 / 550 / 380",
+   "rdwAantal": 1185,
+   "bouwjaren": "1919-1981",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 76,
+   "merk": "BMW",
+   "model": "R 850",
+   "rdwAantal": 1184,
+   "bouwjaren": "1994-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 77,
+   "merk": "Moto Guzzi",
+   "model": "V50",
+   "rdwAantal": 1122,
+   "bouwjaren": "1935-1990",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 78,
+   "merk": "Yamaha",
+   "model": "YZF 600 R Thundercat",
+   "rdwAantal": 1113,
+   "bouwjaren": "1995-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 79,
+   "merk": "Yamaha",
+   "model": "RD 350",
+   "rdwAantal": 1084,
+   "bouwjaren": "1972-1994",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 80,
+   "merk": "Honda",
+   "model": "CB 650",
+   "rdwAantal": 1044,
+   "bouwjaren": "1976-1990",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 81,
+   "merk": "Moto Guzzi",
+   "model": "V7",
+   "rdwAantal": 1011,
+   "bouwjaren": "1966-1995",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 82,
+   "merk": "Honda",
+   "model": "CMX 450 Rebel",
+   "rdwAantal": 1009,
+   "bouwjaren": "1983-1997",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 83,
+   "merk": "Honda",
+   "model": "CB 450",
+   "rdwAantal": 1000,
+   "bouwjaren": "1965-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 84,
+   "merk": "Honda",
+   "model": "CB 900 Bol d'Or",
+   "rdwAantal": 996,
+   "bouwjaren": "1979-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 85,
+   "merk": "Triumph",
+   "model": "Bonneville",
+   "rdwAantal": 981,
+   "bouwjaren": "1954-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 86,
+   "merk": "Yamaha",
+   "model": "FJ 1200",
+   "rdwAantal": 952,
+   "bouwjaren": "1982-1997",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 87,
+   "merk": "Vespa",
+   "model": "P200E / PX",
+   "rdwAantal": 923,
+   "bouwjaren": "1973-2000",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 88,
+   "merk": "Suzuki",
+   "model": "SV 650",
+   "rdwAantal": 909,
+   "bouwjaren": "1999-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 89,
+   "merk": "Yamaha",
+   "model": "XJ 700",
+   "rdwAantal": 907,
+   "bouwjaren": "1983-1991",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 90,
+   "merk": "Honda",
+   "model": "CB 350",
+   "rdwAantal": 899,
+   "bouwjaren": "1968-1988",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 91,
+   "merk": "Honda",
+   "model": "CBR 1100 XX Super Blackbird",
+   "rdwAantal": 893,
+   "bouwjaren": "1998-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 92,
+   "merk": "BMW",
+   "model": "R 65",
+   "rdwAantal": 742,
+   "bouwjaren": "1978-1993",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 93,
+   "merk": "Honda",
+   "model": "XL 600 R",
+   "rdwAantal": 742,
+   "bouwjaren": "1983-1998",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 94,
+   "merk": "Moto Guzzi",
+   "model": "850 Le Mans",
+   "rdwAantal": 708,
+   "bouwjaren": "1973-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 95,
+   "merk": "Norton",
+   "model": "Commando",
+   "rdwAantal": 693,
+   "bouwjaren": "1958-1985",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 96,
+   "merk": "Honda",
+   "model": "NX 650 Dominator",
+   "rdwAantal": 692,
+   "bouwjaren": "1988-2000",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 97,
+   "merk": "BMW",
+   "model": "R 90",
+   "rdwAantal": 691,
+   "bouwjaren": "1970-1979",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 98,
+   "merk": "Honda",
+   "model": "CB 250",
+   "rdwAantal": 683,
+   "bouwjaren": "1968-1998",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 99,
+   "merk": "Honda",
+   "model": "VF 500",
+   "rdwAantal": 673,
+   "bouwjaren": "1983-1991",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-motor",
+   "rang": 100,
+   "merk": "Suzuki",
+   "model": "VX 800",
+   "rdwAantal": 652,
+   "bouwjaren": "1990-1999",
+   "status": "open"
+  }
+ ],
+ "klassieke-bedrijfswagen": [
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 1,
+   "merk": "Fiat",
+   "model": "Ducato",
+   "rdwAantal": 12404,
+   "bouwjaren": "1982-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 2,
+   "merk": "Volkswagen",
+   "model": "Transporter",
+   "rdwAantal": 8679,
+   "bouwjaren": "1955-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 3,
+   "merk": "Mercedes-Benz",
+   "model": "T1 (207 D t/m 410 D)",
+   "rdwAantal": 5405,
+   "bouwjaren": "1942-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 4,
+   "merk": "DAF",
+   "model": "vrachtwagen",
+   "rdwAantal": 3925,
+   "bouwjaren": "1950-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 5,
+   "merk": "Scania",
+   "model": "vrachtwagen",
+   "rdwAantal": 3157,
+   "bouwjaren": "1949-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 6,
+   "merk": "Chevrolet",
+   "model": "C/K Pick-up en 3100",
+   "rdwAantal": 2782,
+   "bouwjaren": "1927-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 7,
+   "merk": "Toyota",
+   "model": "Land Cruiser",
+   "rdwAantal": 2694,
+   "bouwjaren": "1966-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 8,
+   "merk": "Volvo",
+   "model": "vrachtwagen",
+   "rdwAantal": 2329,
+   "bouwjaren": "1937-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 9,
+   "merk": "Peugeot",
+   "model": "J5 / J7 / J9 / Boxer",
+   "rdwAantal": 2162,
+   "bouwjaren": "1955-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 10,
+   "merk": "Mercedes-Benz",
+   "model": "L 406 / 508 / 608 (Düdo)",
+   "rdwAantal": 2018,
+   "bouwjaren": "1955-2000",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 11,
+   "merk": "Ford",
+   "model": "F-serie",
+   "rdwAantal": 2000,
+   "bouwjaren": "1939-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 12,
+   "merk": "Land Rover",
+   "model": "Defender",
+   "rdwAantal": 1954,
+   "bouwjaren": "1969-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 13,
+   "merk": "Land Rover",
+   "model": "Series (88 / 109)",
+   "rdwAantal": 1923,
+   "bouwjaren": "1950-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 14,
+   "merk": "Iveco",
+   "model": "Daily / Eurocargo",
+   "rdwAantal": 1751,
+   "bouwjaren": "1981-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 15,
+   "merk": "GMC",
+   "model": "GMC (militair)",
+   "rdwAantal": 1697,
+   "bouwjaren": "1927-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 16,
+   "merk": "Volkswagen",
+   "model": "Caddy",
+   "rdwAantal": 1652,
+   "bouwjaren": "1976-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 17,
+   "merk": "Mercedes-Benz",
+   "model": "LK / Vario (814 e.a.)",
+   "rdwAantal": 1586,
+   "bouwjaren": "1967-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 18,
+   "merk": "Ford",
+   "model": "Transit",
+   "rdwAantal": 1581,
+   "bouwjaren": "1961-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 19,
+   "merk": "Volkswagen",
+   "model": "LT",
+   "rdwAantal": 1473,
+   "bouwjaren": "1974-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 20,
+   "merk": "Nissan",
+   "model": "Patrol",
+   "rdwAantal": 1328,
+   "bouwjaren": "1978-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 21,
+   "merk": "Dodge",
+   "model": "W/D Power Wagon",
+   "rdwAantal": 1326,
+   "bouwjaren": "1940-1997",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 22,
+   "merk": "Chevrolet",
+   "model": "Chevy Van",
+   "rdwAantal": 1256,
+   "bouwjaren": "1940-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 23,
+   "merk": "Citroën",
+   "model": "Berlingo",
+   "rdwAantal": 1178,
+   "bouwjaren": "1996-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 24,
+   "merk": "Suzuki",
+   "model": "Samurai / SJ / LJ",
+   "rdwAantal": 1136,
+   "bouwjaren": "1978-1999",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 25,
+   "merk": "MAN",
+   "model": "vrachtwagen",
+   "rdwAantal": 1095,
+   "bouwjaren": "1955-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 26,
+   "merk": "Peugeot",
+   "model": "Partner",
+   "rdwAantal": 1004,
+   "bouwjaren": "1996-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 27,
+   "merk": "Volkswagen",
+   "model": "Transporter Pick-up",
+   "rdwAantal": 917,
+   "bouwjaren": "1957-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 28,
+   "merk": "Citroën",
+   "model": "C25 / C35 / Jumper",
+   "rdwAantal": 911,
+   "bouwjaren": "1925-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 29,
+   "merk": "Mercedes-Benz",
+   "model": "Vito",
+   "rdwAantal": 888,
+   "bouwjaren": "1965-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 30,
+   "merk": "Renault",
+   "model": "Master",
+   "rdwAantal": 870,
+   "bouwjaren": "1981-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 31,
+   "merk": "DAF",
+   "model": "YA (militair)",
+   "rdwAantal": 817,
+   "bouwjaren": "1950-1994",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 32,
+   "merk": "Dodge",
+   "model": "Ram",
+   "rdwAantal": 676,
+   "bouwjaren": "1935-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 33,
+   "merk": "Daihatsu",
+   "model": "Rocky / Feroza",
+   "rdwAantal": 639,
+   "bouwjaren": "1984-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 34,
+   "merk": "Chevrolet",
+   "model": "El Camino",
+   "rdwAantal": 573,
+   "bouwjaren": "1959-1987",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 35,
+   "merk": "Bedford",
+   "model": "Bedford",
+   "rdwAantal": 558,
+   "bouwjaren": "1938-1988",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 36,
+   "merk": "Land Rover",
+   "model": "Discovery",
+   "rdwAantal": 543,
+   "bouwjaren": "1990-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 37,
+   "merk": "Magirus-Deutz",
+   "model": "vrachtwagen",
+   "rdwAantal": 507,
+   "bouwjaren": "1924-1988",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 38,
+   "merk": "Citroën",
+   "model": "Acadiane",
+   "rdwAantal": 488,
+   "bouwjaren": "1978-1987",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 39,
+   "merk": "Citroën",
+   "model": "2CV Fourgonnette",
+   "rdwAantal": 464,
+   "bouwjaren": "1952-1999",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 40,
+   "merk": "Mitsubishi",
+   "model": "L300 / L400",
+   "rdwAantal": 417,
+   "bouwjaren": "1980-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 41,
+   "merk": "Opel",
+   "model": "Combo",
+   "rdwAantal": 414,
+   "bouwjaren": "1986-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 42,
+   "merk": "Citroën",
+   "model": "Méhari",
+   "rdwAantal": 403,
+   "bouwjaren": "1969-1987",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 43,
+   "merk": "Jeep",
+   "model": "CJ",
+   "rdwAantal": 403,
+   "bouwjaren": "1943-1988",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 44,
+   "merk": "Renault",
+   "model": "Kangoo",
+   "rdwAantal": 397,
+   "bouwjaren": "1997-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 45,
+   "merk": "Citroën",
+   "model": "HY",
+   "rdwAantal": 381,
+   "bouwjaren": "1950-1991",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 46,
+   "merk": "Mitsubishi",
+   "model": "Pajero",
+   "rdwAantal": 379,
+   "bouwjaren": "1983-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 47,
+   "merk": "Hyundai",
+   "model": "H100 / H200",
+   "rdwAantal": 368,
+   "bouwjaren": "1994-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 48,
+   "merk": "Toyota",
+   "model": "HiAce",
+   "rdwAantal": 359,
+   "bouwjaren": "1978-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 49,
+   "merk": "Suzuki",
+   "model": "Vitara",
+   "rdwAantal": 353,
+   "bouwjaren": "1989-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 50,
+   "merk": "Mini",
+   "model": "Mini Van / Pick-up",
+   "rdwAantal": 345,
+   "bouwjaren": "1967-1983",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 51,
+   "merk": "Land Rover",
+   "model": "Range Rover (Classic)",
+   "rdwAantal": 326,
+   "bouwjaren": "1971-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 52,
+   "merk": "Renault",
+   "model": "4 Fourgonnette",
+   "rdwAantal": 323,
+   "bouwjaren": "1962-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 53,
+   "merk": "Renault",
+   "model": "Trafic",
+   "rdwAantal": 310,
+   "bouwjaren": "1980-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 54,
+   "merk": "Jeep",
+   "model": "Wrangler",
+   "rdwAantal": 301,
+   "bouwjaren": "1986-2000",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 55,
+   "merk": "Seat",
+   "model": "Inca",
+   "rdwAantal": 298,
+   "bouwjaren": "1996-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 56,
+   "merk": "Renault",
+   "model": "Express",
+   "rdwAantal": 288,
+   "bouwjaren": "1986-1999",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 57,
+   "merk": "Daihatsu",
+   "model": "Hijet",
+   "rdwAantal": 284,
+   "bouwjaren": "1984-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 58,
+   "merk": "Suzuki",
+   "model": "Carry",
+   "rdwAantal": 283,
+   "bouwjaren": "1985-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 59,
+   "merk": "Dodge",
+   "model": "Ram Van",
+   "rdwAantal": 279,
+   "bouwjaren": "1948-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 60,
+   "merk": "Chevrolet",
+   "model": "Blazer",
+   "rdwAantal": 278,
+   "bouwjaren": "1969-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 61,
+   "merk": "Mercedes-Benz",
+   "model": "MB 100",
+   "rdwAantal": 258,
+   "bouwjaren": "1985-1997",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 62,
+   "merk": "Willys",
+   "model": "Willys Jeep",
+   "rdwAantal": 257,
+   "bouwjaren": "1941-1975",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 63,
+   "merk": "Nissan",
+   "model": "Vanette",
+   "rdwAantal": 239,
+   "bouwjaren": "1983-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 64,
+   "merk": "Peugeot",
+   "model": "Expert",
+   "rdwAantal": 238,
+   "bouwjaren": "1995-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 65,
+   "merk": "Ford",
+   "model": "Ranchero",
+   "rdwAantal": 237,
+   "bouwjaren": "1957-1979",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 66,
+   "merk": "Opel",
+   "model": "Blitz",
+   "rdwAantal": 227,
+   "bouwjaren": "1935-1977",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 67,
+   "merk": "Chevrolet",
+   "model": "S-10",
+   "rdwAantal": 224,
+   "bouwjaren": "1948-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 68,
+   "merk": "Mercedes-Benz",
+   "model": "G-klasse bedrijfswagen",
+   "rdwAantal": 202,
+   "bouwjaren": "1938-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 69,
+   "merk": "Fiat",
+   "model": "Scudo",
+   "rdwAantal": 198,
+   "bouwjaren": "1995-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 70,
+   "merk": "Ford",
+   "model": "Escort Van",
+   "rdwAantal": 198,
+   "bouwjaren": "1974-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 71,
+   "merk": "Toyota",
+   "model": "Hilux",
+   "rdwAantal": 189,
+   "bouwjaren": "1972-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 72,
+   "merk": "Nissan",
+   "model": "King Cab / Navara",
+   "rdwAantal": 188,
+   "bouwjaren": "1983-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 73,
+   "merk": "Jeep",
+   "model": "Cherokee / Wagoneer",
+   "rdwAantal": 173,
+   "bouwjaren": "1976-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 74,
+   "merk": "Renault",
+   "model": "Estafette",
+   "rdwAantal": 156,
+   "bouwjaren": "1960-1980",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 75,
+   "merk": "Peugeot",
+   "model": "404 / 504 Pick-up",
+   "rdwAantal": 155,
+   "bouwjaren": "1966-1995",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 76,
+   "merk": "Mitsubishi",
+   "model": "L200",
+   "rdwAantal": 154,
+   "bouwjaren": "1990-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 77,
+   "merk": "Ford",
+   "model": "Courier",
+   "rdwAantal": 140,
+   "bouwjaren": "1982-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 78,
+   "merk": "Opel",
+   "model": "Movano",
+   "rdwAantal": 139,
+   "bouwjaren": "1999-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 79,
+   "merk": "Citroën",
+   "model": "C15",
+   "rdwAantal": 130,
+   "bouwjaren": "1985-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 80,
+   "merk": "Mercedes-Benz",
+   "model": "Unimog",
+   "rdwAantal": 129,
+   "bouwjaren": "1951-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 81,
+   "merk": "Nissan",
+   "model": "Terrano",
+   "rdwAantal": 126,
+   "bouwjaren": "1990-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 82,
+   "merk": "Isuzu",
+   "model": "Isuzu Trooper",
+   "rdwAantal": 126,
+   "bouwjaren": "1968-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 83,
+   "merk": "Ford",
+   "model": "Ranger",
+   "rdwAantal": 114,
+   "bouwjaren": "1967-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 84,
+   "merk": "Austin",
+   "model": "Austin bestel",
+   "rdwAantal": 103,
+   "bouwjaren": "1936-1992",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 85,
+   "merk": "Mitsubishi",
+   "model": "Canter",
+   "rdwAantal": 85,
+   "bouwjaren": "1978-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 86,
+   "merk": "Morris",
+   "model": "Morris bestel",
+   "rdwAantal": 83,
+   "bouwjaren": "1941-1972",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 87,
+   "merk": "Volkswagen",
+   "model": "Taro",
+   "rdwAantal": 79,
+   "bouwjaren": "1989-1997",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 88,
+   "merk": "Chevrolet",
+   "model": "Suburban",
+   "rdwAantal": 71,
+   "bouwjaren": "1950-2001",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 89,
+   "merk": "Opel",
+   "model": "Kadett bestel",
+   "rdwAantal": 61,
+   "bouwjaren": "1971-1992",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 90,
+   "merk": "Fiat",
+   "model": "Fiorino",
+   "rdwAantal": 55,
+   "bouwjaren": "1983-2000",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 91,
+   "merk": "Leyland",
+   "model": "Leyland",
+   "rdwAantal": 47,
+   "bouwjaren": "1939-1991",
+   "status": "open"
+  },
+  {
+   "segment": "klassieke-bedrijfswagen",
+   "rang": 92,
+   "merk": "Ford",
+   "model": "Bronco",
+   "rdwAantal": 35,
+   "bouwjaren": "1966-1994",
+   "status": "open"
+  }
+ ]
+}

@@ -6,6 +6,9 @@
  */
 export type Categorie = "auto" | "motor" | "camper";
 
+/** Indeling van de modelpagina's in categorieën met een eigen overzicht (zie SEGMENTEN). */
+export type Segment = "oldtimer" | "youngtimer" | "greentimer" | "klassieke-motor" | "klassieke-bedrijfswagen";
+
 export type Generatie = {
   categorie: Categorie;
   merk: string;
@@ -20,9 +23,10 @@ export type Generatie = {
   letOp: string[];
   batch: number;
   status: "concept" | "live";
+  segment: Segment;
 };
 
-type Rij = [Categorie, string, string, string | undefined, number, number, string[], string, string[], number];
+type Rij = [Categorie, string, string, string | undefined, number, number, string[], string, string[], number, Segment?];
 
 const RIJEN: Rij[] = [
   // ───────── Auto's: batch 1 (meest gezocht / meest getaxeerd)
@@ -214,9 +218,38 @@ const RIJEN: Rij[] = [
     "De eerste Ducato is de basis voor veel klassieke campers van onder meer Hymer.", ["Opbouwmerk en staat", "Vochtschade in de opbouw", "Motor"], 2],
 ];
 
-export const GENERATIES: Generatie[] = RIJEN.map(([categorie, merk, model, generatie, vanaf, tot, carrosserie, kenmerk, letOp, batch]) => ({
+/** Standaardsegment als een rij er geen opgeeft: motoren zijn klassieke motoren, auto's die na 2001 nog gebouwd werden youngtimers. */
+function standaardSegment(categorie: Categorie, vanaf: number, tot: number): Segment {
+  if (categorie === "motor") return "klassieke-motor";
+  return tot > 2001 && vanaf >= 1990 ? "youngtimer" : "oldtimer";
+}
+
+export const GENERATIES: Generatie[] = RIJEN.map(([categorie, merk, model, generatie, vanaf, tot, carrosserie, kenmerk, letOp, batch, segment]) => ({
   categorie, merk, model, generatie, vanaf, tot, carrosserie, kenmerk, letOp, batch, status: "concept",
+  segment: segment ?? standaardSegment(categorie, vanaf, tot),
 }));
+
+/** Overzichtspagina's per segment. Een overzicht verschijnt pas (en komt in de sitemap) vanaf MIN_PER_SEGMENT pagina's. */
+export const MIN_PER_SEGMENT = 3;
+export const SEGMENTEN: Record<Segment, { slug: string; titel: string; meervoud: string; intro: string }> = {
+  oldtimer: { slug: "oldtimers", titel: "Oldtimers", meervoud: "oldtimers", intro: "Klassieke auto's van 25 jaar en ouder: geschiedenis, uitvoeringen, waar u op let bij aankoop en wat ze waard zijn." },
+  youngtimer: { slug: "youngtimers", titel: "Youngtimers", meervoud: "youngtimers", intro: "Auto's die oud genoeg zijn voor de youngtimerregeling, gekozen op basis van RDW-registraties. Met geschiedenis, uitvoeringen en waarde." },
+  greentimer: { slug: "greentimers", titel: "Greentimers", meervoud: "greentimers", intro: "Elektrische auto's van vijf jaar en ouder die in Nederland veel op kenteken staan. Met batterij, actieradius, uitvoeringen en waarde." },
+  "klassieke-motor": { slug: "klassieke-motoren", titel: "Klassieke motoren", meervoud: "klassieke motoren", intro: "Motorfietsen van 25 jaar en ouder die in Nederland het meest op kenteken staan. Met geschiedenis, uitvoeringen en waarde." },
+  "klassieke-bedrijfswagen": { slug: "klassieke-bedrijfswagens", titel: "Klassieke bedrijfswagens", meervoud: "klassieke bedrijfswagens", intro: "Bestelwagens, pick-ups, terreinwagens en vrachtwagens van 25 jaar en ouder die in Nederland nog op kenteken staan." },
+};
+
+export function generatiesVanSegment(segment: Segment) {
+  return GENERATIES.filter((g) => g.segment === segment);
+}
+
+export function segmentOpSlug(slug: string): Segment | undefined {
+  return (Object.keys(SEGMENTEN) as Segment[]).find((k) => SEGMENTEN[k].slug === slug);
+}
+
+export function zichtbareSegmenten(): Segment[] {
+  return (Object.keys(SEGMENTEN) as Segment[]).filter((k) => generatiesVanSegment(k).length >= MIN_PER_SEGMENT);
+}
 
 export function slugify(s: string) {
   return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

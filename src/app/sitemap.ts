@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
-import { GENERATIES, merken, pad } from "@/lib/modellen";
+import { GENERATIES, merken, pad, SEGMENTEN, zichtbareSegmenten } from "@/lib/modellen";
 import { BERICHTEN } from "@/lib/nieuws";
+import { MODELINFO } from "@/lib/modelinfo";
 import { PAGINAS, TAXATIE_PAGINAS } from "@/lib/paginas";
 import { taxatiePaginas } from "@/lib/taxatiePaginas";
 import { vrijgavedatum } from "@/lib/publicatie";
@@ -20,9 +21,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const items: MetadataRoute.Sitemap = uniek.map((u) => ({ url: `${BASIS}${u}` }));
   for (const t of ACTIEVE_TAXATEURS) items.push({ url: `${BASIS}/taxateurs/${t.id}`, lastModified: new Date(`${GECONTROLEERD}T12:00:00Z`) });
   for (const [slug] of merken()) items.push({ url: `${BASIS}/dagwaarde/${slug}` });
+  for (const k of zichtbareSegmenten()) items.push({ url: `${BASIS}/dagwaarde/${SEGMENTEN[k].slug}` });
   for (const g of GENERATIES) {
     const d = vrijgavedatum(g.batch);
-    if (d && d <= nu) items.push({ url: `${BASIS}/dagwaarde/${pad(g).join("/")}`, lastModified: d });
+    const p = pad(g).join("/");
+    const bijgewerkt = MODELINFO[p]?.bijgewerkt ? new Date(`${MODELINFO[p].bijgewerkt}T07:00:00+01:00`) : null;
+    if (d && d <= nu) items.push({ url: `${BASIS}/dagwaarde/${p}`, lastModified: bijgewerkt && bijgewerkt > d ? bijgewerkt : d });
   }
   for (const b of BERICHTEN) {
     const d = new Date(`${b.datum}T07:00:00+01:00`);
