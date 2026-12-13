@@ -76,7 +76,6 @@ function MerkPagina({ merkSlug }: { merkSlug: string }) {
   const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return (
     <article className="mx-auto max-w-3xl px-5 pt-12">
-      <p className="mb-6 inline-block rounded bg-plate/40 px-3 py-1 text-sm font-medium">Concept: nog niet gecontroleerd</p>
       <nav className="text-sm text-ink-soft" aria-label="Kruimelpad"><Link href="/dagwaarde" className="underline underline-offset-2">Dagwaarde per model</Link></nav>
       <h1 className="font-display mt-2 text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-tight tracking-tight">Dagwaarde en taxatie {m}</h1>
       <p className="mt-6 text-lg leading-relaxed text-ink/85">
@@ -126,7 +125,6 @@ export default async function Page({ params }: PageProps<"/dagwaarde/[...pad]">)
 
   return (
     <article className="mx-auto max-w-3xl px-5 pt-12">
-      {g.status === "concept" && <p className="mb-6 inline-block rounded bg-plate/40 px-3 py-1 text-sm font-medium">Concept: nog niet gecontroleerd</p>}
       <nav className="text-sm text-ink-soft" aria-label="Kruimelpad">
         <Link href="/dagwaarde" className="underline underline-offset-2">Dagwaarde per model</Link>
         {" › "}
