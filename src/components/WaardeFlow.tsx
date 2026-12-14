@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { stapInBeeld } from "@/lib/stap-in-beeld";
 import { bepaalDoelgroep, type DoelgroepInfo } from "@/lib/doelgroep";
 import { prijsOpLocatie } from "@/lib/tarieven";
+import { Prijs } from "./Prijs";
+import { BtwSchakelaar } from "./BtwSchakelaar";
 import { AutoKaart } from "./AutoKaart";
 import { NieuwsbriefKeuze, type Frequentie } from "./NieuwsbriefKeuze";
 import { Kentekenplaat } from "./Kentekenplaat";
@@ -336,12 +338,39 @@ function ProductKeuze({
                 )}
               </span>
               <span className="col-start-2 sm:col-start-3 sm:text-right">
-                <span className="block font-display text-xl font-bold">{p.id === "fysiek" ? locatie.tekst : p.prijs}</span>
-                <span className="block text-sm text-ink-soft">{p.id === "fysiek" ? locatie.toelichting : p.levertijd}</span>
+                <span className="block font-display text-xl font-bold">
+                  {p.id === "fysiek" ? (
+                    locatie.ex.length === 0 ? (
+                      "Op aanvraag"
+                    ) : (
+                      locatie.ex.map((ex, i) => (
+                        <span key={ex}>
+                          {i > 0 && <span className="font-normal"> of </span>}
+                          <Prijs ex={ex} label={i === locatie.ex.length - 1} />
+                        </span>
+                      ))
+                    )
+                  ) : "ex" in p && p.ex ? (
+                    <Prijs ex={p.ex} vanaf={p.vanaf} />
+                  ) : (
+                    p.prijs
+                  )}
+                </span>
+                <span className="block text-sm text-ink-soft">
+                  {p.id === "fysiek" ? locatie.toelichting : p.levertijd}
+                  {"spoedEx" in p && p.spoedEx ? (
+                    <>
+                      , spoed <Prijs ex={p.spoedEx} label={false} />
+                    </>
+                  ) : null}
+                </span>
               </span>
             </label>
           );
         })}
+      </div>
+      <div className="mt-3 flex justify-end">
+        <BtwSchakelaar />
       </div>
       {gekozen === "verkopen" ? (
         <>

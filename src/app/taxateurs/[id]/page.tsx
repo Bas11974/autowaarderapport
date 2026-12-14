@@ -1,3 +1,5 @@
+import { Prijs } from "@/components/Prijs";
+import { OP_LOCATIE_VANAF_EX } from "@/lib/tarieven";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -265,7 +267,7 @@ export default async function Page({ params, searchParams }: PageProps<"/taxateu
                   {t.prijzen.map((p) => (
                     <tr key={p.omschrijving} className="border-b border-line">
                       <td className="py-2.5 pr-4">{p.omschrijving.replace(" via AutoWaardeRapport", "")}</td>
-                      <td className="whitespace-nowrap py-2.5 text-right font-medium">{p.bedrag === undefined ? "Op aanvraag" : euroPrijs(p)}</td>
+                      <td className="whitespace-nowrap py-2.5 text-right font-medium">{p.bedrag === undefined ? "Op aanvraag" : t.id === "mtn" && p.btw === "excl" ? <Prijs ex={p.bedrag} vanaf={p.vanaf} /> : euroPrijs(p)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -325,14 +327,14 @@ export default async function Page({ params, searchParams }: PageProps<"/taxateu
           <aside className="lg:sticky lg:top-6 lg:self-start">
             <div className="rounded-lg border border-line bg-white px-5 py-5">
               <p className="text-sm text-ink-soft">Online waarderapport</p>
-              <p className="font-display text-2xl font-bold">{t.prijsVanaf ? `vanaf € ${t.prijsVanaf.toLocaleString("nl-NL")}` : "Op aanvraag"}</p>
+              <p className="font-display text-2xl font-bold">{t.id === "mtn" && t.prijsVanaf ? <Prijs ex={t.prijsVanaf} vanaf /> : t.prijsVanaf ? `vanaf € ${t.prijsVanaf.toLocaleString("nl-NL")}` : "Op aanvraag"}</p>
               <Link
                 href="/#kenteken"
                 className="mt-4 block rounded-md bg-plate px-5 py-3 text-center font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep"
               >
                 Taxatie aanvragen
               </Link>
-              <p className="mt-3 text-sm text-ink-soft">Taxatie op locatie in heel Nederland, vanaf €217,80.</p>
+              <p className="mt-3 text-sm text-ink-soft">Taxatie op locatie in heel Nederland, <Prijs ex={OP_LOCATIE_VANAF_EX} vanaf />.</p>
             </div>
           </aside>
         </div>

@@ -7,6 +7,7 @@ import { haalRdwVolledig, type RdwVolledig, type Regel } from "@/lib/rdw-volledi
 import { maakBestelLinkVoorPdf, type RapportLink } from "@/lib/rapportlinks";
 import { GRATIS_NAAM } from "@/lib/gratis-rapport";
 import { LOGO_PDF, LOGO_VERHOUDING } from "@/lib/logo-pdf";
+import { EX_BTW, prijsTekst } from "@/lib/tarieven";
 import type { Tellerstand } from "@/lib/vehicle";
 
 // Zelfde huisstijl als de mail: inkt, mist, lijn en kentekengeel.
@@ -106,7 +107,7 @@ function GratisDocument({ link, rdw, teller, inRegister, bestel }: Gegevens) {
               <Text style={s.qrKop}>Niet geschikt voor de Belastingdienst of uw verzekeraar</Text>
               <Text style={s.alinea}>
                 Dit rapport is geen taxatie. Voor de Belastingdienst (bijvoorbeeld de bijtelling van een youngtimer) of uw verzekeraar heeft u het uitgebreide
-                waarderapport nodig: beoordeeld en ondertekend door een beëdigd taxateur, vanaf € 121.
+                waarderapport nodig: beoordeeld en ondertekend door een beëdigd taxateur, {prijsTekst(EX_BTW.online, { vanaf: true })}.
               </Text>
               {bestel ? (
                 <Text>

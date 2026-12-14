@@ -59,7 +59,7 @@ async function Inhoud({ params }: { params: PageProps<"/bestellen/[token]">["par
         {link.kenteken && <Rij k="Kenteken" w={link.kenteken} />}
         {link.kilometerstand ? <Rij k="Kilometerstand" w={`${link.kilometerstand.toLocaleString("nl-NL")} km`} /> : null}
         <Rij k="E-mailadres" w={maskeerEmail(link.email)} />
-        <Rij k="Prijs" w={`${PRODUCT.prijs} (${PRODUCT.levertijd.toLowerCase()})`} />
+        <Rij k="Prijs" w={`${PRODUCT.prijs}, ${PRODUCT.levertijd.toLowerCase()}`} />
       </dl>
       <ul className="mb-8 space-y-1.5 text-ink/85">
         {PRODUCT.bevat.map((b) => (
