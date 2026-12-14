@@ -1,6 +1,8 @@
 import "server-only";
 import { db } from "@/lib/db";
 import { alleGebruikers } from "@/lib/gebruikers";
+import { FASEN, type AanvraagSoort, type Fase } from "@/lib/fasen";
+export { FASEN, NAAR_STATUS, type AanvraagSoort, type Fase } from "@/lib/fasen";
 import { adresTekst, alleAfspraken, autoVan, locatieVan, type Afspraak, type AfspraakStatus } from "@/lib/afspraken";
 import { alleAanbrengers, alleDossiers, alleVerzoeken, type Dossier, type DossierStatus, type Verzoek, type VerzoekStatus } from "@/lib/opslag";
 import { adresVan, naamVan, PRODUCT_NAAM } from "@/lib/vragenlijst";
@@ -9,17 +11,6 @@ import { adresVan, naamVan, PRODUCT_NAAM } from "@/lib/vragenlijst";
  * Eén overzicht van alle aanvragen die werk vragen (taxaties op locatie, waarderapporten en
  * aanvragen via het portaal), met een gezamenlijke fase voor de lijst en het kanbanbord.
  */
-
-export const FASEN = {
-  wacht: "Wacht op klant",
-  plannen: "Te plannen",
-  ingepland: "Ingepland",
-  beoordelen: "Te beoordelen",
-  afgerond: "Afgerond",
-  geannuleerd: "Geannuleerd",
-} as const;
-export type Fase = keyof typeof FASEN;
-export type AanvraagSoort = "afspraak" | "dossier" | "verzoek";
 
 export type AanvraagRij = {
   sleutel: string; // soort:id
@@ -47,12 +38,6 @@ const AFSPRAAK_FASE: Record<AfspraakStatus, Fase> = { open: "wacht", aangevraagd
 const DOSSIER_FASE: Record<DossierStatus, Fase> = { open: "wacht", meer_info: "wacht", ingediend: "beoordelen", goedgekeurd: "afgerond", geannuleerd: "geannuleerd" };
 const VERZOEK_FASE: Record<VerzoekStatus, Fase> = { verstuurd: "wacht", geopend: "wacht", geboekt: "plannen", uitgevoerd: "afgerond", geannuleerd: "geannuleerd" };
 
-/** Naar welke status een kaart gaat als je hem naar een andere kolom sleept. null = niet toegestaan. */
-export const NAAR_STATUS: Record<AanvraagSoort, Partial<Record<Fase, string>>> = {
-  afspraak: { wacht: "open", plannen: "aangevraagd", ingepland: "bevestigd", afgerond: "uitgevoerd", geannuleerd: "geannuleerd" },
-  dossier: { wacht: "open", beoordelen: "ingediend", geannuleerd: "geannuleerd" },
-  verzoek: { wacht: "geopend", plannen: "geboekt", afgerond: "uitgevoerd", geannuleerd: "geannuleerd" },
-};
 
 const DAG = 86_400_000;
 const kort = (datum: string) =>

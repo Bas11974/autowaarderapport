@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { verplaatsAanvraag } from "@/app/beheer/acties";
-import type { AanvraagRij, AanvraagSoort, Fase } from "@/lib/overzicht";
+import type { AanvraagRij } from "@/lib/overzicht";
+import { NAAR_STATUS, type AanvraagSoort, type Fase } from "@/lib/fasen";
 
 const FASEN: Record<Fase, string> = {
   wacht: "Wacht op klant",
@@ -35,7 +36,7 @@ const euro = (n: number) => `€ ${n.toLocaleString("nl-NL", { minimumFractionDi
 
 function Waarschuwing() {
   return (
-    <span title="Ligt er al langer dan een dag" aria-label="Vraagt aandacht" className="text-amber-500">
+    <span title="Ligt er al langer dan een dag" aria-label="Vraagt aandacht" className="shrink-0 leading-6 text-amber-500">
       ▲
     </span>
   );
@@ -75,9 +76,16 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
     });
   }, [lokaal, zoek, soort, fase, weergave]);
 
+  const gesleept = sleep ? lokaal.find((x) => x.sleutel === sleep) : null;
+  const magNaar = (r: AanvraagRij, k: Fase) => r.fase === k || !!NAAR_STATUS[r.soort][k];
+
   function verplaats(sleutel: string, naar: Fase) {
     const r = lokaal.find((x) => x.sleutel === sleutel);
     if (!r || r.fase === naar) return;
+    if (!magNaar(r, naar)) {
+      setMelding(`Een ${r.soortNaam.toLowerCase()} kan niet naar "${FASEN[naar]}". Open de aanvraag om hem verder af te handelen.`);
+      return;
+    }
     const vorige = verplaatst;
     setVerplaatst((v) => ({ ...v, [sleutel]: naar }));
     start(async () => {
@@ -200,11 +208,13 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
           {kolommen.map((k) => {
             const kaarten = gefilterd.filter((r) => r.fase === k);
             const som = kaarten.reduce((s, r) => s + (r.bedrag ?? 0), 0);
+            const toegestaan = !gesleept || magNaar(gesleept, k);
             return (
               <section
                 key={k}
                 aria-label={FASEN[k]}
                 onDragOver={(e) => {
+                  if (!toegestaan) return;
                   e.preventDefault();
                   setBoven(k);
                 }}
@@ -213,39 +223,49 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
                   e.preventDefault();
                   setBoven(null);
                   const s = e.dataTransfer.getData("text/plain") || sleep;
+                  setSleep(null);
                   if (s) verplaats(s, k);
                 }}
-                className={`flex w-72 shrink-0 flex-col rounded-xl p-2 ${boven === k ? "bg-plate/25 ring-2 ring-plate-deep" : "bg-mist/60"}`}
+                className={`flex min-w-64 flex-1 basis-0 flex-col rounded-xl p-2 transition ${
+                  boven === k ? "bg-plate/25 ring-2 ring-plate-deep" : "bg-mist/60"
+                } ${toegestaan ? "" : "opacity-40"}`}
               >
-                <header className="px-2 pb-2 pt-1">
-                  <h2 className="font-display text-lg font-bold">{FASEN[k]}</h2>
+                <header className="px-2 pb-3 pt-1">
+                  <h2 className="truncate font-display text-lg font-bold">{FASEN[k]}</h2>
                   <p className="text-sm text-ink-soft">
                     {euro(som)} · {kaarten.length} {kaarten.length === 1 ? "aanvraag" : "aanvragen"}
                   </p>
                 </header>
-                <ul className="flex min-h-24 flex-col gap-2">
+                <ul className="flex min-h-24 flex-1 flex-col gap-2">
                   {kaarten.map((r) => (
                     <li
                       key={r.sleutel}
                       draggable
                       onDragStart={(e) => {
                         e.dataTransfer.setData("text/plain", r.sleutel);
+                        e.dataTransfer.effectAllowed = "move";
                         setSleep(r.sleutel);
+                        setMelding(null);
                       }}
-                      onDragEnd={() => setSleep(null)}
-                      className={`cursor-grab rounded-lg border border-line bg-white p-3 shadow-sm active:cursor-grabbing ${sleep === r.sleutel ? "opacity-50" : ""}`}
+                      onDragEnd={() => {
+                        setSleep(null);
+                        setBoven(null);
+                      }}
+                      className={`cursor-grab overflow-hidden rounded-lg border border-line bg-white p-3 shadow-sm hover:border-ink/30 active:cursor-grabbing ${sleep === r.sleutel ? "opacity-50" : ""}`}
                     >
                       <div className="flex items-start gap-2">
-                        <Link href={r.href} className="flex-1 font-semibold leading-snug hover:text-eu hover:underline">
+                        <Link href={r.href} title={r.naam} className="min-w-0 flex-1 truncate font-semibold hover:text-eu hover:underline">
                           {r.naam}
                         </Link>
                         {r.aandacht && <Waarschuwing />}
                       </div>
-                      <p className="mt-0.5 truncate text-sm text-ink-soft">{r.voertuig}</p>
-                      {r.planning && <p className="mt-1 text-sm">{r.planning}</p>}
-                      <div className="mt-2 flex items-center justify-between text-sm text-ink-soft">
-                        <span className="truncate">{r.soortNaam}</span>
-                        <span>{r.bedrag != null ? euro(r.bedrag) : ""}</span>
+                      <p title={r.voertuig} className="mt-0.5 truncate text-sm text-ink-soft">
+                        {r.voertuig || "Geen voertuig"}
+                      </p>
+                      {r.planning && <p className="mt-1 truncate text-sm">{r.planning}</p>}
+                      <div className="mt-2 flex items-center justify-between gap-2 border-t border-mist pt-2 text-xs text-ink-soft">
+                        <span className="min-w-0 truncate">{r.soortNaam}</span>
+                        {r.bedrag != null && <span className="shrink-0 font-semibold text-ink">{euro(r.bedrag)}</span>}
                       </div>
                       {/* Toetsenbord en mobiel: verplaatsen zonder slepen. */}
                       <label className="sr-only" htmlFor={`fase-${r.sleutel}`}>
@@ -257,7 +277,7 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
                         onChange={(e) => verplaats(r.sleutel, e.target.value as Fase)}
                         className="mt-2 w-full rounded border border-line bg-white px-2 py-1 text-sm lg:hidden"
                       >
-                        {KOLOMMEN.map((f) => (
+                        {KOLOMMEN.filter((f) => magNaar(r, f)).map((f) => (
                           <option key={f} value={f}>
                             {FASEN[f]}
                           </option>
@@ -265,6 +285,11 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
                       </select>
                     </li>
                   ))}
+                  {kaarten.length === 0 && (
+                    <li className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-line px-3 py-6 text-center text-sm text-ink-soft">
+                      Geen aanvragen
+                    </li>
+                  )}
                 </ul>
               </section>
             );
