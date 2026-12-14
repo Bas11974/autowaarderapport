@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
 import { wijzigAntwoordActie } from "@/app/acties";
+import { EenheidKeuze } from "@/components/EenheidKeuze";
+import { tellerTekst, type Eenheid } from "@/lib/tellerstand";
 
 const invoer = "w-full rounded-md border border-line bg-white px-3 py-2 text-base";
 
@@ -15,6 +17,7 @@ export function AntwoordVeld({
   soort = "tekst",
   opties,
   origineel,
+  eenheid,
 }: {
   dossierId: string;
   veld: string;
@@ -23,9 +26,13 @@ export function AntwoordVeld({
   soort?: "tekst" | "getal" | "lang" | "keuze";
   opties?: string[];
   origineel?: string;
+  /** Bij een tellerstand: de huidige eenheid. Dan kan de taxateur kilometer of mijl kiezen. */
+  eenheid?: string;
 }) {
   const [bewerk, setBewerk] = useState(false);
   const [tekst, setTekst] = useState(waarde ?? "");
+  const [eenheidNu, setEenheidNu] = useState<Eenheid>(eenheid === "mijl" ? "mijl" : "km");
+  const metEenheid = eenheid !== undefined;
   const [fout, setFout] = useState<string | null>(null);
   const [bezig, start] = useTransition();
   const router = useRouter();
@@ -35,6 +42,10 @@ export function AntwoordVeld({
     setFout(null);
     start(async () => {
       const r = await wijzigAntwoordActie(dossierId, veld, tekst);
+      if (r.status !== "fout" && metEenheid && eenheidNu !== (eenheid === "mijl" ? "mijl" : "km")) {
+        const e = await wijzigAntwoordActie(dossierId, `${veld}_eenheid`, eenheidNu);
+        if (e.status === "fout") r.status = "fout";
+      }
       if (r.status === "fout") {
         setFout(r.melding ?? "Opslaan is niet gelukt.");
         return;
@@ -49,7 +60,9 @@ export function AntwoordVeld({
       <div className="group flex items-start justify-between gap-3">
         <div className="min-w-0">
           <dt className="text-sm text-ink-soft">{label}</dt>
-          <dd className="whitespace-pre-line break-words">{waarde || <span className="text-ink-soft">Niet ingevuld</span>}</dd>
+          <dd className="whitespace-pre-line break-words">
+            {waarde ? (metEenheid && /^\d+$/.test(waarde) ? tellerTekst(Number(waarde), eenheid) : waarde) : <span className="text-ink-soft">Niet ingevuld</span>}
+          </dd>
           {origineel !== undefined && (
             <p className="mt-0.5 text-sm text-ink-soft">
               Aangepast door de taxateur. De klant had: {origineel ? `"${origineel}"` : "niets ingevuld"}
@@ -89,12 +102,13 @@ export function AntwoordVeld({
       ) : soort === "lang" ? (
         <textarea id={invoerId} value={tekst} onChange={(e) => setTekst(e.target.value)} rows={4} className={`${invoer} mt-1`} autoFocus />
       ) : (
+        <span className="mt-1 flex gap-2">
         <input
           id={invoerId}
           value={tekst}
           onChange={(e) => setTekst(e.target.value)}
           inputMode={soort === "getal" ? "numeric" : undefined}
-          className={`${invoer} mt-1`}
+          className={invoer}
           autoFocus
           onKeyDown={(e) => {
             if (e.key === "Enter") {
@@ -104,6 +118,8 @@ export function AntwoordVeld({
             if (e.key === "Escape") setBewerk(false);
           }}
         />
+        {metEenheid && <EenheidKeuze waarde={eenheidNu} onWijzig={setEenheidNu} />}
+        </span>
       )}
       {fout && (
         <p role="alert" className="mt-1 text-sm text-red-700">

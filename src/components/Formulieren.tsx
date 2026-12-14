@@ -13,6 +13,7 @@ import {
   werkGarageAutoBijActie,
   type Uitkomst,
 } from "@/app/acties";
+import { EenheidKeuze } from "@/components/EenheidKeuze";
 
 type Poging = Uitkomst & { n: number };
 const START: Poging = { status: "leeg", n: 0 };
@@ -283,8 +284,11 @@ export function AutoToevoegenFormulier() {
         </button>
       )}
       <div className="grid gap-5 sm:grid-cols-2">
-        <Veld label="Kilometerstand (optioneel)">
-          <input name="kilometerstand" inputMode="numeric" defaultValue={v.kilometerstand} className={invoer} />
+        <Veld label="Tellerstand (optioneel)">
+          <span className="flex gap-2">
+            <input name="kilometerstand" inputMode="numeric" defaultValue={v.kilometerstand} className={invoer} />
+            <EenheidKeuze name="kilometerstand_eenheid" waarde={v.kilometerstand_eenheid === "mijl" ? "mijl" : "km"} />
+          </span>
         </Veld>
         <Veld label="Laatste taxatie (optioneel)" hint="Dan rekenen we uit wanneer u weer moet hertaxeren.">
           <input name="laatste_taxatie" type="date" defaultValue={v.laatste_taxatie} className={invoer} />
@@ -319,8 +323,11 @@ export function AutoBewerkenFormulier({
     <form key={u.n} action={actie} className="space-y-4">
       <input type="hidden" name="id" value={id} />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Veld label="Kilometerstand">
-          <input name="kilometerstand" inputMode="numeric" defaultValue={kilometerstand ?? ""} className={invoer} />
+        <Veld label="Tellerstand" hint="Wordt opgeslagen in kilometers.">
+          <span className="flex gap-2">
+            <input name="kilometerstand" inputMode="numeric" defaultValue={kilometerstand ?? ""} className={invoer} />
+            <EenheidKeuze name="kilometerstand_eenheid" />
+          </span>
         </Veld>
         <Veld label="Laatste taxatie">
           <input name="laatste_taxatie" type="date" defaultValue={laatsteTaxatie ?? ""} className={invoer} />

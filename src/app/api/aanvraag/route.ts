@@ -4,17 +4,26 @@ import { aantalInRegister } from "@/lib/rdw-import";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { aanmelden } from "@/lib/nieuwsbrief";
-import { mailBevestiging, mailDagwaarde, stuurMail } from "@/lib/mail";
+import { mailDagwaarde, stuurMail } from "@/lib/mail";
+import { mailFysiekAanvraag, mailRapportVragenlijst } from "@/lib/klantmails";
 import { maakDossier } from "@/lib/opslag";
 import { haalTellerstand, zoekKenteken } from "@/lib/rdw";
 import { maakRapportLinks } from "@/lib/rapportlinks";
+import { maakAfspraak } from "@/lib/afspraken";
+import { MIJL } from "@/lib/tellerstand";
 
 const Aanvraag = z.object({
   product: z.enum(["gratis", "basis", "uitgebreid", "fysiek"]),
   email: z.email(),
   nieuwsbrief: z.boolean(),
   frequentie: z.enum(["week", "maand"]).optional(),
-  kilometerstand: z.number().int().min(0).max(2_000_000),
+  // Niet bij een taxatie op locatie: daar vragen we naam, telefoon en woonplaats.
+  kilometerstand: z.number().int().min(0).max(2_000_000).optional(),
+  // De klant kan de tellerstand in mijlen opgeven; intern rekenen we altijd met kilometers.
+  eenheid: z.enum(["km", "mijl"]).default("km"),
+  naam: z.string().trim().min(2).max(100).optional(),
+  telefoon: z.string().trim().regex(/^[+0-9 ()-]{8,20}$/).optional(),
+  woonplaats: z.string().trim().min(2).max(80).optional(),
   vehicle: z.object({
     kenteken: z.string().max(10),
     merk: z.string().max(60),
@@ -23,20 +32,24 @@ const Aanvraag = z.object({
     brandstof: z.string().max(40).optional(),
     bron: z.enum(["rdw", "handmatig"]),
   }),
-});
+}).refine((d) => (d.product === "fysiek" ? !!(d.naam && d.telefoon && d.woonplaats) : d.kilometerstand !== undefined));
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   const parsed = Aanvraag.safeParse(body);
   if (!parsed.success) {
-    return Response.json({ status: "ongeldig", melding: "Controleer uw e-mailadres en kilometerstand." }, { status: 400 });
+    return Response.json(
+      { status: "ongeldig", melding: (body as { product?: string } | null)?.product === "fysiek" ? "Controleer uw naam, telefoonnummer, woonplaats en e-mailadres." : "Controleer uw e-mailadres en kilometerstand." },
+      { status: 400 },
+    );
   }
 
   const d = parsed.data;
+  const km = d.kilometerstand === undefined ? undefined : d.eenheid === "mijl" ? Math.round(d.kilometerstand * MIJL) : d.kilometerstand;
   const client = db();
   if (client) {
     const { error } = await client.from("aanvragen").insert({
-      product: d.product, email: d.email, nieuwsbrief: d.nieuwsbrief, kilometerstand: d.kilometerstand,
+      product: d.product, email: d.email, nieuwsbrief: d.nieuwsbrief, kilometerstand: km,
       kenteken: d.vehicle.kenteken, merk: d.vehicle.merk, model: d.vehicle.model, bouwjaar: d.vehicle.bouwjaar, bron: d.vehicle.bron,
     });
     if (d.nieuwsbrief) await aanmelden(client, d.email, `aanvraag_${d.product}`, d.frequentie);
@@ -57,7 +70,8 @@ export async function POST(req: Request) {
       const dossier = await maakDossier({
         product: d.product,
         email: d.email,
-        kilometerstand: d.kilometerstand,
+        kilometerstand: km,
+        opgave: d.kilometerstand !== undefined ? { waarde: d.kilometerstand, eenheid: d.eenheid } : undefined,
         voertuig: { kenteken: d.vehicle.kenteken || undefined, merk: d.vehicle.merk, model: d.vehicle.model, bouwjaar: d.vehicle.bouwjaar, bron: d.vehicle.bron },
       });
       dossierPad = `/dossier/${dossier.token}`;
@@ -66,6 +80,22 @@ export async function POST(req: Request) {
     }
   }
   const basis = new URL(req.url).origin.includes("localhost") ? new URL(req.url).origin : "https://autowaarderapport.nl";
+  // Taxatie op locatie: een afspraak waarvoor de klant via een persoonlijke link een datum kiest.
+  let afspraakPad: string | undefined;
+  if (d.product === "fysiek") {
+    try {
+      const afspraak = await maakAfspraak({
+        naam: d.naam!,
+        email: d.email,
+        telefoon: d.telefoon!,
+        woonplaats: d.woonplaats!,
+        voertuig: { kenteken: d.vehicle.kenteken || undefined, merk: d.vehicle.merk, model: d.vehicle.model, bouwjaar: d.vehicle.bouwjaar, bron: d.vehicle.bron },
+      });
+      afspraakPad = `/afspraak/${afspraak.token}`;
+    } catch {
+      return Response.json({ status: "fout" }, { status: 500 });
+    }
+  }
   const inRegister = d.product === "gratis" ? await aantalInRegister(v.merk, v.model, v.bouwjaar).catch(() => null) : null;
   let m;
   if (d.product === "gratis") {
@@ -74,24 +104,27 @@ export async function POST(req: Request) {
     const rv = rdw?.status === "gevonden" ? rdw.vehicle : null;
     const kort = { ...v, kenteken: rv?.kentekenWeergave ?? v.kenteken, catalogusprijs: rv?.catalogusprijs };
     const indicatie = await dagwaardeIndicatie(
-      { kenteken: d.vehicle.kenteken, merk: v.merk, model: v.model, bouwjaar: v.bouwjaar, brandstof: rv?.brandstof ?? d.vehicle.brandstof, km: d.kilometerstand },
+      { kenteken: d.vehicle.kenteken, merk: v.merk, model: v.model, bouwjaar: v.bouwjaar, brandstof: rv?.brandstof ?? d.vehicle.brandstof, km: km ?? 0 },
       "gratis_rapport",
     ).catch(() => null);
     const teller = d.vehicle.kenteken && d.vehicle.bron === "rdw" ? await haalTellerstand(d.vehicle.kenteken) : null;
     const tokens = await maakRapportLinks({
       email: d.email,
       kenteken: rv?.kentekenWeergave ?? (d.vehicle.kenteken || undefined),
-      kilometerstand: d.kilometerstand,
+      kilometerstand: km ?? 0,
       voertuig: { merk: v.merk, model: v.model, bouwjaar: v.bouwjaar, brandstof: rv?.brandstof ?? d.vehicle.brandstof, bron: d.vehicle.bron },
       indicatie: WAARDEMODEL_ACTIEF && indicatie ? { laag: indicatie.laag, hoog: indicatie.hoog, datum: indicatie.datum } : null,
     }).catch(() => null);
     const links = tokens ? { pdf: `${basis}/rapport/${tokens.pdf}`, bestellen: `${basis}/bestellen/${tokens.bestellen}` } : null;
-    m = mailDagwaarde(kort, d.kilometerstand, inRegister, indicatie, teller, links);
+    m = mailDagwaarde(kort, km ?? 0, inRegister, indicatie, teller, links);
   } else {
-    m = mailBevestiging(d.product, v, dossierPad ? basis + dossierPad : undefined);
+    m =
+      d.product === "fysiek" && afspraakPad
+        ? await mailFysiekAanvraag(d.naam!, v, basis + afspraakPad)
+        : await mailRapportVragenlijst(d.product === "uitgebreid" ? "uitgebreid" : "basis", v, basis + (dossierPad ?? ""));
   }
   const mail = await stuurMail(d.email, m.onderwerp, m.html, m.tekst);
   if (!mail.verstuurd) console.warn("[aanvraag] mail niet verstuurd:", mail.reden);
 
-  return Response.json({ status: "ontvangen", dossier: dossierPad });
+  return Response.json({ status: "ontvangen", dossier: dossierPad, afspraak: afspraakPad });
 }

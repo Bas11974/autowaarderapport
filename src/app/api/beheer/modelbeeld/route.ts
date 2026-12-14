@@ -21,7 +21,7 @@ function ververs(sleutel: string) {
 
 /** Beheer: Midjourney-beeld uploaden voor een slot van een informatiepagina. */
 export async function POST(req: Request) {
-  if (!isBeheerder(await huidigeEmail())) return Response.json({ melding: "Geen toegang." }, { status: 403 });
+  if (!(await isBeheerder(await huidigeEmail()))) return Response.json({ melding: "Geen toegang." }, { status: 403 });
   const form = await req.formData().catch(() => null);
   const sleutel = String(form?.get("sleutel") ?? "");
   const slot = String(form?.get("slot") ?? "");
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
-  if (!isBeheerder(await huidigeEmail())) return Response.json({ melding: "Geen toegang." }, { status: 403 });
+  if (!(await isBeheerder(await huidigeEmail()))) return Response.json({ melding: "Geen toegang." }, { status: 403 });
   const u = new URL(req.url);
   const sleutel = u.searchParams.get("sleutel") ?? "";
   const slot = u.searchParams.get("slot") ?? "";

@@ -11,7 +11,7 @@ const TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 /** Beheer: foto of schermafbeelding toevoegen aan een dossier, ook na indienen. */
 export async function POST(req: Request, ctx: RouteContext<"/api/beheer/dossier/[id]/foto">) {
-  if (!isBeheerder(await huidigeEmail())) return Response.json({ melding: "Geen toegang." }, { status: 403 });
+  if (!(await isBeheerder(await huidigeEmail()))) return Response.json({ melding: "Geen toegang." }, { status: 403 });
   const { id } = await ctx.params;
   const d = await dossierOpId(id).catch(() => null);
   if (!d) return Response.json({ melding: "Dossier niet gevonden." }, { status: 404 });

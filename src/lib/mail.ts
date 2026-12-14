@@ -31,9 +31,9 @@ export async function stuurMail(
   return { verstuurd: true };
 }
 
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-function layout(titel: string, inhoud: string, voet = "") {
+export function layout(titel: string, inhoud: string, voet = "") {
   return `<!doctype html><html lang="nl"><body style="margin:0;background:#eef2f4;font-family:Arial,sans-serif;color:#15202b">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #c8d1d8;border-radius:8px">
@@ -45,7 +45,7 @@ function layout(titel: string, inhoud: string, voet = "") {
 </table></td></tr></table></body></html>`;
 }
 
-const mailKnop = (href: string, label: string, primair = false) =>
+export const mailKnop = (href: string, label: string, primair = false) =>
   `<p style="margin:12px 0"><a href="${esc(href)}" style="display:inline-block;background:${primair ? "#f2c200" : "#15202b"};color:${primair ? "#15202b" : "#fff"};${primair ? "border:2px solid #15202b;" : ""}padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:bold">${esc(label)}</a></p>`;
 
 export type VoertuigKort = { kenteken: string; merk: string; model: string; bouwjaar?: number; catalogusprijs?: number };
@@ -106,67 +106,13 @@ ${links ? `<p style="font-size:14px;color:#46535e">Deze links zijn persoonlijk e
   return { onderwerp: titel, html, tekst };
 }
 
-export function mailBevestiging(product: string, v: VoertuigKort, dossierUrl?: string) {
-  const naam = product === "uitgebreid" ? "uitgebreid waarderapport" : product === "basis" ? "online waarderapport" : product;
-  const titel = "Wij hebben uw aanvraag ontvangen";
-  const auto = `${esc(v.merk)} ${esc(v.model)}${v.kenteken ? ` (${esc(v.kenteken)})` : ""}`;
-  const html = dossierUrl
-    ? layout(
-        titel,
-        `<p>Hartelijk dank voor uw aanvraag voor een ${naam} van uw ${auto}.</p>
-<p><strong>Volgende stap:</strong> wilt u de vragenlijst invullen en foto's van uw auto uploaden? Op basis daarvan bepaalt de taxateur de waarde. U kunt tussendoor stoppen; uw antwoorden worden bewaard.</p>
-<p><a href="${dossierUrl}" style="display:inline-block;background:#15202b;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">Naar de vragenlijst</a></p>
-<p style="font-size:14px;color:#46535e">Deze link is persoonlijk. Bewaar deze e-mail, dan kunt u later verdergaan.</p>`,
-      )
-    : layout(titel, `<p>Hartelijk dank voor uw aanvraag voor een ${naam} van uw ${auto}. Wij informeren u per e-mail over de volgende stap.</p>`);
-  const tekst = dossierUrl
-    ? `${titel}. Wilt u de vragenlijst invullen en foto's uploaden: ${dossierUrl}`
-    : `${titel}. Aanvraag: ${naam}, ${v.merk} ${v.model}.`;
-  return { onderwerp: titel, html, tekst };
-}
-
 const knopHtml = (href: string, label: string) =>
   `<p><a href="${href}" style="display:inline-block;background:#15202b;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">${esc(label)}</a></p>`;
-
-export function mailDossierIngediend(auto: string, url: string, aanhef = "Geachte heer, mevrouw,") {
-  const onderwerp = "Uw gegevens zijn ingediend";
-  const html = layout(
-    onderwerp,
-    `<p>${esc(aanhef)}</p><p>Hartelijk dank. De taxateur gaat aan de slag met uw ${esc(auto)}. U hoort binnen de afgesproken levertijd van ons. Heeft de taxateur nog vragen, dan ontvangt u een e-mail of wordt u gebeld.</p>${knopHtml(url, "Bekijk de status")}<p>Met vriendelijke groet,<br>AutoWaardeRapport</p>`,
-  );
-  return { onderwerp, html, tekst: `${aanhef}\n\n${onderwerp}. Status: ${url}` };
-}
 
 export function mailDossierIntern(product: string, auto: string, email: string, url: string) {
   const onderwerp = `Nieuw dossier ter beoordeling: ${auto}`;
   const html = layout("Nieuw dossier", `<p>${esc(product)} voor ${esc(auto)}, aangevraagd door ${esc(email)}.</p>${knopHtml(url, "Open het dossier")}`);
   return { onderwerp, html, tekst: `${onderwerp}. ${url}` };
-}
-
-export function mailAanvulling(auto: string, bericht: string, url: string, aanhef = "Geachte heer, mevrouw,") {
-  const onderwerp = `De taxateur heeft een vraag over uw ${auto}`;
-  const html = layout(
-    "De taxateur heeft een vraag",
-    `<p>${esc(aanhef)}</p><p>Bij de beoordeling van uw ${esc(auto)} heeft de taxateur de volgende vraag:</p><p style="border-left:3px solid #f2c200;padding-left:12px">${esc(bericht).replace(/\n/g, "<br>")}</p><p>Wilt u uw gegevens via de knop aanvullen en opnieuw indienen?</p>${knopHtml(url, "Gegevens aanvullen")}<p>Met vriendelijke groet,<br>AutoWaardeRapport</p>`,
-  );
-  return { onderwerp, html, tekst: `${aanhef}\n\nDe taxateur vraagt: ${bericht}\nAanvullen: ${url}` };
-}
-
-export function mailWaarde(o: { aanhef?: string; soortWaarde?: string; auto: string; product: string; economisch: number; verkoopadvies?: number; handel?: number; inruil?: number; toelichting?: string; taxateur?: string; url: string }) {
-  const onderwerp = `Het rapport van uw ${o.auto}`;
-  const rijen: [string, string][] = [[o.soortWaarde ?? "Waarde in het economisch verkeer", euro(o.economisch)]];
-  if (o.verkoopadvies) rijen.push(["Verkoopadviesprijs", euro(o.verkoopadvies)]);
-  if (o.handel) rijen.push(["Handelswaarde", euro(o.handel)]);
-  if (o.inruil) rijen.push(["Inruilwaarde", euro(o.inruil)]);
-  const tabel = `<table role="presentation" cellpadding="8" style="border-collapse:collapse;width:100%;margin:12px 0">${rijen
-    .map(([k, w], i) => `<tr><td style="border-bottom:1px solid #eef2f4">${k}</td><td style="border-bottom:1px solid #eef2f4;text-align:right;font-weight:bold;${i === 0 ? "font-size:20px" : ""}">${w}</td></tr>`)
-    .join("")}</table>`;
-  const html = layout(
-    onderwerp,
-    `<p>${esc(o.aanhef ?? "Geachte heer, mevrouw,")}</p><p>De taxateur${o.taxateur ? `, ${esc(o.taxateur)},` : ""} heeft uw ${esc(o.product)} beoordeeld. De uitkomst vindt u hieronder.</p>${tabel}${o.toelichting ? `<p>${esc(o.toelichting).replace(/\n/g, "<br>")}</p>` : ""}
-<p>Het volledige rapport met de onderbouwing en foto\'s kunt u online bekijken en als pdf downloaden.</p>${knopHtml(o.url, "Bekijk uw rapport")}<p>Met vriendelijke groet,<br>AutoWaardeRapport</p>`,
-  );
-  return { onderwerp, html, tekst: `${onderwerp}\n${rijen.map(([k, w]) => `${k}: ${w}`).join("\n")}\nRapport: ${o.url}` };
 }
 
 export type NieuwsItem = { titel: string; excerpt: string; url: string; datum: string };

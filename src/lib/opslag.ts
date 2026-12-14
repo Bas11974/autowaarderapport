@@ -351,6 +351,7 @@ export type Vergelijkbaar = {
   url?: string;
   bouwjaar?: string;
   km?: string;
+  kmEenheid?: "km" | "mijl"; // standaard kilometer
   fotoId?: string;
 };
 
@@ -385,15 +386,23 @@ function dmem(): DossierGeheugen {
   return dg.__awrDossiers;
 }
 
-export async function maakDossier(d: Pick<Dossier, "product" | "email" | "voertuig" | "kilometerstand">): Promise<Dossier> {
+export async function maakDossier(
+  d: Pick<Dossier, "product" | "email" | "voertuig" | "kilometerstand"> & { opgave?: { waarde: number; eenheid: "km" | "mijl" } },
+): Promise<Dossier> {
+  const { opgave, ...rest } = d;
   const nieuw: Dossier = {
-    ...d,
+    ...rest,
     email: norm(d.email),
     id: randomUUID(),
     token: nieuwToken(),
     aangemaakt_op: new Date().toISOString(),
     status: "open",
-    antwoorden: d.kilometerstand ? { kilometerstand: String(d.kilometerstand) } : {},
+    // In de antwoorden de tellerstand zoals de klant hem opgaf; in de kolom kilometerstand altijd kilometers.
+    antwoorden: opgave
+      ? { kilometerstand: String(opgave.waarde), kilometerstand_eenheid: opgave.eenheid }
+      : d.kilometerstand
+        ? { kilometerstand: String(d.kilometerstand) }
+        : {},
   };
   const c = db();
   if (!c) dmem().dossiers.set(nieuw.id, nieuw);

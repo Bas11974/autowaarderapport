@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { tellerTekst } from "@/lib/tellerstand";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -171,7 +172,7 @@ async function Inhoud({ params, searchParams }: { params: PageProps<"/dossier/[t
           <p className="mt-5 text-sm text-ink-soft">
             Beoordeeld {d.beoordeeld_door ? `door ${d.beoordeeld_door} ` : ""}
             {d.beoordeeld_op ? `op ${datum.format(new Date(d.beoordeeld_op))}` : ""}. Peildatum: de datum van beoordeling, bij een kilometerstand van{" "}
-            {d.antwoorden.kilometerstand ? `${Number(d.antwoorden.kilometerstand).toLocaleString("nl-NL")} km` : "onbekend"}.
+            {d.antwoorden.kilometerstand ? tellerTekst(Number(d.antwoorden.kilometerstand), d.antwoorden.kilometerstand_eenheid) : "onbekend"}.
           </p>
         </section>
       )}

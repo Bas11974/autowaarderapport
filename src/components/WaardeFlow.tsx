@@ -7,6 +7,8 @@ import { prijsOpLocatie } from "@/lib/tarieven";
 import { AutoKaart } from "./AutoKaart";
 import { NieuwsbriefKeuze, type Frequentie } from "./NieuwsbriefKeuze";
 import { Kentekenplaat } from "./Kentekenplaat";
+import { EenheidKeuze } from "./EenheidKeuze";
+import { naarKm, type Eenheid } from "@/lib/tellerstand";
 import { PRODUCTEN, type ProductId } from "@/lib/producten";
 import { GRATIS_NAAM_KLEIN } from "@/lib/gratis-rapport";
 import { isGeldigKentekenFormaat, kentekenMetStreepjes, normaliseerKenteken, type Vehicle } from "@/lib/vehicle";
@@ -27,6 +29,7 @@ export function WaardeFlow() {
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
   const [product, setProduct] = useState<Keuze>("gratis");
   const [dossierPad, setDossierPad] = useState<string | null>(null);
+  const [afspraakPad, setAfspraakPad] = useState<string | null>(null);
   const plaatRef = useRef<HTMLInputElement>(null);
   // Elke kentekenzoekopdracht krijgt een nummer. Kiest iemand intussen voor zelf invullen,
   // dan negeren we het late antwoord van de RDW, zodat de invoer niet wordt weggegooid.
@@ -181,8 +184,9 @@ export function WaardeFlow() {
           vehicle={vehicle}
           product={product as ProductId}
           onTerug={() => setStap("keuze")}
-          onKlaar={(pad) => {
+          onKlaar={(pad, afspraak) => {
             setDossierPad(pad ?? null);
+            setAfspraakPad(afspraak ?? null);
             setStap("klaar");
           }}
         />
@@ -194,10 +198,17 @@ export function WaardeFlow() {
           <p className="mt-2 max-w-prose text-ink-soft">
             {product === "gratis"
               ? `Uw ${GRATIS_NAAM_KLEIN} voor uw ${vehicle.merk} ${vehicle.model} staat binnen een paar minuten in uw mailbox.`
-              : dossierPad
+              : afspraakPad
+                ? "Volgende stap: kies de dag en het dagdeel die u het best uitkomen. De link staat ook in uw mail, zodat u later verder kunt."
+                : dossierPad
                 ? "Volgende stap: vul de vragenlijst in en upload foto's van uw auto. De link staat ook in uw mail, zodat u later verder kunt."
                 : "We sturen u een bevestiging per mail met de volgende stap."}
           </p>
+          {afspraakPad && (
+            <a href={afspraakPad} className="mt-5 inline-block rounded-md bg-plate px-7 py-3.5 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep">
+              Afspraak compleet maken
+            </a>
+          )}
           {dossierPad && (
             <a href={dossierPad} className="mt-5 inline-block rounded-md bg-ink px-7 py-3.5 text-lg font-semibold text-white hover:bg-ink/90">
               Naar de vragenlijst
@@ -366,10 +377,15 @@ function Gegevens({
   vehicle: Vehicle;
   product: ProductId;
   onTerug: () => void;
-  onKlaar: (dossierPad?: string) => void;
+  onKlaar: (dossierPad?: string, afspraakPad?: string) => void;
 }) {
   const [km, setKm] = useState("");
   const [email, setEmail] = useState("");
+  const [eenheid, setEenheid] = useState<Eenheid>("km");
+  const [naam, setNaam] = useState("");
+  const [telefoon, setTelefoon] = useState("");
+  const [woonplaats, setWoonplaats] = useState("");
+  const fysiek = product === "fysiek";
   const [frequentie, setFrequentie] = useState<Frequentie>("geen");
   const [fout, setFout] = useState<string | null>(null);
   const [bezig, setBezig] = useState(false);
@@ -378,7 +394,11 @@ function Gegevens({
   async function verstuur(e: React.FormEvent) {
     e.preventDefault();
     const kilometerstand = Number(km.replace(/\D/g, ""));
-    if (!km || !Number.isFinite(kilometerstand)) return setFout("Vul de kilometerstand in zoals die op de teller staat.");
+    if (fysiek) {
+      if (naam.trim().length < 2) return setFout("Vul uw naam in.");
+      if (!/^[+0-9 ()-]{8,20}$/.test(telefoon.trim())) return setFout("Vul een geldig telefoonnummer in.");
+      if (woonplaats.trim().length < 2) return setFout("Vul uw woonplaats in.");
+    } else if (!km || !Number.isFinite(kilometerstand)) return setFout("Vul de kilometerstand in zoals die op de teller staat.");
     if (!/^\S+@\S+\.\S+$/.test(email)) return setFout("Vul een geldig e-mailadres in.");
     setFout(null);
     setBezig(true);
@@ -391,7 +411,7 @@ function Gegevens({
           email,
           nieuwsbrief: frequentie !== "geen",
           frequentie: frequentie === "geen" ? undefined : frequentie,
-          kilometerstand,
+          ...(fysiek ? { naam: naam.trim(), telefoon: telefoon.trim(), woonplaats: woonplaats.trim() } : { kilometerstand, eenheid }),
           vehicle: {
             kenteken: vehicle.kenteken,
             merk: vehicle.merk,
@@ -403,8 +423,8 @@ function Gegevens({
         }),
       });
       if (!res.ok) throw new Error();
-      const data = (await res.json().catch(() => ({}))) as { dossier?: string };
-      onKlaar(data.dossier);
+      const data = (await res.json().catch(() => ({}))) as { dossier?: string; afspraak?: string };
+      onKlaar(data.dossier, data.afspraak);
     } catch {
       setFout("Versturen lukte niet. Probeer het opnieuw.");
     } finally {
@@ -420,16 +440,33 @@ function Gegevens({
         </p>
         <h2 data-stapkop tabIndex={-1} className="font-display text-2xl font-bold outline-none">{p.naam}</h2>
       </div>
-      <Veld label="Kilometerstand" hint="Zoals op de teller, afgerond mag.">
-        <input
-          inputMode="numeric"
-          value={km}
-          onChange={(e) => setKm(e.target.value)}
-          placeholder="bijv. 148000"
-          className="w-full rounded-md border border-line px-3 py-2.5 text-lg"
-        />
-      </Veld>
-      <Veld label="E-mailadres" hint={product === "gratis" ? "Hier sturen we uw rapport naartoe." : "Voor uw bevestiging en rapport."}>
+      {fysiek ? (
+        <>
+          <Veld label="Naam">
+            <input autoComplete="name" value={naam} onChange={(e) => setNaam(e.target.value)} className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
+          </Veld>
+          <Veld label="Telefoonnummer" hint="Zodat de taxateur u kan bellen over de afspraak.">
+            <input type="tel" autoComplete="tel" value={telefoon} onChange={(e) => setTelefoon(e.target.value)} className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
+          </Veld>
+          <Veld label="Woonplaats">
+            <input autoComplete="address-level2" value={woonplaats} onChange={(e) => setWoonplaats(e.target.value)} className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
+          </Veld>
+        </>
+      ) : (
+        <Veld label="Tellerstand" hint="Zoals op de teller, afgerond mag. Staat de teller in mijlen? Kies dan mijl.">
+          <span className="flex gap-2">
+            <input
+              inputMode="numeric"
+              value={km}
+              onChange={(e) => setKm(e.target.value)}
+              placeholder="bijv. 148000"
+              className="w-full rounded-md border border-line px-3 py-2.5 text-lg"
+            />
+            <EenheidKeuze waarde={eenheid} onWijzig={setEenheid} className="text-lg" />
+          </span>
+        </Veld>
+      )}
+      <Veld label="E-mailadres" hint={product === "gratis" ? "Hier sturen we uw rapport naartoe." : fysiek ? "Hier sturen we de link om uw afspraak compleet te maken." : "Voor uw bevestiging en rapport."}>
         <input
           type="email"
           autoComplete="email"
@@ -450,7 +487,7 @@ function Gegevens({
           disabled={bezig}
           className="rounded-md bg-ink px-7 py-3.5 text-lg font-semibold text-white hover:bg-ink/90 disabled:opacity-60"
         >
-          {bezig ? "Bezig met versturen…" : product === "gratis" ? "Stuur mijn rapport" : "Vraag het rapport aan"}
+          {bezig ? "Bezig met versturen…" : product === "gratis" ? "Stuur mijn rapport" : fysiek ? "Afspraak aanvragen" : "Vraag het rapport aan"}
         </button>
         <button type="button" onClick={onTerug} className="text-eu underline underline-offset-4">
           Ander rapport kiezen
@@ -473,6 +510,7 @@ function Storing({
 }) {
   const [email, setEmail] = useState("");
   const [km, setKm] = useState("");
+  const [eenheid, setEenheid] = useState<Eenheid>("km");
   const [frequentie, setFrequentie] = useState<Frequentie>("geen");
   const [fout, setFout] = useState<string | null>(null);
   const [bezig, setBezig] = useState(false);
@@ -488,7 +526,7 @@ function Storing({
       const res = await fetch("/api/wachtrij", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kenteken: normaliseerKenteken(kenteken), email, kilometerstand, nieuwsbrief: frequentie !== "geen", frequentie: frequentie === "geen" ? undefined : frequentie }),
+        body: JSON.stringify({ kenteken: normaliseerKenteken(kenteken), email, kilometerstand: naarKm(kilometerstand, eenheid), nieuwsbrief: frequentie !== "geen", frequentie: frequentie === "geen" ? undefined : frequentie }),
       });
       if (!res.ok) throw new Error();
       onLater();
@@ -508,8 +546,11 @@ function Storing({
 
       <form onSubmit={zetInWachtrij} noValidate className="mt-6 space-y-4 border-t border-line pt-5">
         <h3 className="text-lg font-semibold">Stuur mijn {GRATIS_NAAM_KLEIN} later</h3>
-        <Veld label="Kilometerstand">
-          <input inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} placeholder="bijv. 148000" className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
+        <Veld label="Tellerstand">
+          <span className="flex gap-2">
+            <input inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} placeholder="bijv. 148000" className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
+            <EenheidKeuze waarde={eenheid} onWijzig={setEenheid} className="text-lg" />
+          </span>
         </Veld>
         <Veld label="E-mailadres" hint="U ontvangt het rapport zodra de RDW weer werkt.">
           <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />

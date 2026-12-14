@@ -3,7 +3,7 @@ import { dossierOpId, fotoOpId, leesFotoBestand, slaFotoOp, verwijderFoto, werkD
 import { huidigeEmail, isBeheerder } from "@/lib/sessie";
 
 async function magBeheren() {
-  return isBeheerder(await huidigeEmail());
+  return (await isBeheerder(await huidigeEmail()));
 }
 
 /** Beheer: foto een kwartslag draaien. Maakt een nieuwe, gedraaide foto en verwijdert de oude. */

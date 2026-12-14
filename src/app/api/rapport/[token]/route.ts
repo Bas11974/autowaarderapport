@@ -10,7 +10,7 @@ export async function GET(req: Request, ctx: RouteContext<"/api/rapport/[token]"
   const { token } = await ctx.params;
   const d = await dossierOpToken(token).catch(() => null);
   if (!d) return new Response("Niet gevonden", { status: 404 });
-  const beheerder = isBeheerder(await huidigeEmail());
+  const beheerder = (await isBeheerder(await huidigeEmail()));
   const voorbeeld = d.status !== "goedgekeurd";
   if (voorbeeld && !beheerder) return new Response("Het rapport is nog niet klaar.", { status: 409 });
   if (wachtOpBetaling(d) && !beheerder)

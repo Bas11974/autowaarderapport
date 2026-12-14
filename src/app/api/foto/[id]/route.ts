@@ -9,7 +9,7 @@ export async function GET(req: Request, ctx: RouteContext<"/api/foto/[id]">) {
   if (!foto) return new Response("Niet gevonden", { status: 404 });
   const dossier = await dossierOpId(foto.dossier_id).catch(() => null);
   const magKlant = !!token && dossier?.token === token;
-  if (!magKlant && !isBeheerder(await huidigeEmail())) return new Response("Geen toegang", { status: 403 });
+  if (!magKlant && !(await isBeheerder(await huidigeEmail()))) return new Response("Geen toegang", { status: 403 });
   const inhoud = await leesFotoBestand(foto.pad);
   if (!inhoud) return new Response("Niet gevonden", { status: 404 });
   const type = foto.pad.endsWith(".png") ? "image/png" : foto.pad.endsWith(".webp") ? "image/webp" : "image/jpeg";

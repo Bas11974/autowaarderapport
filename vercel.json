@@ -18,6 +18,10 @@
     {
       "path": "/api/cron/rdw-import",
       "schedule": "23 3 * * *"
+    },
+    {
+      "path": "/api/cron/herinneringen",
+      "schedule": "*/15 * * * *"
     }
   ]
 }

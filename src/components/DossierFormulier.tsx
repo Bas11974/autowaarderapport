@@ -5,13 +5,29 @@ import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import { dienDossierIn, slaAntwoordenOp } from "@/app/acties";
 import { verklein } from "@/lib/verklein";
+import { EenheidKeuze } from "@/components/EenheidKeuze";
+import type { Eenheid } from "@/lib/tellerstand";
 import { FOTO_TIPS, foutenInStap, fotosVoor, ontbreekt, vragenVoor, zichtbaar, type Antwoorden, type Product, type Vraag } from "@/lib/vragenlijst";
 
 type Foto = { id: string; soort: string };
 
 const invoer = "w-full rounded-md border border-line bg-white px-3 py-2.5 text-lg";
 
-function VraagVeld({ v, waarde, onWijzig, fout }: { v: Vraag; waarde: string; onWijzig: (w: string) => void; fout?: string }) {
+function VraagVeld({
+  v,
+  waarde,
+  onWijzig,
+  fout,
+  eenheid,
+  onEenheid,
+}: {
+  v: Vraag;
+  waarde: string;
+  onWijzig: (w: string) => void;
+  fout?: string;
+  eenheid?: string;
+  onEenheid?: (e: Eenheid) => void;
+}) {
   const foutId = `fout-${v.id}`;
   const melding = fout && (
     <span id={foutId} className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-red-700">
@@ -65,7 +81,11 @@ function VraagVeld({ v, waarde, onWijzig, fout }: { v: Vraag; waarde: string; on
             className={`${invoer} ${rand} ${v.soort === "getal" ? "max-w-48" : ""}`}
           />
         )}
-        {v.soort === "getal" && v.eenheid && <span className="text-ink-soft">{v.eenheid}</span>}
+        {v.soort === "getal" && v.eenheid === "km" && onEenheid ? (
+          <EenheidKeuze waarde={eenheid === "mijl" ? "mijl" : "km"} onWijzig={onEenheid} className="text-lg" />
+        ) : (
+          v.soort === "getal" && v.eenheid && <span className="text-ink-soft">{v.eenheid}</span>
+        )}
       </span>
       {melding}
     </label>
@@ -284,6 +304,8 @@ export function DossierFormulier({
                 v={v}
                 waarde={antwoorden[v.id] ?? ""}
                 fout={veldFouten[v.id]}
+                eenheid={antwoorden[`${v.id}_eenheid`]}
+                onEenheid={(e) => setAntwoorden((a) => ({ ...a, [`${v.id}_eenheid`]: e }))}
                 onWijzig={(w) => {
                   setAntwoorden((a) => ({ ...a, [v.id]: w }));
                   if (veldFouten[v.id])

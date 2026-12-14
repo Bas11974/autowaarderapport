@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { RdwKnop } from "@/components/RdwKnop";
@@ -11,7 +10,7 @@ import { WAARDEMODEL_ACTIEF } from "@/lib/gratis-rapport";
 import { afgeleidInstellingen, kortingPct, laatsteBerekeningen, MIN_AUTOS } from "@/lib/waardemodel";
 import { AfgeleidInstelling } from "@/components/AfgeleidInstelling";
 import { euro } from "@/lib/euro";
-import { huidigeEmail, isBeheerder } from "@/lib/sessie";
+import { vereisRecht } from "@/lib/sessie";
 import { MIN_WAARNEMINGEN, waardeOverzicht } from "@/lib/waardes";
 
 export const maxDuration = 300;
@@ -20,9 +19,7 @@ export const metadata: Metadata = { title: "Waardedatabase", robots: { index: fa
 
 async function Inhoud({ searchParams }: { searchParams: PageProps<"/beheer/waardes">["searchParams"] }) {
   await connection();
-  const email = await huidigeEmail();
-  if (!email) redirect("/beheer/inloggen");
-  if (!isBeheerder(email)) redirect("/beheer/inloggen?geenbeheer=1");
+  await vereisRecht("instellingen");
   const zoek = String((await searchParams).zoek ?? "").slice(0, 60);
   const [{ rijen, totaal }, korting, berekeningen, afgeleid] = await Promise.all([waardeOverzicht(zoek), kortingPct(), laatsteBerekeningen(), afgeleidInstellingen()]);
   return (

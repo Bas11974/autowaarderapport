@@ -11,7 +11,7 @@ let teller = { dag: "", aantal: 0 };
 
 /** Beheer: gegevens en foto van één advertentie ophalen nadat de taxateur de link heeft geplakt. */
 export async function POST(req: Request, ctx: RouteContext<"/api/beheer/dossier/[id]/advertentie">) {
-  if (!isBeheerder(await huidigeEmail())) return Response.json({ melding: "Geen toegang." }, { status: 403 });
+  if (!(await isBeheerder(await huidigeEmail()))) return Response.json({ melding: "Geen toegang." }, { status: 403 });
   const { id } = await ctx.params;
   const d = await dossierOpId(id).catch(() => null);
   if (!d) return Response.json({ melding: "Dossier niet gevonden." }, { status: 404 });

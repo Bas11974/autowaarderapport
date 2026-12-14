@@ -49,6 +49,7 @@ const datumLang = (iso?: string | null) =>
   iso ? new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Amsterdam" }).format(new Date(iso)) : "";
 
 import { dossiernummer } from "@/lib/opslag";
+import { tellerTekst } from "@/lib/tellerstand";
 export { dossiernummer };
 
 /** Het doel zoals het in de verklaring van de taxateur staat: "... te waarderen ten behoeve van ...". */
@@ -333,7 +334,7 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
                   </Text>
                   {v.bouwjaar || v.km ? (
                     <Text style={{ color: ZACHT, fontSize: 8 }}>
-                      {[v.bouwjaar && `bouwjaar ${v.bouwjaar}`, v.km && `${Number(v.km).toLocaleString("nl-NL")} km`].filter(Boolean).join(", ")}
+                      {[v.bouwjaar && `bouwjaar ${v.bouwjaar}`, v.km && tellerTekst(Number(v.km), v.kmEenheid)].filter(Boolean).join(", ")}
                     </Text>
                   ) : null}
                   {v.url ? <Text style={{ color: ZACHT, fontSize: 7 }}>{korteLink(v.url)}</Text> : null}

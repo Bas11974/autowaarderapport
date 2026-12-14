@@ -11,12 +11,9 @@ import {
   mailBoekingKlant,
   mailInloglink,
   mailUitnodiging,
-  mailAanvulling,
-  mailDossierIngediend,
   mailDossierIntern,
   mailReviewBevestigen,
   mailReviewIntern,
-  mailWaarde,
   stuurMail,
 } from "@/lib/mail";
 import {
@@ -49,6 +46,8 @@ import {
   werkDossierBij,
 } from "@/lib/opslag";
 import { zoekKenteken } from "@/lib/rdw";
+import { mailAanvulling, mailDossierIngediend } from "@/lib/klantmails";
+import { isEenheid, kmUitAntwoorden, naarKm } from "@/lib/tellerstand";
 import { autotelexBeschikbaar, vraagAutotelex } from "@/lib/autotelex";
 import { aanhefVan, CORRECTIE_VELDEN, ONDERDELEN, ontbreekt, PRODUCT_NAAM } from "@/lib/vragenlijst";
 import { createHash } from "node:crypto";
@@ -102,7 +101,7 @@ export async function vraagInloglinkAan(_: Uitkomst, fd: FormData): Promise<Uitk
 export async function vraagBeheerInloglinkAan(_: Uitkomst, fd: FormData): Promise<Uitkomst> {
   const email = tekst(fd, "email").toLowerCase();
   if (!z.email().safeParse(email).success) return { status: "fout", melding: "Vul een geldig e-mailadres in.", velden: velden(fd) };
-  if (!isBeheerder(email)) {
+  if (!(await isBeheerder(email))) {
     console.warn("[inloggen] beheerlink gevraagd voor onbekend adres");
     return { status: "ok" };
   }
@@ -325,7 +324,7 @@ export async function voegGarageAutoToe(_: Uitkomst, fd: FormData): Promise<Uitk
       merk,
       model,
       bouwjaar,
-      kilometerstand: km ? Number(km) : null,
+      kilometerstand: km ? naarKm(Number(km), tekst(fd, "kilometerstand_eenheid")) : null,
       laatste_taxatie: laatste || null,
       notities: null,
     });
@@ -344,7 +343,7 @@ export async function werkGarageAutoBijActie(_: Uitkomst, fd: FormData): Promise
   const notities = tekst(fd, "notities").slice(0, 2000);
   if (laatste && !/^\d{4}-\d{2}-\d{2}$/.test(laatste)) return { status: "fout", melding: "Vul een geldige datum in." };
   try {
-    await werkAutoBij(email, id, { kilometerstand: km ? Number(km) : null, laatste_taxatie: laatste || null, notities: notities || null });
+    await werkAutoBij(email, id, { kilometerstand: km ? naarKm(Number(km), tekst(fd, "kilometerstand_eenheid")) : null, laatste_taxatie: laatste || null, notities: notities || null });
   } catch {
     return { status: "fout", melding: "Opslaan lukte niet. Probeer het opnieuw." };
   }
@@ -362,7 +361,7 @@ export async function verwijderGarageAuto(fd: FormData) {
 
 export async function zetVerzoekStatus(fd: FormData) {
   const email = await huidigeEmail();
-  if (!isBeheerder(email)) redirect("/beheer/inloggen");
+  if (!(await isBeheerder(email))) redirect("/beheer/inloggen");
   const status = tekst(fd, "status") as VerzoekStatus;
   if (!["verstuurd", "geopend", "geboekt", "uitgevoerd", "geannuleerd"].includes(status)) return;
   await werkVerzoekBij(tekst(fd, "id"), { status });
@@ -371,7 +370,8 @@ export async function zetVerzoekStatus(fd: FormData) {
 
 // ---------- dossiers ----------
 
-const GELDIGE_VRAGEN = new Set(ONDERDELEN.flatMap((o) => o.vragen.map((v) => v.id)));
+// Bij een tellerstand hoort ook de eenheid (kilometer of mijl).
+const GELDIGE_VRAGEN = new Set([...ONDERDELEN.flatMap((o) => o.vragen.map((v) => v.id)), "kilometerstand_eenheid"]);
 
 /** Slaat (een deel van) de antwoorden op. Wordt tussendoor aangeroepen, zodat de klant later verder kan. */
 export async function slaAntwoordenOp(token: string, antwoorden: Record<string, string>): Promise<Uitkomst> {
@@ -418,7 +418,7 @@ export async function dienDossierIn(token: string, antwoorden: Record<string, st
     }
   }
   const auto = `${d.voertuig.merk} ${d.voertuig.model}`;
-  const k = mailDossierIngediend(auto, `${basis}/dossier/${d.token}`, aanhefVan(d.antwoorden));
+  const k = await mailDossierIngediend(auto, `${basis}/dossier/${d.token}`, aanhefVan(d.antwoorden));
   await stuurMail(d.email, k.onderwerp, k.html, k.tekst);
   const i = mailDossierIntern(PRODUCT_NAAM[d.product], `${auto}${d.voertuig.kenteken ? ` (${d.voertuig.kenteken})` : ""}`, d.email, `${basis}/beheer/dossiers/${d.id}`);
   await stuurMail("info@autowaarderapport.nl", i.onderwerp, i.html, i.tekst);
@@ -458,7 +458,7 @@ const bedrag = (fd: FormData, k: string) => {
 
 export async function beoordeelDossier(_: Uitkomst, fd: FormData): Promise<Uitkomst> {
   const email = await huidigeEmail();
-  if (!isBeheerder(email)) redirect("/beheer/inloggen");
+  if (!(await isBeheerder(email))) redirect("/beheer/inloggen");
   const d = await dossierOpId(tekst(fd, "id"));
   if (!d) return { status: "fout", melding: "Dossier niet gevonden." };
   const actie = tekst(fd, "actie");
@@ -469,7 +469,7 @@ export async function beoordeelDossier(_: Uitkomst, fd: FormData): Promise<Uitko
     const bericht = tekst(fd, "bericht");
     if (bericht.length < 5) return { status: "fout", melding: "Schrijf wat de klant moet aanvullen.", velden: velden(fd) };
     await werkDossierBij(d.id, { status: "meer_info", bericht });
-    const m = mailAanvulling(auto, bericht, `${basis}/dossier/${d.token}`, aanhefVan(d.antwoorden));
+    const m = await mailAanvulling(auto, bericht, `${basis}/dossier/${d.token}`, aanhefVan(d.antwoorden));
     await stuurMail(d.email, m.onderwerp, m.html, m.tekst);
     revalidatePath(`/beheer/dossiers/${d.id}`);
     return { status: "ok", melding: "De klant heeft een mail gekregen met uw vraag." };
@@ -493,6 +493,7 @@ export async function beoordeelDossier(_: Uitkomst, fd: FormData): Promise<Uitko
         url: /^https?:\/\//i.test(url) ? url.slice(0, 500) : undefined,
         bouwjaar: tekst(fd, `vg_bouwjaar_${i}`).slice(0, 10) || undefined,
         km: tekst(fd, `vg_km_${i}`).replace(/[^\d]/g, "").slice(0, 8) || undefined,
+        kmEenheid: tekst(fd, `vg_kmeenheid_${i}`) === "mijl" ? ("mijl" as const) : undefined,
         fotoId: /^[0-9a-f-]{36}$/.test(tekst(fd, `vg_foto_${i}`)) ? tekst(fd, `vg_foto_${i}`) : undefined,
       };
     })
@@ -544,7 +545,7 @@ export async function beoordeelDossier(_: Uitkomst, fd: FormData): Promise<Uitko
             merk: d.voertuig.merk,
             model: d.voertuig.model,
             jaar: Number(v.bouwjaar) || jaar,
-            km: v.km ? Number(v.km) : null,
+            km: v.km ? naarKm(Number(v.km), v.kmEenheid) : null,
             prijs: v.prijs!,
             soort: soortVanBron(v.bron),
             bron: v.bron ?? null,
@@ -573,10 +574,10 @@ export async function beoordeelDossier(_: Uitkomst, fd: FormData): Promise<Uitko
 /** Haalt voor een dossier de gegevens op bij Autotelex en bewaart ze bij het dossier. */
 export async function haalAutotelexOp(fd: FormData) {
   const email = await huidigeEmail();
-  if (!isBeheerder(email)) redirect("/beheer/inloggen");
+  if (!(await isBeheerder(email))) redirect("/beheer/inloggen");
   const d = await dossierOpId(tekst(fd, "id"));
   if (!d || !d.voertuig.kenteken || !autotelexBeschikbaar()) return;
-  const km = Number(d.antwoorden.kilometerstand) || d.kilometerstand || undefined;
+  const km = kmUitAntwoorden(d.antwoorden) || d.kilometerstand || undefined;
   const at = await vraagAutotelex(d.voertuig.kenteken, km);
   if (at) await werkDossierBij(d.id, { autotelex: at });
   revalidatePath(`/beheer/dossiers/${d.id}`);
@@ -584,7 +585,7 @@ export async function haalAutotelexOp(fd: FormData) {
 
 /** Beheer: factuur alsnog aanmaken en versturen via Moneybird. */
 export async function maakFactuurActie(fd: FormData) {
-  if (!isBeheerder(await huidigeEmail())) redirect("/beheer/inloggen");
+  if (!(await isBeheerder(await huidigeEmail()))) redirect("/beheer/inloggen");
   const d = await dossierOpId(tekst(fd, "id"));
   if (!d || d.betaling || !moneybirdActief()) return;
   try {
@@ -597,7 +598,7 @@ export async function maakFactuurActie(fd: FormData) {
 
 /** Beheer: betaling handmatig bevestigen, bijvoorbeeld bij een bankoverschrijving. */
 export async function markeerBetaaldActie(fd: FormData) {
-  if (!isBeheerder(await huidigeEmail())) redirect("/beheer/inloggen");
+  if (!(await isBeheerder(await huidigeEmail()))) redirect("/beheer/inloggen");
   const d = await dossierOpId(tekst(fd, "id"));
   if (!d) return;
   await verwerkBetaling(d, true);
@@ -606,7 +607,7 @@ export async function markeerBetaaldActie(fd: FormData) {
 
 /** Beheer: Moneybird laten melden wanneer een factuur is betaald. */
 export async function koppelMoneybirdActie(): Promise<void> {
-  if (!isBeheerder(await huidigeEmail())) redirect("/beheer/inloggen");
+  if (!(await isBeheerder(await huidigeEmail()))) redirect("/beheer/inloggen");
   if (!moneybirdActief()) return;
   try {
     const r = await koppelWebhook(`${await basisUrl()}/api/moneybird/webhook`);
@@ -622,7 +623,7 @@ const VOERTUIG_VELDEN = ["merk", "model", "kenteken", "bouwjaar"] as const;
 
 /** Beheer: één antwoord van de klant (of een voertuiggegeven) aanpassen. Het oorspronkelijke antwoord blijft bewaard. */
 export async function wijzigAntwoordActie(id: string, veld: string, waarde: string): Promise<Uitkomst> {
-  if (!isBeheerder(await huidigeEmail())) return { status: "fout", melding: "Geen toegang." };
+  if (!(await isBeheerder(await huidigeEmail()))) return { status: "fout", melding: "Geen toegang." };
   const d = await dossierOpId(id);
   if (!d) return { status: "fout", melding: "Dossier niet gevonden." };
   const nieuw = waarde.trim().slice(0, 4000);
@@ -640,7 +641,7 @@ export async function wijzigAntwoordActie(id: string, veld: string, waarde: stri
     if (sleutel === "kenteken") w = nieuw ? kentekenMetStreepjes(normaliseerKenteken(nieuw)) : undefined;
     await werkDossierBij(d.id, { voertuig: { ...d.voertuig, [sleutel]: w } });
   } else {
-    const bekend = ONDERDELEN.some((o) => o.vragen.some((v) => v.id === veld));
+    const bekend = GELDIGE_VRAGEN.has(veld);
     if (!bekend) return { status: "fout", melding: "Onbekend veld." };
     const antwoorden = { ...d.antwoorden };
     const origKey = `_orig_${veld}`;
@@ -697,7 +698,7 @@ export async function bevestigReviewActie(fd: FormData) {
 
 /** Beheer: review goedkeuren of afwijzen. */
 export async function keurReviewActie(fd: FormData) {
-  if (!isBeheerder(await huidigeEmail())) redirect("/beheer/inloggen");
+  if (!(await isBeheerder(await huidigeEmail()))) redirect("/beheer/inloggen");
   const status = tekst(fd, "status") === "goedgekeurd" ? "goedgekeurd" : "afgewezen";
   await zetReviewStatus(tekst(fd, "id"), status);
   const t = tekst(fd, "taxateur");
@@ -710,7 +711,7 @@ export async function keurReviewActie(fd: FormData) {
  * Kolommen: merk; model; bouwjaar; km; prijs; soort; bron; url; datum; brandstof. Eerste regel mag een kopregel zijn.
  */
 export async function importeerWaarnemingen(_: Uitkomst, fd: FormData): Promise<Uitkomst> {
-  if (!isBeheerder(await huidigeEmail())) return { status: "fout", melding: "Geen toegang." };
+  if (!(await isBeheerder(await huidigeEmail()))) return { status: "fout", melding: "Geen toegang." };
   const bestand = fd.get("bestand");
   const tekstInvoer = bestand instanceof File && bestand.size ? await bestand.text() : tekst(fd, "csv");
   const regels = tekstInvoer.split(/\r?\n/).map((r) => r.trim()).filter(Boolean).slice(0, 20000);
@@ -748,7 +749,7 @@ export async function importeerWaarnemingen(_: Uitkomst, fd: FormData): Promise<
 
 /** Beheer: het percentage voor het verschil tussen vraag- en verkoopprijs in het waardemodel. */
 export async function zetKortingActie(_: Uitkomst, fd: FormData): Promise<Uitkomst> {
-  if (!isBeheerder(await huidigeEmail())) return { status: "fout", melding: "Geen toegang." };
+  if (!(await isBeheerder(await huidigeEmail()))) return { status: "fout", melding: "Geen toegang." };
   const n = Number(tekst(fd, "korting").replace(",", "."));
   if (!Number.isFinite(n) || n < 0 || n >= 50) return { status: "fout", melding: "Vul een percentage tussen 0 en 50 in." };
   try {
@@ -762,11 +763,12 @@ export async function zetKortingActie(_: Uitkomst, fd: FormData): Promise<Uitkom
 
 /** Beheer: één kenteken testen tegen de Marktwaarde-API van autokopen.nl (telt mee voor de daglimiet van 500). */
 export async function testMarktwaardeActie(_: Uitkomst, fd: FormData): Promise<Uitkomst> {
-  if (!isBeheerder(await huidigeEmail())) return { status: "fout", melding: "Geen toegang." };
+  if (!(await isBeheerder(await huidigeEmail()))) return { status: "fout", melding: "Geen toegang." };
   const { vraagMarktwaarde, marktwaardeBeschikbaar } = await import("@/lib/autokopen-marktwaarde");
   if (!marktwaardeBeschikbaar()) return { status: "fout", melding: "AUTOKOPEN_KEY staat niet in Vercel (of er is na het toevoegen nog niet opnieuw gedeployd)." };
   const kenteken = tekst(fd, "kenteken").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  const km = Number(tekst(fd, "km").replace(/\D/g, ""));
+  const kmIn = tekst(fd, "km").replace(/\D/g, "");
+  const km = kmIn ? naarKm(Number(kmIn), isEenheid(tekst(fd, "km_eenheid")) ? tekst(fd, "km_eenheid") : "km") : NaN;
   if (kenteken.length < 6 || !Number.isFinite(km)) return { status: "fout", melding: "Vul een kenteken en een kilometerstand in." };
   const u = await vraagMarktwaarde(kenteken, km, "Beheer-test");
   const e = (n: number) => `€ ${n.toLocaleString("nl-NL")}`;
@@ -786,7 +788,7 @@ async function marktwaardeTekst(m: import("@/lib/autokopen-marktwaarde").Marktwa
 
 /** Beheer: de percentages voor bandbreedte, handels- en inruilwaarde. */
 export async function zetAfgeleidActie(_: Uitkomst, fd: FormData): Promise<Uitkomst> {
-  if (!isBeheerder(await huidigeEmail())) return { status: "fout", melding: "Geen toegang." };
+  if (!(await isBeheerder(await huidigeEmail()))) return { status: "fout", melding: "Geen toegang." };
   const w: Partial<Afgeleid> = {};
   for (const k of Object.keys(AFGELEID_STANDAARD) as (keyof Afgeleid)[]) {
     const n = Number(tekst(fd, k).replace(",", "."));
@@ -809,7 +811,7 @@ export async function marktwaardeDossierActie(_: Uitkomst, fd: FormData): Promis
 
 /** Beheer: RDW-aantallen nu ophalen in plaats van op de nachtelijke run te wachten. */
 export async function haalRdwStatsActie(_: Uitkomst, _fd: FormData): Promise<Uitkomst> {
-  if (!isBeheerder(await huidigeEmail())) return { status: "fout", melding: "Geen toegang." };
+  if (!(await isBeheerder(await huidigeEmail()))) return { status: "fout", melding: "Geen toegang." };
   try {
     const r = await draaiImport();
     if (r.stap === "bijgewerkt") return { status: "ok", melding: `Klaar: ${r.aantal?.toLocaleString("nl-NL")} combinaties van merk, model en bouwjaar opgehaald.` };

@@ -1,7 +1,8 @@
 "use server";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { mailBevestiging, stuurMail } from "@/lib/mail";
+import { stuurMail } from "@/lib/mail";
+import { mailRapportVragenlijst } from "@/lib/klantmails";
 import { dossierOpId, maakDossier } from "@/lib/opslag";
 import { binnenLimiet, hashToken, koppelDossier, zoekRapportLink } from "@/lib/rapportlinks";
 import { basisUrl } from "@/lib/sessie";
@@ -37,7 +38,7 @@ export async function bestelUitgebreid(token: string): Promise<{ fout: string } 
     dossierToken = d.token;
     await koppelDossier(hashToken(token), d.id);
     const url = `${await basisUrl()}/dossier/${d.token}`;
-    const m = mailBevestiging("uitgebreid", { kenteken: link.kenteken ?? "", merk: v.merk, model: v.model, bouwjaar: v.bouwjaar }, url);
+    const m = await mailRapportVragenlijst("uitgebreid", { kenteken: link.kenteken ?? "", merk: v.merk, model: v.model, bouwjaar: v.bouwjaar }, url);
     const r = await stuurMail(link.email, m.onderwerp, m.html, m.tekst);
     if (!r.verstuurd) console.warn("[bestellen] bevestiging niet verstuurd:", r.reden);
   } catch (e) {

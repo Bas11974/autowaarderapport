@@ -1,6 +1,8 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { emailVanSessie } from "@/lib/opslag";
+import { gebruikerOpEmail, type Recht } from "@/lib/gebruikers";
 
 export const SESSIE_COOKIE = "awr_sessie";
 
@@ -40,10 +42,21 @@ export async function basisUrl() {
 }
 
 /** Wie bij /beheer mag. Standaard alleen Bas; uit te breiden met BEHEER_EMAILS (komma-gescheiden). */
-export function isBeheerder(email: string | null) {
-  if (!email) return false;
-  const lijst = (process.env.BEHEER_EMAILS ?? "bas.oude.luttikhuis@gmail.com,info@autowaarderapport.nl")
-    .split(",")
-    .map((e) => e.trim().toLowerCase());
-  return lijst.includes(email.toLowerCase());
+/** Iedereen met toegang tot /beheer: vaste beheerders (BEHEER_EMAILS) en actieve gebruikers uit het beheer. */
+export async function isBeheerder(email: string | null) {
+  return !!(await gebruikerOpEmail(email));
+}
+
+export async function heeftRecht(email: string | null, recht: Recht) {
+  return !!(await gebruikerOpEmail(email))?.rechten.includes(recht);
+}
+
+/** Voor beheerpagina's: stuurt door naar inloggen als de gebruiker het recht niet heeft. */
+export async function vereisRecht(recht?: Recht) {
+  const email = await huidigeEmail();
+  if (!email) redirect("/beheer/inloggen");
+  const g = await gebruikerOpEmail(email);
+  if (!g) redirect("/beheer/inloggen?geenbeheer=1");
+  if (recht && !g.rechten.includes(recht)) redirect("/beheer?geenrecht=1");
+  return g;
 }

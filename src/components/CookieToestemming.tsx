@@ -86,6 +86,7 @@ export function CookieToestemming() {
         <div
           role="dialog"
           aria-labelledby="cookie-titel"
+          data-cookiemelding
           className="fixed inset-x-3 bottom-3 z-50 max-w-md rounded-lg border border-ink/15 bg-white p-5 text-ink shadow-[0_4px_20px_rgba(21,32,43,0.25)] sm:left-5 sm:right-auto sm:bottom-5"
         >
           <p id="cookie-titel" className="font-display text-lg font-bold">

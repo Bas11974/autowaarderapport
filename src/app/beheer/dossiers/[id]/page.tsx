@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { kmUitAntwoorden } from "@/lib/tellerstand";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { haalAutotelexOp, maakFactuurActie, markeerBetaaldActie } from "@/app/acties";
@@ -15,7 +16,7 @@ import { MarktwaardeTest } from "@/components/MarktwaardeTest";
 import { haalTellerstand, rdwOviUrl } from "@/lib/rdw";
 import { euro } from "@/lib/euro";
 import { dossierOpId, fotosVan } from "@/lib/opslag";
-import { huidigeEmail, isBeheerder } from "@/lib/sessie";
+import { vereisRecht } from "@/lib/sessie";
 import { ADVERTENTIE, adresVan, FOTOS, naamVan, PRODUCT_NAAM, vragenVoor, zichtbaar } from "@/lib/vragenlijst";
 
 export const metadata: Metadata = { title: "Dossier beoordelen", robots: { index: false, follow: false } };
@@ -24,9 +25,7 @@ const STATUS = { open: "Klant vult in", ingediend: "Te beoordelen", meer_info: "
 
 async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["params"] }) {
   await connection();
-  const email = await huidigeEmail();
-  if (!email) redirect("/beheer/inloggen");
-  if (!isBeheerder(email)) redirect("/beheer/inloggen?geenbeheer=1");
+  await vereisRecht("rapporten");
   const { id } = await params;
   const d = await dossierOpId(id).catch(() => null);
   if (!d) notFound();
@@ -97,6 +96,7 @@ async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["
                       label={v.vraag}
                       waarde={d.antwoorden[v.id]}
                       soort={v.soort}
+                      eenheid={v.id === "kilometerstand" ? (d.antwoorden.kilometerstand_eenheid ?? "km") : undefined}
                       opties={v.soort === "keuze" ? v.opties : undefined}
                       origineel={`_orig_${v.id}` in d.antwoorden ? d.antwoorden[`_orig_${v.id}`] : undefined}
                     />
@@ -203,7 +203,7 @@ async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["
             Voorstel voor verkoopadvies-, handels- en inruilprijs op basis van de marktwaarde, gecorrigeerd voor bouwjaar en kilometerstand. Neem over wat u in het rapport wilt
             tonen; staat en onderhoud weegt u zelf mee. Percentages staan bij Beheer, Waardes.
           </p>
-          <MarktwaardeTest kenteken={d.voertuig.kenteken} km={Number(d.antwoorden?.kilometerstand) || d.kilometerstand || null} knop="Marktwaarde ophalen" />
+          <MarktwaardeTest kenteken={d.voertuig.kenteken} km={kmUitAntwoorden(d.antwoorden ?? {}) || d.kilometerstand || null} knop="Marktwaarde ophalen" />
         </section>
       )}
 

@@ -1,3 +1,4 @@
+import { tellerTekst } from "@/lib/tellerstand";
 /**
  * Vragenlijst en foto-instructies voor het online en het uitgebreide waarderapport.
  * Eén definitie, gebruikt door het klantformulier en het beoordelingsscherm.
@@ -56,7 +57,7 @@ export const ONDERDELEN: Onderdeel[] = [
     id: "auto",
     titel: "Uw auto",
     vragen: [
-      { id: "kilometerstand", soort: "getal", vraag: "Kilometerstand", eenheid: "km", verplicht: true, hint: "Zoals nu op de teller staat. Bij een vervangen teller: de werkelijke stand, met uitleg hieronder." },
+      { id: "kilometerstand", soort: "getal", vraag: "Tellerstand", eenheid: "km", verplicht: true, hint: "Zoals nu op de teller staat. Bij een vervangen teller: de werkelijke stand, met uitleg hieronder." },
       { id: "uitvoering", soort: "tekst", vraag: "Uitvoering en motor", hint: "Bijvoorbeeld 2.0 GTi, 1.6 automaat of Carrera 3.2." },
       { id: "transmissie", soort: "keuze", vraag: "Transmissie", opties: ["Handgeschakeld", "Automaat"] },
       { id: "chassisnummer", soort: "tekst", vraag: "Chassisnummer (VIN)", hint: "Staat op uw kentekenbewijs. Vooral nodig bij een buitenlands of geen kenteken.", alleen: "uitgebreid" },
@@ -232,7 +233,7 @@ export function rapportTekst(veld: CorrectieVeld, a: Antwoorden, model: string):
   switch (veld) {
     case "model": return [model, a.uitvoering].filter(Boolean).join(", ");
     case "chassisnummer": return a.chassisnummer ?? "";
-    case "kilometerstand": return a.kilometerstand ? `${Number(a.kilometerstand).toLocaleString("nl-NL")} kilometer (opgave opdrachtgever)` : "";
+    case "kilometerstand": return a.kilometerstand ? `${tellerTekst(Number(a.kilometerstand), a.kilometerstand_eenheid, true)} (opgave opdrachtgever)` : "";
     case "transmissie": return a.transmissie ?? "";
     case "originaliteit": return [a.originaliteit, a.aanpassingen].filter(Boolean).join(". ");
     case "onderhoud": return a.onderhoud ?? "";

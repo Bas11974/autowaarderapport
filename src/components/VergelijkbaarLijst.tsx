@@ -5,6 +5,7 @@ import type { Gelezen } from "@/lib/advertentie-lezen";
 import type { Vergelijkbaar } from "@/lib/opslag";
 import { verklein } from "@/lib/verklein";
 import { bronVanLink, ZOEKSITES } from "@/lib/zoeksites";
+import { EenheidKeuze } from "@/components/EenheidKeuze";
 
 export type Rij = Vergelijkbaar & { prijsTekst?: string };
 
@@ -246,15 +247,23 @@ export function VergelijkbaarLijst({
                     />
                   </label>
                   <label className="text-xs text-ink-soft">
-                    Km-stand
-                  <input
+                    Tellerstand
+                  <span className="flex gap-1">
+                    <input
                       value={r.km ?? ""}
                       onChange={(e) => wijzig(i, { km: e.target.value })}
-                      placeholder="Km-stand"
+                      placeholder="Tellerstand"
                       inputMode="numeric"
-                      aria-label={`Aanbieding ${i + 1}: kilometerstand`}
+                      aria-label={`Aanbieding ${i + 1}: tellerstand`}
                       className={invoer}
                     />
+                    <EenheidKeuze
+                      waarde={r.kmEenheid === "mijl" ? "mijl" : "km"}
+                      onWijzig={(e) => wijzig(i, { kmEenheid: e })}
+                      label={`Aanbieding ${i + 1}: eenheid tellerstand`}
+                      className="px-1 py-1 text-sm"
+                    />
+                  </span>
                   </label>
                   <label className="text-xs text-ink-soft">
                     Prijs
@@ -344,6 +353,7 @@ export function VergelijkbaarLijst({
           <input type="hidden" name={`vg_url_${i}`} value={r.url ?? ""} />
           <input type="hidden" name={`vg_bouwjaar_${i}`} value={r.bouwjaar ?? ""} />
           <input type="hidden" name={`vg_km_${i}`} value={r.km ?? ""} />
+          <input type="hidden" name={`vg_kmeenheid_${i}`} value={r.kmEenheid ?? "km"} />
           <input type="hidden" name={`vg_foto_${i}`} value={r.fotoId ?? ""} />
         </span>
       ))}

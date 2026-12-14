@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { KopieerKnop } from "@/components/KopieerKnop";
@@ -8,15 +7,13 @@ import { ModelBeeldUpload } from "@/components/ModelBeeldUpload";
 import { MODELINFO } from "@/lib/modelinfo";
 import { beeldenVan } from "@/lib/modelbeelden";
 import { GENERATIES, naam, pad } from "@/lib/modellen";
-import { huidigeEmail, isBeheerder } from "@/lib/sessie";
+import { vereisRecht } from "@/lib/sessie";
 
 export const metadata: Metadata = { title: "Informatiepagina's", robots: { index: false } };
 
 async function Inhoud() {
   await connection();
-  const email = await huidigeEmail();
-  if (!email) redirect("/beheer/inloggen");
-  if (!isBeheerder(email)) redirect("/beheer/inloggen?geenbeheer=1");
+  await vereisRecht("instellingen");
   const lijst = Object.values(MODELINFO).sort((a, b) => b.bijgewerkt.localeCompare(a.bijgewerkt));
   const beelden = await Promise.all(lijst.map((m) => beeldenVan(m.sleutel)));
   return (
