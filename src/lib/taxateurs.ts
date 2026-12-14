@@ -1,3 +1,4 @@
+import { EX_BTW, OP_LOCATIE_VANAF_EX } from "@/lib/tarieven";
 /**
  * Taxateurs. Alleen Motorvoertuigentaxaties Nederland (MTN) is actief: de taxaties en ondertekende rapporten van
  * AutoWaardeRapport worden door hun beëdigde taxateurs verzorgd. /taxateurs/mtn is de pagina "Over ons".
@@ -126,11 +127,11 @@ export const TAXATEURS: Taxateur[] = [
     sinds: 2016,
     diensten: ["verzekering", "wev", "oldtimer", "camper", "motor", "bpm", "online"],
     prijzen: [
-      { omschrijving: "Online waarderapport via AutoWaardeRapport", bedrag: 39, btw: "incl" },
-      { omschrijving: "Uitgebreid waarderapport via AutoWaardeRapport, ondertekend door de taxateur", bedrag: 121, btw: "incl" },
-      { omschrijving: "Taxatie op locatie", bedrag: 217.8, vanaf: true, btw: "incl" },
+      { omschrijving: "Online waarderapport via AutoWaardeRapport", bedrag: EX_BTW.basis, btw: "excl" },
+      { omschrijving: "Uitgebreid waarderapport via AutoWaardeRapport, ondertekend door de taxateur", bedrag: EX_BTW.online, btw: "excl" },
+      { omschrijving: "Taxatie op locatie", bedrag: OP_LOCATIE_VANAF_EX, vanaf: true, btw: "excl" },
     ],
-    prijsVanaf: 39,
+    prijsVanaf: EX_BTW.basis,
     levertijd: "Afspraak in overleg",
     erkenningen: ["VRT", "RETM", "FEHAC", "Notarieel beëdigd"],
     onderscheidend: [

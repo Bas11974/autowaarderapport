@@ -1,3 +1,4 @@
+import { BtwLabel, Prijs } from "@/components/Prijs";
 import Image from "next/image";
 import Link from "next/link";
 import { BEELDEN } from "@/lib/beelden";
@@ -96,7 +97,7 @@ export default function Home() {
                 <th scope="col" className="px-5 py-3 font-semibold">Rapport</th>
                 <th scope="col" className="px-5 py-3 font-semibold">Wanneer kiest u dit</th>
                 <th scope="col" className="px-5 py-3 font-semibold">Geschikt voor verzekeraar en Belastingdienst</th>
-                <th scope="col" className="px-5 py-3 text-right font-semibold">Prijs</th>
+                <th scope="col" className="px-5 py-3 text-right font-semibold">Prijs <BtwLabel /></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -104,11 +105,18 @@ export default function Home() {
                 <tr key={p.id}>
                   <th scope="row" className="px-5 py-4 align-top font-semibold">
                     {p.naam}
-                    <span className="block text-sm font-normal text-ink-soft">{p.levertijd}</span>
+                    <span className="block text-sm font-normal text-ink-soft">
+                      {p.levertijd}
+                      {p.spoedEx ? (
+                        <>
+                          , spoed <Prijs ex={p.spoedEx} label={false} />
+                        </>
+                      ) : null}
+                    </span>
                   </th>
                   <td className="px-5 py-4 align-top text-ink-soft">{p.voorWie}</td>
                   <td className="px-5 py-4 align-top">{p.ondertekend ? "Ja, ondertekend door taxateur" : "Nee, indicatief"}</td>
-                  <td className="whitespace-nowrap px-5 py-4 text-right align-top font-display text-lg font-bold">{p.prijs}</td>
+                  <td className="whitespace-nowrap px-5 py-4 text-right align-top font-display text-lg font-bold">{p.ex ? <Prijs ex={p.ex} vanaf={p.vanaf} /> : p.prijs}</td>
                 </tr>
               ))}
             </tbody>

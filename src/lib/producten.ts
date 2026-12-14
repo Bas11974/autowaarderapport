@@ -1,4 +1,4 @@
-import { euro, OP_LOCATIE_VANAF, UITGEBREID_INCL, UITGEBREID_SPOED_INCL } from "@/lib/tarieven";
+import { EX_BTW, OP_LOCATIE_VANAF_EX, prijsTekst, UITGEBREID_SPOED_EX } from "@/lib/tarieven";
 import { GRATIS_NAAM, WAARDEMODEL_ACTIEF } from "./gratis-rapport";
 
 export type ProductId = "gratis" | "basis" | "uitgebreid" | "fysiek";
@@ -6,8 +6,14 @@ export type ProductId = "gratis" | "basis" | "uitgebreid" | "fysiek";
 export type Product = {
   id: ProductId;
   naam: string;
+  /** Prijs als vaste tekst (mail, bestelpagina's zonder schakelaar). */
   prijs: string;
+  /** Bedrag exclusief btw; ontbreekt bij gratis. */
+  ex?: number;
+  vanaf?: boolean;
   levertijd: string;
+  /** Totaalprijs met spoed, exclusief btw. */
+  spoedEx?: number;
   voorWie: string;
   bevat: string[];
   ondertekend: boolean;
@@ -28,7 +34,8 @@ export const PRODUCTEN: Product[] = [
   {
     id: "basis",
     naam: "Online waarderapport",
-    prijs: "€ 39",
+    prijs: prijsTekst(EX_BTW.basis),
+    ex: EX_BTW.basis,
     levertijd: "Binnen enkele minuten",
     voorWie: "U gaat verkopen, inruilen of onderhandelen.",
     bevat: [
@@ -41,8 +48,10 @@ export const PRODUCTEN: Product[] = [
   {
     id: "uitgebreid",
     naam: "Uitgebreid waarderapport",
-    prijs: euro(UITGEBREID_INCL),
-    levertijd: `Binnen 3 werkdagen, spoed ${euro(UITGEBREID_SPOED_INCL)}`,
+    prijs: prijsTekst(EX_BTW.online),
+    ex: EX_BTW.online,
+    levertijd: "Binnen 3 werkdagen",
+    spoedEx: UITGEBREID_SPOED_EX,
     voorWie: "U heeft een rapport nodig voor uw verzekeraar of de Belastingdienst.",
     bevat: [
       "Alles uit het online rapport",
@@ -55,7 +64,9 @@ export const PRODUCTEN: Product[] = [
   {
     id: "fysiek",
     naam: "Taxatie op locatie",
-    prijs: `Vanaf ${euro(OP_LOCATIE_VANAF)}`,
+    prijs: prijsTekst(OP_LOCATIE_VANAF_EX, { vanaf: true }),
+    ex: OP_LOCATIE_VANAF_EX,
+    vanaf: true,
     levertijd: "Afspraak bij u in de buurt",
     voorWie: "Uw auto is bijzonder, of u wilt een expert die hem echt ziet.",
     bevat: [

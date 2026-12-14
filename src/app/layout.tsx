@@ -10,6 +10,8 @@ import { MobielMenu } from "@/components/MobielMenu";
 import { FooterKlassiekers } from "@/components/FooterKlassiekers";
 import { footerRegio, footerTaxaties } from "@/lib/taxatiePaginas";
 import { Suspense } from "react";
+import { BtwSchakelaar, btwScript } from "@/components/BtwSchakelaar";
+import { BTW_STANDAARD } from "@/lib/tarieven";
 import "./globals.css";
 
 const display = localFont({
@@ -38,7 +40,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="nl" className={`${display.variable} ${body.variable} antialiased`}>
+    <html lang="nl" data-btw={BTW_STANDAARD} suppressHydrationWarning className={`${display.variable} ${body.variable} antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: btwScript }} />
+      </head>
       <body className="flex min-h-screen flex-col">
         <header className="relative border-b border-line bg-white">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
@@ -121,7 +126,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Suspense>
           </div>
           <div className="border-t border-mist/15">
-            <div className="mx-auto grid max-w-6xl gap-6 px-5 pb-28 pt-10 md:grid-cols-[1fr_1.2fr] md:items-start md:pb-12">
+            <div className="mx-auto grid max-w-6xl gap-6 px-5 pb-10 pt-10 md:grid-cols-[1fr_1.2fr] md:items-start md:pb-12">
               <div>
                 <p className="font-display text-lg font-bold">De nieuwsbrief</p>
                 <p className="mt-1 max-w-md text-sm text-mist/70">
@@ -129,6 +134,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </p>
               </div>
               <NieuwsbriefAanmelding donker />
+            </div>
+          </div>
+          <div className="border-t border-mist/15">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-5 pb-28 pt-6 text-sm text-mist/70 md:pb-8">
+              <span>Prijzen tonen</span>
+              <BtwSchakelaar donker />
+              <span>Bij het afrekenen betaalt u het bedrag inclusief 21% btw.</span>
             </div>
           </div>
         </footer>

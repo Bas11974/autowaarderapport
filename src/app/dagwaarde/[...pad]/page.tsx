@@ -8,6 +8,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GENERATIES, generatiesVanMerk, merken, naam, pad, slugify, type Generatie } from "@/lib/modellen";
 import { PEILJAAR, youngtimerGrens } from "@/lib/fiscaal";
+import { EX_BTW, prijsTekst } from "@/lib/tarieven";
 
 export function generateStaticParams() {
   const modellen = GENERATIES.map((g) => ({ pad: pad(g) }));
@@ -51,7 +52,7 @@ function faqVoor(g: Generatie): [string, string][] {
     [`Wat is een ${n} waard?`, `Dat hangt vooral af van ${g.letOp.slice(0, 2).map((x) => x.toLowerCase()).join(" en ")}. Vul uw kenteken in voor een gratis indicatie op basis van vergelijkbare ${meervoud(g.categorie)} die nu te koop staan.`],
     [`Waar let een taxateur op bij een ${n}?`, `Onder meer: ${g.letOp.map((x) => x.toLowerCase()).join("; ")}. Een complete onderhoudshistorie en originele staat verhogen de waarde.`],
     [`Heb ik een taxatierapport nodig voor mijn ${n}?`, `Voor een klassiekerverzekering met vaste verzekerde waarde vraagt de verzekeraar vrijwel altijd een taxatierapport. Zonder rapport krijgt u bij schade of diefstal vaak alleen de dagwaarde vergoed.`],
-    [`Wat kost een taxatie van een ${n}?`, `Een online waarderapport kost € 39. Een uitgebreid waarderapport, beoordeeld en ondertekend door een beëdigd taxateur, kost € 121. Wilt u dat een taxateur bij u langskomt, vergelijk dan de prijzen van taxateurs bij u in de buurt.`],
+    [`Wat kost een taxatie van een ${n}?`, `Een online waarderapport kost ${prijsTekst(EX_BTW.basis)}. Een uitgebreid waarderapport, beoordeeld en ondertekend door een beëdigd taxateur, kost ${prijsTekst(EX_BTW.online)}. Wilt u dat een taxateur bij u langskomt, vergelijk dan de prijzen van taxateurs bij u in de buurt.`],
     [`Hoe vaak moet ik mijn ${n} opnieuw laten taxeren?`, `De meeste verzekeraars vragen elke twee tot drie jaar een nieuw rapport. Met Mijn Garage krijgt u elke twee jaar automatisch een bijgewerkt, ondertekend rapport.`],
   ];
   if (g.categorie !== "motor") {

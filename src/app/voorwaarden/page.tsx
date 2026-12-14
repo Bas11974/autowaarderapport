@@ -32,7 +32,7 @@ const ARTIKELEN: Artikel[] = [
     "Blijken gegevens onjuist of onvolledig, dan kan de waarde in het rapport afwijken. De taxateur mag een rapport in dat geval aanpassen of weigeren te ondertekenen.",
   ]},
   { titel: "Prijzen en betaling", leden: [
-    "Alle prijzen voor consumenten zijn inclusief btw. Actuele prijzen staan op de website.",
+    "Op de website ziet u prijzen standaard exclusief btw. Onderaan elke pagina kunt u kiezen voor prijzen inclusief btw. U betaalt altijd het bedrag inclusief 21% btw; voordat u betaalt, ziet u dat totaalbedrag. Actuele prijzen staan op de website.",
     "Betaling gebeurt vooraf via de betaalmethoden op de website. Een betaald rapport of een betaalde taxatie wordt pas uitgevoerd na ontvangst van de betaling.",
     "Bij een taxatie op locatie kunnen voorrijkosten gelden. Die ziet u voordat u betaalt.",
   ]},
