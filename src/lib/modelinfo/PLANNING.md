@@ -99,10 +99,12 @@ oldtimers, youngtimers, greentimers, klassieke motoren en klassieke bedrijfswage
 gedoseerd online, zodat het geen massa dunne AI-content wordt.
 
 ## Ritme
-- **2 nieuwe pagina's per dag**, in één run rond 09:13 (Europe/Amsterdam). Niet meer, ook niet om achterstand in te halen.
+- **4 nieuwe pagina's per werkdag** (maandag t/m vrijdag), één pagina per run, verspreid over kantooruren
+  (Europe/Amsterdam): rond 09:13, 11:07, 13:41 en 15:52. Gewijzigd op 13-12-2026 (was 2 per dag). Niet meer, ook niet om
+  achterstand in te halen. Weekend en feestdagen (25 en 26 december, 1 januari) overslaan.
 - Volgorde van de segmenten per pagina, steeds doorschuivend: youngtimer, klassieke-motor, greentimer,
-  klassieke-bedrijfswagen, (oldtimer zolang er hierboven nog rijen `open` staan). Pagina 1 van morgen is het segment na
-  het laatste segment van vandaag.
+  klassieke-bedrijfswagen, (oldtimer zolang er hierboven nog rijen `open` staan). Elke run neemt het segment na dat van de vorige
+  run (de laatst afgeronde rij in segmenten.json).
 - Binnen een segment: de eerste rij met status `open` in `segmenten.json` (op rang, dus de meest geregistreerde eerst).
 
 ## Werkwijze per pagina
@@ -127,9 +129,9 @@ Volg de werkwijze van fase 1 hierboven (stap 2 tot 5), met deze aanvullingen:
 5. **`bijgewerkt`** op de echte datum van schrijven; de sitemap gebruikt die als lastModified.
 6. Zet de rij in `segmenten.json` op `klaar JJJJ-MM-DD` met het pad, bijvoorbeeld `klaar 2026-12-14 bmw/3-serie/e90`.
 7. Bouwen, lokaal controleren (geen pageerrors, FAQ en JSON-LD aanwezig), deployen, naar GitHub pushen, live controleren.
-8. Na beide pagina's: één bericht aan Bas met de twee links, wat er niet in staat omdat de bron ontbrak, en de prompts
-   in /beheer/modelinfo. Plan daarna met send_later de volgende run voor morgen 09:13. Zijn alle lijsten leeg: niets
-   meer plannen en Bas melden.
+8. Na elke pagina: een kort bericht aan Bas met de link, wat er niet in staat omdat de bron ontbrak, en de prompts in
+   /beheer/modelinfo. Plan daarna met send_later de volgende run op het volgende tijdstip uit het ritme (na 15:52 de
+   eerstvolgende werkdag 09:13). Zijn alle lijsten leeg: niets meer plannen en Bas melden.
 
 ## Overzichtspagina's
 `/dagwaarde/oldtimers`, `/youngtimers`, `/greentimers`, `/klassieke-motoren`, `/klassieke-bedrijfswagens`.
