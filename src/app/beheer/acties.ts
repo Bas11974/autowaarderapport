@@ -92,8 +92,8 @@ export async function stuurPlannerOpnieuw(fd: FormData) {
   const a = await afspraakOpId(tekst(fd, "id"));
   if (!a) return;
   const m = await mailFysiekAanvraag(a.naam, { kenteken: a.voertuig.kenteken ?? "", merk: a.voertuig.merk, model: a.voertuig.model }, `${await basisUrl()}/afspraak/${a.token}`);
-  await stuurMail(a.email, m.onderwerp, m.html, m.tekst);
-  redirect(`/beheer/afspraken/${a.id}?verstuurd=1`);
+  const r = await stuurMail(a.email, m.onderwerp, m.html, m.tekst);
+  redirect(`/beheer/afspraken/${a.id}?${r.verstuurd ? "verstuurd=1" : `mailfout=${encodeURIComponent(r.reden ?? "onbekend")}`}`);
 }
 
 /** Aanvraag aanmaken vanuit het beheer, bijvoorbeeld na een telefoontje. */

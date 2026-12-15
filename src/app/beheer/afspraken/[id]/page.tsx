@@ -81,11 +81,12 @@ async function Inhoud({ params, searchParams }: { params: PageProps<"/beheer/afs
           {a.status === "open" && (
             <form action={stuurPlannerOpnieuw} className="mt-4 rounded-md bg-mist/60 p-3 text-sm">
               <input type="hidden" name="id" value={a.id} />
-              <p>De klant heeft nog geen datum gekozen. Plannerlink: <span className="break-all font-mono text-xs">{plannerUrl}</span></p>
+              <p>De klant heeft nog geen datum gekozen. Plannerlink: <a href={plannerUrl} target="_blank" rel="noopener noreferrer" className="break-all font-mono text-xs text-eu underline underline-offset-2">{plannerUrl}</a></p>
               <button type="submit" className="mt-2 font-semibold text-eu underline underline-offset-4">
                 Plannerlink opnieuw mailen
               </button>
-              {sp.verstuurd && <span className="ml-3 text-ok">Verstuurd.</span>}
+              {sp.verstuurd && <span className="ml-3 text-ok">Verstuurd naar {a.email}.</span>}
+              {sp.mailfout && <span className="ml-3 text-red-700">Niet verstuurd: {sp.mailfout}</span>}
             </form>
           )}
         </section>
