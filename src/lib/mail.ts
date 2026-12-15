@@ -37,7 +37,7 @@ export function layout(titel: string, inhoud: string, voet = "") {
   return `<!doctype html><html lang="nl"><body style="margin:0;background:#eef2f4;font-family:Arial,sans-serif;color:#15202b">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #c8d1d8;border-radius:8px">
-<tr><td style="background:#f2c200;padding:14px 24px;font-weight:bold;font-size:18px;border-radius:8px 8px 0 0">AutoWaardeRapport</td></tr>
+<tr><td style="padding:18px 24px 14px;border-bottom:4px solid #f2c200;border-radius:8px 8px 0 0"><a href="https://autowaarderapport.nl/" style="text-decoration:none"><img src="https://autowaarderapport.nl/logo/autowaarderapport-mail.png" width="240" height="47" alt="AutoWaardeRapport" style="display:block;border:0;width:240px;height:auto;font-family:Arial,sans-serif;font-size:20px;font-weight:bold;color:#052e4a"></a></td></tr>
 <tr><td style="padding:24px;font-size:16px;line-height:1.55">
 <h1 style="font-size:22px;margin:0 0 12px">${esc(titel)}</h1>${inhoud}
 </td></tr>

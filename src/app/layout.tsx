@@ -5,6 +5,7 @@ import { NieuwsbriefAanmelding } from "@/components/NieuwsbriefAanmelding";
 import { WhatsAppIcoon, WhatsAppKnop, WHATSAPP_URL } from "@/components/WhatsAppKnop";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Image from "next/image";
 import Link from "next/link";
 import { MobielMenu } from "@/components/MobielMenu";
 import { FooterKlassiekers } from "@/components/FooterKlassiekers";
@@ -42,8 +43,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-screen flex-col">
         <header className="relative border-b border-line bg-white">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
-            <Link href="/" className="font-display text-lg font-bold tracking-tight text-ink">
-              AutoWaardeRapport
+            <Link href="/" aria-label="AutoWaardeRapport, naar de homepage" className="shrink-0">
+              <Image
+                src="/logo/autowaarderapport-horizontaal.svg"
+                alt="AutoWaardeRapport"
+                width={980}
+                height={190}
+                priority
+                unoptimized
+                className="h-10 w-auto sm:h-14"
+              />
             </Link>
             <nav aria-label="Hoofdmenu" className="hidden gap-6 text-[0.95rem] text-ink-soft md:flex">
               <Link href="/#rapporten" className="hover:text-ink">Rapporten</Link>
@@ -59,7 +68,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mt-24 bg-ink text-mist">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
             <div>
-              <p className="font-display text-lg font-bold">AutoWaardeRapport</p>
+              <Image
+                src="/logo/autowaarderapport-horizontaal-wit.svg"
+                alt="AutoWaardeRapport"
+                width={980}
+                height={190}
+                unoptimized
+                className="h-10 w-auto"
+              />
               <address className="mt-2 text-sm not-italic leading-relaxed text-mist/70">
                 Een dienst van Oude Luttikhuys BV
                 <br />

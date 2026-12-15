@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="380" viewBox="0 0 560 380" role="img" aria-labelledby="title desc">
+<title id="title">AutoWaardeRapport</title>
+<desc id="desc">Los beeldmerk.</desc>
+<g transform="translate(0 5)">
+<g id="beeldmerk">
+  <!-- Shield -->
+  <path fill="#052E4A" d="M143 98V57L280 14 417 57V98H396V72L280 35 164 72V98Z"/>
+  <path fill="#009CA7" d="M154 260H177C204 287 245 314 280 333C316 314 357 287 383 260H406C378 294 328 330 280 356C232 330 182 294 154 260Z"/>
+  <!-- Classic car; its inner section is hidden by the report. -->
+  <g id="klassieker" transform="translate(15 0)">
+    <path fill="#052E4A" d="M83 171C91 148 96 126 116 114C130 106 151 105 175 105H273V276H124L121 289C120 296 115 301 106 301H90C80 301 75 295 73 284L71 274C59 270 54 262 56 251C45 230 46 209 54 192C60 180 70 174 83 171Z"/>
+    <path fill="#fff" d="M96 167L107 139C112 130 121 125 135 123C149 121 163 121 174 121H267V151H176L175 168Z"/>
+    <path fill="#052E4A" d="M100 165C124 158 151 155 177 155H272V172H98Z"/>
+    <circle cx="87" cy="210" r="17" fill="#fff"/>
+    <circle cx="87" cy="244" r="5.8" fill="#fff"/>
+    <path d="M163 171C161 188 158 204 158 216C158 221 160 223 162 223C165 223 167 221 167 216C167 203 165 186 163 171Z" fill="#fff"/>
+    <path d="M128 235H268M127 250H268" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M64 265H275" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <rect x="108" y="249" width="10" height="32" rx="5" fill="#fff"/>
+  </g>
+  <!-- Modern car; shifted inwards under the report. -->
+  <g id="moderne-auto" transform="translate(-15 0)">
+    <path fill="#052E4A" d="M286 110H393C426 110 446 116 461 130L492 163C509 167 520 176 525 193C529 209 530 228 527 250L525 275C524 289 520 301 508 301H492C482 301 478 297 476 285L474 279H286Z"/>
+    <path fill="#052E4A" d="M493 150C498 145 514 145 522 150C529 154 529 160 522 163L501 167Z"/>
+    <path fill="#fff" d="M286 151H480L484 158H286Z"/>
+    <path d="M486 181L512 171Q519 168 516 179L513 188Q510 195 503 197L472 203L452 197Z" fill="#fff"/>
+    <path fill="#fff" d="M286 233H447L458 242L447 245H286Z"/>
+    <path fill="#fff" d="M286 260H453L463 268L451 271H286Z"/>
+    <path fill="#fff" d="M486 249L509 242L514 242L512 249Q509 253 502 255L479 258Z"/>
+  </g>
+  <!-- The document is placed above both cars. Its white contour gives crisp separation. -->
+  <path d="M213 72H308L352 116V293Q352 301 344 301H213Q205 301 205 293V80Q205 72 213 72Z" fill="#fff" stroke="#fff" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M213 72H308L352 116V293Q352 301 344 301H213Q205 301 205 293V80Q205 72 213 72Z" fill="#fff" stroke="#052E4A" stroke-width="6.8" stroke-linejoin="round"/>
+  <path d="M308 72V116H352" fill="none" stroke="#052E4A" stroke-width="6.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Valuation bars -->
+  <g fill="#F65B0B">
+    <rect x="231" y="150" width="13" height="15" rx="0.7"/>
+    <rect x="250" y="136" width="13" height="29" rx="0.7"/>
+    <rect x="269" y="119" width="13" height="46" rx="0.7"/>
+    <rect x="288" y="101" width="13" height="64" rx="0.7"/>
+  </g>
+  <path d="M223 177H335" fill="none" stroke="#F65B0B" stroke-width="3.7" stroke-linecap="round"/>
+  <!-- Checklist -->
+  <g fill="none" stroke="#F65B0B" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.2">
+    <path d="M227 198L234 205L247 191"/>
+    <path d="M227 231L234 238L247 224"/>
+    <path d="M227 264L234 271L247 257"/>
+  </g>
+  <g fill="none" stroke="#052E4A" stroke-width="6.2" stroke-linecap="round">
+    <path d="M265 198H329"/><path d="M265 231H329"/><path d="M265 264H329"/>
+  </g>
+</g>
+</g>
+</svg>

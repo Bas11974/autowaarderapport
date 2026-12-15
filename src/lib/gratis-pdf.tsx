@@ -6,6 +6,7 @@ import { aantalInRegister } from "@/lib/rdw-import";
 import { haalRdwVolledig, type RdwVolledig, type Regel } from "@/lib/rdw-volledig";
 import { maakBestelLinkVoorPdf, type RapportLink } from "@/lib/rapportlinks";
 import { GRATIS_NAAM } from "@/lib/gratis-rapport";
+import { LOGO_PDF, LOGO_VERHOUDING } from "@/lib/logo-pdf";
 import type { Tellerstand } from "@/lib/vehicle";
 
 // Zelfde huisstijl als de mail: inkt, mist, lijn en kentekengeel.
@@ -20,7 +21,7 @@ export const PRIJS_TOELICHTING =
 
 const s = StyleSheet.create({
   pagina: { paddingTop: 0, paddingBottom: 60, fontFamily: "Helvetica", fontSize: 9.5, color: INK, lineHeight: 1.4 },
-  balk: { backgroundColor: PLAAT, paddingVertical: 12, paddingHorizontal: 40, flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 24 },
+  balk: { borderBottomWidth: 3, borderBottomColor: PLAAT, paddingVertical: 12, paddingHorizontal: 40, flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 24 },
   merk: { fontFamily: "Helvetica-Bold", fontSize: 14 },
   balkRechts: { fontSize: 8.5 },
   inhoud: { paddingHorizontal: 40 },
@@ -74,7 +75,7 @@ function GratisDocument({ link, rdw, teller, inRegister, bestel }: Gegevens) {
     <Document title={`${GRATIS_NAAM} ${v.merk} ${v.model}`} author="AutoWaardeRapport" language="nl">
       <Page size="A4" style={s.pagina}>
         <View style={s.balk} fixed>
-          <Text style={s.merk}>AutoWaardeRapport</Text>
+          <Image src={LOGO_PDF} style={{ width: 150, height: 150 / LOGO_VERHOUDING }} />
           <Text style={s.balkRechts}>autowaarderapport.nl</Text>
         </View>
         <View style={s.inhoud}>

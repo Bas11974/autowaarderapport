@@ -5,6 +5,7 @@ import { Document, Image, Page, StyleSheet, Text, View, renderToBuffer } from "@
 import { leesFotoBestand, type Dossier, type DossierFoto } from "@/lib/opslag";
 import { ADVERTENTIE, adresVan, FOTOS, naamVan, rapportTekst, type CorrectieVeld } from "@/lib/vragenlijst";
 import { zegge } from "@/lib/zegge";
+import { LOGO_PDF, LOGO_VERHOUDING } from "@/lib/logo-pdf";
 
 /**
  * Taxatierapport als pdf. Opbouw naar de gangbare Nederlandse indeling (rubrieken A t/m H),
@@ -83,8 +84,7 @@ function Kop({ nummer }: { nummer: string }) {
   return (
     <View style={s.kop} fixed>
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        <View style={s.merkAccent} />
-        <Text style={s.merk}>AutoWaardeRapport</Text>
+        <Image src={LOGO_PDF} style={{ width: 130, height: 130 / LOGO_VERHOUDING }} />
       </View>
       <Text style={s.kopRechts}>Dossiernummer {nummer}</Text>
     </View>
