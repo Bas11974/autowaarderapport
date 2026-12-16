@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Pagina } from "@/lib/paginas";
+import { TekstMetLinks } from "@/components/TekstMetLinks";
 
 export function InhoudPagina({ pagina, children }: { pagina: Pagina; children?: React.ReactNode }) {
   return (
@@ -22,7 +23,7 @@ export function InhoudPagina({ pagina, children }: { pagina: Pagina; children?: 
         </h1>
         <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/85">
           {pagina.alineas.map((a) => (
-            <p key={a}>{a}</p>
+            <p key={a}><TekstMetLinks tekst={a} /></p>
           ))}
         </div>
         <Link

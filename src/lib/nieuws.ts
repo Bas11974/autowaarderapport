@@ -1,7 +1,8 @@
 /**
  * Nieuwsberichten. Elk bericht verschijnt automatisch vanaf `datum` (07:00 Nederlandse tijd).
  * Ritme: maandag, woensdag en vrijdag. Bij actueel nieuws een extra bericht én de katernpagina bijwerken.
- * Geschreven: 22 november 2026 (t/m 18 december) en 22 november 2026 (21 december t/m 15 januari). Feiten met bron; controleer berichten over wetgeving na de stemming in de Eerste Kamer.
+ * Geschreven: 22 november 2026 (t/m 18 december) en 22 november 2026 (21 december t/m 15 januari). Feiten met bron; bijgewerkt na de stemming in de Eerste Kamer (15 december 2026).
+ * Tekst in p- en ul-blokken mag interne links bevatten als [tekst](/pad).
  */
 export type Blok = { p: string } | { h: string } | { ul: string[] };
 
@@ -33,13 +34,14 @@ export const BERICHTEN: Bericht[] = [
       { p: "Het amendement kreeg brede steun: 140 van de 150 Kamerleden stemden voor. Het Belastingplan 2027 zelf werd met 76 tegen 74 stemmen aangenomen." },
       { h: "Hogere bijtelling in 2028 tot en met 2030" },
       { p: "De geleidelijke verhoging kost de schatkist geld. Om dat te betalen, gaat het bijtellingspercentage voor youngtimers in 2028, 2029 en 2030 omhoog van 35% naar 45% van de waarde in het economisch verkeer. Vanaf 2031 wordt het 36%. Een youngtimer met een waarde van € 10.000 geeft in die jaren dus € 4.500 bijtelling per jaar in plaats van € 3.500." },
-      { h: "Nog niet definitief" },
-      { p: "Het Belastingplan gaat nu naar de Eerste Kamer. Die kan het plan alleen in zijn geheel aannemen of verwerpen. De stemming wordt half december verwacht. Pas daarna is de nieuwe regeling zeker. Wij werken dit bericht en onze pagina over de youngtimerregeling bij zodra de uitslag bekend is." },
+      { h: "Nu definitief" },
+      { p: "Bijgewerkt op 16 december 2026. De Eerste Kamer heeft het Belastingplan 2027 op 15 december aangenomen. De stapsgewijze verhoging van de leeftijdsgrens en de hogere bijtelling in 2028 tot en met 2030 zijn daarmee definitief. Meer leest u op onze pagina over de [youngtimerregeling](/youngtimerregeling)." },
       { h: "Wat betekent dit voor u?" },
-      { p: "Rijdt u een auto van de zaak die onder de youngtimerregeling valt, dan betaalt u bijtelling over de waarde in het economisch verkeer (WEV) in plaats van over de oorspronkelijke cataloguswaarde. Die waarde onderbouwt u met een taxatierapport van een onafhankelijk taxateur. Is uw auto in 2027 jonger dan 17 jaar, dan vervalt dat voordeel en gaat de bijtelling terug naar de cataloguswaarde." },
+      { p: "Rijdt u een auto van de zaak die onder de youngtimerregeling valt, dan betaalt u bijtelling over de [waarde in het economisch verkeer (WEV)](/nieuws/waarde-in-het-economisch-verkeer-onderbouwen) in plaats van over de oorspronkelijke cataloguswaarde. Die waarde onderbouwt u met een [WEV-taxatie](/taxatie/belastingdienst) van een onafhankelijk taxateur. Is uw auto in 2027 jonger dan 17 jaar, dan vervalt dat voordeel en gaat de bijtelling terug naar de cataloguswaarde." },
       { p: "Twijfelt u of uw auto volgend jaar nog meetelt? Kijk naar de datum van eerste toelating op uw kentekenbewijs, of vul uw kenteken in op onze homepage." },
     ],
     bronnen: [
+      { titel: "Eerste Kamer: Senaat stemt voor Pakket Belastingplan 2027", url: "https://www.eerstekamer.nl/nieuws/20261215/senaat_stemt_voor_pakket" },
       { titel: "Accountant.nl: Kamer stemt in met versoepeling youngtimerregeling", url: "https://www.accountant.nl/nieuws/2026/11/kamer-stemt-in-met-versoepeling-youngtimerregeling/" },
       { titel: "AutoReview: Youngtimerregeling gerepareerd", url: "https://www.autoreview.nl/nieuws/id/38603/youngtimerregeling-gerepareerd-maar-gratis-ging-dat-niet" },
       { titel: "SRA: Wijzigingen voor auto's in belastingplanpakket 2027", url: "https://www.sra.nl/nieuws/011102/2026/11/wijzigingen-voor-autos-in-belastingplanpakket-2027" },
@@ -58,7 +60,7 @@ export const BERICHTEN: Bericht[] = [
       { p: "Vanaf 1 januari 2027 betaalt een werkgever een pseudo-eindheffing als hij een personenauto met CO2-uitstoot beschikbaar stelt aan een werknemer die de auto ook privé gebruikt. Dat geldt ook voor een directeur-grootaandeelhouder die een auto van zijn bv rijdt. De heffing komt bovenop de gewone bijtelling bij de werknemer." },
       { h: "Hoe hoog is de heffing?" },
       { p: "De pseudo-eindheffing is 12% per jaar van de cataloguswaarde, inclusief btw en bpm. Bij een auto met een cataloguswaarde van € 40.000 betaalt de werkgever dus € 4.800 per jaar. Die kosten mogen niet worden doorberekend aan de werknemer." },
-      { p: "Is de auto ouder dan 25 jaar, dan rekent u niet met de cataloguswaarde maar met de waarde in het economisch verkeer (WEV). Bij een WEV van € 10.000 is de heffing dan € 1.200 per jaar." },
+      { p: "Is de auto ouder dan 25 jaar, dan rekent u niet met de cataloguswaarde maar met de [waarde in het economisch verkeer (WEV)](/nieuws/waarde-in-het-economisch-verkeer-onderbouwen). Bij een WEV van € 10.000 is de heffing dan € 1.200 per jaar." },
       { h: "Voor welke auto's?" },
       { ul: ["Benzine-, diesel-, lpg- en hybride personenauto's", "Alleen als de auto ook privé wordt gebruikt; woon-werkverkeer telt hier als privé", "Niet voor volledig elektrische auto's, bestelauto's en auto's die uitsluitend zakelijk worden gebruikt"] },
       { h: "Uitzonderingen die nu definitief zijn" },
@@ -67,9 +69,10 @@ export const BERICHTEN: Bericht[] = [
       { h: "Eerste maanden van 2027: houd het zelf bij" },
       { p: "Niet alle salarissoftware kan de 14-dagenregel op 1 januari verwerken. Het kabinet geeft aan dat werkgevers in 2027 zelf mogen bijhouden wanneer de uitzondering geldt en dat later in de loonaangifte mogen verwerken. Leg daarom per auto vast wanneer die beschikbaar is gesteld en aan wie." },
       { h: "Overgangsrecht" },
-      { p: "Auto's die een werkgever al vóór 1 januari 2027 beschikbaar heeft gesteld, vallen tot en met 31 december 2030 niet onder de heffing. Die verlenging (eerst was het 17 september 2030) zit in het aangenomen pakket. Neemt een werknemer zijn auto mee naar een andere werkgever, ook binnen hetzelfde concern, dan vervalt het overgangsrecht en is de heffing direct verschuldigd." },
+      { p: "Auto's die een werkgever al vóór 1 januari 2027 beschikbaar heeft gesteld, vallen tot en met 31 december 2030 niet onder de heffing. Meer daarover leest u in ons bericht over het [overgangsrecht](/nieuws/overgangsrecht-pseudo-eindheffing). Die verlenging (eerst was het 17 september 2030) zit in het aangenomen pakket. Neemt een werknemer zijn auto mee naar een andere werkgever, ook binnen hetzelfde concern, dan vervalt het overgangsrecht en is de heffing direct verschuldigd." },
       { h: "Waar de waarde van de auto meetelt" },
-      { p: "Voor een auto van meer dan 25 jaar oud moet de werkgever de waarde in het economisch verkeer kunnen onderbouwen. Een ondertekend taxatierapport is daarvoor het meest gebruikte bewijs. Let op het verschil met de youngtimerregeling: een auto van 17 tot en met 25 jaar oud is voor de bijtelling van de werknemer een youngtimer (bijtelling over de WEV), maar voor de pseudo-eindheffing telt dan nog de oorspronkelijke cataloguswaarde." },
+      { p: "Voor een auto van meer dan 25 jaar oud moet de werkgever de waarde in het economisch verkeer kunnen onderbouwen. Een ondertekend taxatierapport is daarvoor het meest gebruikte bewijs, bijvoorbeeld een [uitgebreid waarderapport](/uitgebreid-waarderapport) of een [taxatie op locatie](/taxatie/fysiek) door een beëdigd taxateur. Lees ook wat de Belastingdienst verwacht bij een [WEV-taxatie](/taxatie/belastingdienst)." },
+      { p: "Let op het verschil met de [youngtimerregeling](/youngtimerregeling): een auto van 17 tot en met 25 jaar oud is voor de [bijtelling](/bijtelling) van de werknemer een youngtimer (bijtelling over de WEV), maar voor de pseudo-eindheffing telt dan nog de oorspronkelijke cataloguswaarde." },
       { p: "Bij oudere auto's is de oorspronkelijke catalogusprijs niet altijd makkelijk te vinden. Bronnen zijn onder meer het RDW-register, prijslijsten van de importeur en oude brochures. Twijfelt u over uw eigen situatie, overleg dan met uw boekhouder of belastingadviseur." },
     ],
     bronnen: [
@@ -255,7 +258,7 @@ export const BERICHTEN: Bericht[] = [
       { h: "Elektrische auto van de zaak" },
       { p: "Voor een volledig elektrische auto die in 2027 voor het eerst op kenteken komt, is de bijtelling 20% over de eerste € 30.000 van de cataloguswaarde en 22% over het deel daarboven. Dat percentage geldt 60 maanden. Vanaf 2028 is de bijtelling voor nieuwe elektrische auto's gelijk aan die voor andere auto's: 22%." },
       { h: "Wat kunt u nu al doen?" },
-      { ul: ["Zet de datum van eerste toelating van uw auto naast de nieuwe leeftijdsgrens", "Laat de waarde in het economisch verkeer bepalen als uw auto onder de youngtimerregeling blijft", "Bespreek met uw werkgever of boekhouder wat de pseudo-eindheffing voor jullie betekent"] },
+      { ul: ["Zet de datum van eerste toelating van uw auto naast de nieuwe leeftijdsgrens", "Laat de [waarde in het economisch verkeer](/taxatie/belastingdienst) bepalen als uw auto onder de youngtimerregeling blijft", "Bespreek met uw werkgever of boekhouder wat de pseudo-eindheffing voor jullie betekent"] },
     ],
     bronnen: [
       { titel: "Accountant.nl: Kamer stemt in met versoepeling youngtimerregeling", url: "https://www.accountant.nl/nieuws/2026/11/kamer-stemt-in-met-versoepeling-youngtimerregeling/" },
@@ -344,11 +347,11 @@ export const BERICHTEN: Bericht[] = [
     metaBeschrijving: "Rijdt u een youngtimer van de zaak? Controleer de leeftijd van uw auto, laat de waarde in het economisch verkeer vastleggen en bewaar uw rittenregistratie.",
     excerpt: "Over een paar dagen gaan de nieuwe regels voor youngtimers in. Met deze vier stappen weet u waar u in 2027 aan toe bent.",
     inhoud: [
-      { p: "Voor youngtimers van de zaak verandert er per 1 januari 2027 het nodige. Lees ons eerdere bericht en onze pagina over de youngtimerregeling voor de stand van zaken na de stemming in de Eerste Kamer." },
+      { p: "Voor youngtimers van de zaak verandert er per 1 januari 2027 het nodige. De Eerste Kamer heeft het Belastingplan 2027 op 15 december 2026 aangenomen: de leeftijdsgrens gaat naar 17 jaar en stijgt daarna jaarlijks tot 20 jaar in 2030. Alles op een rij leest u op onze pagina over de [youngtimerregeling](/youngtimerregeling)." },
       { h: "1. Controleer of uw auto nog meetelt" },
       { p: "Kijk op uw kentekenbewijs naar de datum van eerste toelating en zet die naast de leeftijdsgrens die in 2027 geldt. Valt uw auto er volgend jaar buiten, dan is de bijtelling weer een percentage van de oorspronkelijke cataloguswaarde. Dat kan een groot verschil zijn." },
       { h: "2. Laat de waarde vastleggen" },
-      { p: "De bijtelling voor een youngtimer is een percentage van de waarde in het economisch verkeer. Die waarde mag u opnieuw laten bepalen; omdat een oudere auto meestal in waarde daalt, kan dat uw bijtelling verlagen. Bij een restauratie of een waardestijging kan een nieuwe taxatie juist nodig zijn. Een onafhankelijk taxatierapport is uw onderbouwing als de Belastingdienst vragen stelt." },
+      { p: "De bijtelling voor een youngtimer is een percentage van de waarde in het economisch verkeer. Die waarde mag u opnieuw laten bepalen; omdat een oudere auto meestal in waarde daalt, kan dat uw bijtelling verlagen. Bij een restauratie of een waardestijging kan een nieuwe taxatie juist nodig zijn. Een onafhankelijk taxatierapport, zoals een [uitgebreid waarderapport](/uitgebreid-waarderapport) of een [taxatie op locatie](/taxatie/fysiek), is uw onderbouwing als de Belastingdienst vragen stelt." },
       { h: "3. Rijdt u minder dan 500 kilometer privé?" },
       { p: "Dan hoeft u geen bijtelling te betalen, maar u moet dat wel kunnen aantonen met een sluitende rittenregistratie. Bewaar die tot 7 jaar na afloop van het kalenderjaar." },
       { h: "4. Overleg met uw boekhouder" },
@@ -415,7 +418,7 @@ export const BERICHTEN: Bericht[] = [
       { h: "Reken het uit" },
       { p: "Bij een cataloguswaarde van € 45.000 is de heffing € 5.400 per jaar per auto. Die kosten mag u niet doorberekenen aan de werknemer. Zet het bedrag naast de kosten van een elektrische vervanger, of naast een vergoeding voor een privéauto." },
       { h: "Youngtimers" },
-      { p: "Voor de pseudo-eindheffing geldt tot en met 25 jaar de cataloguswaarde, ook als de auto voor de bijtelling een youngtimer is. Bij een oudere auto met een hoge oorspronkelijke catalogusprijs kan de heffing daardoor hoog uitvallen in verhouding tot wat de auto nu waard is. Pas bij een auto van meer dan 25 jaar telt de waarde in het economisch verkeer." },
+      { p: "Voor de pseudo-eindheffing geldt tot en met 25 jaar de cataloguswaarde, ook als de auto voor de bijtelling een youngtimer is. Bij een oudere auto met een hoge oorspronkelijke catalogusprijs kan de heffing daardoor hoog uitvallen in verhouding tot wat de auto nu waard is. Pas bij een auto van meer dan 25 jaar telt de [waarde in het economisch verkeer](/nieuws/waarde-in-het-economisch-verkeer-onderbouwen); die onderbouwt u met een [WEV-taxatie](/taxatie/belastingdienst)." },
       { p: "Twijfelt u over een individuele auto? Leg de situatie voor aan uw boekhouder of belastingadviseur." },
     ],
     bronnen: [

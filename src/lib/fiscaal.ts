@@ -2,7 +2,7 @@
  * Minimumleeftijd voor de youngtimerregeling (35% bijtelling over de waarde in het economisch verkeer).
  * 2026: 16 jaar (Belastingplan 2026).
  * 2027 en later: in behandeling. De Tweede Kamer stemde op 12 november 2026 in met een stapsgewijze
- * verhoging naar 20 jaar in 2030; de Eerste Kamer beslist in december 2026.
+ * verhoging naar 20 jaar in 2030; definitief sinds de Eerste Kamer op 15 december 2026 instemde.
  * Pas deze tabel aan zodra de wet definitief is.
  */
 export const YOUNGTIMER_GRENS: Record<number, { jaren: number; definitief: boolean }> = {

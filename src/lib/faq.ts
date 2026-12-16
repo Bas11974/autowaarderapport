@@ -44,10 +44,10 @@ export const FAQ_GROEPEN: FaqGroep[] = [
     titel: "Belastingdienst en bijtelling",
     vragen: [
       ["Wat is de youngtimerregeling?", "Voor een auto van de zaak die oud genoeg is, betaalt u 35% bijtelling over de waarde in het economisch verkeer in plaats van over de cataloguswaarde. In 2026 geldt de regeling voor auto's van 16 jaar en ouder."],
-      ["Verandert de youngtimerregeling in 2027?", "De Tweede Kamer stemde in met een geleidelijke verhoging: 17 jaar in 2027 tot 20 jaar in 2030. Daar staat tegenover dat de bijtelling in 2028 tot en met 2030 omhooggaat van 35% naar 45% van de waarde in het economisch verkeer. De Eerste Kamer stemt half december 2026; pas daarna is het definitief."],
+      ["Verandert de youngtimerregeling in 2027?", "Ja. De leeftijdsgrens wordt 17 jaar in 2027 en stijgt jaarlijks tot 20 jaar in 2030. Daar staat tegenover dat de bijtelling in 2028 tot en met 2030 omhooggaat van 35% naar 45% van de waarde in het economisch verkeer, en vanaf 2031 36% wordt. De Eerste Kamer heeft dit op 15 december 2026 definitief gemaakt."],
       ["Wat is de waarde in het economisch verkeer (WEV)?", "Het bedrag dat u redelijkerwijs moet betalen om de auto in die staat te kopen. De Belastingdienst kan om een onderbouwing vragen, bijvoorbeeld met een taxatierapport."],
-      ["Wat is de pseudo-eindheffing?", "Vanaf 1 januari 2027 betaalt een werkgever 12% per jaar over de cataloguswaarde van een fossiele auto van de zaak die ook privé wordt gebruikt. De heffing komt bovenop de bijtelling."],
-      ["Wat is de greentimerregeling?", "Een voorstel voor een lagere bijtelling voor volledig elektrische auto's van 5 tot 8 jaar oud. De regeling is nog niet definitief."],
+      ["Wat is de pseudo-eindheffing?", "Vanaf 1 januari 2027 betaalt een werkgever 12% per jaar over de cataloguswaarde van een fossiele auto van de zaak die ook privé wordt gebruikt. De heffing komt bovenop de bijtelling. Bij een auto ouder dan 25 jaar telt de waarde in het economisch verkeer in plaats van de cataloguswaarde."],
+      ["Wat is de greentimerregeling?", "Een lagere bijtelling van 14% over de cataloguswaarde voor volledig elektrische auto's van 5 tot 8 jaar oud, voor maximaal 3 jaar. De regeling gaat in 2029 in."],
       ["Heb ik een taxatie nodig bij BPM voor import?", "Niet verplicht, maar een taxatierapport kan de BPM verlagen als de auto meer is afgeschreven dan de standaardtabel aanneemt."],
     ],
   },

@@ -287,12 +287,12 @@ ${tabel(`
 <p>In 2026 geldt de regeling voor auto's van 16 jaar en ouder, met 35% bijtelling over de WEV. Lees alles over de regels en de geplande wijzigingen op de pagina <a href="/youngtimerregeling">youngtimerregeling</a>.</p>
 
 <h2>Wat verandert er vanaf 2027?</h2>
-<p>De Tweede Kamer heeft ingestemd met een stapsgewijze verhoging van de leeftijdsgrens naar 20 jaar in 2030, en een hogere bijtelling van 45% van de WEV in 2028 tot en met 2030. De Eerste Kamer stemt half december 2026 over het Belastingplan 2027. Pas daarna is de regeling definitief. Wij werken de <a href="/youngtimerregeling">youngtimerregeling</a> bij zodra de uitslag bekend is.</p>
+<p>De Eerste Kamer heeft het Belastingplan 2027 op 15 december 2026 aangenomen. De leeftijdsgrens gaat naar 17 jaar in 2027 en stijgt jaarlijks tot 20 jaar in 2030. In 2028 tot en met 2030 is de bijtelling 45% van de WEV, vanaf 2031 36%. Meer op de pagina <a href="/youngtimerregeling">youngtimerregeling</a>.</p>
 
 <h2>Andere fiscale situaties</h2>
 <ul class="checklist">
   <li><strong>Auto naar privé of naar de zaak:</strong> bij een overdracht tussen privé en onderneming moet de waarde zakelijk onderbouwd zijn.</li>
-  <li><strong>Pseudo-eindheffing:</strong> voor werkgevers met dure auto's speelt de waarde ook een rol. Zie <a href="/pseudo-eindheffing">pseudo-eindheffing</a>.</li>
+  <li><strong>Pseudo-eindheffing:</strong> voor een auto van de zaak ouder dan 25 jaar betaalt de werkgever 12% over de WEV in plaats van over de cataloguswaarde. Zie <a href="/pseudo-eindheffing">pseudo-eindheffing</a>.</li>
   <li><strong>Bijtelling algemeen:</strong> zie <a href="/bijtelling">bijtelling</a> en <a href="/greentimer">greentimer</a>.</li>
   <li><strong>BPM bij import:</strong> daarvoor gelden aparte, strengere eisen. Zie <a href="/taxatie/bpm-import">taxatierapport voor BPM</a>.</li>
 </ul>
@@ -310,7 +310,7 @@ ${tabel(`
     faq: [
       { q: "Over welke waarde betaal ik bijtelling voor een youngtimer?", a: "Over de waarde in het economisch verkeer (WEV), niet over de cataloguswaarde. In 2026 is de bijtelling 35% van de WEV." },
       { q: "Accepteert de Belastingdienst een online waarderapport?", a: "Een indicatief online rapport is niet genoeg. Gebruik het uitgebreid waarderapport of een taxatie op locatie, allebei ondertekend door een taxateur." },
-      { q: "Wat is de leeftijdsgrens voor een youngtimer in 2027?", a: "Volgens het voorstel 17 jaar in 2027, oplopend naar 20 jaar in 2030. De Eerste Kamer stemt half december 2026, daarna is dit definitief." },
+      { q: "Wat is de leeftijdsgrens voor een youngtimer in 2027?", a: "17 jaar in 2027, oplopend naar 20 jaar in 2030. Dit is definitief sinds de Eerste Kamer op 15 december 2026 het Belastingplan 2027 aannam." },
     ],
   },
 

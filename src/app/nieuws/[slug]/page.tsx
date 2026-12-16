@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { BERICHTEN, verschenenOp, type Bericht } from "@/lib/nieuws";
+import { TekstMetLinks } from "@/components/TekstMetLinks";
 
 export function generateStaticParams() {
   return BERICHTEN.map((b) => ({ slug: b.slug }));
@@ -38,9 +39,9 @@ function Inhoud({ b }: { b: Bericht }) {
       <h1 className="font-display mt-2 text-[clamp(1.9rem,4vw,2.9rem)] font-extrabold leading-tight tracking-tight">{b.titel}</h1>
       <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/85">
         {b.inhoud.map((blok, i) =>
-          "p" in blok ? <p key={i}>{blok.p}</p> :
+          "p" in blok ? <p key={i}><TekstMetLinks tekst={blok.p} /></p> :
           "h" in blok ? <h2 key={i} className="font-display pt-4 text-2xl font-bold text-ink">{blok.h}</h2> :
-          <ul key={i} className="list-disc space-y-1 pl-6">{blok.ul.map((x) => <li key={x}>{x}</li>)}</ul>,
+          <ul key={i} className="list-disc space-y-1 pl-6">{blok.ul.map((x) => <li key={x}><TekstMetLinks tekst={x} /></li>)}</ul>,
         )}
       </div>
       {b.bronnen.length > 0 && (

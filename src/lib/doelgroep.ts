@@ -14,7 +14,7 @@ export const KLASSIEKER_JAREN = 25;
 /**
  * Minimumleeftijd youngtimerregeling per kalenderjaar.
  * 2026: 16 jaar (wet). 2027 en later: voorstel Belastingplan 2027 zoals door de Tweede Kamer aangenomen
- * (17, 18, 19, vanaf 2030 20 jaar). De Eerste Kamer stemt half december 2026; pas daarna definitief.
+ * (17, 18, 19, vanaf 2030 20 jaar). Definitief sinds de Eerste Kamer op 15 december 2026 het Belastingplan 2027 aannam.
  */
 export function youngtimerGrens(jaar: number) {
   if (jaar <= 2026) return 16;
