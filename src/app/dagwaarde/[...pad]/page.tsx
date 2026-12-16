@@ -54,7 +54,16 @@ function faqVoor(g: Generatie): [string, string][] {
     [`Wat kost een taxatie van een ${n}?`, `Een online waarderapport kost € 39. Een uitgebreid waarderapport, beoordeeld en ondertekend door een beëdigd taxateur, kost € 121. Wilt u dat een taxateur bij u langskomt, vergelijk dan de prijzen van taxateurs bij u in de buurt.`],
     [`Hoe vaak moet ik mijn ${n} opnieuw laten taxeren?`, `De meeste verzekeraars vragen elke twee tot drie jaar een nieuw rapport. Met Mijn Garage krijgt u elke twee jaar automatisch een bijgewerkt, ondertekend rapport.`],
   ];
-  if (g.categorie !== "motor") {
+  if (g.segment === "greentimer") {
+    lijst[2] = [
+      `Heb ik een taxatierapport nodig voor mijn ${n}?`,
+      `Voor de bijtelling niet: ook onder de greentimerregeling telt de oorspronkelijke cataloguswaarde. Een taxatierapport is wel nuttig als u de werkelijke waarde moet onderbouwen, bijvoorbeeld bij verkoop, schade of een verdeling. Bij een elektrische auto hoort daar de conditie van de accu bij.`,
+    ];
+    lijst.splice(2, 0, [
+      `Valt een ${n} onder de greentimerregeling?`,
+      `De greentimerregeling uit het Belastingplan 2027 geldt vanaf 2029 voor volledig elektrische auto's van 5 tot 8 jaar oud met een oorspronkelijke catalogusprijs onder € 65.000. Of een ${n} daaronder valt, hangt af van de datum van eerste toelating en de catalogusprijs.`,
+    ]);
+  } else if (g.categorie !== "motor") {
     lijst.splice(2, 0, [
       `Valt een ${n} onder de youngtimerregeling?`,
       g.vanaf <= yt
@@ -142,7 +151,11 @@ export default async function Page({ params }: PageProps<"/dagwaarde/[...pad]">)
       <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 rounded-lg border border-line bg-white p-5 sm:grid-cols-4">
         <div><dt className="text-sm text-ink-soft">Bouwjaren</dt><dd className="font-semibold">{g.vanaf} – {g.tot}</dd></div>
         <div><dt className="text-sm text-ink-soft">Uitvoeringen</dt><dd className="font-semibold">{g.carrosserie.join(", ")}</dd></div>
-        <div><dt className="text-sm text-ink-soft">Youngtimer in {PEILJAAR}</dt><dd className="font-semibold">bouwjaar t/m {PEILJAAR - grens}</dd></div>
+        {g.segment === "greentimer" ? (
+          <div><dt className="text-sm text-ink-soft">Greentimer</dt><dd className="font-semibold">vanaf 2029, 5 tot 8 jaar oud</dd></div>
+        ) : (
+          <div><dt className="text-sm text-ink-soft">Youngtimer in {PEILJAAR}</dt><dd className="font-semibold">bouwjaar t/m {PEILJAAR - grens}</dd></div>
+        )}
         <div><dt className="text-sm text-ink-soft">Nog in Nederland</dt><dd className="font-semibold"><Suspense fallback="…"><AantalNL g={g} /></Suspense></dd></div>
       </dl>
       <Suspense fallback={null}>
