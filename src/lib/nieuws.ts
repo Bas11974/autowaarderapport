@@ -113,7 +113,7 @@ export const BERICHTEN: Bericht[] = [
       { h: "Wat staat er in het voorstel?" },
       { ul: ["Voor volledig elektrische auto's van 5 tot 8 jaar oud", "Bijtelling van 14%", "Berekend over de oorspronkelijke cataloguswaarde, niet over de dagwaarde", "Alleen voor auto's met een oorspronkelijke catalogusprijs onder € 65.000"] },
       { h: "Wat is de status?" },
-      { p: "Het gaat om een voorstel. Bij de presentatie van het Belastingplan 2027 stond dat over een mogelijke greentimerregeling nog verdere besluitvorming volgt. De wettelijke uitwerking moet de details vastleggen." },
+      { p: "Bijgewerkt op 16 december 2026. De greentimerregeling zit in het pakket Belastingplan 2027, dat de Eerste Kamer op 15 december 2026 heeft aangenomen. De regeling gaat in 2029 in en geldt per auto voor maximaal 3 jaar." },
       { h: "Is een taxatie nodig?" },
       { p: "Voor de bijtelling zelf niet: die gaat uit van de oorspronkelijke cataloguswaarde. Een waardebepaling blijft wel nuttig bij verkoop, inruil of verzekering." },
     ],
