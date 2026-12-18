@@ -40,11 +40,14 @@ export const UITGEBREID_INCL = incl(EX_BTW.online);
 export const UITGEBREID_SPOED_INCL = UITGEBREID_INCL + SPOED_MEERPRIJS_INCL;
 export const UITGEBREID_SPOED_EX = exVanIncl(UITGEBREID_SPOED_INCL);
 
+/** Prijs zoals we hem op de site tonen: hele euro's, zonder cijfers achter de komma (besloten 18-12-2026). Betalingen rekenen exact. */
+export const euroRond = (n: number) => euro(Math.round(n));
+
 /** Bedrag in vaste tekst (mail, pdf, meta, FAQ): beide bedragen, standaardweergave eerst. */
 export function prijsTekst(ex: number, opties: { vanaf?: boolean } = {}): string {
   const v = opties.vanaf ? "vanaf " : "";
-  const e = `${euro(ex)} excl. btw`;
-  const i = `${euro(incl(ex))} incl. btw`;
+  const e = `${euroRond(ex)} excl. btw`;
+  const i = `${euroRond(incl(ex))} incl. btw`;
   return BTW_STANDAARD === "excl" ? `${v}${e} (${i})` : `${v}${i} (${e})`;
 }
 
@@ -56,7 +59,7 @@ export function prijsHtml(ex: number, opties: { vanaf?: boolean; label?: boolean
   const v = opties.vanaf ? "vanaf " : "";
   const label = opties.label ?? true;
   const deel = (soort: BtwWeergave, n: number) =>
-    `<span class="p-${soort}">${v}${euro(n)}${label ? ` <small>${soort}. btw</small>` : ""}</span>`;
+    `<span class="p-${soort}">${v}${euroRond(n)}${label ? ` <small>${soort}. btw</small>` : ""}</span>`;
   return `<span class="prijs">${deel("excl", ex)}${deel("incl", incl(ex))}</span>`;
 }
 

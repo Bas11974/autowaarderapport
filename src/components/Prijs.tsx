@@ -1,4 +1,4 @@
-import { euro, incl } from "@/lib/tarieven";
+import { euroRond, incl } from "@/lib/tarieven";
 
 /**
  * Toont een bedrag exclusief of inclusief btw. Beide staan in de html; css kiest op basis van
@@ -8,7 +8,7 @@ export function Prijs({ ex, vanaf, label = true }: { ex: number; vanaf?: boolean
   const deel = (soort: "excl" | "incl", n: number) => (
     <span className={`p-${soort}`}>
       {vanaf ? "vanaf " : ""}
-      {euro(n)}
+      {euroRond(n)}
       {label && <small className="ml-1">{soort}. btw</small>}
     </span>
   );
