@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
       // De oude BPM-pagina is opgegaan in de uitgebreidere pagina over BPM bij import.
       { source: "/taxatie/bpm", destination: "/taxatie/bpm-import", permanent: true },
       { source: "/over-ons", destination: "/taxateurs/mtn", permanent: false },
+      // Dubbele pagina voor de eerste Fiat Ducato samengevoegd (18-12-2026).
+      { source: "/dagwaarde/fiat/ducato/280-290", destination: "/dagwaarde/fiat/ducato/eerste-generatie", permanent: true },
       {
         source: "/:pad*",
         has: [{ type: "host", value: "(www\\.)?autotaxatieportaal\\.nl" }],

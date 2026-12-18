@@ -1,7 +1,7 @@
 import type { ModelInfo } from "./types";
 
 export const FIAT_DUCATO_280_290: ModelInfo = {
-  sleutel: "fiat/ducato/280-290",
+  sleutel: "fiat/ducato/eerste-generatie",
   weergave: "Fiat Ducato (type 280/290)",
   bijgewerkt: "2026-12-16",
   kop: "Geschiedenis van de eerste Fiat Ducato",

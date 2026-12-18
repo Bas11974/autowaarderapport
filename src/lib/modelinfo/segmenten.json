@@ -2507,7 +2507,7 @@
    "model": "Ducato",
    "rdwAantal": 12404,
    "bouwjaren": "1982-2001",
-   "status": "klaar 2026-12-16 fiat/ducato/280-290"
+   "status": "klaar 2026-12-16 fiat/ducato/eerste-generatie"
   },
   {
    "segment": "klassieke-bedrijfswagen",
@@ -2516,7 +2516,7 @@
    "model": "Transporter",
    "rdwAantal": 8679,
    "bouwjaren": "1955-2001",
-   "status": "open"
+   "status": "klaar 2026-12-18 volkswagen/transporter/t4 (T1-T3 hadden al een pagina)"
   },
   {
    "segment": "klassieke-bedrijfswagen",
