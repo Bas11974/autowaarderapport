@@ -190,7 +190,7 @@ const RIJEN: Rij[] = [
 
   // ───────── Motoren
   ["motor", "Honda", "CB750", "Four", 1969, 1978, ["naked"],
-    "De CB750 Four wordt vaak de eerste superbike genoemd.", ["Vroege 'sandcast' of later", "Originaliteit", "Uitlaatsysteem origineel"], 1],
+    "De CB750 Four wordt vaak de eerste superbike genoemd.", ["Vroege 'sandcast' of later", "Originaliteit", "Uitlaatsysteem origineel"], 3, "klassieke-motor"],
   ["motor", "BMW", "R 80", undefined, 1977, 1995, ["toer", "G/S", "GS"],
     "De R 80 met boxermotor is betrouwbaar en populair, vooral de G/S.", ["Uitvoering (RT, G/S, GS)", "Onderhoud", "Originaliteit"], 1],
   ["motor", "BMW", "R 1100", undefined, 1993, 2001, ["RS", "GS", "R", "RT", "S"],
@@ -325,6 +325,7 @@ export const RDW_ZOEK: Record<string, { merk: string | string[]; patroon: string
   "bmw/3-serie/e90": { merk: "BMW", patroon: "^(3[123][0-9]|M3|3ER)", vanaf: 2005, tot: 2011 },
   "volkswagen/transporter/t4": { merk: "VOLKSWAGEN", patroon: "^(TRANSPORTER|CARAVELLE|MULTIVAN|CALIFORNIA|7D|70)", vanaf: 1990, tot: 2003 },
   "fiat/ducato/eerste-generatie": { merk: "FIAT", patroon: "^(280|290|DUCATO|TALENTO)", vanaf: 1981, tot: 1994 },
+  "honda/cb750/four": { merk: "HONDA", patroon: "^CB ?750( ?(FOUR|K[0-9]?|F[0-9]?|A|C))?$", vanaf: 1969, tot: 1978 },
   "mercedes-benz/c-klasse/w203": { merk: "MERCEDES-BENZ", patroon: "^C [0-9]{3}", vanaf: 2000, tot: 2007 },
   "volvo/v70/tweede-generatie": { merk: "VOLVO", patroon: "^(VOLVO )?V70", vanaf: 2000, tot: 2007 },
   "volkswagen/id-3": { merk: "VOLKSWAGEN", patroon: "^ID\\.? ?3", vanaf: 2020, tot: 2021 },
