@@ -34,7 +34,7 @@ export function BtwSchakelaar({ className = "", donker = false }: { className?: 
         type="button"
         aria-pressed={actief}
         onClick={() => kies(v)}
-        className={`rounded px-3 py-1 text-sm font-semibold transition-colors ${
+        className={`whitespace-nowrap rounded px-3 py-1 text-sm font-semibold transition-colors ${
           actief
             ? donker
               ? "bg-plate text-ink"

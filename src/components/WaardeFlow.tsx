@@ -368,9 +368,10 @@ function ProductKeuze({
             </label>
           );
         })}
-      </div>
-      <div className="mt-3 flex justify-end">
-        <BtwSchakelaar />
+        <div className="flex items-center justify-end gap-3 bg-mist/40 px-5 py-3">
+          <span className="hidden text-sm text-ink-soft sm:inline">Prijzen tonen</span>
+          <BtwSchakelaar />
+        </div>
       </div>
       {gekozen === "verkopen" ? (
         <>
