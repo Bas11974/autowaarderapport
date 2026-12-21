@@ -329,6 +329,9 @@ export function DossierFormulier({
                 <li key={t}>{t}</li>
               ))}
             </ul>
+            <a href="/fotos-voor-taxatie" target="_blank" rel="noopener" className="mt-2 inline-block font-semibold text-eu underline underline-offset-4">
+              Bekijk per foto een voorbeeld
+            </a>
           </div>
           <ul className="mt-5 space-y-3">
             {fotoDefs.map((def) => (

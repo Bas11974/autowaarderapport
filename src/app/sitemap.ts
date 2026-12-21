@@ -16,7 +16,7 @@ const BASIS = "https://autowaarderapport.nl";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
   const nu = new Date();
-  const vast = ["", "/dagwaarde", "/klassiekers", "/nieuws", "/veelgestelde-vragen", ...PAGINAS.map((p) => `/${p.pad}`), ...TAXATIE_PAGINAS.map((p) => `/${p.pad}`), ...taxatiePaginas.map((p) => p.slug)];
+  const vast = ["", "/dagwaarde", "/klassiekers", "/nieuws", "/veelgestelde-vragen", "/fotos-voor-taxatie", ...PAGINAS.map((p) => `/${p.pad}`), ...TAXATIE_PAGINAS.map((p) => `/${p.pad}`), ...taxatiePaginas.map((p) => p.slug)];
   const uniek = [...new Set(vast)];
   const items: MetadataRoute.Sitemap = uniek.map((u) => ({ url: `${BASIS}${u}` }));
   for (const t of ACTIEVE_TAXATEURS) items.push({ url: `${BASIS}/taxateurs/${t.id}`, lastModified: new Date(`${GECONTROLEERD}T12:00:00Z`) });

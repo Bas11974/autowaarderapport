@@ -150,11 +150,11 @@ export const BERICHTEN: Bericht[] = [
     metaBeschrijving: "Welke foto's een taxateur nodig heeft voor een online waarderapport, en hoe u ze maakt zodat uw rapport snel klaar is.",
     excerpt: "Met goede foto's is een online taxatie bijna net zo betrouwbaar als een taxatie op locatie. Dit is de lijst.",
     inhoud: [
-      { p: "Bij een online taxatie beoordeelt de taxateur uw auto aan de hand van foto's. Hoe beter de foto's, hoe nauwkeuriger het rapport en hoe minder vragen achteraf." },
+      { p: "Bij een online taxatie beoordeelt de taxateur uw auto aan de hand van foto's. Hoe beter de foto's, hoe nauwkeuriger het rapport en hoe minder vragen achteraf. Per foto een voorbeeld ziet u in onze [instructie voor het maken van foto's](/fotos-voor-taxatie)." },
       { h: "Zo maakt u de foto's" },
       { ul: ["Fotografeer bij daglicht, liefst bewolkt, zonder harde schaduwen", "Houd uw telefoon liggend", "Gebruik geen filters of bewerkingen", "Maak de foto's niet langer dan een maand voor uw aanvraag"] },
       { h: "De lijst" },
-      { ul: ["Vier overzichtsfoto's: voor, achter, linker- en rechterzijde", "Schuin linksvoor en schuin rechtsachter", "Kentekenbewijs voor- en achterkant", "Chassisnummer", "Kilometerteller met contact aan", "Dashboard, voorstoelen, achterbank en hemel", "Motorruimte en kofferbak", "Alle vier de wielen met zichtbaar bandenprofiel", "Onderzijde, als dat kan", "Elke schade of roestplek apart, van dichtbij", "Onderhoudsboekje en belangrijke facturen"] },
+      { ul: ["Vier foto's schuin op de hoeken: linksvoor, rechtsvoor, linksachter en rechtsachter", "Kentekenbewijs voor- en achterkant", "Chassisnummer", "Kilometerteller met contact aan", "Dashboard, voorstoelen, achterbank en hemel", "Motorruimte en kofferbak", "Alle vier de wielen met zichtbaar bandenprofiel", "Onderzijde, als dat kan", "Elke schade of roestplek apart, van dichtbij", "Onderhoudsboekje en belangrijke facturen"] },
     ],
     bronnen: [],
   },
