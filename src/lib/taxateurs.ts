@@ -6,7 +6,7 @@ import { EX_BTW, OP_LOCATIE_VANAF_EX } from "@/lib/tarieven";
  * De vergelijker is op verzoek van MTN (november 2026) vervallen. De gegevens van andere taxateurs blijven hieronder
  * bewaard, maar zijn inactief: geen pagina, geen vermelding, geen doorverwijzing.
  */
-export const GECONTROLEERD = "2026-12-07";
+export const GECONTROLEERD = "2026-12-21";
 
 export type Dienst = "verzekering" | "wev" | "oldtimer" | "camper" | "motor" | "bpm" | "online";
 
