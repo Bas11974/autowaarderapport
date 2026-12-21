@@ -105,6 +105,8 @@ export const VOLKSWAGEN_GOLF_MK2: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "White Volkswagen Golf GTI parked outside",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een rode Golf 2 GTI 16V in een Nederlandse woonwijk",
       prompt:

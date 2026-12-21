@@ -104,6 +104,8 @@ export const MAZDA_MX5_NA: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A dark blue mazda miata parked on a street",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een rode MX-5 NA met open kap op een dijkweg langs het water",
       prompt:

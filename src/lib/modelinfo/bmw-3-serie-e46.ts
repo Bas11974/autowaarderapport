@@ -104,6 +104,8 @@ export const BMW_3_SERIE_E46: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Silver BMW M3 coupe on concrete",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een blauwe BMW M3 E46 coupé op een Nederlandse polderweg",
       prompt:

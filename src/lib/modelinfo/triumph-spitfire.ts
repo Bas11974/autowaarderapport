@@ -90,6 +90,8 @@ export const TRIUMPH_SPITFIRE: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A yellow sports car parked in front of a building",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een groene Spitfire Mk3 op een Nederlandse landweg",
       prompt:

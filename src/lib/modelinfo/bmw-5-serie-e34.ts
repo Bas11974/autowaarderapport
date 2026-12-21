@@ -123,6 +123,8 @@ export const BMW_5_SERIE_E34: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A red car driving down a road next to a forest",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een donkerblauwe BMW 540i E34 aan een Nederlandse gracht",
       prompt:

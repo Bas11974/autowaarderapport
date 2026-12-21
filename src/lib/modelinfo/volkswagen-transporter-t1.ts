@@ -105,6 +105,8 @@ export const VOLKSWAGEN_T1: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "An old vw bus is parked in a field",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een rood-witte T1 in een dorpsstraat",
       ai: false,

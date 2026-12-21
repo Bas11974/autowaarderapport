@@ -122,6 +122,8 @@ export const MERCEDES_G_KLASSE: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Silver Mercedes-Benz G-Class on cobblestone street",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een korte 280 GE op een zandpad in de Veluwe",
       prompt:

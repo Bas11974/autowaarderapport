@@ -108,6 +108,8 @@ export const AUDI_UR_QUATTRO: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A white car parked in front of a rusted wall",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een witte Audi quattro op een besneeuwde bosweg",
       prompt:

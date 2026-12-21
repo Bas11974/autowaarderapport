@@ -92,6 +92,8 @@ export const TOYOTA_CELICA_A20_A30: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A car parked on the side of a road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een oranje Toyota Celica Liftback in een Nederlandse straat uit de jaren zeventig",
       prompt:

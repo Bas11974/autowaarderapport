@@ -111,6 +111,8 @@ export const CITROEN_DS: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A blue car is parked on a cobblestone driveway",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een lichtgroene DS op de snelweg",
       ai: false,

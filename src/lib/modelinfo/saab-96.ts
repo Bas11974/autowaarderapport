@@ -105,6 +105,8 @@ export const SAAB_96: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A red car parked on a gravel road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een rode Saab 96 V4 op een Nederlandse bosweg",
       prompt:

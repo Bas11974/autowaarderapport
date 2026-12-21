@@ -104,6 +104,8 @@ export const VOLKSWAGEN_T3: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A blue van parked in front of a building",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een T3 Westfalia Joker op een Nederlandse camping in de duinen",
       prompt:

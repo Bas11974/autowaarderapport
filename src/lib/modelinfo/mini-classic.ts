@@ -116,6 +116,8 @@ export const MINI_CLASSIC: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A small green car parked on a cobblestone street",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een rode Mini Cooper met wit dak in een Nederlands dorp",
       prompt:

@@ -116,6 +116,8 @@ export const PORSCHE_911_G: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Black Porsche 911 on forest road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een rode 911 aan het water, met windmolens op de achtergrond",
       prompt:

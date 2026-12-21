@@ -111,6 +111,8 @@ export const CITROEN_2CV: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A small blue car parked in front of a building",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een 2CV met patina op een parkeerplaats",
       ai: false,

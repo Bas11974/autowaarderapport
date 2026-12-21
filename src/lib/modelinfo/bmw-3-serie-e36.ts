@@ -112,6 +112,8 @@ export const BMW_3_SERIE_E36: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A green sports car with a spoiler on a racetrack",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een paarse BMW M3 E36 coupé op een Nederlandse dijk",
       prompt:

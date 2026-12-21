@@ -91,6 +91,8 @@ export const VOLKSWAGEN_T2: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Vintage Volkswagen bus on paved road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een oranje T2 kampeerbus met hefdak aan een meer",
       prompt:

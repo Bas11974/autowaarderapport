@@ -112,6 +112,8 @@ export const ALFA_GT_BERTONE: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "White vintage alfa romeo car parked under trees",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een rode Alfa Romeo GT Junior langs een Nederlandse gracht",
       prompt:

@@ -116,6 +116,8 @@ export const LANCIA_FULVIA: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Vintage Lancia coupe on forest road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een rode Fulvia Coupé op een Nederlandse dijkweg",
       prompt:

@@ -128,6 +128,8 @@ export const VOLKSWAGEN_KEVER: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Turquoise vintage Volkswagen Beetle parked",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een grijze Kever voor een voetbalstadion",
       ai: false,

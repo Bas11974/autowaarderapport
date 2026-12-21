@@ -125,6 +125,8 @@ export const FORD_MUSTANG_1: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "White Ford Mustang parked at warehouse",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een Mustang fastback uit 1967 op een Nederlandse polderweg",
       prompt:

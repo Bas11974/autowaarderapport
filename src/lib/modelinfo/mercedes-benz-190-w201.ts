@@ -113,6 +113,8 @@ export const MERCEDES_190_W201: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Gold Mercedes-Benz sedan on wet pavement",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een zilveren 190 E in een Nederlandse nieuwbouwwijk uit de jaren tachtig",
       prompt:

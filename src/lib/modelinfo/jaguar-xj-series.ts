@@ -105,6 +105,8 @@ export const JAGUAR_XJ_SERIES: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Vintage yellow sedan on Tehran street",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een donkergroene Jaguar XJ6 Series 1 voor een Nederlands landgoed",
       prompt:

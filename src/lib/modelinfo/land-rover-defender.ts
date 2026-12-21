@@ -124,6 +124,8 @@ export const LAND_ROVER_DEFENDER: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Red Land Rover Defender on brick street",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een groene Defender 90 Station Wagon op de heide",
       prompt:

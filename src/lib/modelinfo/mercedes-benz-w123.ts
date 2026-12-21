@@ -98,6 +98,8 @@ export const MERCEDES_W123: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Vintage yellow taxi on desert road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een crèmekleurige W123 sedan in een straat met oudere herenhuizen",
       prompt:

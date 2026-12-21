@@ -114,6 +114,8 @@ export const FORD_ESCORT_MK1_MK2: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A yellow car parked in front of a building",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een witte Escort Mk2 RS2000 op een Nederlandse bosweg",
       prompt:

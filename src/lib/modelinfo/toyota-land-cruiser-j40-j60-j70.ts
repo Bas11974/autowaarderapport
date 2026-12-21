@@ -103,6 +103,8 @@ export const TOYOTA_LAND_CRUISER_KLASSIEK: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Beige Toyota Land Cruiser on grassy field",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een blauwe FJ40 met witte hardtop op een zandpad",
       prompt:

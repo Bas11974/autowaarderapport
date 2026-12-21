@@ -93,6 +93,8 @@ export const VOLKSWAGEN_CORRADO: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A red car parked in a garage next to a brick wall",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een donkergroene Corrado VR6 op een Nederlandse dijk",
       prompt:

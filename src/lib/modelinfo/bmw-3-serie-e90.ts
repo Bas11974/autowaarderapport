@@ -101,6 +101,8 @@ export const BMW_3_SERIE_E90: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A black car parked in front of a building",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een zilveren BMW 3-serie E90 sedan op een Nederlandse polderweg",
       prompt:

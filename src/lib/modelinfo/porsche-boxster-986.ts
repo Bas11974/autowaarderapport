@@ -99,6 +99,8 @@ export const PORSCHE_BOXSTER_986: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A silver porsche boxster is parked on the side",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een zilveren Porsche Boxster 986 met open kap aan het IJsselmeer",
       prompt:

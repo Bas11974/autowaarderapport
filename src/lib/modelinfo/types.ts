@@ -14,9 +14,10 @@ export type Bron = { titel: string; url: string };
 export type Beeldslot = { slot: string; onderschrift: string; prompt: string; ai?: boolean; foto?: Stockfoto };
 
 /**
- * Stockfoto (Unsplash of Wikimedia Commons) als er geen eigen beeld is geüpload.
+ * Stockfoto als er geen eigen beeld is geüpload. Een geüpload beeld in beheer gaat altijd voor.
  * Alleen toevoegen als zeker is dat de foto het juiste model en de juiste generatie toont.
- * Een geüpload beeld in beheer gaat altijd voor.
+ * Elke foto staat ook in FOTOLICENTIES.md (bewijs van de licentie op het moment van ophalen).
+ * Regels per bron: zie FOTOLICENTIES.md. Geen Unsplash+, geen CC-licentie met NC of ND.
  */
 export type Stockfoto = {
   src: string;
@@ -26,10 +27,16 @@ export type Stockfoto = {
   fotograafUrl?: string;
   /** Pagina van de foto bij de bron. */
   pagina: string;
-  bron: "Unsplash" | "Wikimedia Commons";
-  /** Bijvoorbeeld "Unsplash-licentie" of "CC BY-SA 4.0". */
+  bron: "Unsplash" | "Pexels" | "Pixabay" | "Wikimedia Commons" | "Flickr";
+  /** Bijvoorbeeld "Unsplash-licentie", "Pexels-licentie", "CC BY-SA 4.0". */
   licentie: string;
   licentieUrl: string;
+  /** Titel van het werk bij de bron; verplicht voor CC-licenties. */
+  titel?: string;
+  /** Verplicht bij CC BY(-SA) als het beeld is aangepast, bijvoorbeeld "bijgesneden". */
+  wijzigingen?: string;
+  /** Datum (JJJJ-MM-DD) waarop licentie en maker op de bronpagina zijn gecontroleerd. */
+  gecontroleerd: string;
 };
 
 export type ModelInfo = {

@@ -43,7 +43,8 @@ async function Beeld({ info, slot, groot = false }: { info: Info; slot: string; 
             )}{" "}
             via{" "}
             <a href={f.pagina} target="_blank" rel="noopener nofollow" className={link}>{f.bron}</a>,{" "}
-            <a href={f.licentieUrl} target="_blank" rel="noopener nofollow license" className={link}>{f.licentie}</a>.
+            <a href={f.licentieUrl} target="_blank" rel="noopener nofollow license" className={link}>{f.licentie}</a>
+            {f.wijzigingen ? `, ${f.wijzigingen}` : ""}.
           </>
         ) : b.ai === false ? "" : " Illustratie, gemaakt met AI."}
       </figcaption>

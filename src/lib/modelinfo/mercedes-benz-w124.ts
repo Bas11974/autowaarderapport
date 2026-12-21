@@ -116,6 +116,8 @@ export const MERCEDES_W124: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A silver car parked on a dirt road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een donkerblauwe W124 sedan in een Nederlandse villawijk",
       prompt:

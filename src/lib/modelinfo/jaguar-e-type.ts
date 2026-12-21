@@ -105,6 +105,8 @@ export const JAGUAR_E_TYPE: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A car on a road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een E-Type Series 1 roadster langs een Nederlandse rivier",
       prompt:

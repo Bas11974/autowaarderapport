@@ -111,6 +111,8 @@ export const BMW_Z3: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A car parked on a gravel road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een blauwe BMW Z3 roadster met open kap in de Nederlandse duinen",
       prompt:

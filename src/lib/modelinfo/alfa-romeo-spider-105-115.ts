@@ -109,6 +109,8 @@ export const ALFA_SPIDER_105: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A classic red convertible car parked on a city street",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een rode Duetto met ronde achterkant bij een haventje",
       prompt:

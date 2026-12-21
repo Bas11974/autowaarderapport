@@ -124,6 +124,8 @@ export const BMW_E30: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A red car parked on the side of a road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een witte BMW E30 tweedeurs in een straat met herenhuizen",
       prompt:

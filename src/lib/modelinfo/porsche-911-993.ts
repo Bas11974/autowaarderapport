@@ -115,6 +115,8 @@ export const PORSCHE_911_993: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A silver porsche 911 drives on a road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een zilvergrijze 993 Carrera bij een Nederlandse duinovergang",
       prompt:

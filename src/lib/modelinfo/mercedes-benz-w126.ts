@@ -103,6 +103,8 @@ export const MERCEDES_W126: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A black car parked on a road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een donkerblauwe 560 SEL voor een Nederlands landhuis",
       prompt:

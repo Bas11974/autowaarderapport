@@ -93,6 +93,8 @@ export const OPEL_GT: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Classic yellow sports car parked in a sunny parking lot",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een gele Opel GT met uitgeklapte koplampen op een Nederlandse dijk",
       prompt:

@@ -122,6 +122,8 @@ export const VOLKSWAGEN_GOLF_MK1: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A white car parked next to a white car on a lush green field",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een Golf 1 GTI op een klassiekerevenement",
       ai: false,

@@ -105,6 +105,8 @@ export const SAAB_900_CLASSIC: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A silver car parked in front of a tall building",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een zwarte Saab 900 Turbo combi coupé langs een Nederlands kanaal",
       prompt:

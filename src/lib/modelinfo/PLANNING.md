@@ -23,7 +23,8 @@ beginnend bij de populairste klassiekers. 5 pagina's per dag, met telkens een uu
      logo's). Slot 1 = hoofdbeeld, 2 = bij carrosserie, 3 = detail.
    - Optioneel bij slot 1: `foto` met een gratis Unsplash-foto (geen Unsplash+) en volledige bronvermelding (zie
      `Stockfoto` in `types.ts`). Alleen als je de foto zelf hebt bekeken en zeker weet dat het dit model en deze generatie
-     is; twijfel = weglaten. Een geüpload eigen beeld gaat altijd voor.
+     is; twijfel = weglaten. Een geüpload eigen beeld gaat altijd voor. Licentie op de bronpagina controleren en de foto
+     toevoegen aan `FOTOLICENTIES.md` (regels per bron staan daar ook).
 4. Controleer of de generatie in `modellen.ts` staat en of `RDW_ZOEK` klopt; nieuw model: toevoegen (batch 3) met RDW-patroon.
 5. `npx tsc --noEmit`, `npx next build`, lokaal de pagina bekijken (Playwright, geen pageerrors, alle secties zichtbaar),
    deploy met `NODE_USE_ENV_PROXY=1 vercel deploy --prod --yes`, controleer de live pagina.

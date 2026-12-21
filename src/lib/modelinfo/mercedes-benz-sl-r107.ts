@@ -117,6 +117,8 @@ export const MERCEDES_SL_R107: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A black car parked on the side of the road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een rode SL met open kap op een duinweg aan zee",
       prompt:

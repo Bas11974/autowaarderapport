@@ -113,6 +113,8 @@ export const FIAT_500_KLASSIEK: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "An orange car parked on a cobblestone street",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Twee Fiat 500's in zwart-wit",
       ai: false,

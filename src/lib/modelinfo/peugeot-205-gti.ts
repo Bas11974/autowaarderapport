@@ -100,6 +100,8 @@ export const PEUGEOT_205_GTI: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Peugeot 205 hatchback on gravel lot",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een witte 205 GTI op een Nederlandse dijkweg",
       prompt:

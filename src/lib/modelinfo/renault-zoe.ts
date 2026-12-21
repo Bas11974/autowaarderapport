@@ -79,6 +79,8 @@ export const RENAULT_ZOE: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Renault Zoe car at French dealership",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een blauwe Renault Zoe bij een laadpaal in een Nederlandse straat",
       prompt:

@@ -104,6 +104,8 @@ export const OPEL_MANTA_B: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A red sports car parked on the side of the road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een witte Manta B GSi in een Nederlandse straat",
       prompt:

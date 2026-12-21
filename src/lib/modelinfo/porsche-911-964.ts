@@ -115,6 +115,8 @@ export const PORSCHE_911_964: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Black sports car on paved driveway",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een rode 964 Carrera 2 op een dijkweg",
       prompt:

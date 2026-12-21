@@ -79,6 +79,8 @@ export const VOLKSWAGEN_ID3: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "A teal electric car parked on a wet road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een witte Volkswagen ID.3 bij een laadpaal in een Nederlandse straat",
       prompt:

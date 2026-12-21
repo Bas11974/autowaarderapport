@@ -75,6 +75,8 @@ export const TESLA_MODEL_3: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "White electric sedan on misty road",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een witte Tesla Model 3 bij een laadplein",
       prompt:

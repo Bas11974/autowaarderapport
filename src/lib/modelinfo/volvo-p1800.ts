@@ -112,6 +112,8 @@ export const VOLVO_P1800: ModelInfo = {
         bron: "Unsplash",
         licentie: "Unsplash-licentie",
         licentieUrl: "https://unsplash.com/license",
+        titel: "Vintage Volvo P1800 on harbor dock",
+        gecontroleerd: "2026-12-21",
       },
       onderschrift: "Een witte P1800 langs een rivier met wilgen",
       prompt:
