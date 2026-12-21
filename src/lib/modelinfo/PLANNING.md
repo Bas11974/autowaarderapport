@@ -144,3 +144,4 @@ Een overzicht verschijnt (en komt in de sitemap) vanaf 3 pagina's in dat segment
 ### RDW_ZOEK voor jonge en elektrische modellen (21-12-2026)
 - Modellen jonger dan 15 jaar (greentimers) staan niet in de wekelijkse RDW-import. Geef ze in RDW_ZOEK een `live`-voorwaarde (SoQL op handelsbenaming), dan haalt de pagina de aantallen rechtstreeks bij de RDW.
 - Registreert de RDW elektrisch en hybride/benzine onder één naam (Kia NIRO, Hyundai KONA), zet dan ook `elektrisch: true`: dan tellen alleen voertuigen zonder cilinders en koppelt een kentekenopzoeking alleen bij brandstof Elektriciteit.
+- Motoren staan ook niet in de wekelijkse RDW-import (alleen personenauto's). Geef motorpagina's dus altijd een `live`-voorwaarde, anders toont de pagina "niet bekend".
