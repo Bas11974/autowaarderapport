@@ -60,7 +60,7 @@ export function WaardeFlow() {
       if (nr !== zoekNr.current) return;
       if (data.status === "gevonden") {
         setVehicle(data.vehicle);
-        setProduct(bepaalDoelgroep(data.vehicle).aanbevolen ?? "gratis");
+        setProduct(voorkeur(bepaalDoelgroep(data.vehicle)));
         setKenteken(data.vehicle.kentekenWeergave);
         setStap("keuze");
       } else if (data.status === "niet_gevonden") {
@@ -162,7 +162,7 @@ export function WaardeFlow() {
           onAnnuleer={opnieuw}
           onKlaar={(v) => {
             setVehicle(v);
-            setProduct(bepaalDoelgroep(v).aanbevolen ?? "gratis");
+            setProduct(voorkeur(bepaalDoelgroep(v)));
             setStap("keuze");
           }}
         />
@@ -225,19 +225,13 @@ export function WaardeFlow() {
   );
 }
 
-/** Vijfde keuze naast de rapporten: de auto verkopen via partner ikwilvanmijnautoaf.nl (we sturen door, we bewaren niets). */
-type Keuze = ProductId | "verkopen";
+/** Verkopen is geen rapport: als tekstlink onder de keuze, naar partner ikwilvanmijnautoaf.nl (we sturen door, we bewaren niets). */
+type Keuze = ProductId;
 const VERKOOP_URL =
   "https://www.ikwilvanmijnautoaf.nl/auto-verkopen?utm_source=autowaarderapport&utm_medium=referral&utm_campaign=keuze";
-const VERKOPEN = {
-  id: "verkopen" as const,
-  naam: "Deze auto verkopen",
-  prijs: "Gratis",
-  levertijd: "Bij onze partner",
-  voorWie: "U bent benieuwd naar de waarde omdat u hem wilt verkopen.",
-  bevat: ["Bied uw auto gratis aan bij onze partner ikwilvanmijnautoaf.nl", "Ontvang gratis een inkoopbod"],
-  ondertekend: false,
-};
+
+/** Het rapport dat wij per funnel aanraden: klassieker taxatie op locatie, youngtimer uitgebreid, anders het online waarderapport. */
+const voorkeur = (info: DoelgroepInfo): ProductId => info.aanbevolen ?? "basis";
 
 /** Uitleg bovenaan de keuze voor een klassieker of youngtimer, met de aanbevolen route. */
 function DoelgroepUitleg({ info }: { info: DoelgroepInfo }) {
@@ -270,11 +264,6 @@ function DoelgroepUitleg({ info }: { info: DoelgroepInfo }) {
   );
 }
 
-const AANBEVOLEN_LABEL: Record<"klassieker" | "youngtimer", string> = {
-  klassieker: "Aanbevolen voor uw verzekering",
-  youngtimer: "Aanbevolen voor de Belastingdienst",
-};
-
 function ProductKeuze({
   info,
   vehicle,
@@ -288,11 +277,12 @@ function ProductKeuze({
   onKies: (p: Keuze) => void;
   onVerder: () => void;
 }) {
-  // De aanbevolen route bovenaan; bij een klassieker direct daarna het uitgebreid waarderapport als lichter alternatief.
-  const alle = [...PRODUCTEN, VERKOPEN];
+  // Van goedkoop naar duur; het rapport dat wij voor deze funnel aanraden krijgt het label.
   const locatie = prijsOpLocatie(vehicle, info);
-  const eerst: Keuze[] = info.doelgroep === "klassieker" ? ["fysiek", "uitgebreid"] : info.doelgroep === "youngtimer" ? ["uitgebreid", "fysiek"] : [];
-  const volgorde = [...eerst.map((id) => alle.find((p) => p.id === id)!), ...alle.filter((p) => !eerst.includes(p.id))];
+  const prijsVan = (p: (typeof PRODUCTEN)[number]) =>
+    p.id === "fysiek" ? (locatie.ex.length ? Math.min(...locatie.ex) : Infinity) : "ex" in p && p.ex ? p.ex : 0;
+  const volgorde = [...PRODUCTEN].sort((a, b) => prijsVan(a) - prijsVan(b));
+  const label = voorkeur(info);
   return (
     <fieldset>
       <DoelgroepUitleg info={info} />
@@ -300,7 +290,7 @@ function ProductKeuze({
       <div className="mt-4 divide-y divide-line overflow-hidden rounded-lg border border-line bg-white">
         {volgorde.map((p) => {
           const actief = gekozen === p.id;
-          const aanbevolen = info.aanbevolen === p.id && info.doelgroep !== "overig";
+          const aanbevolen = label === p.id;
           return (
             <label
               key={p.id}
@@ -317,10 +307,8 @@ function ProductKeuze({
                 className="mt-1.5 h-5 w-5 accent-ink"
               />
               <span>
-                {aanbevolen && info.doelgroep !== "overig" && (
-                  <span className="mb-1 inline-block rounded bg-plate px-2 py-0.5 text-sm font-bold text-ink">
-                    {AANBEVOLEN_LABEL[info.doelgroep]}
-                  </span>
+                {aanbevolen && (
+                  <span className="mb-1 inline-block rounded bg-plate px-2 py-0.5 text-sm font-bold text-ink">Meest gekozen</span>
                 )}
                 <span className="block text-lg font-semibold">
                   {p.naam}
@@ -368,32 +356,26 @@ function ProductKeuze({
             </label>
           );
         })}
-        <div className="flex items-center justify-end gap-3 bg-mist/40 px-5 py-3">
-          <span className="hidden text-sm text-ink-soft sm:inline">Prijzen tonen</span>
-          <BtwSchakelaar />
+        <div className="flex flex-col-reverse gap-3 bg-mist/40 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-ink-soft">
+            Wilt u deze auto verkopen?{" "}
+            <a href={VERKOOP_URL} target="_blank" rel="noopener" className="font-semibold text-ink underline underline-offset-2">
+              Vraag gratis een bod aan bij ikwilvanmijnautoaf.nl
+            </a>
+          </p>
+          <div className="flex items-center justify-end gap-3">
+            <span className="hidden text-sm text-ink-soft sm:inline">Prijzen tonen</span>
+            <BtwSchakelaar />
+          </div>
         </div>
       </div>
-      {gekozen === "verkopen" ? (
-        <>
-          <a
-            href={VERKOOP_URL}
-            target="_blank"
-            rel="noopener"
-            className="mt-6 inline-block rounded-md bg-plate px-7 py-3.5 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep"
-          >
-            Naar ikwilvanmijnautoaf.nl
-          </a>
-          <p className="mt-2 text-sm text-ink-soft">U gaat naar de site van onze partner. Daar vult u uw kenteken in; wij geven geen gegevens door.</p>
-        </>
-      ) : (
-        <button
-          type="button"
-          onClick={onVerder}
-          className="mt-6 rounded-md bg-plate px-7 py-3.5 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep"
-        >
-          {gekozen === "fysiek" ? "Afspraak aanvragen" : "Verder"}
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={onVerder}
+        className="mt-6 rounded-md bg-plate px-7 py-3.5 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep"
+      >
+        {gekozen === "fysiek" ? "Afspraak aanvragen" : "Verder"}
+      </button>
     </fieldset>
   );
 }

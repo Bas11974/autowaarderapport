@@ -33,28 +33,33 @@ export async function generateMetadata({ params }: PageProps<"/taxateurs/[id]">)
   };
 }
 
-const TAXATEURS_TEAM: { naam: string; tekst: string }[] = [
+const TAXATEURS_TEAM: { naam: string; tekst: string; foto: string }[] = [
   {
     naam: "Christiaan de Klerk",
+    foto: "/team/christiaan-de-klerk.webp",
     tekst:
       "Hbo-opleiding Automotive en IVA Driebergen. Meer dan 35 jaar ervaring in sales- en managementfuncties in het klassieke, premium- en luxesegment. Helpt ook bij de aankoop en verkoop van klassiekers.",
   },
   {
     naam: "Jeroen van den Broek",
+    foto: "/team/jeroen-van-den-broek.webp",
     tekst:
       "Hbo-opleiding aan de IVA en ongeveer 25 jaar ervaring in autobedrijven; nu actief in coaching en training aan de IVA. Restaureerde Engelse klassiekers, rijdt rally's en taxeert een breed scala aan merken.",
   },
   {
     naam: "Jeroen Lambalk",
+    foto: "/team/jeroen-lambalk.webp",
     tekst:
       "Meer dan 40 jaar bij een Italiaanse importeur, de laatste 12 jaar als Used Cars Manager. Specialist in klassieke Fiat, Alfa Romeo en Jeep. Actief in Noord- en Zuid-Holland en de omgeving van Amsterdam.",
   },
   {
     naam: "Chris van Schoonhoven",
+    foto: "/team/chris-van-schoonhoven.webp",
     tekst: "IVA-opleiding en ongeveer 25 jaar werkervaring in de autobranche. Verzorgt ook BPM-taxaties bij import.",
   },
   {
     naam: "Joël Verstrate",
+    foto: "/team/joel-verstrate.webp",
     tekst:
       "HTS Autotechniek in Apeldoorn en ruim 15 jaar test- en ontwikkelingsingenieur bij Ford. Sinds 2015 fulltime taxateur van oldtimers, youngtimers en bijzondere sportwagens. Taxeert ook campers en motoren.",
   },
@@ -145,7 +150,7 @@ export default async function Page({ params, searchParams }: PageProps<"/taxateu
     telephone: "+31651389342",
     email: "info@mvtn.nl",
     knowsAbout: ["Taxatie oldtimer", "Taxatie youngtimer", "WEV-taxatie", "Taxatie camper", "Taxatie motor", "BPM-taxatie"],
-    employee: TAXATEURS_TEAM.map((m) => ({ "@type": "Person", name: m.naam, jobTitle: "Taxateur" })),
+    employee: TAXATEURS_TEAM.map((m) => ({ "@type": "Person", name: m.naam, jobTitle: "Taxateur", image: `https://autowaarderapport.nl${m.foto}` })),
   };
 
   return (
@@ -213,9 +218,18 @@ export default async function Page({ params, searchParams }: PageProps<"/taxateu
               </h2>
               <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                 {TAXATEURS_TEAM.map((m) => (
-                  <li key={m.naam} className="rounded-lg border border-line bg-white px-5 py-4">
-                    <h3 className="font-display text-lg font-bold">{m.naam}</h3>
-                    <p className="mt-1 text-ink-soft">{m.tekst}</p>
+                  <li key={m.naam} className="flex gap-4 rounded-lg border border-line bg-white px-5 py-4">
+                    <Image
+                      src={m.foto}
+                      alt={`Taxateur ${m.naam}`}
+                      width={96}
+                      height={96}
+                      className="h-20 w-20 shrink-0 rounded-full object-cover sm:h-24 sm:w-24"
+                    />
+                    <div>
+                      <h3 className="font-display text-lg font-bold">{m.naam}</h3>
+                      <p className="mt-1 text-ink-soft">{m.tekst}</p>
+                    </div>
                   </li>
                 ))}
               </ul>
