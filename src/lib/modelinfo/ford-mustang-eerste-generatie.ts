@@ -116,6 +116,16 @@ export const FORD_MUSTANG_1: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1591293835940-934a7c4f2d9b?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Witte Ford Mustang van de eerste generatie voor een loods",
+        fotograaf: "Jorgen Hendriksen",
+        fotograafUrl: "https://unsplash.com/@jor9en?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/white-ford-mustang-parked-at-warehouse-lX2YG5w4_gs?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een Mustang fastback uit 1967 op een Nederlandse polderweg",
       prompt:
         "1967 Ford Mustang fastback, Highland Green paint, chrome details, parked on a straight Dutch polder road with a windmill and drainage ditch, late afternoon sun, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

@@ -83,6 +83,16 @@ export const TOYOTA_CELICA_A20_A30: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1657977197811-8936ccae5e86?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Lichtgele Toyota Celica van de eerste generatie",
+        fotograaf: "Maxim Simonov",
+        fotograafUrl: "https://unsplash.com/@ficklesupreme?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-car-parked-on-the-side-of-the-road-x5NBOMt6ekQ?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een oranje Toyota Celica Liftback in een Nederlandse straat uit de jaren zeventig",
       prompt:
         "1975 Toyota Celica Liftback GT first generation, bright orange paint, sloping fastback rear with large tailgate, slim chrome bumpers, period steel wheels, parked in a Dutch residential street with 1970s brick row houses, warm afternoon light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

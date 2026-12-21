@@ -95,6 +95,16 @@ export const BMW_3_SERIE_E46: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1607500421646-be05ba1e0341?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Zilveren BMW M3 coupé (E46) voor een houten gevel",
+        fotograaf: "Tim Meyer",
+        fotograafUrl: "https://unsplash.com/@timmeyer?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/white-bmw-m-3-coupe-parked-beside-orange-wall-pxLfy43J_pg?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een blauwe BMW M3 E46 coupé op een Nederlandse polderweg",
       prompt:
         "2004 BMW M3 E46 coupe in Laguna Seca blue, power-dome bonnet, twin-spoke alloy wheels, parked on a narrow polder road in the Netherlands with a windmill and canal in the background, low evening sun, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

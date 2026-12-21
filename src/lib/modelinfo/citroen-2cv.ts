@@ -102,6 +102,16 @@ export const CITROEN_2CV: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1673707017181-9c20f6e3ef7a?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Blauwe Citroën 2CV voor een woonhuis",
+        fotograaf: "Andrei Popescu",
+        fotograafUrl: "https://unsplash.com/@myst6395?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-small-blue-car-parked-in-front-of-a-building-87AAW39CZoU?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een 2CV met patina op een parkeerplaats",
       ai: false,
       prompt:

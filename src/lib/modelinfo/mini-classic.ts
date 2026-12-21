@@ -107,6 +107,16 @@ export const MINI_CLASSIC: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1671044508138-91281343f2f2?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Donkergroene klassieke Mini op kinderkopjes",
+        fotograaf: "Hannes Köttner",
+        fotograafUrl: "https://unsplash.com/@hk_filmografy?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-small-green-car-parked-on-a-cobblestone-street-Eq6swmh89sg?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een rode Mini Cooper met wit dak in een Nederlands dorp",
       prompt:
         "1965 Mini Cooper S in tartan red with a white roof, small steel wheels, auxiliary fog lamps, parked on a cobbled street in a small Dutch village with brick houses and a church tower, soft morning light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

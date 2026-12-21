@@ -108,6 +108,16 @@ export const MERCEDES_SL_R107: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1698612769032-498c185cb333?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Zwarte Mercedes-Benz SL (R107) in een smalle straat",
+        fotograaf: "alex",
+        fotograafUrl: "https://unsplash.com/@ax4w?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-black-car-parked-on-the-side-of-the-road-HIgaNrzWpQI?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een rode SL met open kap op een duinweg aan zee",
       prompt:
         "1985 Mercedes-Benz 500 SL R107 roadster, signal red paint, soft top folded, chrome details, driving along a coastal road through Dutch dunes near the North Sea, golden hour light, shot on Kodak Portra 400, 35mm, realistic, no people visible, no text, no logos --ar 16:9 --style raw --v 7",

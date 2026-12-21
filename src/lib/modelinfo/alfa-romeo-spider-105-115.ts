@@ -100,6 +100,16 @@ export const ALFA_SPIDER_105: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1783339744211-c0086b37ec99?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Rode Alfa Romeo Spider in een woonstraat",
+        fotograaf: "Ruben Mavarez",
+        fotograafUrl: "https://unsplash.com/@justalifein?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-classic-red-convertible-car-parked-on-a-city-street-UTiysTqAfaY?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een rode Duetto met ronde achterkant bij een haventje",
       prompt:
         "1966 Alfa Romeo 1600 Spider Duetto, alfa red paint, round boat-tail rear, chrome bumpers, soft top folded, parked on a quiet dike road along the IJsselmeer with a small harbour and sailing boats, golden hour, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

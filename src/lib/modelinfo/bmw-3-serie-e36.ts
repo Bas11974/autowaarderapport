@@ -103,6 +103,16 @@ export const BMW_3_SERIE_E36: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1776231659087-d8b47d375175?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Groene BMW 3-serie sedan (E36) op een circuit",
+        fotograaf: "Maria Sime",
+        fotograafUrl: "https://unsplash.com/@mph_?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-green-sports-car-with-a-spoiler-on-a-racetrack-rGn1fvLsUdg?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een paarse BMW M3 E36 coupé op een Nederlandse dijk",
       prompt:
         "1996 BMW M3 E36 coupe in deep violet metallic paint, five-spoke alloy wheels, parked on a quiet dike road in the Dutch countryside with a row of willows, low autumn sun, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

@@ -103,6 +103,16 @@ export const ALFA_GT_BERTONE: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1785103336117-dbf3d5ddf70d?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Witte Alfa Romeo GT Bertone onder de bomen",
+        fotograaf: "Kevin Musumbu",
+        fotograafUrl: "https://unsplash.com/@musumbukevin?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/white-vintage-alfa-romeo-car-parked-under-trees-YvHCWoCfQc4?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een rode Alfa Romeo GT Junior langs een Nederlandse gracht",
       prompt:
         "1970 Alfa Romeo GT 1300 Junior Bertone coupe, Alfa red paint, chrome bumpers, steel wheels with hubcaps, parked along a quiet Dutch canal with brick houses and a bicycle against a tree, soft spring morning light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

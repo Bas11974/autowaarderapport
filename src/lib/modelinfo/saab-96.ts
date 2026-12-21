@@ -96,6 +96,16 @@ export const SAAB_96: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1641760962827-0a15912c2a68?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Rode Saab 96 op een grindpad",
+        fotograaf: "Mats Hagwall",
+        fotograafUrl: "https://unsplash.com/@hagwall?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-red-car-parked-on-a-gravel-road-N9nStET0UYo?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een rode Saab 96 V4 op een Nederlandse bosweg",
       prompt:
         "1972 Saab 96 V4 two-door sedan, cherry red paint, rounded aerodynamic body, chrome bumpers, steel wheels with hubcaps, parked on a sandy forest road in the Veluwe in the Netherlands with pine trees, soft morning mist, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

@@ -96,6 +96,16 @@ export const JAGUAR_XJ_SERIES: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1520665680252-610662b7377a?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Goudkleurige Jaguar XJ sedan langs de weg",
+        fotograaf: "Mehrshad Rajabi",
+        fotograafUrl: "https://unsplash.com/@mehrshadr?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/beige-sedan-on-side-of-road-during-daytime-UiN3GZrC7GQ?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een donkergroene Jaguar XJ6 Series 1 voor een Nederlands landgoed",
       prompt:
         "1971 Jaguar XJ6 Series 1 4.2 saloon, British racing green paint, tall chrome grille, four round headlights, slim chrome bumpers, wire-style hubcaps, parked on the gravel drive of a Dutch country estate with beech trees, soft autumn light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

@@ -110,6 +110,16 @@ export const VOLVO_240: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1701566471747-dcc7b8896d9e?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Witte Volvo 240 sedan op een landweg",
+        fotograaf: "Niko Saparilas",
+        fotograafUrl: "https://unsplash.com/@nikoflicksphotography?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-white-car-parked-on-the-side-of-a-road-5xm-BCM3SKk?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een donkerblauwe 245 stationwagen voor een Nederlandse rijtjeswoning",
       prompt:
         "1988 Volvo 240 GL estate, dark blue paint, black bumpers, roof rails, parked in front of a Dutch brick terraced house with a small front garden and a bicycle rack, soft overcast morning light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

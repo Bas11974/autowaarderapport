@@ -107,6 +107,16 @@ export const MERCEDES_W124: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1725339063695-9dd1dc308443?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Zilveren Mercedes-Benz W124 sedan op een veldweg",
+        fotograaf: "Václav Pechar",
+        fotograafUrl: "https://unsplash.com/@venajeborec?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-silver-car-parked-on-a-dirt-road-lz6haOzxYO4?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een donkerblauwe W124 sedan in een Nederlandse villawijk",
       prompt:
         "1992 Mercedes-Benz 300 E sedan W124, dark blue metallic paint, side protection cladding, 15-hole alloy wheels, parked on a leafy street in a Dutch suburban villa neighbourhood with brick houses and hedges, soft autumn light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

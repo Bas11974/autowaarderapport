@@ -95,6 +95,16 @@ export const VOLKSWAGEN_T3: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1711743004487-1923cc61fc7d?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Blauwe Volkswagen T3 voor een flatgebouw",
+        fotograaf: "Mathew Antony",
+        fotograafUrl: "https://unsplash.com/@martuflex?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-blue-van-parked-in-front-of-a-building-dAHrCq_YyzA?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een T3 Westfalia Joker op een Nederlandse camping in de duinen",
       prompt:
         "1986 Volkswagen T3 Westfalia Joker camper van, two-tone beige and white paint, pop-up roof raised, parked on a grassy campsite in Dutch dunes with marram grass, late summer evening light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

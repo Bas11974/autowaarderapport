@@ -115,6 +115,16 @@ export const LAND_ROVER_DEFENDER: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1579880251397-2c3ed174a774?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Rode Land Rover Defender in een stadsstraat",
+        fotograaf: "Jorgen Hendriksen",
+        fotograafUrl: "https://unsplash.com/@jor9en?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/red-jeep-wrangler-on-road-during-daytime-ApBHGTWcKxI?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een groene Defender 90 Station Wagon op de heide",
       prompt:
         "classic Land Rover Defender 90 Station Wagon, Coniston green paint, white roof, steel wheels, driving on a sandy track through Dutch heathland with purple heather and pine trees, light morning mist, shot on Kodak Portra 400, 35mm, realistic, no people visible, no text, no logos --ar 16:9 --style raw --v 7",

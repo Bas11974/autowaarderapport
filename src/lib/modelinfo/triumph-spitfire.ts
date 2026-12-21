@@ -81,6 +81,16 @@ export const TRIUMPH_SPITFIRE: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1725689221132-f6056e82c828?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Gele Triumph Spitfire voor een gebouw",
+        fotograaf: "Markus Kammermann",
+        fotograafUrl: "https://unsplash.com/@makabera?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-yellow-sports-car-parked-in-front-of-a-building-F_vVQvOdj54?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een groene Spitfire Mk3 op een Nederlandse landweg",
       prompt:
         "1968 Triumph Spitfire Mk3 roadster, British racing green paint, top down, wire wheels, driving on a narrow Dutch country road lined with poplar trees in early summer, soft afternoon light, shot on Kodak Portra 400, 35mm, realistic, no people visible, no text, no logos --ar 16:9 --style raw --v 7",

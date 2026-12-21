@@ -70,6 +70,16 @@ export const RENAULT_ZOE: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1600210732927-045921131cc4?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Lichtblauwe Renault Zoe bij een showroom",
+        fotograaf: "Sébastien Chiron",
+        fotograafUrl: "https://unsplash.com/@seb_901?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/blue-and-white-car-parked-near-building-EibBn3ex6m4?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een blauwe Renault Zoe bij een laadpaal in een Nederlandse straat",
       prompt:
         "blue 2020 Renault Zoe compact electric hatchback charging at a public charging post in a Dutch residential street with brick houses, soft morning light, editorial photography, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

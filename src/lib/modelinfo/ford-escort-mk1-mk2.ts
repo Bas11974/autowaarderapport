@@ -105,6 +105,16 @@ export const FORD_ESCORT_MK1_MK2: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1686078837019-51b9a998ca7f?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Gele Ford Escort van de eerste generatie voor een bakstenen gebouw",
+        fotograaf: "Eric Zimmermann",
+        fotograafUrl: "https://unsplash.com/@earicsn?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-yellow-car-parked-in-front-of-a-building-1E2c5MdgjtI?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een witte Escort Mk2 RS2000 op een Nederlandse bosweg",
       prompt:
         "1977 Ford Escort Mk2 RS2000 two-door, white paint, sloping polyurethane nose with four round headlights, black rear spoiler, four-spoke alloy wheels, parked on a gravel forest road in the Dutch Achterhoek with tall oak trees, late afternoon light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

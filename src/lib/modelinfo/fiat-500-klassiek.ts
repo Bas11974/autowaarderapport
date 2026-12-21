@@ -104,6 +104,16 @@ export const FIAT_500_KLASSIEK: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1644602558641-4c76e66cc6b5?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Oranje Fiat 500 op een straat met kinderkopjes",
+        fotograaf: "Maria Hossmar",
+        fotograafUrl: "https://unsplash.com/@kuriositante?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/an-orange-car-parked-on-a-cobblestone-street-HGbSXTTv3Zk?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Twee Fiat 500's in zwart-wit",
       ai: false,
       prompt:

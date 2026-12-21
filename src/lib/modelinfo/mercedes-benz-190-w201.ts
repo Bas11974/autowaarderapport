@@ -104,6 +104,16 @@ export const MERCEDES_190_W201: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1621368257235-0a980d1c4c8d?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Beige Mercedes-Benz 190 (W201) voor bloeiende struiken",
+        fotograaf: "Sten Bergman",
+        fotograafUrl: "https://unsplash.com/@stennb?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/white-sedan-parked-near-green-trees-during-daytime-QePY5NxvmKA?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een zilveren 190 E in een Nederlandse nieuwbouwwijk uit de jaren tachtig",
       prompt:
         "1988 Mercedes-Benz 190 E sedan W201, astral silver paint, side cladding, 15-hole alloy wheels, parked in a Dutch 1980s residential street with brick terraced houses and young trees, soft overcast light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

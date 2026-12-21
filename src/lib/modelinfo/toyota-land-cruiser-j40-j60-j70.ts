@@ -94,6 +94,16 @@ export const TOYOTA_LAND_CRUISER_KLASSIEK: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1556890800-47ea175c6fbb?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Witte Toyota Land Cruiser J40 in een berglandschap",
+        fotograaf: "Francesco Califano",
+        fotograafUrl: "https://unsplash.com/@fracali_?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/white-toyota-suv-near-mountain-tpHRZIK-XXA?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een blauwe FJ40 met witte hardtop op een zandpad",
       prompt:
         "1978 Toyota Land Cruiser FJ40, light blue paint with white hardtop, round headlights, steel wheels, parked on a sandy track through Dutch heathland with purple heather, soft morning light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

@@ -92,6 +92,16 @@ export const BMW_3_SERIE_E90: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1683638287438-7710b87ffb41?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Zwarte BMW 3-serie coupé (E92) voor een gebouw",
+        fotograaf: "Václav Pechar",
+        fotograafUrl: "https://unsplash.com/@venajeborec?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-black-car-parked-in-front-of-a-building-e2KEAD6uAck?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een zilveren BMW 3-serie E90 sedan op een Nederlandse polderweg",
       prompt:
         "2007 BMW 3 Series E90 sedan in titanium silver, 17-inch alloy wheels, parked on a narrow polder road in the Netherlands with a canal and a row of pollard willows, soft evening light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

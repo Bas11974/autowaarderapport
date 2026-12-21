@@ -66,6 +66,16 @@ export const TESLA_MODEL_3: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Witte Tesla Model 3 langs een heuvel",
+        fotograaf: "Charlie Deets",
+        fotograafUrl: "https://unsplash.com/@charliedeets?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/white-sedan-parked-beside-mountain-during-daytime-AkgALppFIwo?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een witte Tesla Model 3 bij een laadplein",
       prompt:
         "white 2019 Tesla Model 3 sedan parked at a fast-charging station along a Dutch motorway, flat polder landscape and wind turbines in the background, overcast daylight, editorial photography, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

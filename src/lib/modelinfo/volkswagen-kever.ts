@@ -119,6 +119,16 @@ export const VOLKSWAGEN_KEVER: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1511125357779-27038c647d9d?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Turquoise Volkswagen Kever langs de stoep",
+        fotograaf: "Erik Odiin",
+        fotograafUrl: "https://unsplash.com/@odiin?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/teal-volkswagen-beetle-car-parked-beside-sidewalk-DH_IAgZkJP4?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een grijze Kever voor een voetbalstadion",
       ai: false,
       prompt:

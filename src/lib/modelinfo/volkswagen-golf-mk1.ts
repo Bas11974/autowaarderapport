@@ -113,6 +113,16 @@ export const VOLKSWAGEN_GOLF_MK1: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1693925381290-5a7d0ac82e59?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Witte Volkswagen Golf GTI van de eerste generatie op het gras",
+        fotograaf: "Nik",
+        fotograafUrl: "https://unsplash.com/@helloimnik?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-white-car-parked-next-to-a-white-car-on-a-lush-green-field-RWCtlpvpPds?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een Golf 1 GTI op een klassiekerevenement",
       ai: false,
       prompt:

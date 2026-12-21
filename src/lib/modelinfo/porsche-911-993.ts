@@ -106,6 +106,16 @@ export const PORSCHE_911_993: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1774740768897-6a0b09dd05bb?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Zilveren Porsche 911 van de generatie 993 op de weg",
+        fotograaf: "Chandler Cruttenden",
+        fotograafUrl: "https://unsplash.com/@chanphoto?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-silver-porsche-911-drives-on-a-road-efal-tX0klo?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een zilvergrijze 993 Carrera bij een Nederlandse duinovergang",
       prompt:
         "1996 Porsche 911 Carrera coupe type 993, polar silver paint, five-spoke alloy wheels, parked at a quiet Dutch dune parking area with marram grass and a wooden beach path, soft late afternoon light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

@@ -114,6 +114,16 @@ export const BMW_5_SERIE_E34: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1730722696489-2b187bdc6c03?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Rode BMW 5-serie (E34) op een weg langs het bos",
+        fotograaf: "Foto K.",
+        fotograafUrl: "https://unsplash.com/@b829?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-red-car-driving-down-a-road-next-to-a-forest-YlcUI_aGPgE?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een donkerblauwe BMW 540i E34 aan een Nederlandse gracht",
       prompt:
         "1994 BMW 540i E34 sedan, dark blue metallic paint, wide kidney grille, twin round headlights, parked along a quiet Dutch canal with brick houses and bare winter trees, soft overcast light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

@@ -25,14 +25,14 @@ async function Beeld({ info, slot, groot = false }: { info: Info; slot: string; 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={f ? f.src : `/api/modelbeeld/${info.sleutel}/${slot}?v=${encodeURIComponent(v)}`}
-        alt={b.onderschrift}
+        alt={f ? f.onderschrift : b.onderschrift}
         width={1600}
         height={900}
         loading={groot ? "eager" : "lazy"}
         className="mx-auto h-auto max-h-[75vh] w-auto max-w-full rounded-lg"
       />
       <figcaption className="mt-2 text-sm text-ink-soft">
-        {b.onderschrift}.
+        {f ? f.onderschrift : b.onderschrift}.
         {f ? (
           <>
             {" "}Foto:{" "}

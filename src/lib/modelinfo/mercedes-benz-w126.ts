@@ -94,6 +94,16 @@ export const MERCEDES_W126: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1657364642699-9ca362db7bf9?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Zwarte Mercedes-Benz S-klasse (W126) aan de bosrand",
+        fotograaf: "Vitali Adutskevich",
+        fotograafUrl: "https://unsplash.com/@vadutskevich?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-black-car-parked-on-a-road-fWV6YWretMo?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een donkerblauwe 560 SEL voor een Nederlands landhuis",
       prompt:
         "1988 Mercedes-Benz 560 SEL W126 sedan, midnight blue metallic paint, ribbed side cladding, 15-hole alloy wheels, parked on the gravel drive of a Dutch country estate with tall trees, soft autumn light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

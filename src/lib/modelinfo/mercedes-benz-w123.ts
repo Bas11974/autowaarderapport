@@ -89,6 +89,16 @@ export const MERCEDES_W123: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1529534571712-fad9a49b5ee9?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Beige Mercedes-Benz W123 sedan in een droog landschap",
+        fotograaf: "Manu B",
+        fotograafUrl: "https://unsplash.com/@photomanu?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/beige-mercedes-benz-sedan-parked-near-mountain-TlkJdqH6mUQ?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een crèmekleurige W123 sedan in een straat met oudere herenhuizen",
       prompt:
         "1980 Mercedes-Benz W123 240D sedan, cream beige paint, round headlights, parked on a 1970s Dutch suburban street with brick row houses and young trees, soft overcast light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos, no license plate text --ar 16:9 --style raw --v 7",

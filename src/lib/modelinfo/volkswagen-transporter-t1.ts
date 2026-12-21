@@ -96,6 +96,16 @@ export const VOLKSWAGEN_T1: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1686521976768-2f767e517f2f?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Rood-witte Volkswagen T1 in het gras",
+        fotograaf: "Sedki Alimam",
+        fotograafUrl: "https://unsplash.com/@sedkialimam?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/an-old-vw-bus-is-parked-in-a-field-6vzxNr8iBu0?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een rood-witte T1 in een dorpsstraat",
       ai: false,
       prompt:

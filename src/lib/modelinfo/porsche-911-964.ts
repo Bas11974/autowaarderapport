@@ -106,6 +106,16 @@ export const PORSCHE_911_964: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1601465621041-643db9cc051d?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Zwarte Porsche 911 van de generatie 964 onder een carport",
+        fotograaf: "serjan midili",
+        fotograafUrl: "https://unsplash.com/@s_midili?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/black-porsche-911-parked-in-garage-1O1v7Fe0Lto?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een rode 964 Carrera 2 op een dijkweg",
       prompt:
         "1991 Porsche 911 Carrera 2 coupe type 964, guards red paint, body-coloured bumpers, Cup-style alloy wheels, parked on a narrow Dutch dike road with a river and grazing sheep, golden hour light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

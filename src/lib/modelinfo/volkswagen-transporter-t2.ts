@@ -82,6 +82,16 @@ export const VOLKSWAGEN_T2: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1596909323776-c830cc9b8de0?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Rood-witte Volkswagen T2 onder de bomen",
+        fotograaf: "Aad van der Klaauw",
+        fotograafUrl: "https://unsplash.com/@aklasta?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/red-and-white-volkswagen-t-2-van-on-road-during-daytime-xbZQ25m-tjM?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een oranje T2 kampeerbus met hefdak aan een meer",
       prompt:
         "1974 Volkswagen T2 Westfalia camper van, orange and white two-tone paint, pop-up roof raised, parked on grass by a Dutch lake with reeds and a wooden jetty, early morning mist, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

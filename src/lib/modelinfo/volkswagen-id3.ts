@@ -70,6 +70,16 @@ export const VOLKSWAGEN_ID3: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1767949374120-098159f02be9?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Turquoise Volkswagen ID.3 op een natte weg",
+        fotograaf: "Autotrader UK",
+        fotograafUrl: "https://unsplash.com/@autotraderuk?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-teal-electric-car-parked-on-a-wet-road-C-uDQzjsY7o?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een witte Volkswagen ID.3 bij een laadpaal in een Nederlandse straat",
       prompt:
         "white 2021 Volkswagen ID.3 compact electric hatchback charging at a public charging post in a Dutch residential street with brick houses and trees, soft morning light, editorial photography, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

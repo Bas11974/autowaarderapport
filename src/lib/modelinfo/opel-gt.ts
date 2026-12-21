@@ -84,6 +84,16 @@ export const OPEL_GT: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1779672955103-917c76dfa883?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Gele Opel GT op een parkeerplaats",
+        fotograaf: "Julian Gojani",
+        fotograafUrl: "https://unsplash.com/@juliangojani?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/classic-yellow-sports-car-parked-in-a-sunny-parking-lot-2l_4xknVSLI?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een gele Opel GT met uitgeklapte koplampen op een Nederlandse dijk",
       prompt:
         "1971 Opel GT 1900 coupe, bright yellow paint, coke-bottle shaped body, round pop-up headlights rotated open, chrome bumpers, steel wheels, parked on a quiet dike road in the Dutch polder with a farmhouse in the distance, low evening sun, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

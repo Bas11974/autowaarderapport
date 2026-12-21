@@ -96,6 +96,16 @@ export const SAAB_900_CLASSIC: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1677846932715-88a3fa67f86c?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Zilveren Saab 900 Cabriolet voor een flatgebouw",
+        fotograaf: "Kristaps Grundsteins",
+        fotograafUrl: "https://unsplash.com/@grundsteins?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-silver-car-parked-in-front-of-a-tall-building-ClhfFTQD6R4?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een zwarte Saab 900 Turbo combi coupé langs een Nederlands kanaal",
       prompt:
         "1988 Saab 900 Turbo three-door hatchback, black paint, slant nose, three-spoke alloy wheels, parked along a quiet Dutch canal with old brick houses and bicycles in the background, soft overcast light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

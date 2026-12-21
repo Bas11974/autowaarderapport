@@ -107,6 +107,16 @@ export const LANCIA_FULVIA: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1787302954081-f10340c0da19?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Grijze Lancia Fulvia Coupé op een bosweg",
+        fotograaf: "Lorenzo Zunino",
+        fotograafUrl: "https://unsplash.com/@zuninside?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/vintage-lancia-coupe-on-forest-road-4oAv7EMAw_Y?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een rode Fulvia Coupé op een Nederlandse dijkweg",
       prompt:
         "1971 Lancia Fulvia Coupe 1.3 S series II, dark red paint, slim chrome bumpers, four round headlights, steel wheels with hubcaps, parked on a quiet Dutch dike road beside a river with willows, golden evening light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

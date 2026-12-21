@@ -95,6 +95,16 @@ export const OPEL_MANTA_B: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1632239057101-6a34153417d0?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Rode Opel Manta B langs de weg",
+        fotograaf: "Łukasz Kościuk",
+        fotograafUrl: "https://unsplash.com/@lukaszkosciuk13?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-red-sports-car-parked-on-the-side-of-the-road-gcCi2ayrj40?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een witte Manta B GSi in een Nederlandse straat",
       prompt:
         "1985 Opel Manta B GSi coupe, white paint, black front spoiler and rear spoiler, four-slot grille, period alloy wheels, parked in a Dutch working-class street with brick terraced houses from the 1930s, overcast morning light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

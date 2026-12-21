@@ -90,6 +90,16 @@ export const PORSCHE_BOXSTER_986: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1750097297008-c161cf0d3c5a?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Zilveren Porsche Boxster (986) met hardtop",
+        fotograaf: "Zoshua Colah",
+        fotograafUrl: "https://unsplash.com/@zoshuacolah?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-silver-porsche-boxster-is-parked-on-the-side-S8VcQn1kERg?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een zilveren Porsche Boxster 986 met open kap aan het IJsselmeer",
       prompt:
         "2004 Porsche Boxster S 986 in GT silver metallic with the top down, cocoa leather interior, parked on a dike road along the IJsselmeer in the Netherlands, calm water and a lighthouse in the distance, golden evening light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

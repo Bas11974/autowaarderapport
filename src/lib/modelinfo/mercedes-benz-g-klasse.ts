@@ -113,6 +113,16 @@ export const MERCEDES_G_KLASSE: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Grijze Mercedes-Benz G-klasse (W463) voor een gebouw",
+        fotograaf: "Jack Ward",
+        fotograafUrl: "https://unsplash.com/@jackward?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/gray-mercedes-benz-vehicle-beside-house-riP6dJ2FHXI?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een korte 280 GE op een zandpad in de Veluwe",
       prompt:
         "1982 Mercedes-Benz 280 GE short wheelbase station wagon, cream white paint, black steel bumpers, spare wheel on the rear door, parked on a sandy forest track in the Dutch Veluwe with pine trees and heather, soft morning mist, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

@@ -96,6 +96,16 @@ export const JAGUAR_E_TYPE: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1655207297101-74aadf311205?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Grijze Jaguar E-type coupé op een oprit",
+        fotograaf: "Jason Clifton",
+        fotograafUrl: "https://unsplash.com/@jasonclifton?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-car-on-a-road-DkKlMhV7ftA?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een E-Type Series 1 roadster langs een Nederlandse rivier",
       prompt:
         "1963 Jaguar E-Type Series 1 roadster, British Racing Green paint, chrome wire wheels, soft top folded, parked on a quiet dike road along a Dutch river with willow trees, soft morning light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

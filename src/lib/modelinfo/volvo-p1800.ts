@@ -103,6 +103,16 @@ export const VOLVO_P1800: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1612958041993-24a9bb8cb042?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Witte Volvo P1800 aan de kade",
+        fotograaf: "Remy Lovesy",
+        fotograafUrl: "https://unsplash.com/@lovesyautopics?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/silver-mercedes-benz-coupe-on-gray-asphalt-road-during-daytime-7uFg2CByQwQ?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een witte P1800 langs een rivier met wilgen",
       prompt:
         "1966 Volvo 1800S coupe, white paint, chrome bumpers and grille, wire-look wheel covers, parked on a narrow road along a Dutch river dike with cows and willow trees, soft late afternoon light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

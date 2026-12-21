@@ -99,6 +99,16 @@ export const AUDI_UR_QUATTRO: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1726739568710-d0db0e9c0bad?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Witte Audi quattro voor een roestige muur",
+        fotograaf: "Abhinand Venugopal",
+        fotograafUrl: "https://unsplash.com/@i_abhinand?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-white-car-parked-in-front-of-a-rusted-wall-qw3sKvX91MM?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een witte Audi quattro op een besneeuwde bosweg",
       prompt:
         "1984 Audi quattro coupe, Alpine white paint, boxy flared wheel arches, Ronal alloy wheels, parked on a snow-covered forest road in the Dutch Veluwe with pine trees, cold winter morning light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

@@ -107,6 +107,16 @@ export const PORSCHE_911_G: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1597858520171-563a8e8b9925?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Zwarte Porsche 911 G-model op een bosweg",
+        fotograaf: "Adrien Vajas",
+        fotograafUrl: "https://unsplash.com/@adrien_vj?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/black-porsche-911-on-forest-road-Apa13LFPClU?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een rode 911 aan het water, met windmolens op de achtergrond",
       prompt:
         "1987 Porsche 911 Carrera 3.2 coupe, guards red paint, Fuchs-style five spoke wheels, driving on an empty Dutch dyke road along the IJsselmeer with wind turbines in the far distance, low autumn sun, shot on Kodak Portra 400, 35mm, realistic, no people visible, no text, no logos --ar 16:9 --style raw --v 7",

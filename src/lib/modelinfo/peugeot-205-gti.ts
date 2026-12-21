@@ -91,6 +91,16 @@ export const PEUGEOT_205_GTI: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1790343072479-4cc43d005161?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Donkergroene Peugeot 205 GTI op een treffen",
+        fotograaf: "CMG Lens",
+        fotograafUrl: "https://unsplash.com/@cmg_lens?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/peugeot-205-hatchback-on-gravel-lot-XdjBiY08x_o?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een witte 205 GTI op een Nederlandse dijkweg",
       prompt:
         "1987 Peugeot 205 GTI three-door hatchback, white paint, red pinstripe, black wheel arch trims, period alloy wheels, parked on a narrow Dutch dike road with green polders and a windmill in the distance, crisp spring light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

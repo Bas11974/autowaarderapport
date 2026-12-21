@@ -96,6 +96,16 @@ export const VOLKSWAGEN_GOLF_MK2: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1564988190342-4976fa6445c9?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Witte Volkswagen Golf van de tweede generatie bij een oud fabrieksgebouw",
+        fotograaf: "Martin Katler",
+        fotograafUrl: "https://unsplash.com/@martinkatler?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/white-5-door-hatchback-dZr-Q9ZQ1dk?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een rode Golf 2 GTI 16V in een Nederlandse woonwijk",
       prompt:
         "1989 Volkswagen Golf Mk2 GTI 16V three-door, Tornado red paint, small bumpers with red stripe, period alloy wheels, parked in a Dutch residential street from the 1980s with brick terraced houses and young trees, overcast afternoon, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

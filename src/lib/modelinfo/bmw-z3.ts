@@ -102,6 +102,16 @@ export const BMW_Z3: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1669368805266-cc4e0a1af7a8?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Blauwe BMW Z3 roadster op een grindpad",
+        fotograaf: "Václav Pechar",
+        fotograafUrl: "https://unsplash.com/@venajeborec?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-car-parked-on-a-gravel-road-eBlQIFa7RSw?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een blauwe BMW Z3 roadster met open kap in de Nederlandse duinen",
       prompt:
         "1996 BMW Z3 roadster in Atlanta blue metallic with the soft top down, beige leather seats, parked on a quiet road through the Dutch coastal dunes with marram grass, warm summer evening light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

@@ -20,6 +20,8 @@ export type Beeldslot = { slot: string; onderschrift: string; prompt: string; ai
  */
 export type Stockfoto = {
   src: string;
+  /** Beschrijving van deze foto (alt-tekst en onderschrift); het onderschrift van het slot hoort bij het eigen beeld. */
+  onderschrift: string;
   fotograaf: string;
   fotograafUrl?: string;
   /** Pagina van de foto bij de bron. */

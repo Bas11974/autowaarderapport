@@ -115,6 +115,16 @@ export const BMW_E30: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1641423377216-a0d7ffd333d4?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Rode BMW 3-serie coupé (E30) op een bosweg",
+        fotograaf: "Juan Manuel Sanchez",
+        fotograafUrl: "https://unsplash.com/@juanman61?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-red-car-parked-on-the-side-of-a-road-m_VGbzbpnss?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een witte BMW E30 tweedeurs in een straat met herenhuizen",
       prompt:
         "1988 BMW E30 325i two-door sedan, alpine white paint, cross-spoke alloy wheels, plastic bumpers, parked on a quiet Dutch brick-paved street lined with 1930s terraced houses, late afternoon light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

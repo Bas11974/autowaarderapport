@@ -84,6 +84,16 @@ export const VOLKSWAGEN_CORRADO: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1670644204652-a061cbfcc4ad?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Rode Volkswagen Corrado in een garage",
+        fotograaf: "Paul Moody",
+        fotograafUrl: "https://unsplash.com/@pjonesmoody?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-red-car-parked-in-a-garage-next-to-a-brick-wall-VGo_KIDBVjw?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een donkergroene Corrado VR6 op een Nederlandse dijk",
       prompt:
         "1995 Volkswagen Corrado VR6, dark pearl green paint, wedge-shaped coupe with raised rear spoiler, BBS-style alloy wheels, parked on a quiet dike road in the Dutch polder with a row of poplars, low evening sun, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

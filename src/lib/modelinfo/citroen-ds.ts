@@ -102,6 +102,16 @@ export const CITROEN_DS: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1680986427660-77794a67ee20?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Blauwe Citroën DS op een oprit met kinderkopjes",
+        fotograaf: "Arno Senoner",
+        fotograafUrl: "https://unsplash.com/@arnosenoner?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-blue-car-is-parked-on-a-cobblestone-driveway-aT5yzNoEY40?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een lichtgroene DS op de snelweg",
       ai: false,
       prompt:

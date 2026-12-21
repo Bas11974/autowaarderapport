@@ -95,6 +95,16 @@ export const MAZDA_MX5_NA: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://images.unsplash.com/photo-1747197413754-dc600f71f3d6?auto=format&fit=crop&w=1600&q=70",
+        onderschrift: "Donkerblauwe Mazda MX-5 (NA) langs de weg",
+        fotograaf: "Paul Esch-Laurent",
+        fotograafUrl: "https://unsplash.com/@pinjasaur?utm_source=autowaarderapport&utm_medium=referral",
+        pagina: "https://unsplash.com/photos/a-dark-blue-mazda-miata-parked-on-a-street-ynjCScQhIbU?utm_source=autowaarderapport&utm_medium=referral",
+        bron: "Unsplash",
+        licentie: "Unsplash-licentie",
+        licentieUrl: "https://unsplash.com/license",
+      },
       onderschrift: "Een rode MX-5 NA met open kap op een dijkweg langs het water",
       prompt:
         "1990 Mazda MX-5 NA roadster, classic red paint, pop-up headlights raised, soft top folded, driving on a narrow dike road in Zeeland with the sea on one side and polder fields on the other, golden hour, shot on Kodak Portra 400, 35mm, realistic, no people visible, no text, no logos --ar 16:9 --style raw --v 7",
