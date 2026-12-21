@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { stapInBeeld } from "@/lib/stap-in-beeld";
 import { bepaalDoelgroep, type DoelgroepInfo } from "@/lib/doelgroep";
-import { prijsOpLocatie } from "@/lib/tarieven";
+import { isCamper, prijsOpLocatie } from "@/lib/tarieven";
 import { Prijs } from "./Prijs";
 import { BtwSchakelaar } from "./BtwSchakelaar";
 import { AutoKaart } from "./AutoKaart";
@@ -60,7 +60,7 @@ export function WaardeFlow() {
       if (nr !== zoekNr.current) return;
       if (data.status === "gevonden") {
         setVehicle(data.vehicle);
-        setProduct(voorkeur(bepaalDoelgroep(data.vehicle)));
+        setProduct(voorkeur(bepaalDoelgroep(data.vehicle), data.vehicle));
         setKenteken(data.vehicle.kentekenWeergave);
         setStap("keuze");
       } else if (data.status === "niet_gevonden") {
@@ -162,7 +162,7 @@ export function WaardeFlow() {
           onAnnuleer={opnieuw}
           onKlaar={(v) => {
             setVehicle(v);
-            setProduct(voorkeur(bepaalDoelgroep(v)));
+            setProduct(voorkeur(bepaalDoelgroep(v), v));
             setStap("keuze");
           }}
         />
@@ -231,10 +231,27 @@ const VERKOOP_URL =
   "https://www.ikwilvanmijnautoaf.nl/auto-verkopen?utm_source=autowaarderapport&utm_medium=referral&utm_campaign=keuze";
 
 /** Het rapport dat wij per funnel aanraden: klassieker taxatie op locatie, youngtimer uitgebreid, anders het online waarderapport. */
-const voorkeur = (info: DoelgroepInfo): ProductId => info.aanbevolen ?? "basis";
+/** Bij een camper alleen een echte taxatie op locatie (besluit Bas 21-12-2026). */
+const voorkeur = (info: DoelgroepInfo, v?: Vehicle): ProductId => (v && isCamper(v) ? "fysiek" : (info.aanbevolen ?? "basis"));
 
 /** Uitleg bovenaan de keuze voor een klassieker of youngtimer, met de aanbevolen route. */
-function DoelgroepUitleg({ info }: { info: DoelgroepInfo }) {
+function DoelgroepUitleg({ info, camper }: { info: DoelgroepInfo; camper?: boolean }) {
+  if (camper)
+    return (
+      <section aria-labelledby="doelgroep-kop" className="mb-6 rounded-lg border-2 border-ink border-l-[10px] border-l-plate bg-white px-5 py-4">
+        <h3 id="doelgroep-kop" className="font-display text-xl font-bold">Uw voertuig is een camper</h3>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.98rem] leading-relaxed">
+          <li>Bij een camper bepalen de opbouw, de inrichting en de staat van de installaties een groot deel van de waarde. Dat is op foto&apos;s niet goed te beoordelen.</li>
+          <li>Daarom taxeren wij campers alleen op locatie: een beëdigd taxateur bekijkt de camper bij u, inclusief vocht, gas- en elektra-installaties en de ombouw.</li>
+          <li>Het taxatierapport is geschikt voor uw verzekeraar en, als u de camper zakelijk gebruikt, voor de Belastingdienst.</li>
+        </ul>
+        <p className="mt-3 text-[0.95rem]">
+          <a href="/taxatie/fysiek" className="font-semibold underline underline-offset-2">
+            Meer over de taxatie op locatie
+          </a>
+        </p>
+      </section>
+    );
   if (info.doelgroep === "overig" || info.leeftijd === null) return null;
   const klassieker = info.doelgroep === "klassieker";
   return (
@@ -281,11 +298,12 @@ function ProductKeuze({
   const locatie = prijsOpLocatie(vehicle, info);
   const prijsVan = (p: (typeof PRODUCTEN)[number]) =>
     p.id === "fysiek" ? (locatie.ex.length ? Math.min(...locatie.ex) : Infinity) : "ex" in p && p.ex ? p.ex : 0;
-  const volgorde = [...PRODUCTEN].sort((a, b) => prijsVan(a) - prijsVan(b));
-  const label = voorkeur(info);
+  const camper = isCamper(vehicle);
+  const volgorde = [...PRODUCTEN].filter((p) => !camper || p.id === "fysiek").sort((a, b) => prijsVan(a) - prijsVan(b));
+  const label = volgorde.length > 1 ? voorkeur(info, vehicle) : null;
   return (
     <fieldset>
-      <DoelgroepUitleg info={info} />
+      <DoelgroepUitleg info={info} camper={camper} />
       <legend className="font-display text-2xl font-bold">Welk rapport wilt u?</legend>
       <div className="mt-4 divide-y divide-line overflow-hidden rounded-lg border border-line bg-white">
         {volgorde.map((p) => {

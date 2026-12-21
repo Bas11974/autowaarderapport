@@ -10,6 +10,8 @@ import { esc, layout, mailKnop, stuurMail } from "@/lib/mail";
 import { NAAR_STATUS, type AanvraagSoort, type Fase } from "@/lib/overzicht";
 import { werkDossierBij, werkVerzoekBij, type DossierStatus, type VerzoekStatus } from "@/lib/opslag";
 import { zoekKenteken } from "@/lib/rdw";
+import { basisprijsOpLocatie } from "@/lib/tarieven";
+import { bepaalDoelgroep } from "@/lib/doelgroep";
 import { bewaarSjabloon, herstelSjabloon, maakMail, sjabloonDef, VOORBEELD } from "@/lib/sjablonen";
 import { basisUrl, vereisRecht } from "@/lib/sessie";
 import { isGeldigKentekenFormaat, normaliseerKenteken } from "@/lib/vehicle";
@@ -111,14 +113,14 @@ export async function maakAfspraakActie(_: BeheerUitkomst, fd: FormData): Promis
     const r = await zoekKenteken(kenteken).catch(() => null);
     voertuig =
       r?.status === "gevonden"
-        ? { kenteken: r.vehicle.kentekenWeergave, merk: r.vehicle.merk, model: r.vehicle.model, bouwjaar: r.vehicle.bouwjaar, bron: "rdw" }
+        ? { kenteken: r.vehicle.kentekenWeergave, merk: r.vehicle.merk, model: r.vehicle.model, bouwjaar: r.vehicle.bouwjaar, bron: "rdw", basisprijs: basisprijsOpLocatie(r.vehicle, bepaalDoelgroep(r.vehicle)) }
         : { ...voertuig, kenteken };
   }
   const a = await maakAfspraak({ naam, email, telefoon, woonplaats, voertuig });
   const plannen = tekst(fd, "vervolg") === "zelf";
   if (plannen) {
     // Direct zelf inplannen: geen plannerlink, meteen naar 'Te plannen'.
-    const dag = boekbareDag(tekst(fd, "datum"));
+    const dag = boekbareDag(tekst(fd, "datum"), a.voertuig.basisprijs);
     await werkAfspraakBij(a.id, {
       status: "aangevraagd",
       aangevraagd_op: new Date().toISOString(),

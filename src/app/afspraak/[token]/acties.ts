@@ -55,7 +55,7 @@ export async function vraagAfspraakAan(token: string, invoer: AfspraakInvoer): P
   }
   const d = p.data;
   // De prijs rekenen we hier opnieuw uit; wat de browser toont is alleen ter informatie.
-  const dag = boekbareDag(d.datum);
+  const dag = boekbareDag(d.datum, a.voertuig.basisprijs);
   if (!dag || dag.prijs === null) return { status: "fout", melding: "Deze datum is niet meer beschikbaar. Kies een andere dag." };
   const prijs = totaalPrijs(dag.prijs, d.extra.length);
 

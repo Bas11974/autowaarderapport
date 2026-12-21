@@ -412,7 +412,7 @@ ${tarieftabel()}
 ${tabel(`
 <tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Rapport</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Prijs</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Levertijd</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Voor verzekeraar en Belastingdienst</th></tr>
 <tr><td style="padding:.5rem"><a href="/dagwaarde-rapport">Gratis autorapport</a></td><td style="padding:.5rem">Gratis</td><td style="padding:.5rem">Direct per e-mail</td><td style="padding:.5rem">Nee, indicatie</td></tr>
-<tr><td style="padding:.5rem"><a href="/waarderapport">Online waarderapport</a></td><td style="padding:.5rem">${H.basis}</td><td style="padding:.5rem">Binnen enkele minuten</td><td style="padding:.5rem">Nee, indicatie</td></tr>
+<tr><td style="padding:.5rem"><a href="/waarderapport">Online waarderapport</a></td><td style="padding:.5rem">${H.basis}</td><td style="padding:.5rem">Binnen 1 werkdag</td><td style="padding:.5rem">Nee, indicatie</td></tr>
 <tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">${H.uitgebreid} (${H.spoed} met spoed)</td><td style="padding:.5rem">Binnen 3 werkdagen, met spoed de volgende werkdag</td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td></tr>
 <tr><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">${H.locatieVanaf}</td><td style="padding:.5rem">Op afspraak</td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td></tr>`)}
 

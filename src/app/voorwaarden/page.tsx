@@ -37,7 +37,7 @@ const ARTIKELEN: Artikel[] = [
     "Bij een taxatie op locatie kunnen voorrijkosten gelden. Die ziet u voordat u betaalt.",
   ]},
   { titel: "Levering", leden: [
-    "Het gratis rapport en het online waarderapport ontvangt u in principe binnen enkele minuten per e-mail.",
+    "Het gratis rapport ontvangt u in principe binnen enkele minuten per e-mail, het online waarderapport binnen 1 werkdag.",
     "Het uitgebreide waarderapport ontvangt u binnen 3 werkdagen na ontvangst van alle gegevens en foto's, of de volgende werkdag als u voor spoed kiest.",
     "Kunnen we een levertijd niet halen, bijvoorbeeld door een storing bij de RDW, dan laten we u dat weten. Bij spoed die niet wordt gehaald, betalen we de spoedtoeslag terug.",
   ]},

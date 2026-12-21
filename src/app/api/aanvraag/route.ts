@@ -1,3 +1,5 @@
+import { basisprijsOpLocatie } from "@/lib/tarieven";
+import { bepaalDoelgroep } from "@/lib/doelgroep";
 import { dagwaardeIndicatie } from "@/lib/waardemodel";
 import { WAARDEMODEL_ACTIEF } from "@/lib/gratis-rapport";
 import { aantalInRegister } from "@/lib/rdw-import";
@@ -83,13 +85,16 @@ export async function POST(req: Request) {
   // Taxatie op locatie: een afspraak waarvoor de klant via een persoonlijke link een datum kiest.
   let afspraakPad: string | undefined;
   if (d.product === "fysiek") {
+    // De prijs voor de planner bepalen we zelf uit de RDW-gegevens, niet uit de browser.
+    const rdwF = d.vehicle.kenteken && d.vehicle.bron === "rdw" ? await zoekKenteken(d.vehicle.kenteken).catch(() => null) : null;
+    const basisprijs = rdwF?.status === "gevonden" ? basisprijsOpLocatie(rdwF.vehicle, bepaalDoelgroep(rdwF.vehicle)) : null;
     try {
       const afspraak = await maakAfspraak({
         naam: d.naam!,
         email: d.email,
         telefoon: d.telefoon!,
         woonplaats: d.woonplaats!,
-        voertuig: { kenteken: d.vehicle.kenteken || undefined, merk: d.vehicle.merk, model: d.vehicle.model, bouwjaar: d.vehicle.bouwjaar, bron: d.vehicle.bron },
+        voertuig: { kenteken: d.vehicle.kenteken || undefined, merk: d.vehicle.merk, model: d.vehicle.model, bouwjaar: d.vehicle.bouwjaar, bron: d.vehicle.bron, basisprijs },
       });
       afspraakPad = `/afspraak/${afspraak.token}`;
     } catch {

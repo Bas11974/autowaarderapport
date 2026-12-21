@@ -28,7 +28,7 @@ export const FAQ_GROEPEN: FaqGroep[] = [
       ["Welke foto's heb ik nodig?", "Overzichtsfoto's van alle kanten, het interieur, de motorruimte, de kilometerteller, het chassisnummer, de wielen, eventuele schade en het onderhoudsboekje. U krijgt per stap een voorbeeldfoto."],
       ["Wanneer kies ik een taxatie op locatie?", "Bij een bijzondere of zeer waardevolle auto, als de staat moeilijk op foto's te beoordelen is, of als uw verzekeraar een fysieke inspectie vraagt."],
       ["Hoe lang is een taxatierapport geldig?", "Dat bepaalt uw verzekeraar. De meeste vragen elke twee tot drie jaar een nieuw rapport."],
-      ["Hoe snel ontvang ik mijn rapport?", "Het online waarderapport binnen enkele minuten. Het uitgebreide rapport binnen 3 werkdagen, met spoed de volgende werkdag. Bij een taxatie op locatie maakt u een afspraak met de taxateur."],
+      ["Hoe snel ontvang ik mijn rapport?", "Het online waarderapport binnen 1 werkdag. Het uitgebreide rapport binnen 3 werkdagen, met spoed de volgende werkdag. Bij een taxatie op locatie maakt u een afspraak met de taxateur."],
       ["Wie voert de taxaties uit?", "De beëdigde taxateurs van Motorvoertuigentaxaties Nederland. Zij controleren en ondertekenen de uitgebreide waarderapporten en komen voor een taxatie op locatie in heel Nederland bij u langs."],
       ["Wat kost een taxatie?", `Het online waarderapport kost ${prijsTekst(EX_BTW.basis)}, het uitgebreide rapport ${prijsTekst(EX_BTW.online)} (met spoed ${prijsTekst(UITGEBREID_SPOED_EX)}) en een taxatie op locatie ${prijsTekst(OP_LOCATIE_VANAF_EX, { vanaf: true })}.`],
     ],

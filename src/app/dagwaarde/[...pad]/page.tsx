@@ -6,7 +6,7 @@ import { AantalNL, ModelMarkt } from "@/components/ModelMarkt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GENERATIES, generatiesVanMerk, merken, naam, pad, slugify, type Generatie } from "@/lib/modellen";
+import { GENERATIES, generatiesVanMerk, meervoudModel, merken, naam, pad, slugify, type Generatie } from "@/lib/modellen";
 import { PEILJAAR, youngtimerGrens } from "@/lib/fiscaal";
 import { EX_BTW, prijsTekst } from "@/lib/tarieven";
 
@@ -64,7 +64,22 @@ function faqVoor(g: Generatie): [string, string][] {
       `Valt een ${n} onder de greentimerregeling?`,
       `De greentimerregeling uit het Belastingplan 2027 geldt vanaf 2029 voor volledig elektrische auto's van 5 tot 8 jaar oud met een oorspronkelijke catalogusprijs onder € 65.000. Of een ${n} daaronder valt, hangt af van de datum van eerste toelating en de catalogusprijs.`,
     ]);
-  } else if (g.categorie !== "motor") {
+  } else if (g.categorie === "camper") {
+    // Campers en klassieke bedrijfswagens: geen youngtimerregeling, campers alleen op locatie.
+    lijst[3] = [
+      `Wat kost een taxatie van een ${n}?`,
+      `Een camper taxeren wij alleen op locatie: de opbouw, de inrichting en de installaties zijn op foto's niet goed te beoordelen. Een taxatie op locatie kost vanaf ${prijsTekst(EX_BTW.buscamper)} voor een buscamper. Een gesloten bestelwagen of bus zonder camperinrichting kan ook met een uitgebreid waarderapport (${prijsTekst(EX_BTW.online)}).`,
+    ];
+    lijst.splice(3, 0, [
+      `Betaal ik motorrijtuigenbelasting voor mijn ${n}?`,
+      `Voertuigen van 40 jaar en ouder zijn vrijgesteld van motorrijtuigenbelasting. Voor jongere ${meervoud(g.categorie)} hangt het tarief af van onder meer het gewicht, de brandstof en of het voertuig als kampeerauto of als bestelauto is geregistreerd.`,
+    ]);
+  } else if (g.categorie === "motor") {
+    lijst.splice(2, 0, [
+      `Betaal ik motorrijtuigenbelasting voor mijn ${n}?`,
+      `Motoren van 40 jaar en ouder zijn vrijgesteld van motorrijtuigenbelasting. ${g.tot <= PEILJAAR - 40 ? `Alle ${meervoudModel(n)} zijn inmiddels zo oud.` : g.vanaf <= PEILJAAR - 40 ? `In ${PEILJAAR} geldt dat voor exemplaren met bouwjaar ${PEILJAAR - 40} of eerder.` : `De ${n} is daarvoor nog te jong.`}`,
+    ]);
+  } else {
     lijst.splice(2, 0, [
       `Valt een ${n} onder de youngtimerregeling?`,
       g.vanaf <= yt
@@ -154,8 +169,10 @@ export default async function Page({ params }: PageProps<"/dagwaarde/[...pad]">)
         <div><dt className="text-sm text-ink-soft">Uitvoeringen</dt><dd className="font-semibold">{g.carrosserie.join(", ")}</dd></div>
         {g.segment === "greentimer" ? (
           <div><dt className="text-sm text-ink-soft">Greentimer</dt><dd className="font-semibold">vanaf 2029, 5 tot 8 jaar oud</dd></div>
-        ) : (
+        ) : g.categorie === "auto" ? (
           <div><dt className="text-sm text-ink-soft">Youngtimer in {PEILJAAR}</dt><dd className="font-semibold">bouwjaar t/m {PEILJAAR - grens}</dd></div>
+        ) : (
+          <div><dt className="text-sm text-ink-soft">Leeftijd in {PEILJAAR}</dt><dd className="font-semibold">{PEILJAAR - g.tot} tot {PEILJAAR - g.vanaf} jaar</dd></div>
         )}
         <div><dt className="text-sm text-ink-soft">Nog in Nederland</dt><dd className="font-semibold"><Suspense fallback="…"><AantalNL g={g} /></Suspense></dd></div>
       </dl>

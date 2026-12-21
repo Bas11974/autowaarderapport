@@ -23,7 +23,7 @@ export type Afspraak = {
   email: string;
   telefoon: string;
   woonplaats: string;
-  voertuig: { kenteken?: string; merk: string; model: string; bouwjaar?: number; bron: "rdw" | "handmatig" };
+  voertuig: { kenteken?: string; merk: string; model: string; bouwjaar?: number; bron: "rdw" | "handmatig"; basisprijs?: number | null };
   voorkeur_datum?: string | null;
   voorkeur_dagdeel?: Dagdeel | null;
   adres?: Adres | null;

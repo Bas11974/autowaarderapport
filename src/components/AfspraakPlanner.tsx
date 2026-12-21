@@ -3,7 +3,6 @@
 import { useMemo, useState, useTransition } from "react";
 import { vraagAfspraakAan } from "@/app/afspraak/[token]/acties";
 import {
-  AFSPRAAK_PRIJS,
   DAGDEEL_NAAM,
   datumVoluit,
   euroPrecies,
@@ -146,6 +145,12 @@ function Kalender({ dagen, gekozen, onKies }: { dagen: KalenderDag[]; gekozen: s
 
 export function AfspraakPlanner({ token, dagen, woonplaats, voertuig }: { token: string; dagen: KalenderDag[]; woonplaats: string; voertuig: string }) {
   const [datum, setDatum] = useState<string | null>(null);
+  // Dagprijzen voor dit voertuig, uit de kalender die de server meegeeft.
+  const prijzen = {
+    standaard: dagen.find((d) => d.soort === "standaard")?.prijs ?? 0,
+    spoed: dagen.find((d) => d.soort === "spoed")?.prijs ?? 0,
+    zaterdag: dagen.find((d) => d.soort === "zaterdag")?.prijs ?? 0,
+  };
   const [dagdeel, setDagdeel] = useState<Dagdeel | null>(null);
   const [adres, setAdres] = useState<Adres>({ straat: "", postcode: "", plaats: woonplaats });
   const [anderAdres, setAnderAdres] = useState(false);
@@ -225,13 +230,13 @@ export function AfspraakPlanner({ token, dagen, woonplaats, voertuig }: { token:
         </div>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           <li>
-            <span className="font-semibold text-ok">{euroPrecies(AFSPRAAK_PRIJS.standaard)}</span> werkdag
+            <span className="font-semibold text-ok">{euroPrecies(prijzen.standaard)}</span> werkdag
           </li>
           <li>
-            <span className="font-semibold text-amber-700">{euroPrecies(AFSPRAAK_PRIJS.spoed)}</span> eerstvolgende 2 werkdagen
+            <span className="font-semibold text-amber-700">{euroPrecies(prijzen.spoed)}</span> eerstvolgende 2 werkdagen
           </li>
           <li>
-            <span className="font-semibold text-amber-700">{euroPrecies(AFSPRAAK_PRIJS.zaterdag)}</span> zaterdag
+            <span className="font-semibold text-amber-700">{euroPrecies(prijzen.zaterdag)}</span> zaterdag
           </li>
           <li className="text-ink-soft">Zon- en feestdagen gesloten</li>
         </ul>

@@ -36,7 +36,7 @@ export const PRODUCTEN: Product[] = [
     naam: "Online waarderapport",
     prijs: prijsTekst(EX_BTW.basis),
     ex: EX_BTW.basis,
-    levertijd: "Binnen enkele minuten",
+    levertijd: "Binnen 1 werkdag",
     voorWie: "U gaat verkopen, inruilen of onderhandelen.",
     bevat: [
       "Verkoopadvies-, handels- en inruilprijs",

@@ -58,7 +58,7 @@ async function Inhoud({ params }: { params: PageProps<"/afspraak/[token]">["para
         Kies de dag en het dagdeel die u het best uitkomen. Dit is uw voorkeur: wij controleren onze planning en bevestigen zo snel mogelijk of het lukt.
         Bij vragen nemen wij contact met u op.
       </p>
-      <AfspraakPlanner token={a.token} dagen={kalender()} woonplaats={a.woonplaats} voertuig={autoVan(a)} />
+      <AfspraakPlanner token={a.token} dagen={kalender(undefined, undefined, a.voertuig.basisprijs)} woonplaats={a.woonplaats} voertuig={autoVan(a)} />
     </>
   );
 }

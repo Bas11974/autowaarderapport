@@ -7,7 +7,8 @@ import type { Vehicle } from "@/lib/vehicle";
  * zelf voor incl. of excl. btw. Betalingen en facturen rekenen met het bedrag inclusief 21% btw.
  */
 export const BTW = 0.21;
-export const incl = (exBtw: number) => Math.round(exBtw * (1 + BTW) * 100) / 100;
+/** Prijs inclusief btw, afgerond op hele euro's (besluit Bas 21-12-2026: bijvoorbeeld € 218 in plaats van € 217,80). */
+export const incl = (exBtw: number) => Math.round(exBtw * (1 + BTW));
 export const exVanIncl = (inclBtw: number) => Math.round((inclBtw / (1 + BTW)) * 100) / 100;
 
 /** Welke prijs de bezoeker ziet als hij nog niets heeft gekozen. */
@@ -83,6 +84,15 @@ export const TARIEFLIJST: { soort: string; ex: number | null }[] = [
 export type LocatiePrijs = { ex: number[]; toelichting: string };
 
 /** Prijs voor een taxatie op locatie van dit voertuig, zoals we hem in de keuzestap tonen. */
+/** Camper (kampeerwagen) volgens de RDW-inrichting. */
+export const isCamper = (v: Pick<Vehicle, "inrichting">) => /kampeerwagen|camper/.test((v.inrichting ?? "").toLowerCase());
+
+/** Basisprijs voor een taxatie op locatie op een gewone werkdag, inclusief btw in hele euro's. Null als onbekend. Bij een camper de buscamperprijs (laagste). */
+export function basisprijsOpLocatie(v: Vehicle, info: DoelgroepInfo): number | null {
+  const p = prijsOpLocatie(v, info);
+  return p.ex.length ? incl(Math.min(...p.ex)) : null;
+}
+
 export function prijsOpLocatie(v: Vehicle, info: DoelgroepInfo): LocatiePrijs {
   const soort = (v.voertuigsoort ?? "").toLowerCase();
   const inrichting = (v.inrichting ?? "").toLowerCase();

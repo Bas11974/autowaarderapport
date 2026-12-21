@@ -2,15 +2,22 @@
  * Datums en prijzen voor een taxatie op locatie. Gedeeld door de planner (browser) en de server,
  * zodat de server de prijs altijd zelf opnieuw uitrekent.
  *
- * Prijzen inclusief btw (opgegeven door Bas op 14-12-2026):
- * - de eerstvolgende twee werkdagen (spoed): € 269
- * - elke zaterdag: € 299
- * - overige werkdagen: € 217,80
+ * Prijzen inclusief btw (opgegeven door Bas op 14-12-2026, per voertuig sinds 21-12-2026):
+ * - overige werkdagen: de basisprijs van het voertuig (auto/klassieker € 218, camper, vrachtwagen enz. volgens tarieven.ts)
+ * - de eerstvolgende twee werkdagen (spoed): basisprijs + € 51
+ * - elke zaterdag: basisprijs + € 81
+ * Zonder bekende basisprijs geldt € 218 (dus € 269 spoed en € 299 zaterdag).
  * - zondagen en nationale feestdagen: niet te boeken
  * Elk extra voertuig op hetzelfde adres en dezelfde dag krijgt 10% korting.
  */
 
-export const AFSPRAAK_PRIJS = { spoed: 269, zaterdag: 299, standaard: 217.8 } as const;
+export const AFSPRAAK_PRIJS = { spoed: 269, zaterdag: 299, standaard: 218 } as const;
+export const TOESLAG = { spoed: 51, zaterdag: 81 } as const;
+/** Dagprijzen voor een voertuig met deze basisprijs (incl. btw). */
+export const dagPrijzen = (basis?: number | null) => {
+  const b = basis ?? AFSPRAAK_PRIJS.standaard;
+  return { standaard: b, spoed: b + TOESLAG.spoed, zaterdag: b + TOESLAG.zaterdag };
+};
 export const EXTRA_KORTING = 0.1;
 export const MAX_EXTRA = 5;
 /** Hoe ver vooruit de klant kan kiezen. */
@@ -63,7 +70,8 @@ export function vandaagInNederland(nu = new Date()): string {
 }
 
 /** Alle dagen vanaf morgen, met hun prijs. */
-export function kalender(vandaag = vandaagInNederland(), aantal = BOEKBAAR_DAGEN): KalenderDag[] {
+export function kalender(vandaag = vandaagInNederland(), aantal = BOEKBAAR_DAGEN, basis?: number | null): KalenderDag[] {
+  const P = dagPrijzen(basis);
   const dagen: KalenderDag[] = [];
   const feest = new Map<number, Map<string, string>>();
   let spoed = 0;
@@ -75,25 +83,25 @@ export function kalender(vandaag = vandaagInNederland(), aantal = BOEKBAAR_DAGEN
     const weekdag = utc(datum).getUTCDay();
     if (feestdag) dagen.push({ datum, soort: "gesloten", prijs: null, reden: feestdag });
     else if (weekdag === 0) dagen.push({ datum, soort: "gesloten", prijs: null, reden: "Zondag" });
-    else if (weekdag === 6) dagen.push({ datum, soort: "zaterdag", prijs: AFSPRAAK_PRIJS.zaterdag });
+    else if (weekdag === 6) dagen.push({ datum, soort: "zaterdag", prijs: P.zaterdag });
     else if (spoed < 2) {
       spoed++;
-      dagen.push({ datum, soort: "spoed", prijs: AFSPRAAK_PRIJS.spoed });
-    } else dagen.push({ datum, soort: "standaard", prijs: AFSPRAAK_PRIJS.standaard });
+      dagen.push({ datum, soort: "spoed", prijs: P.spoed });
+    } else dagen.push({ datum, soort: "standaard", prijs: P.standaard });
   }
   return dagen;
 }
 
 /** De dag met prijs, of null als de datum niet (meer) te boeken is. */
-export function boekbareDag(datum: string, vandaag = vandaagInNederland()): KalenderDag | null {
-  const dag = kalender(vandaag).find((d) => d.datum === datum);
+export function boekbareDag(datum: string, basis?: number | null, vandaag = vandaagInNederland()): KalenderDag | null {
+  const dag = kalender(vandaag, BOEKBAAR_DAGEN, basis).find((d) => d.datum === datum);
   return dag && dag.prijs !== null ? dag : null;
 }
 
 const cent = (n: number) => Math.round(n * 100) / 100;
 
 export function prijsExtra(dagprijs: number) {
-  return cent(dagprijs * (1 - EXTRA_KORTING));
+  return Math.round(dagprijs * (1 - EXTRA_KORTING));
 }
 
 export function totaalPrijs(dagprijs: number, extra: number) {
