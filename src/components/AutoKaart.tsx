@@ -7,7 +7,7 @@ const datum = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", 
 
 export function AutoKaart({ vehicle, onWijzig }: { vehicle: Vehicle; onWijzig: () => void }) {
   const jaren = leeftijdInJaren(vehicle);
-  const pagina = modelPagina(vehicle.merk, vehicle.model, vehicle.bouwjaar);
+  const pagina = modelPagina(vehicle.merk, vehicle.model, vehicle.bouwjaar, vehicle.brandstof);
   const grens = youngtimerGrens();
   const rijen: [string, string | undefined][] = [
     ["Eerste toelating", vehicle.datumEersteToelating ? datum.format(new Date(vehicle.datumEersteToelating)) : vehicle.bouwjaar?.toString()],

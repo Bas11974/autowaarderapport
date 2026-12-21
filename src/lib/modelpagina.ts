@@ -5,7 +5,7 @@ import { GENERATIES, naam, pad, RDW_ZOEK, slugify, type Generatie } from "./mode
  * Eerst via de RDW-zoekpatronen uit modellen.ts, anders op merk, modelnaam (heel woord) en bouwjaar.
  * Bij meer kandidaten wint de smalste bouwperiode. Geen zekere match: geen link.
  */
-export function modelPagina(merk: string, model: string, bouwjaar?: number): { href: string; naam: string } | null {
+export function modelPagina(merk: string, model: string, bouwjaar?: number, brandstof?: string): { href: string; naam: string } | null {
   if (!merk || !model) return null;
   const merkSlug = slugify(merk);
   const rdwModel = model.toUpperCase().trim();
@@ -19,6 +19,8 @@ export function modelPagina(merk: string, model: string, bouwjaar?: number): { h
     if (z) {
       if (!(Array.isArray(z.merk) ? z.merk : [z.merk]).some((m) => slugify(m) === merkSlug)) return false;
       if (!new RegExp(z.patroon).test(rdwModel)) return false;
+      // Alleen-elektrische pagina: alleen koppelen als de RDW de auto als elektrisch kent.
+      if (z.elektrisch && !/elektr/i.test(brandstof ?? "")) return false;
       if (bouwjaar !== undefined && ((z.vanaf && bouwjaar < z.vanaf) || (z.tot && bouwjaar > z.tot))) return false;
       return binnen(g);
     }

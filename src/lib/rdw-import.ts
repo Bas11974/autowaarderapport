@@ -96,3 +96,25 @@ export async function registerVoorModel(merk: string | string[], patroon: string
   for (const r of data) per.set(r.jaar as number, (per.get(r.jaar as number) ?? 0) + (r.aantal as number));
   return [...per].map(([jaar, aantal]) => ({ jaar, aantal })).sort((a, b) => a.jaar - b.jaar);
 }
+
+/**
+ * Aantallen per bouwjaar rechtstreeks bij de RDW, voor modellen die niet in de wekelijkse import zitten
+ * (jonger dan 15 jaar, zoals greentimers) of die we op aandrijving moeten splitsen.
+ * `waar` is een SoQL-voorwaarde op handelsbenaming; met `elektrisch` tellen alleen voertuigen zonder cilinders.
+ */
+export async function registerLive(merk: string | string[], waar: string, vanaf: number, tot: number, elektrisch = false): Promise<RegisterPerJaar | null> {
+  const merken = (Array.isArray(merk) ? merk : [merk]).map((m) => `'${m.replace(/'/g, "''")}'`).join(",");
+  const q = new URLSearchParams({
+    $select: "date_extract_y(datum_eerste_toelating_dt) as jaar,count(*) as aantal",
+    $where: `merk in(${merken}) AND (${waar}) AND datum_eerste_toelating>='${vanaf}0101' AND datum_eerste_toelating<='${tot}1231'${elektrisch ? " AND (aantal_cilinders IS NULL OR aantal_cilinders='0')" : ""}`,
+    $group: "jaar",
+    $order: "jaar",
+  });
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (process.env.RDW_APP_TOKEN) headers["X-App-Token"] = process.env.RDW_APP_TOKEN;
+  const res = await fetch(`${RDW}?${q}`, { headers, next: { revalidate: 86_400 }, signal: AbortSignal.timeout(20_000) });
+  if (!res.ok) return null;
+  const rijen = (await res.json()) as { jaar?: string; aantal?: string }[];
+  const lijst = rijen.filter((r) => r.jaar && r.aantal).map((r) => ({ jaar: Number(r.jaar), aantal: Number(r.aantal) }));
+  return lijst.length ? lijst : null;
+}

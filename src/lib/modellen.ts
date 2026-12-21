@@ -302,7 +302,11 @@ export function generatiesVanMerk(merkSlug: string) {
  * RDW-namen dat betrouwbaar toelaten (bij Mercedes-Benz W123, W124 en W126 is dat niet zo).
  */
 /** merk: één RDW-merknaam of een lijst (de klassieke Mini staat bij de RDW onder Mini, Rover, Austin, Morris en Innocenti). */
-export const RDW_ZOEK: Record<string, { merk: string | string[]; patroon: string; vanaf?: number; tot?: number }> = {
+/**
+ * live: SoQL-voorwaarde op handelsbenaming om aantallen rechtstreeks bij de RDW op te halen (modellen jonger dan 15 jaar).
+ * elektrisch: alleen volledig elektrische voertuigen (geen cilinders), voor modellen die de RDW onder één naam met hybride en benzine registreert.
+ */
+export const RDW_ZOEK: Record<string, { merk: string | string[]; patroon: string; vanaf?: number; tot?: number; live?: string; elektrisch?: boolean }> = {
   "mercedes-benz/w123": { merk: "MERCEDES-BENZ", patroon: "^(200|220|230|240|250|280|300)( ?(D|E|C|CE|CD|T|TD|TE))?$", vanaf: 1976, tot: 1984 },
   "mercedes-benz/e-klasse/w124": {
     merk: "MERCEDES-BENZ",
@@ -331,9 +335,9 @@ export const RDW_ZOEK: Record<string, { merk: string | string[]; patroon: string
   "honda/cb750/four": { merk: "HONDA", patroon: "^CB ?750( ?(FOUR|K[0-9]?|F[0-9]?|A|C))?$", vanaf: 1969, tot: 1978 },
   "mercedes-benz/c-klasse/w203": { merk: "MERCEDES-BENZ", patroon: "^C [0-9]{3}", vanaf: 2000, tot: 2007 },
   "volvo/v70/tweede-generatie": { merk: "VOLVO", patroon: "^(VOLVO )?V70", vanaf: 2000, tot: 2007 },
-  "renault/zoe": { merk: "RENAULT", patroon: "^ZOE$", vanaf: 2012, tot: 2024 },
-  "volkswagen/id-3": { merk: "VOLKSWAGEN", patroon: "^ID\\.? ?3", vanaf: 2020, tot: 2021 },
-  "tesla/model-3": { merk: "TESLA", patroon: "^MODEL 3$", vanaf: 2019, tot: 2021 },
+  "renault/zoe": { merk: "RENAULT", patroon: "^ZOE$", vanaf: 2012, tot: 2024, live: "handelsbenaming='ZOE'" },
+  "volkswagen/id-3": { merk: "VOLKSWAGEN", patroon: "^ID\\.? ?3", vanaf: 2020, tot: 2021, live: "handelsbenaming like 'ID.3%' OR handelsbenaming like 'ID3%' OR handelsbenaming like 'ID 3%'" },
+  "tesla/model-3": { merk: "TESLA", patroon: "^MODEL 3$", vanaf: 2019, tot: 2021, live: "handelsbenaming='MODEL 3'" },
   "bmw/r-1100": { merk: "BMW", patroon: "^R ?1100", vanaf: 1993, tot: 2001 },
   "suzuki/vs-intruder": { merk: "SUZUKI", patroon: "^(VS ?(6|7|8|14)[0-9]{2}|INTRUDER$|VS5[12][A-Z])", vanaf: 1985, tot: 2005 },
   "bmw/5-serie/e34": { merk: "BMW", patroon: "^(5[123][0-9]|M5|5ER)", tot: 1995 },

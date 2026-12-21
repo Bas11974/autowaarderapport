@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import { euro } from "@/lib/euro";
 import { type Generatie, meervoudModel, naam, pad, RDW_ZOEK } from "@/lib/modellen";
-import { registerVoorModel } from "@/lib/rdw-import";
+import { registerLive, registerVoorModel } from "@/lib/rdw-import";
 import { MIN_WAARNEMINGEN, waardeVoor } from "@/lib/waardes";
 
 /** Grens van de RDW-cijfers: alleen auto's van 15 jaar en ouder. */
@@ -11,11 +11,17 @@ async function marktData(sleutel: string, merk: string, model: string, vanaf: nu
   "use cache";
   cacheLife("hours");
   const z = RDW_ZOEK[sleutel];
+  // Jonge modellen (live) halen we rechtstreeks bij de RDW; de wekelijkse import kent alleen auto's van 15 jaar en ouder.
+  const totJaar = z?.live ? (z.tot ?? tot) : Math.min(z?.tot ?? tot, GRENS);
   const [register, waarde] = await Promise.all([
-    z ? registerVoorModel(z.merk, z.patroon, z.vanaf ?? vanaf, Math.min(z.tot ?? tot, GRENS)).catch(() => null) : null,
+    z?.live
+      ? registerLive(z.merk, z.live, z.vanaf ?? vanaf, totJaar, z.elektrisch).catch(() => null)
+      : z
+        ? registerVoorModel(z.merk, z.patroon, z.vanaf ?? vanaf, totJaar).catch(() => null)
+        : null,
     waardeVoor(merk, model, undefined, { vanaf, tot }).catch(() => null),
   ]);
-  return { register, waarde, vanaf: z?.vanaf ?? vanaf, tot: Math.min(z?.tot ?? tot, GRENS) };
+  return { register, waarde, vanaf: z?.vanaf ?? vanaf, tot: totJaar };
 }
 
 /** Aantal op kenteken in de kerncijfers bovenaan de pagina. */
