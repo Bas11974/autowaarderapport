@@ -928,7 +928,7 @@
    "model": "e-Niro",
    "rdwAantal": 15243,
    "bouwjaren": "2017-2021",
-   "status": "overgeslagen 2026-12-21: RDW-naam NIRO is ook hybride/PHEV, niet te scheiden zonder brandstoffilter"
+   "status": "open", "notitie": "RDW-naam ook hybride/benzine: in RDW_ZOEK live + elektrisch: true gebruiken (sinds 21-12)"
   },
   {
    "segment": "greentimer",
@@ -937,7 +937,7 @@
    "model": "Kona Electric",
    "rdwAantal": 15085,
    "bouwjaren": "2018-2021",
-   "status": "overgeslagen 2026-12-21: RDW-naam KONA is ook benzine/hybride, niet te scheiden zonder brandstoffilter"
+   "status": "open", "notitie": "RDW-naam ook hybride/benzine: in RDW_ZOEK live + elektrisch: true gebruiken (sinds 21-12)"
   },
   {
    "segment": "greentimer",
