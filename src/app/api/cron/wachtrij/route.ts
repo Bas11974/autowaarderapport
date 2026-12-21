@@ -10,7 +10,8 @@ import { WAARDEMODEL_ACTIEF } from "@/lib/gratis-rapport";
  * Stopt meteen bij de eerste RDW-fout, zodat we de RDW niet belasten zolang hij plat ligt.
  */
 export async function GET(req: Request) {
-  if (process.env.CRON_SECRET && req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
+  // Faalt dicht: zonder CRON_SECRET of met een verkeerde sleutel geen toegang.
+  if (!process.env.CRON_SECRET || req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
     return new Response("Niet toegestaan", { status: 401 });
   }
   const client = db();

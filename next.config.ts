@@ -14,9 +14,22 @@ const nextConfig: NextConfig = {
       { key: "Referrer-Policy", value: "no-referrer" },
       { key: "Cache-Control", value: "private, no-store" },
     ];
+    // Basisbeveiliging voor alle pagina's: niet in een frame van een andere site, geen MIME-gokken, beperkte referrer.
+    const overal = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), payment=(self)" },
+    ];
     return [
+      { source: "/:pad*", headers: overal },
+      // Pagina's met een persoonlijke link of klantgegevens: niet indexeren, niet cachen, geen referrer.
       { source: "/rapport/:token*", headers: prive },
       { source: "/bestellen/:token*", headers: prive },
+      { source: "/afspraak/:token*", headers: prive },
+      { source: "/dossier/:token*", headers: prive },
+      { source: "/beheer/:pad*", headers: prive },
     ];
   },
   // autotaxatieportaal.nl is het domein voor professionals: altijd naar het portaal.

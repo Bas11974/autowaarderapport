@@ -60,6 +60,7 @@ import { afgeleidInstellingen, AFGELEID_STANDAARD, band, drieWaarden, kortingPct
 import { draaiImport } from "@/lib/rdw-import";
 import { basisUrl, huidigeEmail, isBeheerder, SESSIE_COOKIE, zetSessie } from "@/lib/sessie";
 import { isGeldigKentekenFormaat, kentekenMetStreepjes, normaliseerKenteken } from "@/lib/vehicle";
+import { binnenLimiet, bezoekerIp } from "@/lib/limiet";
 
 export type Uitkomst = { status: "leeg" | "ok" | "fout"; melding?: string; velden?: Record<string, string>; naar?: string };
 
@@ -77,6 +78,7 @@ async function stuurInloglink(email: string, doel: Doel) {
 }
 
 export async function vraagInloglinkAan(_: Uitkomst, fd: FormData): Promise<Uitkomst> {
+  if (!binnenLimiet(`inlog:${await bezoekerIp()}`, 5, 600)) return { status: "fout", melding: "Te veel aanvragen achter elkaar. Probeer het over een paar minuten opnieuw." };
   const email = tekst(fd, "email").toLowerCase();
   const doel: Doel = tekst(fd, "doel") === "portaal" ? "portaal" : "garage";
   if (!z.email().safeParse(email).success) return { status: "fout", melding: "Vul een geldig e-mailadres in.", velden: velden(fd) };
@@ -99,6 +101,7 @@ export async function vraagInloglinkAan(_: Uitkomst, fd: FormData): Promise<Uitk
 
 /** Inloglink voor het beheer. Alleen beheeradressen krijgen een link; wie dat niet is, krijgt niets (en hoort niet of het adres bekend is). */
 export async function vraagBeheerInloglinkAan(_: Uitkomst, fd: FormData): Promise<Uitkomst> {
+  if (!binnenLimiet(`inlog:${await bezoekerIp()}`, 5, 600)) return { status: "fout", melding: "Te veel aanvragen achter elkaar. Probeer het over een paar minuten opnieuw." };
   const email = tekst(fd, "email").toLowerCase();
   if (!z.email().safeParse(email).success) return { status: "fout", melding: "Vul een geldig e-mailadres in.", velden: velden(fd) };
   if (!(await isBeheerder(email))) {

@@ -8,6 +8,7 @@ import { afspraakOpToken, werkAfspraakBij, type Afspraak } from "@/lib/afspraken
 import { stuurMail } from "@/lib/mail";
 import { basisUrl } from "@/lib/sessie";
 import { kentekenMetStreepjes, normaliseerKenteken } from "@/lib/vehicle";
+import { binnenLimiet, bezoekerIp } from "@/lib/limiet";
 
 const AdresSchema = z.object({
   straat: z.string().trim().min(3).max(120),
@@ -36,6 +37,7 @@ export type AfspraakInvoer = z.input<typeof Invoer>;
 export type AfspraakUitkomst = { status: "ok" } | { status: "fout"; melding: string };
 
 export async function vraagAfspraakAan(token: string, invoer: AfspraakInvoer): Promise<AfspraakUitkomst> {
+  if (!binnenLimiet(`planner:${await bezoekerIp()}`, 10, 600)) return { status: "fout", melding: "Te veel pogingen achter elkaar. Probeer het over een paar minuten opnieuw." };
   const a = await afspraakOpToken(token).catch(() => null);
   if (!a) return { status: "fout", melding: "Deze link is niet (meer) geldig. Neemt u contact met ons op." };
   if (a.status !== "open") return { status: "fout", melding: "U heeft deze afspraak al aangevraagd. Wij nemen contact met u op." };

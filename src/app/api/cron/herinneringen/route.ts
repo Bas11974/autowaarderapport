@@ -11,7 +11,8 @@ import { stuurMail } from "@/lib/mail";
 const UUR = 3_600_000;
 
 export async function GET(req: Request) {
-  if (process.env.CRON_SECRET && req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
+  // Faalt dicht: zonder CRON_SECRET of met een verkeerde sleutel geen toegang.
+  if (!process.env.CRON_SECRET || req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
     return new Response("Niet toegestaan", { status: 401 });
   }
   const vandaag = vandaagInNederland();

@@ -1,14 +1,20 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { emailVanSessie } from "@/lib/opslag";
+import { sessieVan } from "@/lib/opslag";
 import { gebruikerOpEmail, type Recht } from "@/lib/gebruikers";
 
 export const SESSIE_COOKIE = "awr_sessie";
 
+/** Beheerders moeten na 12 uur opnieuw inloggen; klanten blijven 30 dagen ingelogd. */
+const BEHEER_UREN = 12;
+
 export async function huidigeEmail(): Promise<string | null> {
   const c = await cookies();
-  return emailVanSessie(c.get(SESSIE_COOKIE)?.value);
+  const s = await sessieVan(c.get(SESSIE_COOKIE)?.value);
+  if (!s) return null;
+  if (Date.now() - s.begonnen.getTime() > BEHEER_UREN * 3_600_000 && (await gebruikerOpEmail(s.email))) return null;
+  return s.email;
 }
 
 export async function zetSessie(token: string) {

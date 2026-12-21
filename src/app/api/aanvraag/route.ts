@@ -13,6 +13,7 @@ import { haalTellerstand, zoekKenteken } from "@/lib/rdw";
 import { maakRapportLinks } from "@/lib/rapportlinks";
 import { maakAfspraak } from "@/lib/afspraken";
 import { MIJL } from "@/lib/tellerstand";
+import { binnenLimiet, bezoekerIp } from "@/lib/limiet";
 
 const Aanvraag = z.object({
   product: z.enum(["gratis", "basis", "uitgebreid", "fysiek"]),
@@ -37,6 +38,7 @@ const Aanvraag = z.object({
 }).refine((d) => (d.product === "fysiek" ? !!(d.naam && d.telefoon && d.woonplaats) : d.kilometerstand !== undefined));
 
 export async function POST(req: Request) {
+  if (!binnenLimiet(`aanvraag:${await bezoekerIp(req)}`, 10, 600)) return Response.json({ status: "fout", melding: "Te veel aanvragen achter elkaar. Probeer het over een paar minuten opnieuw." }, { status: 429 });
   const body = await req.json().catch(() => null);
   const parsed = Aanvraag.safeParse(body);
   if (!parsed.success) {

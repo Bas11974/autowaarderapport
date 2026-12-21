@@ -1,5 +1,5 @@
 import "server-only";
-import { randomBytes, randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { db } from "@/lib/db";
 
 /**
@@ -58,6 +58,12 @@ const LINK_MINUTEN = 30;
 const SESSIE_DAGEN = 30;
 
 export const nieuwToken = () => randomBytes(24).toString("base64url");
+/**
+ * Inloglinks en sessies bewaren we gehasht (SHA-256): wie de database inziet, kan er niet mee inloggen.
+ * Opzoeken gebeurt op de hash én op de ruwe waarde, zodat sessies van vóór 21-12-2026 blijven werken tot ze verlopen.
+ */
+const hashToken = (t: string) => `h:${createHash("sha256").update(t).digest("base64url")}`;
+const tokenVarianten = (t: string) => [hashToken(t), t];
 const norm = (email: string) => email.trim().toLowerCase();
 
 // ---------- geheugen (alleen lokaal, zonder database) ----------
@@ -92,7 +98,7 @@ export async function maakInloglink(email: string, doel: Doel): Promise<string> 
   };
   const c = db();
   if (!c) mem().links.set(link.token, link);
-  else fout("inloglink maken", (await c.from("inloglinks").insert(link)).error);
+  else fout("inloglink maken", (await c.from("inloglinks").insert({ ...link, token: hashToken(link.token) })).error);
   return link.token;
 }
 
@@ -117,7 +123,7 @@ export async function gebruikInloglink(token: string): Promise<InlogUitkomst> {
   let link: Inloglink | null = null;
   if (!c) link = mem().links.get(token) ?? null;
   else {
-    const { data, error } = await c.from("inloglinks").select("*").eq("token", token).maybeSingle();
+    const { data, error } = await c.from("inloglinks").select("*").in("token", tokenVarianten(token)).limit(1).maybeSingle();
     fout("inloglink lezen", error);
     link = data;
   }
@@ -136,21 +142,21 @@ export async function gebruikInloglink(token: string): Promise<InlogUitkomst> {
     mem().sessies.set(sessie.token, sessie);
   } else {
     // Alleen gebruiken als hij nog niet gebruikt is, zodat twee gelijktijdige kliks niet allebei werken.
-    const { data, error } = await c.from("inloglinks").update({ gebruikt_op: nu }).eq("token", token).is("gebruikt_op", null).select("token");
+    const { data, error } = await c.from("inloglinks").update({ gebruikt_op: nu }).eq("token", link.token).is("gebruikt_op", null).select("token");
     fout("inloglink gebruiken", error);
     if (!data?.length) return { status: "gebruikt", doel: link.doel, email: link.email };
-    fout("sessie maken", (await c.from("sessies").insert(sessie)).error);
+    fout("sessie maken", (await c.from("sessies").insert({ ...sessie, token: hashToken(sessie.token) })).error);
   }
   return { status: "ok", sessie: sessie.token, doel: link.doel, email: link.email };
 }
 
-export async function emailVanSessie(token: string | undefined): Promise<string | null> {
+async function leesSessie(token: string | undefined): Promise<Sessie | null> {
   if (!token) return null;
   const c = db();
   let s: Sessie | null = null;
   if (!c) s = mem().sessies.get(token) ?? null;
   else {
-    const { data, error } = await c.from("sessies").select("*").eq("token", token).maybeSingle();
+    const { data, error } = await c.from("sessies").select("*").in("token", tokenVarianten(token)).limit(1).maybeSingle();
     if (error) {
       console.error("[opslag] sessie lezen:", error.message);
       return null;
@@ -158,13 +164,23 @@ export async function emailVanSessie(token: string | undefined): Promise<string 
     s = data;
   }
   if (!s || new Date(s.verloopt_op) < new Date()) return null;
-  return s.email;
+  return s;
+}
+
+/** De sessie met het moment van inloggen, of null als die niet bestaat of verlopen is. */
+export async function sessieVan(token: string | undefined): Promise<{ email: string; begonnen: Date } | null> {
+  const s = await leesSessie(token);
+  return s ? { email: s.email, begonnen: new Date(new Date(s.verloopt_op).getTime() - SESSIE_DAGEN * 86_400_000) } : null;
+}
+
+export async function emailVanSessie(token: string | undefined): Promise<string | null> {
+  return (await leesSessie(token))?.email ?? null;
 }
 
 export async function beeindigSessie(token: string) {
   const c = db();
   if (!c) mem().sessies.delete(token);
-  else await c.from("sessies").delete().eq("token", token);
+  else await c.from("sessies").delete().in("token", tokenVarianten(token));
 }
 
 // ---------- aanbrengers ----------

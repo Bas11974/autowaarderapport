@@ -11,7 +11,8 @@ const datum = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", 
  * Zonder nieuwe berichten gaat er niets uit.
  */
 export async function GET(req: Request) {
-  if (process.env.CRON_SECRET && req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
+  // Faalt dicht: zonder CRON_SECRET of met een verkeerde sleutel geen toegang.
+  if (!process.env.CRON_SECRET || req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
     return new Response("Niet toegestaan", { status: 401 });
   }
   const url = new URL(req.url);
