@@ -11,7 +11,24 @@ export type Bron = { titel: string; url: string };
 
 /** Een beeld dat Bas met Midjourney maakt en in beheer uploadt (slot = bestandsnaam). */
 /** ai: false bij een eigen foto of ander beeld; dan geen AI-vermelding onder het beeld. */
-export type Beeldslot = { slot: string; onderschrift: string; prompt: string; ai?: boolean };
+export type Beeldslot = { slot: string; onderschrift: string; prompt: string; ai?: boolean; foto?: Stockfoto };
+
+/**
+ * Stockfoto (Unsplash of Wikimedia Commons) als er geen eigen beeld is geüpload.
+ * Alleen toevoegen als zeker is dat de foto het juiste model en de juiste generatie toont.
+ * Een geüpload beeld in beheer gaat altijd voor.
+ */
+export type Stockfoto = {
+  src: string;
+  fotograaf: string;
+  fotograafUrl?: string;
+  /** Pagina van de foto bij de bron. */
+  pagina: string;
+  bron: "Unsplash" | "Wikimedia Commons";
+  /** Bijvoorbeeld "Unsplash-licentie" of "CC BY-SA 4.0". */
+  licentie: string;
+  licentieUrl: string;
+};
 
 export type ModelInfo = {
   /** Gelijk aan pad(g).join("/") van de generatie in modellen.ts. */

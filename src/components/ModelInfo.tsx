@@ -17,19 +17,36 @@ async function Beeld({ info, slot, groot = false }: { info: Info; slot: string; 
   const beelden = await beeldenVan(info.sleutel);
   const b = info.beelden.find((x) => x.slot === slot);
   const v = beelden[slot];
-  if (!b || !v) return null;
+  if (!b || (!v && !b.foto)) return null;
+  const f = v ? null : b.foto;
+  const link = "underline underline-offset-2";
   return (
     <figure className={groot ? "mt-8" : "mt-6"}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`/api/modelbeeld/${info.sleutel}/${slot}?v=${encodeURIComponent(v)}`}
+        src={f ? f.src : `/api/modelbeeld/${info.sleutel}/${slot}?v=${encodeURIComponent(v)}`}
         alt={b.onderschrift}
         width={1600}
         height={900}
         loading={groot ? "eager" : "lazy"}
         className="mx-auto h-auto max-h-[75vh] w-auto max-w-full rounded-lg"
       />
-      <figcaption className="mt-2 text-sm text-ink-soft">{b.onderschrift}.{b.ai === false ? "" : " Illustratie, gemaakt met AI."}</figcaption>
+      <figcaption className="mt-2 text-sm text-ink-soft">
+        {b.onderschrift}.
+        {f ? (
+          <>
+            {" "}Foto:{" "}
+            {f.fotograafUrl ? (
+              <a href={f.fotograafUrl} target="_blank" rel="noopener nofollow" className={link}>{f.fotograaf}</a>
+            ) : (
+              f.fotograaf
+            )}{" "}
+            via{" "}
+            <a href={f.pagina} target="_blank" rel="noopener nofollow" className={link}>{f.bron}</a>,{" "}
+            <a href={f.licentieUrl} target="_blank" rel="noopener nofollow license" className={link}>{f.licentie}</a>.
+          </>
+        ) : b.ai === false ? "" : " Illustratie, gemaakt met AI."}
+      </figcaption>
     </figure>
   );
 }
