@@ -13,6 +13,7 @@ import { footerRegio, footerTaxaties } from "@/lib/taxatiePaginas";
 import { Suspense } from "react";
 import { BtwSchakelaar, btwScript } from "@/components/BtwSchakelaar";
 import { BTW_STANDAARD } from "@/lib/tarieven";
+import { organisatieLd } from "@/lib/organisatie-ld";
 import "./globals.css";
 
 const display = localFont({
@@ -44,6 +45,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="nl" data-btw={BTW_STANDAARD} suppressHydrationWarning className={`${display.variable} ${body.variable} antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: btwScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisatieLd) }} />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
       </head>
       <body className="flex min-h-screen flex-col">
         <header className="relative border-b border-line bg-white">
