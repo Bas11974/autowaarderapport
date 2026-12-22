@@ -101,6 +101,18 @@ export const MG_B: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/%2767_MG_MGB_%28Centropolis_Laval_%2710%29.jpg?width=1600",
+        onderschrift: "Groene MGB roadster uit 1967",
+        fotograaf: "Bull-Doser",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3ABull-Doser",
+        pagina: "https://commons.wikimedia.org/wiki/File:%2767_MG_MGB_%28Centropolis_Laval_%2710%29.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "Publiek domein",
+        licentieUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+        titel: "1967 MG MGB photographed in Laval, Quebec, Canada",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een gele MGB Roadster met chromen bumpers op een landweg",
       ai: false,
       prompt:

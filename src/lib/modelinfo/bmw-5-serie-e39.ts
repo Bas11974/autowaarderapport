@@ -96,6 +96,18 @@ export const BMW_5_SERIE_E39: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/BMW_E39_%281995%29_DSC_8889_%28cropped%29.jpg?width=1600",
+        onderschrift: "Grijze BMW 5-serie (E39) sedan in Stuttgart",
+        fotograaf: "Alexander Migl",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3AAlexander-93",
+        pagina: "https://commons.wikimedia.org/wiki/File:BMW_E39_%281995%29_DSC_8889_%28cropped%29.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 4.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        titel: "BMW E39 (1995) in Stuttgart",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een zwarte BMW M5 E39 aan een Nederlandse gracht",
       prompt:
         "2002 BMW M5 E39 sedan in carbon black metallic, angel-eye headlights, quad exhaust pipes, parked along a quiet Amsterdam-style canal with brick houses at dusk, wet cobblestones, shot on Kodak Portra 800, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

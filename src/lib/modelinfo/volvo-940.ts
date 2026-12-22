@@ -71,6 +71,18 @@ export const VOLVO_940: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Volvo_940GL_front_20090120.jpg?width=1600",
+        onderschrift: "Witte Volvo 940 GL stationwagen",
+        fotograaf: "Rudolf Stricker",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3ARandy43",
+        pagina: "https://commons.wikimedia.org/wiki/File:Volvo_940GL_front_20090120.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "vrij gebruik met naamsvermelding",
+        licentieUrl: "https://commons.wikimedia.org/wiki/Template:Attribution",
+        titel: "Volvo 940 GL",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een donkerblauwe Volvo 940 estate voor een Nederlandse boerderij",
       prompt:
         "1995 Volvo 940 estate, dark blue metallic paint, boxy shape with upright tailgate, roof rails, five-spoke alloy wheels, parked on the gravel yard of a Dutch farmhouse with a thatched roof, soft late afternoon light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

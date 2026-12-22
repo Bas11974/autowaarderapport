@@ -105,6 +105,18 @@ export const PORSCHE_944: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Porsche_944_Frontansicht.jpg?width=1600",
+        onderschrift: "Zwarte Porsche 944 S in Rheinbach",
+        fotograaf: "Andreas Behn",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3AAbehn",
+        pagina: "https://commons.wikimedia.org/wiki/File:Porsche_944_Frontansicht.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 3.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        titel: "Black Porsche 944 S frontview in Rheinbach, Germany (ook door de maker vrijgegeven als publiek domein)",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een rode Porsche 944 met uitgeklapte koplampen op een Nederlandse dijk",
       prompt:
         "1986 Porsche 944 coupe, guards red paint, pop-up headlights raised, telephone-dial alloy wheels, parked on a narrow dike road in the Dutch polder landscape with a windmill in the far distance, late afternoon light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

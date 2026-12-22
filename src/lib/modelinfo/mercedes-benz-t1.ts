@@ -73,6 +73,18 @@ export const MERCEDES_T1: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes_T1_front_20080214.jpg?width=1600",
+        onderschrift: "Blauwe Mercedes-Benz 207 D (T1) bestelbus",
+        fotograaf: "Rudolf Stricker",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3ARudolf_Stricker",
+        pagina: "https://commons.wikimedia.org/wiki/File:Mercedes_T1_front_20080214.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 3.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        titel: "Mercedes-Benz T1 (ook GFDL)",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een Mercedes-Benz T1 camper met hoog dak op een Nederlandse camping",
       prompt:
         "beige 1985 Mercedes-Benz T1 307D camper van with high roof, parked at a Dutch campsite near dunes, soft evening light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

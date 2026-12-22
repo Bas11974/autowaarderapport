@@ -70,6 +70,18 @@ export const FIAT_DUCATO_280_290: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Fiat_Ducato_Turbo_D_front.JPG?width=1600",
+        onderschrift: "Witte Fiat Ducato Turbo D van de eerste generatie",
+        fotograaf: "Corvettec6r",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3ACorvettec6r",
+        pagina: "https://commons.wikimedia.org/wiki/File:Fiat_Ducato_Turbo_D_front.JPG",
+        bron: "Wikimedia Commons",
+        licentie: "Publiek domein",
+        licentieUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+        titel: "Fiat Ducato Turbo D front",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een witte Fiat Ducato van de eerste generatie in een Nederlands dorp",
       prompt:
         "white 1988 Fiat Ducato first generation panel van parked in front of a small Dutch village bakery with brick facade, overcast daylight, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

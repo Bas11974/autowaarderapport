@@ -101,6 +101,18 @@ export const PORSCHE_928: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Porsche_928_Classic-Days_2022_DSC_0022.jpg?width=1600",
+        onderschrift: "Zwarte Porsche 928 S4 op Classic Days Düsseldorf",
+        fotograaf: "Alexander Migl",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3AAlexander-93",
+        pagina: "https://commons.wikimedia.org/wiki/File:Porsche_928_Classic-Days_2022_DSC_0022.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 4.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        titel: "Porsche_928 at Classic Days 2022",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een zilveren Porsche 928 S4 aan de Nederlandse kust",
       prompt:
         "1988 Porsche 928 S4 coupe, silver metallic paint, rounded front with integrated bumpers, exposed pop-up headlights flat in the bonnet, phone-dial style wheels, parked on a coastal road behind the Dutch dunes with marram grass, soft late afternoon light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

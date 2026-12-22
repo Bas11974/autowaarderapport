@@ -71,6 +71,18 @@ export const BMW_R_1100: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/BMW_R_1100_RS%2C_1085_ccm%2C_90_PS%2C_Bj._1993_-_2006-07-22.jpg?width=1600",
+        onderschrift: "Rode BMW R 1100 RS uit 1993",
+        fotograaf: "Lothar Spurzem",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3ASpurzem",
+        pagina: "https://commons.wikimedia.org/wiki/File:BMW_R_1100_RS%2C_1085_ccm%2C_90_PS%2C_Bj._1993_-_2006-07-22.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 2.0 DE",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/2.0/de/",
+        titel: "BMW R 1100 RS, Baujahr 1993",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een BMW R 1100 RS op een Limburgse heuvelweg",
       prompt:
         "1995 BMW R 1100 RS sport touring motorcycle in red with half fairing, parked on a winding road in the hills of South Limburg, Netherlands, late afternoon sun, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

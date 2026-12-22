@@ -96,6 +96,18 @@ export const RENAULT_4: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Renault_4L_%2832351275657%29.jpg?width=1600",
+        onderschrift: "Donkerrode Renault 4 in een museum",
+        fotograaf: "Michael Gaylard",
+        fotograafUrl: "https://flickr.com/photos/16564965@N04/32351275657",
+        pagina: "https://commons.wikimedia.org/wiki/File:Renault_4L_%2832351275657%29.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY 2.0",
+        licentieUrl: "https://creativecommons.org/licenses/by/2.0/",
+        titel: "Renault 4L (oorspronkelijk op Flickr, door FlickreviewR bevestigd als CC BY 2.0)",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een Renault 4 GTL op een Franse landweg",
       prompt:
         "1984 Renault 4 GTL, pale blue paint, grey plastic bumpers, parked on a narrow country lane lined with plane trees in rural France, summer afternoon light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

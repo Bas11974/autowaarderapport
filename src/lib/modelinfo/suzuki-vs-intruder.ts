@@ -69,6 +69,18 @@ export const SUZUKI_VS_INTRUDER: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/2003_VS800GL.jpg?width=1600",
+        onderschrift: "Zilveren Suzuki VS 800 Intruder uit 2003",
+        fotograaf: "Frevilla",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3AFrevilla",
+        pagina: "https://commons.wikimedia.org/wiki/File:2003_VS800GL.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 4.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        titel: "2003 Suzuki VS 800 Intruder (VS800GL)",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een Suzuki VS800 Intruder op een dijkweg",
       prompt:
         "1995 Suzuki VS800 Intruder chopper motorcycle in dark red metallic with chrome, parked on a Dutch dike road with grazing sheep and a cloudy sky, late afternoon light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

@@ -79,6 +79,18 @@ export const HONDA_CB750_FOUR: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/1974_Honda_CB_750_Four%2C_Deutsches_Zweirad-_und_NSU-Museum_Neckarsulm_.jpg?width=1600",
+        onderschrift: "Honda CB 750 Four uit 1974 in het Deutsches Zweirad- und NSU-Museum",
+        fotograaf: "Zweiradmuseum Neckarsulm",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3AZweiradmuseum_Neckarsulm",
+        pagina: "https://commons.wikimedia.org/wiki/File:1974_Honda_CB_750_Four%2C_Deutsches_Zweirad-_und_NSU-Museum_Neckarsulm_.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 4.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        titel: "1974 Honda CB 750 Four, Deutsches Zweirad- und NSU-Museum Neckarsulm",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een Honda CB750 Four K0 in Candy Ruby Red",
       prompt:
         "1969 Honda CB750 Four K0 motorcycle in candy ruby red with four chrome exhaust pipes, parked on a Dutch dike road, soft morning light, shot on Kodak Portra 400, 50mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

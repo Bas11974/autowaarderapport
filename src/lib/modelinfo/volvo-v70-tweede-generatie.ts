@@ -78,6 +78,18 @@ export const VOLVO_V70_II: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/2001_Volvo_V70_%28MY01%29_2.4_20V_SE_station_wagon_%282015-08-07%29_01.jpg?width=1600",
+        onderschrift: "Zilveren Volvo V70 van de tweede generatie (2001)",
+        fotograaf: "OSX",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3AOSX",
+        pagina: "https://commons.wikimedia.org/wiki/File:2001_Volvo_V70_%28MY01%29_2.4_20V_SE_station_wagon_%282015-08-07%29_01.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "Publiek domein",
+        licentieUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+        titel: "2001 Volvo V70 (MY01) 2.4 20V SE station wagon",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een donkerblauwe Volvo V70 uit 2003 op een Nederlandse landweg",
       prompt:
         "2003 Volvo V70 second generation estate in dark blue metallic, parked on a quiet Dutch country road lined with poplar trees, autumn light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

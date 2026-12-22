@@ -81,6 +81,18 @@ export const MERCEDES_C_KLASSE_W203: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes_C240.jpg?width=1600",
+        onderschrift: "Zilveren Mercedes-Benz C 240 (W203) sedan",
+        fotograaf: "IFCAR",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User%3AIFCAR",
+        pagina: "https://commons.wikimedia.org/wiki/File:Mercedes_C240.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "Publiek domein",
+        licentieUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+        titel: "2001-2005 Mercedes-Benz C240 photographed in USA",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een zilvergrijze Mercedes-Benz C-klasse sedan uit 2005 in een Nederlandse straat",
       prompt:
         "2005 Mercedes-Benz C-Class W203 sedan in silver metallic, facelift model, parked in a quiet Dutch residential street with brick houses, soft overcast light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

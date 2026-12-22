@@ -71,6 +71,18 @@ export const VOLKSWAGEN_T4: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/VW_T4_Multivan_Allstar.jpg?width=1600",
+        onderschrift: "Witte Volkswagen T4 Multivan Allstar",
+        fotograaf: "Erik Meltzer",
+        fotograafUrl: "https://en.wikipedia.org/wiki/User:Ermel",
+        pagina: "https://commons.wikimedia.org/wiki/File:VW_T4_Multivan_Allstar.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 3.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        titel: "Early 1990s VW Multivan Allstar (ook GFDL)",
+        gecontroleerd: "2026-12-22",
+      },
       onderschrift: "Een witte Volkswagen T4 Transporter bij een Nederlandse werkplaats",
       prompt:
         "white 1998 Volkswagen T4 Transporter panel van with long nose parked in front of a small Dutch workshop with a roller door, overcast daylight, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",
