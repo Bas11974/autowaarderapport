@@ -201,6 +201,8 @@ const RIJEN: Rij[] = [
   // ───────── Motoren
   ["motor", "Honda", "CB750", "Four", 1969, 1978, ["naked"],
     "De CB750 Four wordt vaak de eerste superbike genoemd.", ["Vroege 'sandcast' of later", "Originaliteit", "Uitlaatsysteem origineel"], 3, "klassieke-motor"],
+  ["motor", "Honda", "VF 750", undefined, 1982, 2001, ["cruiser", "toer", "sport"],
+    "Honda's eerste V4 voor de straat, als Magna, Sabre en Interceptor. De Magna kwam van 1994 tot 2003 terug.", ["Type en originaliteit", "Nokkenassen bij vroege V4's", "Onderhoudshistorie"], 3, "klassieke-motor"],
   ["motor", "Honda", "CBR 600 F", undefined, 1987, 2000, ["sport"],
     "De CBR 600 F zette in 1987 de standaard voor de 600-klasse en is een van de meest verkochte sportmotoren.", ["Generatie (PC19 tot PC35)", "Staat van de kuip", "Onderhoud en eventuele 25 kW-begrenzing"], 3, "klassieke-motor"],
   ["motor", "BMW", "R 80", undefined, 1977, 1995, ["toer", "G/S", "GS"],
@@ -345,6 +347,7 @@ export const RDW_ZOEK: Record<string, { merk: string | string[]; patroon: string
   "honda/cb750/four": { merk: "HONDA", patroon: "^CB ?750( ?(FOUR|K[0-9]?|F[0-9]?|A|C))?$", vanaf: 1969, tot: 1978, live: "handelsbenaming like 'CB%750%'" },
   "mercedes-benz/c-klasse/w203": { merk: "MERCEDES-BENZ", patroon: "^C [0-9]{3}", vanaf: 2000, tot: 2007 },
   "volvo/v70/tweede-generatie": { merk: "VOLVO", patroon: "^(VOLVO )?V70", vanaf: 2000, tot: 2007 },
+  "honda/vf-750": { merk: "HONDA", patroon: "^VF ?7[05]0", vanaf: 1982, tot: 2001, live: "handelsbenaming like 'VF 7%' OR handelsbenaming like 'VF7%'" },
   "honda/cbr-600-f": { merk: "HONDA", patroon: "^(CBR ?600 ?F.*|CBR 600|PC ?(19|23|25|31|35)( .*)?)$", vanaf: 1987, tot: 2000, live: "handelsbenaming like '%CBR%600%'" },
   "audi/a4/b7": { merk: "AUDI", patroon: "^(AUDI +)?(A4|S4|RS ?4)( (AVANT|CABRIO|CABRIOLET|QUATTRO).*)?$", vanaf: 2005, tot: 2007 },
   "renault/zoe": { merk: "RENAULT", patroon: "^ZOE$", vanaf: 2012, tot: 2024, live: "handelsbenaming='ZOE'" },
