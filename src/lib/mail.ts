@@ -146,12 +146,13 @@ const knop = (href: string, label: string) =>
 export function mailInloglink(doel: "portaal" | "garage" | "beheer", url: string) {
   const plek = doel === "portaal" ? "het portaal voor professionals" : doel === "beheer" ? "het beheer van AutoWaardeRapport" : "Mijn Garage";
   const onderwerp = `Uw inloglink voor ${doel === "portaal" ? "het portaal" : doel === "beheer" ? "het beheer" : "Mijn Garage"}`;
+  const uitleg = doel === "beheer" ? " Via deze beheeromgeving kunt u ontvangen taxatieverzoeken bekijken en beantwoorden." : "";
   const html = layout(
     onderwerp,
-    `<p>Met de knop hieronder logt u in bij ${plek}. De link werkt één keer en is 30 minuten geldig.</p>${knop(url, "Inloggen")}
+    `<p>Met de knop hieronder logt u in bij ${plek}.${uitleg} De link werkt één keer en is 30 minuten geldig.</p>${knop(url, "Inloggen")}
 <p style="font-size:14px;color:#46535e">Heeft u niet om deze link gevraagd? Dan kunt u deze e-mail negeren.</p>`,
   );
-  return { onderwerp, html, tekst: `Inloggen bij ${plek}: ${url}\nDe link werkt één keer en is 30 minuten geldig.` };
+  return { onderwerp, html, tekst: `Inloggen bij ${plek}: ${url}\n${uitleg ? `${uitleg.trim()}\n` : ""}De link werkt één keer en is 30 minuten geldig.` };
 }
 
 export const DIENST_NAAM = { fysiek: "taxatie op locatie", uitgebreid: "uitgebreid waarderapport", basis: "online waarderapport" } as const;
