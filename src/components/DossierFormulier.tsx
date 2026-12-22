@@ -3,9 +3,10 @@ import { stapInBeeld } from "@/lib/stap-in-beeld";
 
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
-import { dienDossierIn, slaAntwoordenOp } from "@/app/acties";
+import { controleerKortingscode, dienDossierIn, slaAntwoordenOp } from "@/app/acties";
 import { verklein } from "@/lib/verklein";
 import { EenheidKeuze } from "@/components/EenheidKeuze";
+import { euroPrecies } from "@/lib/afspraak-kalender";
 import type { Eenheid } from "@/lib/tellerstand";
 import { FOTO_TIPS, foutenInStap, fotosVoor, ontbreekt, vragenVoor, zichtbaar, type Antwoorden, type Product, type Vraag } from "@/lib/vragenlijst";
 
@@ -195,6 +196,62 @@ function FotoVak({
   );
 }
 
+function Kortingscode({ token, toegepast, onWijzig }: { token: string; toegepast: { code: string; prijs: number } | null; onWijzig: (k: { code: string; prijs: number } | null) => void }) {
+  const [code, setCode] = useState("");
+  const [fout, setFout] = useState<string | null>(null);
+  const [bezig, setBezig] = useState(false);
+
+  async function pasToe() {
+    if (!code.trim() || bezig) return;
+    setBezig(true);
+    setFout(null);
+    const r = await controleerKortingscode(token, code).catch(() => ({ status: "fout" as const, melding: "Controleren lukte niet. Controleer uw internetverbinding." }));
+    setBezig(false);
+    if (r.status === "fout") return setFout(r.melding);
+    onWijzig({ code, prijs: r.prijs });
+  }
+
+  if (toegepast)
+    return (
+      <p role="status" className="mt-5 border-t border-line pt-4">
+        Kortingscode toegepast. U betaalt <strong>{euroPrecies(toegepast.prijs)}</strong> (incl. btw).{" "}
+        <button type="button" onClick={() => onWijzig(null)} className="text-eu underline underline-offset-4">
+          Code weghalen
+        </button>
+      </p>
+    );
+  return (
+    <details className="mt-5 border-t border-line pt-4">
+      <summary className="cursor-pointer font-semibold text-eu">Heeft u een kortingscode?</summary>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <input
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              pasToe();
+            }
+          }}
+          aria-label="Kortingscode"
+          aria-invalid={fout ? true : undefined}
+          maxLength={40}
+          autoComplete="off"
+          className="w-full rounded-md border border-line bg-white px-3 py-2.5 text-lg uppercase sm:w-64"
+        />
+        <button type="button" onClick={pasToe} disabled={bezig || !code.trim()} className="rounded-md border-2 border-ink px-5 py-2 font-semibold hover:bg-mist disabled:opacity-60">
+          {bezig ? "Controleren…" : "Toepassen"}
+        </button>
+      </div>
+      {fout && (
+        <p role="alert" className="mt-2 text-alert">
+          {fout}
+        </p>
+      )}
+    </details>
+  );
+}
+
 export function DossierFormulier({
   token,
   product,
@@ -219,6 +276,7 @@ export function DossierFormulier({
   const [bezig, setBezig] = useState(false);
   const [veldFouten, setVeldFouten] = useState<Record<string, string>>({});
   const [fotoFout, setFotoFout] = useState(false);
+  const [korting, setKorting] = useState<{ code: string; prijs: number } | null>(null);
   const kop = useRef<HTMLHeadingElement>(null);
 
   const mist = ontbreekt(product, antwoorden, fotos.map((f) => f.soort));
@@ -256,7 +314,7 @@ export function DossierFormulier({
   async function indienen() {
     setFout(null);
     setBezig(true);
-    const r = await dienDossierIn(token, antwoorden).catch(() => ({ status: "fout" as const, melding: "Indienen is niet gelukt. Controleer uw internetverbinding." }));
+    const r = await dienDossierIn(token, antwoorden, korting?.code).catch(() => ({ status: "fout" as const, melding: "Indienen is niet gelukt. Controleer uw internetverbinding." }));
     setBezig(false);
     if (r.status === "fout") return setFout(r.melding ?? "Indienen lukte niet.");
     if (r.naar) {
@@ -372,6 +430,7 @@ export function DossierFormulier({
               </ul>
             </>
           )}
+          {product === "basis" && !bericht && <Kortingscode token={token} toegepast={korting} onWijzig={setKorting} />}
         </div>
       )}
 

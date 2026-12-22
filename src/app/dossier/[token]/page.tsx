@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { DossierFormulier } from "@/components/DossierFormulier";
 import { euro } from "@/lib/euro";
+import { euroPrecies } from "@/lib/afspraak-kalender";
 import { dossierOpToken, fotosVan } from "@/lib/opslag";
 import { ADVERTENTIE, naamVan, PRODUCT_NAAM } from "@/lib/vragenlijst";
 import { wachtOpBetaling } from "@/lib/moneybird";
@@ -34,7 +35,7 @@ async function Inhoud({ params, searchParams }: { params: PageProps<"/dossier/[t
   const fotos = (await fotosVan(d.id)).filter((f) => f.soort !== ADVERTENTIE);
   const auto = `${d.voertuig.merk} ${d.voertuig.model}`;
   const onbetaald = wachtOpBetaling(d);
-  const bedragTekst = d.betaling?.bedrag ? ` van ${euro(d.betaling.bedrag)} (incl. btw)` : "";
+  const bedragTekst = d.betaling?.bedrag ? ` van ${euroPrecies(d.betaling.bedrag)} (incl. btw)` : "";
   const betaalKnop = d.betaling?.via === "mollie" ? (
     <BetaalKnop token={d.token} label={`Betaal${bedragTekst} met iDEAL`} />
   ) : d.betaling?.url ? (

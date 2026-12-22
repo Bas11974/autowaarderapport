@@ -52,6 +52,7 @@ import { autotelexBeschikbaar, vraagAutotelex } from "@/lib/autotelex";
 import { aanhefVan, CORRECTIE_VELDEN, ONDERDELEN, ontbreekt, PRODUCT_NAAM } from "@/lib/vragenlijst";
 import { createHash } from "node:crypto";
 import { koppelWebhook, maakFactuur, moneybirdActief, PRIJS, wachtOpBetaling } from "@/lib/moneybird";
+import { prijsMetCode } from "@/lib/korting";
 import { haalBetaling, maakBetaling, mollieActief } from "@/lib/mollie";
 import { stuurRapportNaarKlant, verwerkBetaling } from "@/lib/rapport-versturen";
 import { taxateurOpId } from "@/lib/taxateurs";
@@ -391,7 +392,15 @@ export async function slaAntwoordenOp(token: string, antwoorden: Record<string, 
   return { status: "ok" };
 }
 
-export async function dienDossierIn(token: string, antwoorden: Record<string, string>): Promise<Uitkomst> {
+/** Controleert een kortingscode en geeft de nieuwe prijs terug. Bij het indienen controleert de server de code opnieuw. */
+export async function controleerKortingscode(token: string, code: string): Promise<{ status: "ok"; prijs: number } | { status: "fout"; melding: string }> {
+  if (!binnenLimiet(`korting:${await bezoekerIp()}`, 10, 600)) return { status: "fout", melding: "Te veel pogingen achter elkaar. Probeer het over een paar minuten opnieuw." };
+  const d = await dossierOpToken(String(token)).catch(() => null);
+  const prijs = d ? prijsMetCode(String(code), d.product) : null;
+  return prijs === null ? { status: "fout", melding: "Deze kortingscode is niet geldig." } : { status: "ok", prijs };
+}
+
+export async function dienDossierIn(token: string, antwoorden: Record<string, string>, code = ""): Promise<Uitkomst> {
   const opslaan = await slaAntwoordenOp(token, antwoorden);
   if (opslaan.status === "fout") return opslaan;
   const d = await dossierOpToken(token);
@@ -400,22 +409,27 @@ export async function dienDossierIn(token: string, antwoorden: Record<string, st
   const mist = ontbreekt(d.product, d.antwoorden, fotos.map((f) => f.soort));
   if (mist.vragen.length || mist.fotos.length)
     return { status: "fout", melding: `Nog niet compleet: ${[...mist.vragen, ...mist.fotos.map((f) => `foto ${f.toLowerCase()}`)].join(", ")}.` };
+  const metKorting = code ? prijsMetCode(String(code), d.product) : null;
+  if (code && metKorting === null) return { status: "fout", melding: "Deze kortingscode is niet geldig. Haal de code weg of vul een andere in." };
+  // Dient de klant na een aanvulling opnieuw in, dan blijft een eerder toegepaste korting gelden.
+  const korting = metKorting !== null || !!d.betaling?.korting;
+  const prijs = metKorting ?? (d.betaling?.korting ? d.betaling.bedrag : undefined) ?? PRIJS[d.product];
   await werkDossierBij(d.id, { status: "ingediend", ingediend_op: new Date().toISOString() });
   const basis = await basisUrl();
   // Met Mollie rekent de klant direct af; de factuur volgt na betaling. Zonder Mollie: factuur uit Moneybird.
   let naar: string | undefined;
   if (mollieActief() && d.betaling?.status !== "betaald") {
     try {
-      const b = await maakBetaling(d, PRIJS[d.product], dossiernummer(d), basis);
-      await werkDossierBij(d.id, { betaling: { status: "open", via: "mollie", mollieId: b.mollieId, url: b.url, bedrag: PRIJS[d.product] } });
+      const b = await maakBetaling(d, prijs, dossiernummer(d), basis);
+      await werkDossierBij(d.id, { betaling: { status: "open", via: "mollie", mollieId: b.mollieId, url: b.url, bedrag: prijs, korting } });
       naar = b.url;
     } catch (e) {
       console.error("[mollie] betaling maken mislukt", d.id, e instanceof Error ? e.message : e);
-      await werkDossierBij(d.id, { betaling: { status: "open", via: "mollie", bedrag: PRIJS[d.product] } });
+      await werkDossierBij(d.id, { betaling: { status: "open", via: "mollie", bedrag: prijs, korting } });
     }
   } else if (moneybirdActief() && !d.betaling) {
     try {
-      await werkDossierBij(d.id, { betaling: await maakFactuur(d, dossiernummer(d)) });
+      await werkDossierBij(d.id, { betaling: { ...(await maakFactuur(d, dossiernummer(d), { bedrag: prijs })), korting } });
     } catch (e) {
       console.error("[moneybird] factuur maken mislukt", d.id, e instanceof Error ? e.message : e);
     }

@@ -27,6 +27,8 @@ export type Betaling = {
   factuurNummer?: string | null;
   url?: string | null;
   bedrag?: number;
+  /** Er is een kortingscode gebruikt; bedrag is dan de prijs met korting. */
+  korting?: boolean;
   betaaldOp?: string | null;
   handmatig?: boolean;
 };

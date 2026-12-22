@@ -15,6 +15,7 @@ import { marktwaardeBeschikbaar } from "@/lib/autokopen-marktwaarde";
 import { MarktwaardeTest } from "@/components/MarktwaardeTest";
 import { haalTellerstand, rdwOviUrl } from "@/lib/rdw";
 import { euro } from "@/lib/euro";
+import { euroPrecies } from "@/lib/afspraak-kalender";
 import { dossierOpId, fotosVan } from "@/lib/opslag";
 import { vereisRecht } from "@/lib/sessie";
 import { ADVERTENTIE, adresVan, FOTOS, naamVan, PRODUCT_NAAM, vragenVoor, zichtbaar } from "@/lib/vragenlijst";
@@ -152,10 +153,10 @@ async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["
                 : "Er is nog geen factuur. Het rapport wordt zonder betaling vrijgegeven."
               : "Moneybird is nog niet gekoppeld. Het rapport wordt zonder betaling vrijgegeven."
             : d.betaling.status === "betaald"
-              ? `Betaald${d.betaling.via === "mollie" && !d.betaling.handmatig ? " via iDEAL" : ""}${d.betaling.betaaldOp ? ` op ${new Date(d.betaling.betaaldOp).toLocaleDateString("nl-NL", { timeZone: "Europe/Amsterdam" })}` : ""}${d.betaling.handmatig ? ", handmatig bevestigd" : ""}${d.betaling.factuurNummer ? `, factuur ${d.betaling.factuurNummer}` : ""}.`
+              ? `Betaald${d.betaling.korting ? ` (${euroPrecies(d.betaling.bedrag ?? 0)} met kortingscode)` : ""}${d.betaling.via === "mollie" && !d.betaling.handmatig ? " via iDEAL" : ""}${d.betaling.betaaldOp ? ` op ${new Date(d.betaling.betaaldOp).toLocaleDateString("nl-NL", { timeZone: "Europe/Amsterdam" })}` : ""}${d.betaling.handmatig ? ", handmatig bevestigd" : ""}${d.betaling.factuurNummer ? `, factuur ${d.betaling.factuurNummer}` : ""}.`
               : d.betaling.via === "mollie"
-                ? `De klant heeft de betaling van ${euro(d.betaling.bedrag)} via iDEAL nog niet afgerond. Wacht met beoordelen tot er betaald is; de klant krijgt het rapport pas na betaling.`
-                : `Factuur${d.betaling.factuurNummer ? ` ${d.betaling.factuurNummer}` : ""} van ${euro(d.betaling.bedrag)} staat open. De klant krijgt het rapport pas na betaling, ook als u al heeft ondertekend.`}
+                ? `De klant heeft de betaling van ${euroPrecies(d.betaling.bedrag ?? 0)} via iDEAL nog niet afgerond. Wacht met beoordelen tot er betaald is; de klant krijgt het rapport pas na betaling.`
+                : `Factuur${d.betaling.factuurNummer ? ` ${d.betaling.factuurNummer}` : ""} van ${euroPrecies(d.betaling.bedrag ?? 0)} staat open. De klant krijgt het rapport pas na betaling, ook als u al heeft ondertekend.`}
           {d.betaling?.factuurId && (
             <>
               {" "}
