@@ -44,7 +44,7 @@ export async function LaatsteNieuws() {
           // Geen twee keer dezelfde foto naast elkaar.
           const sleutel = BEELD[b.onderwerp].find((k) => !gebruikt.has(k)) ?? BEELD[b.onderwerp][0];
           gebruikt.add(sleutel);
-          const beeld = BEELDEN[sleutel];
+          const beeld = b.foto ?? BEELDEN[sleutel];
           return (
             <li key={b.slug} className="group">
               <Link href={`/nieuws/${b.slug}`} className="block">
@@ -53,7 +53,7 @@ export async function LaatsteNieuws() {
                     src={beeld.src}
                     alt=""
                     fill
-                    placeholder="blur"
+                    placeholder={b.foto ? "empty" : "blur"}
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
                   />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -15,7 +16,11 @@ export async function generateMetadata({ params }: PageProps<"/nieuws/[slug]">):
   const { slug } = await params;
   const bericht = BERICHTEN.find((x) => x.slug === slug);
   if (!bericht) return {};
-  const beeld = bericht.afbeelding ? [{ url: bericht.afbeelding.src, width: 1200, height: 630, alt: bericht.afbeelding.alt }] : undefined;
+  const beeld = bericht.afbeelding
+    ? [{ url: bericht.afbeelding.src, width: 1200, height: 630, alt: bericht.afbeelding.alt }]
+    : bericht.foto
+      ? [{ url: bericht.foto.src, alt: bericht.foto.alt }]
+      : undefined;
   return {
     title: bericht.metaTitel,
     description: bericht.metaBeschrijving,
@@ -75,12 +80,28 @@ function Inhoud({ b }: { b: Bericht }) {
     headline: b.titel,
     datePublished: verschenenOp(b).toISOString(),
     publisher: { "@type": "Organization", name: "AutoWaardeRapport" },
-    ...(b.afbeelding ? { image: `https://autowaarderapport.nl${b.afbeelding.src}` } : {}),
+    ...(b.afbeelding || b.foto ? { image: `https://autowaarderapport.nl${(b.afbeelding ?? b.foto)!.src}` } : {}),
   };
   return (
     <article>
       <p className="text-sm text-ink-soft">{datum.format(verschenenOp(b))}</p>
       <h1 className="font-display mt-2 text-[clamp(1.9rem,4vw,2.9rem)] font-extrabold leading-tight tracking-tight">{b.titel}</h1>
+      {b.foto && (
+        <figure className="mt-6">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-line">
+            <Image src={b.foto.src} alt={b.foto.alt} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+          </div>
+          {b.foto.credit && (
+            <figcaption className="mt-1.5 text-xs text-ink-soft">
+              Foto:{" "}
+              <a href={`${b.foto.creditUrl}?utm_source=autowaarderapport&utm_medium=referral`} target="_blank" rel="noopener" className="underline underline-offset-2">
+                {b.foto.credit}
+              </a>{" "}
+              via Unsplash
+            </figcaption>
+          )}
+        </figure>
+      )}
       <div className="nieuws-inhoud mt-6 space-y-4 text-lg leading-relaxed text-ink/85">
         {b.inhoud.map((blok, i) => <BlokWeergave key={i} blok={blok} />)}
       </div>

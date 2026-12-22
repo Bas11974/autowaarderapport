@@ -28,11 +28,14 @@ export type Bericht = {
   bronnen: { titel: string; url: string }[];
   /** Optioneel: afbeelding voor social media (og:image) en schema.org, pad in /public. */
   afbeelding?: { src: string; alt: string };
+  /** Foto boven het artikel en in overzichten (16:9), met fotografenvermelding. */
+  foto?: { src: string; alt: string; credit?: string; creditUrl?: string };
 };
 
 export const BERICHTEN: Bericht[] = [
   {
     slug: "tweede-kamer-verzacht-youngtimerregeling",
+    foto: { src: "/nieuws/fotos/tweede-kamer-verzacht-youngtimerregeling.jpg", alt: "Het Binnenhof aan de Hofvijver in Den Haag", credit: "Joshua Kettle", creditUrl: "https://unsplash.com/photos/brown-and-blue-buildings-mgsGfKcgzgM" },
     datum: "2026-11-23",
     onderwerp: "youngtimer",
     titel: "Tweede Kamer verzacht youngtimerregeling: leeftijdsgrens stapsgewijs naar 20 jaar",
@@ -61,6 +64,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "pseudo-eindheffing-per-2027-wat-werkgevers-moeten-weten",
+    foto: { src: "/nieuws/fotos/pseudo-eindheffing-per-2027-wat-werkgevers-moeten-weten.jpg", alt: "Belastingformulieren met een telefoon en een pen", credit: "Kelly Sikkema", creditUrl: "https://unsplash.com/photos/black-android-smartphone-near-ballpoint-pen-tax-withholding-certificate-on-top-of-white-folder-M98NRBuzbpc" },
     datum: "2026-11-25",
     onderwerp: "pseudo-eindheffing",
     titel: "Pseudo-eindheffing per 1 januari 2027: wat werkgevers moeten weten",
@@ -96,6 +100,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "waarde-in-het-economisch-verkeer-onderbouwen",
+    foto: { src: "/nieuws/fotos/waarde-in-het-economisch-verkeer-onderbouwen.jpg", alt: "Gele Volvo 240 met herfstbladeren op de motorkap", credit: "Jusdevoyage", creditUrl: "https://unsplash.com/photos/yellow-car-on-the-road-GSjTis6mpG8" },
     datum: "2026-11-27",
     onderwerp: "taxatie",
     titel: "Waarde in het economisch verkeer: wat is het en hoe onderbouwt u die?",
@@ -114,6 +119,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "greentimerregeling-lagere-bijtelling-gebruikte-ev",
+    foto: { src: "/nieuws/fotos/greentimerregeling-lagere-bijtelling-gebruikte-ev.jpg", alt: "Elektrische auto aan de laadkabel in een stadsstraat", credit: "Precious Madubuike", creditUrl: "https://unsplash.com/photos/electric-car-charging-on-city-street-N2Td7KpIvYc" },
     datum: "2026-11-30",
     onderwerp: "greentimer",
     titel: "Greentimerregeling: lagere bijtelling voor elektrische auto's van 5 tot 8 jaar",
@@ -137,6 +143,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "klassieker-verzekeren-taxatiewaarde-of-dagwaarde",
+    foto: { src: "/nieuws/fotos/klassieker-verzekeren-taxatiewaarde-of-dagwaarde.jpg", alt: "Rode klassieke Alfa Romeo coupé in een straat met klinkers", credit: "Severin Demchuk", creditUrl: "https://unsplash.com/photos/Qw1VPF8_fws" },
     datum: "2026-12-02",
     onderwerp: "verzekering",
     titel: "Klassieker verzekeren: taxatiewaarde of dagwaarde?",
@@ -155,6 +162,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "fotos-voor-online-taxatie",
+    foto: { src: "/nieuws/fotos/fotos-voor-online-taxatie.jpg", alt: "Eigenaar fotografeert zijn klassieke cabriolet met een telefoon" },
     datum: "2026-12-04",
     onderwerp: "taxatie",
     titel: "Deze foto's heeft u nodig voor een online taxatie",
@@ -172,6 +180,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "etimer-voorstel-bijtelling-oudere-elektrische-autos",
+    foto: { src: "/nieuws/fotos/etimer-voorstel-bijtelling-oudere-elektrische-autos.jpg", alt: "Laadkabel in de laadpoort van een elektrische auto", credit: "CHUTTERSNAP", creditUrl: "https://unsplash.com/photos/electric-vehicle-charging-cable-plugged-into-car-xJLsHl0hIik" },
     datum: "2026-12-07",
     onderwerp: "greentimer",
     titel: "eTimer-voorstel: bijtelling voor oudere EV's op basis van een afschrijvingstabel",
@@ -189,6 +198,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "dagwaarde-handelsprijs-inruilprijs-verschil",
+    foto: { src: "/nieuws/fotos/dagwaarde-handelsprijs-inruilprijs-verschil.jpg", alt: "Overdracht van een autosleutel bij verkoop", credit: "Mehmet Talha Onuk", creditUrl: "https://unsplash.com/photos/a-person-handing-a-car-key-to-another-person-aboFF2GXb_0" },
     datum: "2026-12-09",
     onderwerp: "taxatie",
     titel: "Dagwaarde, handelsprijs en inruilprijs: wat is het verschil?",
@@ -204,6 +214,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "overgangsrecht-pseudo-eindheffing",
+    foto: { src: "/nieuws/fotos/overgangsrecht-pseudo-eindheffing.jpg", alt: "Iemand bekijkt belastingpapieren naast een rekenmachine", credit: "Kelly Sikkema", creditUrl: "https://unsplash.com/photos/person-holding-paper-near-pen-and-calculator-xoU52jUVUXA" },
     datum: "2026-12-11",
     onderwerp: "pseudo-eindheffing",
     titel: "Overgangsrecht pseudo-eindheffing: auto's die vóór 2027 beschikbaar zijn gesteld",
@@ -221,6 +232,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "hoe-vaak-klassieker-hertaxeren",
+    foto: { src: "/nieuws/fotos/hoe-vaak-klassieker-hertaxeren.jpg", alt: "Werkplaats vol klassieke auto's", credit: "Alex Suprun", creditUrl: "https://unsplash.com/photos/several-vehicles-parked-beside-wall-AHnhdjyTNGM" },
     datum: "2026-12-14",
     onderwerp: "verzekering",
     titel: "Hoe vaak moet u een klassieker opnieuw laten taxeren?",
@@ -237,6 +249,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "bpm-bij-import-taxatierapport",
+    foto: { src: "/nieuws/fotos/bpm-bij-import-taxatierapport.jpg", alt: "Autotransporter met afgedekte auto's", credit: "Roger Starnes Sr", creditUrl: "https://unsplash.com/photos/a-truck-with-a-bunch-of-cars-on-the-back-of-it-BSL-V0TRSSo" },
     datum: "2026-12-16",
     onderwerp: "bpm",
     titel: "BPM bij import: wanneer loont een taxatierapport?",
@@ -255,6 +268,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "eerste-kamer-neemt-belastingplan-2027-aan",
+    foto: { src: "/nieuws/fotos/eerste-kamer-neemt-belastingplan-2027-aan.jpg", alt: "De fontein in de Hofvijver voor het Binnenhof", credit: "Michael Fousert", creditUrl: "https://unsplash.com/photos/water-fountain-in-the-middle-of-city-buildings-during-daytime-9hfDD3OQtAs" },
     datum: "2026-12-17",
     onderwerp: "bijtelling",
     titel: "Eerste Kamer neemt Belastingplan 2027 aan: dit staat nu vast voor de auto van de zaak",
@@ -280,6 +294,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "auto-van-de-zaak-2027-op-een-rij",
+    foto: { src: "/nieuws/fotos/auto-van-de-zaak-2027-op-een-rij.jpg", alt: "Autosleutel naast een notitieboek op een bureau", credit: "Prince Prajapati", creditUrl: "https://unsplash.com/photos/a-car-key-lies-next-to-a-notebook-EYS24QX2ERY" },
     datum: "2026-12-18",
     onderwerp: "bijtelling",
     titel: "Auto van de zaak in 2027: de wijzigingen op een rij",
@@ -306,6 +321,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "oldtimervrijstelling-2027-vaste-grens-1988",
+    foto: { src: "/nieuws/fotos/oldtimervrijstelling-2027-vaste-grens-1988.jpg", alt: "Zilveren klassieke Mercedes-Benz aan een gracht", credit: "Graddes", creditUrl: "https://unsplash.com/photos/buWHtpBRpAk" },
     datum: "2026-12-21",
     onderwerp: "wegenbelasting",
     titel: "Oldtimervrijstelling vanaf 2027: vaste grens voor auto's van vóór 1988",
@@ -329,6 +345,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "fiscale-waarde-camper-bijtelling-catalogusprijs",
+    foto: { src: "/nieuws/fotos/fiscale-waarde-camper-bijtelling-catalogusprijs.jpg", alt: "Oranje-witte campervan op een bergweg", credit: "Kevin Schmid", creditUrl: "https://unsplash.com/photos/white-and-orange-van-on-gray-asphalt-road-during-daytime--grs8iMGqQE" },
     datum: "2026-12-22",
     onderwerp: "bijtelling",
     titel: "Fiscale waarde van uw camper: bij veel campers mist de opbouw in de catalogusprijs",
@@ -449,6 +466,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "elektrische-auto-2027-bijtelling-en-wegenbelasting",
+    foto: { src: "/nieuws/fotos/elektrische-auto-2027-bijtelling-en-wegenbelasting.jpg", alt: "Laadstekker in een elektrische auto", credit: "CHUTTERSNAP", creditUrl: "https://unsplash.com/photos/electric-vehicle-charger-plugged-into-car-xfaYAsMV1p8" },
     datum: "2026-12-23",
     onderwerp: "elektrisch",
     titel: "Elektrische auto in 2027: 20% bijtelling en 30% korting op de wegenbelasting",
@@ -473,6 +491,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "klassieker-winterstalling-verzekering-en-waarde",
+    foto: { src: "/nieuws/fotos/klassieker-winterstalling-verzekering-en-waarde.jpg", alt: "Afgedekte auto in een donkere stalling", credit: "Frederik Højfeldt Nielsen", creditUrl: "https://unsplash.com/photos/covered-vehicle-in-empty-parking-lot-eEpF3zcICfE" },
     datum: "2026-12-24",
     onderwerp: "verzekering",
     titel: "Klassieker in de winterstalling: vijf dingen om te regelen",
@@ -497,6 +516,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "youngtimer-van-de-zaak-voor-1-januari",
+    foto: { src: "/nieuws/fotos/youngtimer-van-de-zaak-voor-1-januari.jpg", alt: "Klassieke Mercedes-Benz stationwagen aan een Amsterdamse gracht", credit: "Ronni Kurtz", creditUrl: "https://unsplash.com/photos/SkJqGPo_ooU" },
     datum: "2026-12-28",
     onderwerp: "youngtimer",
     titel: "Youngtimer van de zaak: dit regelt u vóór 1 januari",
@@ -521,6 +541,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "geen-bijtelling-500-kilometer-rittenregistratie",
+    foto: { src: "/nieuws/fotos/geen-bijtelling-500-kilometer-rittenregistratie.jpg", alt: "Belastingformulieren en een kilometerboekje", credit: "Olga DeLawrence", creditUrl: "https://unsplash.com/photos/tax-forms-and-mileage-log-book-5616whx5NdQ" },
     datum: "2026-12-30",
     onderwerp: "bijtelling",
     titel: "Geen bijtelling? Zo blijft u aantoonbaar onder de 500 kilometer",
@@ -544,6 +565,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "begin-het-jaar-met-een-momentopname-van-uw-auto",
+    foto: { src: "/nieuws/fotos/begin-het-jaar-met-een-momentopname-van-uw-auto.jpg", alt: "Dashboard met snelheidsmeter en kilometerteller", credit: "Viktor Theo", creditUrl: "https://unsplash.com/photos/macrshot-photography-gauge-cluster-MKG01FfX8nM" },
     datum: "2026-12-31",
     onderwerp: "taxatie",
     titel: "Begin 2027 met een momentopname van uw auto",
@@ -562,6 +584,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "pseudo-eindheffing-is-ingegaan-checklist",
+    foto: { src: "/nieuws/fotos/pseudo-eindheffing-is-ingegaan-checklist.jpg", alt: "Rekenmachine en papieren op een bureau", credit: "Jakub Żerdzicki", creditUrl: "https://unsplash.com/photos/a-calculator-sitting-on-top-of-a-table-next-to-a-laptop-8wLZi9OhsWU" },
     datum: "2027-01-04",
     onderwerp: "pseudo-eindheffing",
     titel: "De pseudo-eindheffing is ingegaan: een checklist voor werkgevers",
@@ -585,6 +608,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "auto-van-de-bv-naar-prive-werkelijke-waarde",
+    foto: { src: "/nieuws/fotos/auto-van-de-bv-naar-prive-werkelijke-waarde.jpg", alt: "Sleutelbos met autosleutel op een houten tafel", credit: "Filip Szalbot", creditUrl: "https://unsplash.com/photos/a-bunch-of-keys-sitting-on-top-of-a-wooden-table-PxiAc1aElFQ" },
     datum: "2027-01-06",
     onderwerp: "taxatie",
     titel: "Auto van de bv naar privé: verkoop tegen de werkelijke waarde",
@@ -608,6 +632,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "tweedehands-elektrische-auto-accu-bepaalt-waarde",
+    foto: { src: "/nieuws/fotos/tweedehands-elektrische-auto-accu-bepaalt-waarde.jpg", alt: "Hand steekt een laadkabel in een witte elektrische auto", credit: "Zaptec", creditUrl: "https://unsplash.com/photos/electric-vehicle-charging-with-cable-2jRNVr0ac7s" },
     datum: "2027-01-08",
     onderwerp: "elektrisch",
     titel: "Tweedehands elektrische auto: de accu bepaalt de waarde",
@@ -630,6 +655,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "auto-in-een-erfenis-welke-waarde",
+    foto: { src: "/nieuws/fotos/auto-in-een-erfenis-welke-waarde.jpg", alt: "Oude auto in een werkplaats, in afwachting van restauratie", credit: "Egor Vikhrev", creditUrl: "https://unsplash.com/photos/white-vintage-car-in-garage-S0cqn0mZU0E" },
     datum: "2027-01-11",
     onderwerp: "taxatie",
     titel: "Auto in een erfenis: welke waarde geeft u op?",
@@ -653,6 +679,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "total-loss-dagwaarde-nieuwwaarde-taxatiewaarde",
+    foto: { src: "/nieuws/fotos/total-loss-dagwaarde-nieuwwaarde-taxatiewaarde.jpg", alt: "Zilveren auto met een ingedeukte motorkap na een aanrijding", credit: "Clark Van Der Beken", creditUrl: "https://unsplash.com/photos/damaged-silver-car-with-crushed-hood-CSkriQWeTVs" },
     datum: "2027-01-13",
     onderwerp: "verzekering",
     titel: "Total loss: dagwaarde, aanschafwaarde of taxatiewaarde?",
@@ -674,6 +701,7 @@ export const BERICHTEN: Bericht[] = [
   },
   {
     slug: "camper-taxeren-verzekering-en-verkoop",
+    foto: { src: "/nieuws/fotos/camper-taxeren-verzekering-en-verkoop.jpg", alt: "Groen-witte klassieke Volkswagen-bus op het strand", credit: "Ingo Doerrie", creditUrl: "https://unsplash.com/photos/green-and-white-van-Fkwj-xk6yck" },
     datum: "2027-01-15",
     onderwerp: "taxatie",
     titel: "Camper laten taxeren: voor de verzekering en voor de verkoop",

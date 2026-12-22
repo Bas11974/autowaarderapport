@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -20,10 +21,17 @@ async function Lijst() {
   return (
     <ul className="mt-8 divide-y divide-line border-y border-line">
       {zichtbaar.map((b) => (
-        <li key={b.slug} className="py-5">
-          <p className="text-sm text-ink-soft">{datum.format(verschenenOp(b))}</p>
-          <Link href={`/nieuws/${b.slug}`} className="font-display text-xl font-bold hover:underline">{b.titel}</Link>
-          <p className="mt-1 text-ink-soft">{b.excerpt}</p>
+        <li key={b.slug} className="flex gap-5 py-5">
+          {b.foto && (
+            <Link href={`/nieuws/${b.slug}`} className="relative hidden h-28 w-40 shrink-0 self-start overflow-hidden rounded-md border border-line sm:block" tabIndex={-1} aria-hidden>
+              <Image src={b.foto.src} alt="" fill sizes="160px" className="object-cover" />
+            </Link>
+          )}
+          <div>
+            <p className="text-sm text-ink-soft">{datum.format(verschenenOp(b))}</p>
+            <Link href={`/nieuws/${b.slug}`} className="font-display text-xl font-bold hover:underline">{b.titel}</Link>
+            <p className="mt-1 text-ink-soft">{b.excerpt}</p>
+          </div>
         </li>
       ))}
     </ul>
