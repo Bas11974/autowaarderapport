@@ -4,15 +4,17 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { boekbareDag, totaalPrijs } from "@/lib/afspraak-kalender";
 import { afspraakOpId, maakAfspraak, verwijderAfspraak, werkAfspraakBij, type Afspraak, type AfspraakStatus } from "@/lib/afspraken";
-import { adresVrij, ALLE_RECHTEN, alleGebruikers, bewaarGebruiker, gebruikerOpEmail, ROLLEN, verwijderGebruiker, vasteBeheerders, type Recht } from "@/lib/gebruikers";
-import { mailAfspraakBevestigd, mailFysiekAanvraag } from "@/lib/klantmails";
-import { esc, layout, mailKnop, stuurMail } from "@/lib/mail";
+import { adressenVan, adresVrij, ALLE_RECHTEN, alleGebruikers, bewaarGebruiker, gebruikerOpEmail, ROLLEN, verwijderGebruiker, vasteBeheerders, type Recht } from "@/lib/gebruikers";
+import { mailAfspraakBevestigd, mailAfspraakIntern, mailFysiekAanvraag } from "@/lib/klantmails";
+import { esc, layout, mailDossierIntern, mailKnop, stuurMail } from "@/lib/mail";
 import { NAAR_STATUS, prullenbak, type AanvraagSoort, type Fase } from "@/lib/overzicht";
-import { verwijderDossier, verwijderVerzoek, werkDossierBij, werkVerzoekBij, type DossierStatus, type VerzoekStatus } from "@/lib/opslag";
+import { dossierOpId, verwijderDossier, verwijderVerzoek, werkDossierBij, werkVerzoekBij, type DossierStatus, type VerzoekStatus } from "@/lib/opslag";
+import { wachtOpBetaling } from "@/lib/moneybird";
 import { zoekKenteken } from "@/lib/rdw";
 import { basisprijsOpLocatie } from "@/lib/tarieven";
 import { bepaalDoelgroep } from "@/lib/doelgroep";
 import { bewaarSjabloon, herstelSjabloon, maakMail, sjabloonDef, VOORBEELD } from "@/lib/sjablonen";
+import { PRODUCT_NAAM } from "@/lib/vragenlijst";
 import { basisUrl, vereisRecht } from "@/lib/sessie";
 import { isGeldigKentekenFormaat, normaliseerKenteken } from "@/lib/vehicle";
 
@@ -276,4 +278,30 @@ export async function bewaarProfielActie(_: BeheerUitkomst, fd: FormData): Promi
   }
   revalidatePath("/beheer", "layout");
   return { status: "ok", melding: "Opgeslagen." };
+}
+
+/** Stuurt de interne melding van een aanvraag (opnieuw) naar de aangevinkte gebruikers, op al hun adressen. */
+export async function stuurMeldingActie(_: BeheerUitkomst, fd: FormData): Promise<BeheerUitkomst> {
+  const [soort, id] = tekst(fd, "sleutel").split(":");
+  await vereisRecht(soort === "dossier" ? "rapporten" : "aanvragen");
+  // Alleen bestaande, actieve gebruikers: het formulier kan geen andere adressen opgeven.
+  const gekozen = fd.getAll("gebruikers").map(String);
+  const gebruikers = (await alleGebruikers()).filter((g) => g.actief && gekozen.includes(g.email));
+  if (!gebruikers.length) return { status: "fout", melding: "Kies minstens een ontvanger." };
+  const basis = await basisUrl();
+  let m: { onderwerp: string; html: string; tekst: string };
+  if (soort === "afspraak") {
+    const a = await afspraakOpId(id);
+    if (!a || a.verwijderd_op) return { status: "fout", melding: "Afspraak niet gevonden." };
+    m = await mailAfspraakIntern(a, `${basis}/beheer/afspraken/${a.id}`);
+  } else if (soort === "dossier") {
+    const d = await dossierOpId(id);
+    if (!d || d.verwijderd_op || d.status === "open") return { status: "fout", melding: "Dit dossier is nog niet ingediend." };
+    m = mailDossierIntern(PRODUCT_NAAM[d.product], `${d.voertuig.merk} ${d.voertuig.model}${d.voertuig.kenteken ? ` (${d.voertuig.kenteken})` : ""}`, d.email, `${basis}/beheer/dossiers/${d.id}`, wachtOpBetaling(d));
+  } else return { status: "fout", melding: "Onbekende aanvraag." };
+  const adressen = [...new Set(gebruikers.flatMap(adressenVan))];
+  const uit = await Promise.all(adressen.map(async (adres) => ({ adres, r: await stuurMail(adres, m.onderwerp, m.html, m.tekst).catch(() => ({ verstuurd: false })) })));
+  const mis = uit.filter((x) => !x.r.verstuurd).map((x) => x.adres);
+  if (mis.length) return { status: "fout", melding: `Niet verstuurd naar ${mis.join(", ")}.${mis.length < adressen.length ? " Naar de andere adressen wel." : ""}` };
+  return { status: "ok", melding: `Verstuurd naar ${adressen.join(", ")}.` };
 }

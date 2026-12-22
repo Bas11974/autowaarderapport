@@ -59,7 +59,7 @@ import { taxateurOpId } from "@/lib/taxateurs";
 import { bewaarWaarnemingen, soortVanBron, type Waarneming } from "@/lib/waardes";
 import { afgeleidInstellingen, AFGELEID_STANDAARD, band, drieWaarden, kortingPct, zetAfgeleid, zetKortingPct, type Afgeleid } from "@/lib/waardemodel";
 import { draaiImport } from "@/lib/rdw-import";
-import { adressenVan, gebruikerOpAdres } from "@/lib/gebruikers";
+import { adressenVan, gebruikerOpAdres, meldingOntvangers } from "@/lib/gebruikers";
 import { basisUrl, huidigeEmail, isBeheerder, SESSIE_COOKIE, zetSessie } from "@/lib/sessie";
 import { isGeldigKentekenFormaat, kentekenMetStreepjes, normaliseerKenteken } from "@/lib/vehicle";
 import { binnenLimiet, bezoekerIp } from "@/lib/limiet";
@@ -439,8 +439,9 @@ export async function dienDossierIn(token: string, antwoorden: Record<string, st
   const auto = `${d.voertuig.merk} ${d.voertuig.model}`;
   const k = await mailDossierIngediend(auto, `${basis}/dossier/${d.token}`, aanhefVan(d.antwoorden));
   await stuurMail(d.email, k.onderwerp, k.html, k.tekst);
-  const i = mailDossierIntern(PRODUCT_NAAM[d.product], `${auto}${d.voertuig.kenteken ? ` (${d.voertuig.kenteken})` : ""}`, d.email, `${basis}/beheer/dossiers/${d.id}`);
-  await stuurMail("info@autowaarderapport.nl", i.onderwerp, i.html, i.tekst);
+  const i = mailDossierIntern(PRODUCT_NAAM[d.product], `${auto}${d.voertuig.kenteken ? ` (${d.voertuig.kenteken})` : ""}`, d.email, `${basis}/beheer/dossiers/${d.id}`, wachtOpBetaling((await dossierOpId(d.id).catch(() => null)) ?? d));
+  const ontvangers = new Set(["info@autowaarderapport.nl", ...(await meldingOntvangers("rapporten").catch(() => []))]);
+  await Promise.all([...ontvangers].map((e) => stuurMail(e, i.onderwerp, i.html, i.tekst).catch((f) => console.error("[dossier] melding mislukt", f))));
   // Bij doorsturen naar Mollie niet verversen: dat botst met het wegnavigeren en gaf kort een foutscherm.
   if (!naar) revalidatePath(`/dossier/${d.token}`);
   return { status: "ok", naar };

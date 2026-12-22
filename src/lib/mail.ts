@@ -109,10 +109,11 @@ ${links ? `<p style="font-size:14px;color:#46535e">Deze links zijn persoonlijk e
 const knopHtml = (href: string, label: string) =>
   `<p><a href="${href}" style="display:inline-block;background:#15202b;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">${esc(label)}</a></p>`;
 
-export function mailDossierIntern(product: string, auto: string, email: string, url: string) {
+export function mailDossierIntern(product: string, auto: string, email: string, url: string, onbetaald = false) {
+  const letop = onbetaald ? "De klant heeft nog niet betaald. Wacht met beoordelen tot in het dossier staat dat er is betaald." : "";
   const onderwerp = `Nieuw dossier ter beoordeling: ${auto}`;
-  const html = layout("Nieuw dossier", `<p>${esc(product)} voor ${esc(auto)}, aangevraagd door ${esc(email)}.</p>${knopHtml(url, "Open het dossier")}`);
-  return { onderwerp, html, tekst: `${onderwerp}. ${url}` };
+  const html = layout("Nieuw dossier", `<p>${esc(product)} voor ${esc(auto)}, aangevraagd door ${esc(email)}.</p>${letop && `<p>${letop}</p>`}${knopHtml(url, "Open het dossier")}`);
+  return { onderwerp, html, tekst: `${onderwerp}. ${letop && `${letop} `}${url}` };
 }
 
 export type NieuwsItem = { titel: string; excerpt: string; url: string; datum: string };

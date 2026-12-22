@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { stuurPlannerOpnieuw } from "@/app/beheer/acties";
+import { MeldingBlok } from "@/components/beheer/MeldingBlok";
 import { PrullenbakBlok } from "@/components/beheer/PrullenbakBlok";
 import { PlanFormulier } from "@/components/beheer/BeheerFormulieren";
 import { DAGDEEL_NAAM, datumVoluit, euroPrecies, kalender } from "@/lib/afspraak-kalender";
@@ -120,6 +121,7 @@ async function Inhoud({ params, searchParams }: { params: PageProps<"/beheer/afs
           </dl>
         </section>
       </div>
+      {!a.verwijderd_op && <MeldingBlok sleutel={`afspraak:${a.id}`} />}
       <PrullenbakBlok sleutel={`afspraak:${a.id}`} omschrijving={`${a.naam}, ${autoVan(a)}`} soort="afspraak" verwijderdOp={a.verwijderd_op} verwijderdDoor={a.verwijderd_door} magVerwijderen={g.rechten.includes("gebruikers")} betaald={false} />
     </>
   );

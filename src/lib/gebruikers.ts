@@ -11,7 +11,7 @@ export const RECHTEN = {
   aanvragen: "Aanvragen en afspraken bekijken en inplannen",
   contacten: "Contacten bekijken",
   rapporten: "Waarderapporten beoordelen en ondertekenen",
-  meldingen: "E-mail ontvangen bij een nieuw afspraakverzoek",
+  meldingen: "E-mail ontvangen bij een nieuw afspraakverzoek of ingediend waarderapport",
   emails: "E-mailsjablonen wijzigen",
   instellingen: "Waardedatabase, informatiepagina's, reviews en professionals",
   gebruikers: "Gebruikers en rechten beheren",
@@ -105,7 +105,7 @@ export async function verwijderGebruiker(email: string) {
   if (error) throw new Error(error.message);
 }
 
-/** Wie krijgt een melding bij een nieuw afspraakverzoek. */
-export async function meldingOntvangers(): Promise<string[]> {
-  return (await alleGebruikers()).filter((x) => x.actief && x.rechten.includes("meldingen")).flatMap(adressenVan);
+/** Wie krijgt een melding bij een nieuw afspraakverzoek of, met recht "rapporten", bij een ingediend waarderapport. */
+export async function meldingOntvangers(ook?: Recht): Promise<string[]> {
+  return (await alleGebruikers()).filter((x) => x.actief && x.rechten.includes("meldingen") && (!ook || x.rechten.includes(ook))).flatMap(adressenVan);
 }

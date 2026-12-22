@@ -64,10 +64,11 @@ export function mailAfspraakAangevraagd(a: Afspraak) {
 }
 
 export function mailAfspraakIntern(a: Afspraak, url: string) {
-  const v = afspraakVars(a);
+  const vars = afspraakVars(a);
+  const v: Record<string, string> = { ...vars, voorkeursdatum: vars.voorkeursdatum || "nog geen voorkeursdatum" };
   const gegevens = tabel([
     ["Klant", `${a.naam}\n${a.telefoon}\n${a.email}`],
-    ["Voorkeur", `${v.voorkeursdatum || "?"}${a.voorkeur_dagdeel ? `, ${a.voorkeur_dagdeel}` : ""}`],
+    ["Voorkeur", `${v.voorkeursdatum}${a.voorkeur_dagdeel ? `, ${a.voorkeur_dagdeel}` : ""}`],
     ["Adres klant", adresTekst(a.adres)],
     ["Taxatieadres", a.taxatie_adres ? adresTekst(a.taxatie_adres) : "Zelfde als adres klant"],
     ["Voertuig(en)", voertuigen(a)],

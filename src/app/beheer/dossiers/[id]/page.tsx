@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { haalAutotelexOp, maakFactuurActie, markeerBetaaldActie } from "@/app/acties";
 import { factuurInMoneybird, moneybirdActief, PRIJS } from "@/lib/moneybird";
+import { MeldingBlok } from "@/components/beheer/MeldingBlok";
 import { PrullenbakBlok } from "@/components/beheer/PrullenbakBlok";
 import { AntwoordVeld } from "@/components/AntwoordVeld";
 import { BeheerFotos } from "@/components/BeheerFotos";
@@ -305,6 +306,7 @@ async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["
           </p>
         )}
       </section>
+      {!d.verwijderd_op && d.status !== "open" && <MeldingBlok sleutel={`dossier:${d.id}`} />}
       <PrullenbakBlok sleutel={`dossier:${d.id}`} omschrijving={`${naamVan(d.antwoorden, false) || d.email}, ${d.voertuig.merk} ${d.voertuig.model}`} soort="dossier" verwijderdOp={d.verwijderd_op} verwijderdDoor={d.verwijderd_door} magVerwijderen={g.rechten.includes("aanvragen") && g.rechten.includes("gebruikers")} betaald={d.betaling?.status === "betaald"} />
     </>
   );
