@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { meet } from "@/lib/meten";
 import { stapInBeeld } from "@/lib/stap-in-beeld";
 import { bepaalDoelgroep, type DoelgroepInfo } from "@/lib/doelgroep";
 import { isCamper, prijsOpLocatie } from "@/lib/tarieven";
@@ -46,6 +48,10 @@ export function WaardeFlow() {
 
   async function zoek(e: React.FormEvent) {
     e.preventDefault();
+    await zoekKenteken(kenteken);
+  }
+
+  async function zoekKenteken(kenteken: string) {
     setFout(null);
     if (!isGeldigKentekenFormaat(kenteken)) {
       setFout("Een Nederlands kenteken heeft 6 letters en cijfers, bijvoorbeeld 12-ABC-3.");
@@ -61,6 +67,7 @@ export function WaardeFlow() {
       if (data.status === "gevonden") {
         setVehicle(data.vehicle);
         setProduct(voorkeur(bepaalDoelgroep(data.vehicle), data.vehicle));
+        meet("kenteken_gezocht", { doelgroep: bepaalDoelgroep(data.vehicle).doelgroep });
         setKenteken(data.vehicle.kentekenWeergave);
         setStap("keuze");
       } else if (data.status === "niet_gevonden") {
@@ -87,6 +94,31 @@ export function WaardeFlow() {
     requestAnimationFrame(() => plaatRef.current?.focus());
   }
 
+  // Start vanuit de vaste kentekenbalk onderin of via ?kenteken= in de link (bijvoorbeeld vanuit een advertentie).
+  useEffect(() => {
+    const w = window as unknown as { __waardeFlow?: number };
+    w.__waardeFlow = (w.__waardeFlow ?? 0) + 1;
+    const start = (k: string) => {
+      setKenteken(k);
+      setStap("kenteken");
+      requestAnimationFrame(() => stapInBeeld(blokRef.current));
+      void zoekKenteken(k);
+    };
+    const opEvent = (e: Event) => start((e as CustomEvent<string>).detail);
+    window.addEventListener("kenteken-start", opEvent);
+    const uitLink = new URLSearchParams(window.location.search).get("kenteken");
+    if (uitLink && isGeldigKentekenFormaat(uitLink)) start(uitLink.toUpperCase());
+    return () => {
+      window.removeEventListener("kenteken-start", opEvent);
+      w.__waardeFlow = Math.max(0, (w.__waardeFlow ?? 1) - 1);
+    };
+  }, []);
+
+  // Laat de vaste kentekenbalk weten of de bezoeker al in het formulier bezig is.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("waardeflow-stap", { detail: stap }));
+  }, [stap]);
+
   // Bij elke stapwissel: formulier bovenaan in beeld en focus op de kop van de nieuwe stap.
   const blokRef = useRef<HTMLDivElement>(null);
   const eersteStap = useRef(true);
@@ -99,9 +131,9 @@ export function WaardeFlow() {
   }, [stap]);
 
   return (
-    <div ref={blokRef} className="scroll-mt-4">
+    <div ref={blokRef} id="start" className="scroll-mt-4">
       {stap === "kenteken" && (
-        <form onSubmit={zoek} noValidate className="space-y-4">
+        <form onSubmit={zoek} noValidate className="space-y-4" data-kenteken-hoofd>
           <Kentekenplaat
             ref={plaatRef}
             value={kenteken}
@@ -176,7 +208,10 @@ export function WaardeFlow() {
             vehicle={vehicle}
             gekozen={product}
             onKies={setProduct}
-            onVerder={() => setStap("gegevens")}
+            onVerder={() => {
+              meet("rapport_gekozen", { product });
+              setStap("gegevens");
+            }}
           />
         </div>
       )}
@@ -187,6 +222,8 @@ export function WaardeFlow() {
           product={product as ProductId}
           onTerug={() => setStap("keuze")}
           onKlaar={(pad, afspraak) => {
+            const pr = PRODUCTEN.find((x) => x.id === product);
+            meet("aanvraag_verstuurd", { product, value: pr && "ex" in pr && pr.ex ? pr.ex : 0, currency: "EUR" });
             setDossierPad(pad ?? null);
             setAfspraakPad(afspraak ?? null);
             setStap("klaar");
@@ -246,9 +283,9 @@ function DoelgroepUitleg({ info, camper }: { info: DoelgroepInfo; camper?: boole
           <li>Het taxatierapport is geschikt voor uw verzekeraar en, als u de camper zakelijk gebruikt, voor de Belastingdienst.</li>
         </ul>
         <p className="mt-3 text-[0.95rem]">
-          <a href="/taxatie/fysiek" className="font-semibold underline underline-offset-2">
+          <Link href="/taxatie/fysiek" className="font-semibold underline underline-offset-2">
             Meer over de taxatie op locatie
-          </a>
+          </Link>
         </p>
       </section>
     );

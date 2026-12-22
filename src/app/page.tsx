@@ -4,6 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { BEELDEN } from "@/lib/beelden";
 import { WaardeFlow } from "@/components/WaardeFlow";
+import { LaatsteNieuws } from "@/components/LaatsteNieuws";
+import { TaxateursRij } from "@/components/Taxateurs";
+import { Suspense } from "react";
 import { PRODUCTEN } from "@/lib/producten";
 import { GRATIS_LIDWOORD, GRATIS_NAAM_KLEIN } from "@/lib/gratis-rapport";
 
@@ -60,6 +63,17 @@ export default function Home() {
           </p>
           <div className="mt-8">
             <WaardeFlow />
+          </div>
+          <div className="mt-8 max-w-2xl rounded-lg bg-white/85 px-4 py-3 backdrop-blur-sm">
+            <TaxateursRij donker />
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink">
+              {["Gratis starten zonder account", "Ruim 19.800 voertuigen getaxeerd", "Ingeschreven bij VRT en RETM"].map((t) => (
+                <li key={t} className="flex gap-1.5">
+                  <span aria-hidden className="font-bold text-ok">✓</span>
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
         {/* Mobiel: de foto onder de invoer */}
@@ -155,6 +169,10 @@ export default function Home() {
           </Link>
         </p>
       </section>
+
+      <Suspense fallback={null}>
+        <LaatsteNieuws />
+      </Suspense>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
     </>

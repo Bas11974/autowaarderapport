@@ -3,6 +3,7 @@ import { GRATIS_NAAM } from "@/lib/gratis-rapport";
 import { CookieInstellingenKnop, CookieToestemming } from "@/components/CookieToestemming";
 import { NieuwsbriefAanmelding } from "@/components/NieuwsbriefAanmelding";
 import { WhatsAppIcoon, WhatsAppKnop, WHATSAPP_URL } from "@/components/WhatsAppKnop";
+import { KentekenBalk } from "@/components/KentekenBalk";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Image from "next/image";
@@ -48,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisatieLd) }} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
       </head>
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col pb-[var(--kentekenbalk,0px)]">
         <header className="relative border-b border-line bg-white">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
             <Link href="/" aria-label="AutoWaardeRapport, naar de homepage" className="shrink-0">
@@ -165,6 +166,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
         <WhatsAppKnop />
+        <Suspense fallback={null}>
+          <KentekenBalk />
+        </Suspense>
         <CookieToestemming />
         <Analytics />
       </body>

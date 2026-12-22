@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import { GENERATIES, generatiesVanMerk, meervoudModel, merken, naam, pad, slugify, type Generatie } from "@/lib/modellen";
 import { PEILJAAR, youngtimerGrens } from "@/lib/fiscaal";
 import { EX_BTW, prijsTekst } from "@/lib/tarieven";
+import { StartBlok } from "@/components/StartBlok";
 
 export function generateStaticParams() {
   const modellen = GENERATIES.map((g) => ({ pad: pad(g) }));
@@ -114,7 +115,7 @@ function MerkPagina({ merkSlug }: { merkSlug: string }) {
           </li>
         ))}
       </ul>
-      <Link href="/#kenteken" className="mt-8 inline-block rounded-md bg-plate px-7 py-3.5 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep">Bekijk de waarde van uw {m}</Link>
+      <StartBlok titel={`Wat is uw ${m} waard?`} />
       <h2 className="font-display mt-14 text-2xl font-bold">Veelgestelde vragen over {m}</h2>
       <Faq items={faq} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -205,7 +206,7 @@ export default async function Page({ params }: PageProps<"/dagwaarde/[...pad]">)
       <p className="mt-4 text-lg leading-relaxed text-ink/85">
         Vul uw kenteken in voor een gratis indicatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst, kies dan het uitgebreide waarderapport of een taxatie op locatie, ondertekend door een beëdigd taxateur.
       </p>
-      <Link href="/#kenteken" className="mt-8 inline-block rounded-md bg-plate px-7 py-3.5 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep">Bekijk de waarde van uw {g.model}</Link>
+      <StartBlok titel={`Wat is uw ${g.model} waard?`} tekst={`Vul het kenteken van uw ${g.model} in. U ziet direct de gegevens van de RDW en kiest daarna of u een gratis indicatie, een onderbouwd waarderapport of een taxatie door een beëdigd taxateur wilt.`} />
       {info && <ModelInfo info={info} naam={info.weergave ?? (g.generatie ? n : g.model)} />}
       <h2 className="font-display mt-14 text-2xl font-bold">Veelgestelde vragen over de {n}</h2>
       <Faq items={faq} />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { TaxatiePagina } from "@/lib/taxatiePaginas";
+import { StartBlok } from "./StartBlok";
 
 const BASIS = "https://autowaarderapport.nl";
 
@@ -23,7 +24,7 @@ export function TaxatieArtikel({ p }: { p: TaxatiePagina }) {
   return (
     <article>
       <figure className="relative">
-        <div className="relative h-[clamp(14rem,38vw,28rem)] w-full">
+        <div className="relative h-[clamp(9rem,24vw,18rem)] w-full">
           <Image src={p.image.src} alt={p.image.alt} fill priority sizes="100vw" className="object-cover" />
         </div>
         <figcaption className="absolute bottom-2 right-3 rounded bg-ink/60 px-2 py-0.5 text-xs text-white">
@@ -37,7 +38,8 @@ export function TaxatieArtikel({ p }: { p: TaxatiePagina }) {
       <div className="mx-auto max-w-3xl px-5 pt-12">
         <h1 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-tight tracking-tight">{p.h1}</h1>
         <p className="mt-6 text-lg leading-relaxed text-ink/85">{p.intro}</p>
-        <div className="taxatie-inhoud mt-4" dangerouslySetInnerHTML={{ __html: p.html }} />
+        <StartBlok />
+        <div className="taxatie-inhoud mt-10" dangerouslySetInnerHTML={{ __html: p.html }} />
         {p.faq.length > 0 && (
           <section className="mt-12 border-t border-line pt-8">
             <h2 className="font-display text-2xl font-bold">Veelgestelde vragen</h2>

@@ -98,13 +98,13 @@ export function prijsOpLocatie(v: Vehicle, info: DoelgroepInfo): LocatiePrijs {
   const inrichting = (v.inrichting ?? "").toLowerCase();
   const cat = (v.europeseCategorie ?? "").toUpperCase();
   const vast = (ex: number, toelichting: string): LocatiePrijs => ({ ex: [ex], toelichting });
-  if (/motorfiets|bromfiets|snorfiets|driewielig/.test(soort)) return vast(EX_BTW.motor, "Afspraak bij u in de buurt");
+  if (/motorfiets|bromfiets|snorfiets|driewielig/.test(soort)) return vast(EX_BTW.motor, "Afspraak bij u in de buurt, ook op zaterdag");
   if (/kampeerwagen|camper/.test(inrichting))
     return { ex: [EX_BTW.buscamper, EX_BTW.alkoof], toelichting: "Buscamper of (semi-)alkoof" };
   if (cat === "N2" || cat === "N3") return vast(EX_BTW.vrachtwagen, "Vrachtwagen");
-  if (info.doelgroep === "klassieker") return vast(EX_BTW.klassieker, "Afspraak bij u in de buurt");
+  if (info.doelgroep === "klassieker") return vast(EX_BTW.klassieker, "Afspraak bij u in de buurt, ook op zaterdag");
   if (info.doelgroep === "youngtimer") return vast(EX_BTW.youngtimerWev, "WEV-taxatie");
   if (cat === "N1" || /bedrijfsauto/.test(soort)) return vast(EX_BTW.bestelauto, "Bestelauto");
-  if (/personenauto/.test(soort) || cat === "M1") return vast(EX_BTW.auto, "Afspraak bij u in de buurt");
+  if (/personenauto/.test(soort) || cat === "M1") return vast(EX_BTW.auto, "Afspraak bij u in de buurt, ook op zaterdag");
   return { ex: [], toelichting: "U hoort de prijs vooraf" };
 }

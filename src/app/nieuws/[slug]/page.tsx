@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { BERICHTEN, verschenenOp, type Bericht, type Blok } from "@/lib/nieuws";
 import { TekstMetLinks } from "@/components/TekstMetLinks";
+import { StartBlok } from "@/components/StartBlok";
 
 export function generateStaticParams() {
   return BERICHTEN.map((b) => ({ slug: b.slug }));
@@ -89,7 +90,7 @@ function Inhoud({ b }: { b: Bericht }) {
           <ul className="mt-1 space-y-1">{b.bronnen.map((s) => <li key={s.url}><a href={s.url} className="underline underline-offset-2" rel="noopener">{s.titel}</a></li>)}</ul>
         </div>
       )}
-      <Link href="/#kenteken" className="mt-8 inline-block rounded-md bg-plate px-7 py-3.5 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep">Bekijk de waarde van uw auto</Link>
+      <StartBlok titel="Wat betekent dit voor uw auto?" tekst="Vul uw kenteken in. U ziet direct de gegevens van de RDW, zoals de datum van eerste toelating, en kiest daarna of u een gratis indicatie of een onderbouwd rapport wilt." />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </article>
   );

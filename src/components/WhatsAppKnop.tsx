@@ -16,7 +16,7 @@ export function WhatsAppKnop() {
       target="_blank"
       rel="noopener"
       aria-label="Stel uw vraag via WhatsApp"
-      className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-[#1f7a4d] px-4 py-3 font-semibold text-white shadow-[0_2px_8px_rgba(21,32,43,0.3)] hover:bg-[#186540]"
+      className="fixed bottom-[calc(var(--kentekenbalk,0px)+1.25rem)] right-5 z-40 transition-[bottom] duration-200 flex items-center gap-2 rounded-full bg-[#1f7a4d] px-4 py-3 font-semibold text-white shadow-[0_2px_8px_rgba(21,32,43,0.3)] hover:bg-[#186540]"
     >
       <WhatsAppIcoon />
       <span className="hidden sm:inline">Vraag via WhatsApp</span>

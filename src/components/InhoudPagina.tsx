@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Pagina } from "@/lib/paginas";
 import { TekstMetLinks } from "@/components/TekstMetLinks";
+import { StartBlok } from "./StartBlok";
+
+/** Accountpagina's krijgen geen kentekenformulier. */
+const ZONDER_START = ["portaal", "mijn-garage"];
 
 export function InhoudPagina({ pagina, children }: { pagina: Pagina; children?: React.ReactNode }) {
   return (
@@ -13,7 +17,7 @@ export function InhoudPagina({ pagina, children }: { pagina: Pagina; children?: 
           priority
           placeholder="blur"
           sizes="100vw"
-          className="h-[clamp(14rem,38vw,28rem)] w-full object-cover"
+          className="h-[clamp(9rem,24vw,18rem)] w-full object-cover"
           style={{ objectPosition: pagina.beeld.positie ?? "center" }}
         />
       </div>
@@ -26,12 +30,13 @@ export function InhoudPagina({ pagina, children }: { pagina: Pagina; children?: 
             <p key={a}><TekstMetLinks tekst={a} /></p>
           ))}
         </div>
-        <Link
+        {!ZONDER_START.includes(pagina.pad) && <StartBlok />}
+        {(ZONDER_START.includes(pagina.pad) || !pagina.cta.href.startsWith("/#")) && <Link
           href={pagina.cta.href}
           className="mt-8 inline-block rounded-md bg-plate px-7 py-3.5 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep"
         >
           {pagina.cta.label}
-        </Link>
+        </Link>}
         {children}
       </div>
     </article>
