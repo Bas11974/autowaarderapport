@@ -1,4 +1,5 @@
 import { BtwLabel, Prijs } from "@/components/Prijs";
+import { BtwSchakelaar } from "@/components/BtwSchakelaar";
 import Image from "next/image";
 import Link from "next/link";
 import { BEELDEN } from "@/lib/beelden";
@@ -121,6 +122,10 @@ export default function Home() {
               ))}
             </tbody>
           </table>
+          <div className="flex items-center justify-end gap-3 border-t border-line bg-mist/40 px-5 py-3">
+            <span className="hidden text-sm text-ink-soft sm:inline">Prijzen tonen</span>
+            <BtwSchakelaar />
+          </div>
         </div>
         <p className="mt-4 text-ink-soft">
           De uitgebreide rapporten en de taxaties op locatie worden verzorgd door de beëdigde taxateurs van{" "}
