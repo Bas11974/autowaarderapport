@@ -10,9 +10,9 @@ export const metadata: Metadata = { title: "Aanvragen", robots: { index: false, 
 
 async function Inhoud() {
   await connection();
-  await vereisRecht("aanvragen");
+  const g = await vereisRecht("aanvragen");
   const rijen = await alleAanvragen();
-  return <AanvragenBord rijen={rijen} />;
+  return <AanvragenBord rijen={rijen} magVerwijderen={g.rechten.includes("gebruikers")} />;
 }
 
 export default function Page() {

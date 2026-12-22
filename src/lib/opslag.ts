@@ -265,6 +265,12 @@ export async function werkVerzoekBij(id: string, wijziging: Partial<Verzoek>) {
   fout("verzoek bijwerken", (await c.from("portaal_verzoeken").update(wijziging).eq("id", id)).error);
 }
 
+export async function verwijderVerzoek(id: string) {
+  const c = db();
+  if (!c) return void mem().verzoeken.delete(id);
+  fout("verzoek verwijderen", (await c.from("portaal_verzoeken").delete().eq("id", id)).error);
+}
+
 // ---------- Mijn Garage ----------
 
 export async function autosVan(email: string): Promise<GarageAuto[]> {
@@ -536,6 +542,24 @@ export async function verwijderFoto(foto: DossierFoto) {
   }
   await c.storage.from(BUCKET).remove([foto.pad]);
   fout("foto verwijderen", (await c.from("dossier_fotos").delete().eq("id", foto.id)).error);
+}
+
+/** Verwijdert een dossier definitief, met de foto's in de opslag. Facturen in Moneybird en betalingen in Mollie blijven staan. */
+export async function verwijderDossier(id: string) {
+  const fotos = await fotosVan(id);
+  const c = db();
+  if (!c) {
+    for (const f of fotos) {
+      dmem().bestanden.delete(f.pad);
+      dmem().fotos.delete(f.id);
+    }
+    dmem().dossiers.delete(id);
+    return;
+  }
+  // Eerst de bestanden: lukt dat niet, dan blijft het dossier staan en kan het opnieuw.
+  if (fotos.length) fout("foto's verwijderen", (await c.storage.from(BUCKET).remove(fotos.map((f) => f.pad))).error);
+  // De rijen in dossier_fotos gaan mee door de cascade in de database.
+  fout("dossier verwijderen", (await c.from("dossiers").delete().eq("id", id)).error);
 }
 
 // ---------- reviews van klanten over taxateurs ----------

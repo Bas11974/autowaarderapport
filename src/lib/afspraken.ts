@@ -122,6 +122,13 @@ export async function bevestigdeAfspraken(datums: string[]): Promise<Afspraak[]>
   return data ?? [];
 }
 
+/** Verwijdert een afspraak definitief. De klant krijgt hier geen bericht van. */
+export async function verwijderAfspraak(id: string) {
+  const c = db();
+  if (!c) return void mem().delete(id);
+  fout("afspraak verwijderen", (await c.from("afspraken").delete().eq("id", id)).error);
+}
+
 export async function werkAfspraakBij(id: string, wijziging: Partial<Afspraak>) {
   const c = db();
   if (!c) {

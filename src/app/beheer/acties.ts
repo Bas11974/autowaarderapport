@@ -3,12 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { boekbareDag, totaalPrijs } from "@/lib/afspraak-kalender";
-import { afspraakOpId, maakAfspraak, werkAfspraakBij, type Afspraak, type AfspraakStatus } from "@/lib/afspraken";
+import { afspraakOpId, maakAfspraak, verwijderAfspraak, werkAfspraakBij, type Afspraak, type AfspraakStatus } from "@/lib/afspraken";
 import { ALLE_RECHTEN, bewaarGebruiker, gebruikerOpEmail, ROLLEN, verwijderGebruiker, vasteBeheerders, type Recht } from "@/lib/gebruikers";
 import { mailAfspraakBevestigd, mailFysiekAanvraag } from "@/lib/klantmails";
 import { esc, layout, mailKnop, stuurMail } from "@/lib/mail";
 import { NAAR_STATUS, type AanvraagSoort, type Fase } from "@/lib/overzicht";
-import { werkDossierBij, werkVerzoekBij, type DossierStatus, type VerzoekStatus } from "@/lib/opslag";
+import { verwijderDossier, verwijderVerzoek, werkDossierBij, werkVerzoekBij, type DossierStatus, type VerzoekStatus } from "@/lib/opslag";
 import { zoekKenteken } from "@/lib/rdw";
 import { basisprijsOpLocatie } from "@/lib/tarieven";
 import { bepaalDoelgroep } from "@/lib/doelgroep";
@@ -34,6 +34,25 @@ export async function verplaatsAanvraag(sleutel: string, fase: Fase): Promise<Be
     await werkAfspraakBij(id, { status: status as AfspraakStatus });
   } else if (soort === "dossier") await werkDossierBij(id, { status: status as DossierStatus });
   else await werkVerzoekBij(id, { status: status as VerzoekStatus, ...(status === "geboekt" ? { geboekt_op: new Date().toISOString() } : {}) });
+  revalidatePath("/beheer", "layout");
+  return { status: "ok" };
+}
+
+/** Definitief verwijderen. Alleen voor beheerders (wie ook gebruikers mag beheren). */
+export async function verwijderAanvraag(sleutel: string): Promise<BeheerUitkomst> {
+  const g = await vereisRecht("aanvragen");
+  if (!g.rechten.includes("gebruikers")) return { status: "fout", melding: "Alleen een beheerder kan aanvragen verwijderen." };
+  const [soort, id] = String(sleutel).split(":");
+  if (!/^[0-9a-f-]{36}$/i.test(id ?? "")) return { status: "fout", melding: "Onbekende aanvraag." };
+  try {
+    if (soort === "afspraak") await verwijderAfspraak(id);
+    else if (soort === "dossier") await verwijderDossier(id);
+    else if (soort === "verzoek") await verwijderVerzoek(id);
+    else return { status: "fout", melding: "Onbekende aanvraag." };
+  } catch {
+    return { status: "fout", melding: "Verwijderen lukte niet. Probeer het opnieuw." };
+  }
+  console.log("[beheer] aanvraag verwijderd", soort, id, "door", g.email);
   revalidatePath("/beheer", "layout");
   return { status: "ok" };
 }

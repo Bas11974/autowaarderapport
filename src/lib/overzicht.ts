@@ -29,6 +29,7 @@ export type AanvraagRij = {
   planningSort: string;
   eigenaar: string;
   bedrag: number | null;
+  betaald: boolean;
   aangemaakt_op: string;
   href: string;
   aandacht: boolean; // vraagt actie van ons en ligt er al langer dan een werkdag
@@ -68,6 +69,7 @@ function vanAfspraak(a: Afspraak): AanvraagRij {
     planningSort: a.datum ?? a.voorkeur_datum ?? "",
     eigenaar: a.eigenaar ?? "",
     bedrag: a.totaal != null ? Number(a.totaal) : null,
+    betaald: false,
     aangemaakt_op: a.aangemaakt_op,
     href: `/beheer/afspraken/${a.id}`,
     aandacht: fase === "plannen" && oud(a.aangevraagd_op),
@@ -94,6 +96,7 @@ function vanDossier(d: Dossier): AanvraagRij {
     planningSort: "",
     eigenaar: d.beoordeeld_door ?? "",
     bedrag: d.betaling?.bedrag ?? null,
+    betaald: d.betaling?.status === "betaald",
     aangemaakt_op: d.aangemaakt_op,
     href: `/beheer/dossiers/${d.id}`,
     aandacht: fase === "beoordelen" && oud(d.ingediend_op),
@@ -119,6 +122,7 @@ function vanVerzoek(v: Verzoek, via: string): AanvraagRij {
     planningSort: "",
     eigenaar: via,
     bedrag: null,
+    betaald: false,
     aangemaakt_op: v.aangemaakt_op,
     href: `/beheer/professionals#verzoek-${v.id}`,
     aandacht: fase === "plannen" && oud(v.geboekt_op),
