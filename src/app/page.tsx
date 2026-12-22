@@ -1,6 +1,7 @@
 import { BtwLabel, Prijs } from "@/components/Prijs";
 import { BtwSchakelaar } from "@/components/BtwSchakelaar";
 import Image from "next/image";
+import { HeroIndeling } from "@/components/HeroIndeling";
 import Link from "next/link";
 import { BEELDEN } from "@/lib/beelden";
 import { WaardeFlow } from "@/components/WaardeFlow";
@@ -42,18 +43,12 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-[#c9d6df]">
-        {/* Desktop: foto als achtergrond, de auto staat onder de invoer in de lege lucht */}
-        <Image
-          src={BEELDEN.hero.src}
-          alt=""
-          priority
-          placeholder="blur"
-          sizes="100vw"
-          className="absolute inset-0 hidden h-full w-full object-cover object-bottom md:block"
-        />
-        <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-12 md:pb-[clamp(18rem,30vw,26rem)] md:pt-14">
-          <h1 className="font-display text-[clamp(2.4rem,6vw,4.5rem)] font-extrabold leading-[1.02] tracking-tight">
+      <section className="border-b border-line bg-mist">
+        <div className="mx-auto max-w-6xl px-5 pb-12 pt-12 md:pt-14">
+          <HeroIndeling
+            tekst={
+              <>
+          <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-extrabold leading-[1.02] tracking-tight">
             Wat is uw auto waard?
           </h1>
           <p className="mt-4 max-w-2xl text-xl text-ink/80">
@@ -64,7 +59,7 @@ export default function Home() {
           <div className="mt-8">
             <WaardeFlow />
           </div>
-          <div className="mt-8 max-w-2xl rounded-lg bg-white/85 px-4 py-3 backdrop-blur-sm">
+          <div className="mt-8 max-w-2xl rounded-lg border border-line bg-white px-4 py-3">
             <TaxateursRij donker />
             <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink">
               {["Gratis starten zonder account", "Ruim 19.800 voertuigen getaxeerd", "Ingeschreven bij VRT en RETM"].map((t) => (
@@ -75,15 +70,23 @@ export default function Home() {
               ))}
             </ul>
           </div>
+              </>
+            }
+            foto={
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-[0_12px_40px_rgba(21,32,43,0.25)]">
+                <Image
+                  src={BEELDEN.hero.src}
+                  alt={BEELDEN.hero.alt}
+                  fill
+                  priority
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  className="object-cover object-[50%_60%]"
+                />
+              </div>
+            }
+          />
         </div>
-        {/* Mobiel: de foto onder de invoer */}
-        <Image
-          src={BEELDEN.hero.src}
-          alt={BEELDEN.hero.alt}
-          placeholder="blur"
-          sizes="100vw"
-          className="block h-auto w-full md:hidden"
-        />
       </section>
 
       <section aria-labelledby="hoe" className="mx-auto max-w-6xl px-5 pt-20">

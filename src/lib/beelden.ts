@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import heroCoupe from "@/assets/beelden/hero-coupe.jpg";
+import heroCoupe from "@/assets/beelden/hero-alfa-garage.jpg";
 import mx5Steiger from "@/assets/beelden/mx5-steiger.jpg";
 import fotoTelefoon from "@/assets/beelden/foto-telefoon.jpg";
 import taxateurTablet from "@/assets/beelden/taxateur-tablet.jpg";
@@ -21,7 +21,7 @@ import defenderPolder from "@/assets/beelden/defender-polder.jpg";
 export type Beeld = { src: StaticImageData; alt: string; positie?: string };
 
 export const BEELDEN = {
-  hero: { src: heroCoupe, alt: "Gele klassieke coupé op een natte polderweg onder een grijze lucht" },
+  hero: { src: heroCoupe, alt: "Gele klassieke Alfa Romeo coupé van opzij in een oude werkplaats" },
   rapporten: { src: mx5Steiger, alt: "Rode roadster op een steiger aan een Nederlands meer" },
   fotoTelefoon: { src: fotoTelefoon, alt: "Eigenaar fotografeert zijn klassieke cabriolet met een telefoon" },
   taxateur: { src: taxateurTablet, alt: "Handen van een taxateur met een tablet bij een klassieke auto" },
