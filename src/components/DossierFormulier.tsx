@@ -390,6 +390,9 @@ export function DossierFormulier({
             <a href="/fotos-voor-taxatie" target="_blank" rel="noopener" className="mt-2 inline-block font-semibold text-eu underline underline-offset-4">
               Bekijk per foto een voorbeeld
             </a>
+            <a href="/voorbereiding-taxatie" target="_blank" rel="noopener" className="ml-4 mt-2 inline-block font-semibold text-eu underline underline-offset-4">
+              Welke papieren legt u klaar?
+            </a>
           </div>
           <ul className="mt-5 space-y-3">
             {fotoDefs.map((def) => (

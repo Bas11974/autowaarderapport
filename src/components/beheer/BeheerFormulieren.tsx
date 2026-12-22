@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { bewaarAfspraak, bewaarGebruikerActie, bewaarSjabloonActie, maakAfspraakActie, type BeheerUitkomst } from "@/app/beheer/acties";
+import { bewaarAfspraak, bewaarGebruikerActie, bewaarProfielActie, bewaarSjabloonActie, maakAfspraakActie, type BeheerUitkomst } from "@/app/beheer/acties";
 
 const START: BeheerUitkomst = { status: "leeg" };
 export const invoer = "w-full rounded-md border border-line bg-white px-3 py-2";
@@ -185,7 +185,7 @@ export function SjabloonFormulier({ sleutel, onderwerp, tekst, variabelen, blokk
       <Veld label="Onderwerp">
         <input name="onderwerp" defaultValue={onderwerp} className={invoer} />
       </Veld>
-      <Veld label="Tekst" hint="Lege regel = nieuwe alinea. **tekst** wordt vet. Zet {{knop}} of {{gegevens}} op een eigen regel.">
+      <Veld label="Tekst" hint="Lege regel = nieuwe alinea. **tekst** wordt vet, [tekst](/pagina) wordt een link naar de site. Zet {{knop}} of {{gegevens}} op een eigen regel.">
         <textarea name="tekst" value={t} onChange={(e) => setT(e.target.value)} rows={16} className={`${invoer} font-mono text-sm`} />
       </Veld>
       <div className="flex flex-wrap gap-2 text-sm">
@@ -211,7 +211,7 @@ export function GebruikerFormulier({
 }: {
   rechten: Record<string, string>;
   rollen: Record<string, { naam: string; rechten: string[] }>;
-  waarde?: { email: string; naam: string; rol: string; rechten: string[]; actief: boolean };
+  waarde?: { email: string; naam: string; rol: string; rechten: string[]; actief: boolean; extra_email?: string | null };
 }) {
   const [u, actie, bezig] = useActionState(bewaarGebruikerActie, START);
   const [rol, setRol] = useState(waarde?.rol ?? "planner");
@@ -219,12 +219,15 @@ export function GebruikerFormulier({
   return (
     <form action={actie} className="space-y-4">
       {waarde && <input type="hidden" name="bestaand" value="ja" />}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Veld label="Naam">
           <input name="naam" defaultValue={waarde?.naam} className={invoer} />
         </Veld>
         <Veld label="E-mailadres">
           <input name="email" type="email" defaultValue={waarde?.email} readOnly={!!waarde} className={`${invoer} ${waarde ? "bg-mist" : ""}`} />
+        </Veld>
+        <Veld label="Tweede e-mailadres (optioneel)">
+          <input name="extra_email" type="email" defaultValue={waarde?.extra_email ?? ""} className={invoer} />
         </Veld>
         <Veld label="Rol">
           <select
@@ -274,6 +277,28 @@ export function GebruikerFormulier({
       <Melding u={u} />
       <button type="submit" disabled={bezig} className="rounded-md bg-ink px-5 py-2 font-semibold text-white disabled:opacity-60">
         {bezig ? "Bezig…" : waarde ? "Opslaan" : "Gebruiker toevoegen en uitnodigen"}
+      </button>
+    </form>
+  );
+}
+
+export function ProfielFormulier({ waarde }: { waarde: { email: string; naam: string; extra_email?: string | null } }) {
+  const [u, actie, bezig] = useActionState(bewaarProfielActie, START);
+  return (
+    <form action={actie} className="max-w-xl space-y-4 rounded-xl border border-line bg-white p-6">
+      <Veld label="Naam">
+        <input name="naam" defaultValue={waarde.naam} className={invoer} />
+      </Veld>
+      <Veld label="E-mailadres">
+        <input value={waarde.email} readOnly className={`${invoer} bg-mist`} />
+      </Veld>
+      <Veld label="Tweede e-mailadres (optioneel)">
+        <input name="extra_email" type="email" defaultValue={waarde.extra_email ?? ""} className={invoer} />
+      </Veld>
+      <p className="text-sm text-ink-soft">Inloglinks en meldingen gaan naar beide adressen. U kunt met beide adressen een inloglink aanvragen.</p>
+      <Melding u={u} />
+      <button type="submit" disabled={bezig} className="rounded-md bg-ink px-5 py-2 font-semibold text-white disabled:opacity-60">
+        {bezig ? "Bezig…" : "Opslaan"}
       </button>
     </form>
   );

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { boekbareDag, totaalPrijs } from "@/lib/afspraak-kalender";
 import { afspraakOpId, maakAfspraak, verwijderAfspraak, werkAfspraakBij, type Afspraak, type AfspraakStatus } from "@/lib/afspraken";
-import { ALLE_RECHTEN, bewaarGebruiker, gebruikerOpEmail, ROLLEN, verwijderGebruiker, vasteBeheerders, type Recht } from "@/lib/gebruikers";
+import { adresVrij, ALLE_RECHTEN, alleGebruikers, bewaarGebruiker, gebruikerOpEmail, ROLLEN, verwijderGebruiker, vasteBeheerders, type Recht } from "@/lib/gebruikers";
 import { mailAfspraakBevestigd, mailFysiekAanvraag } from "@/lib/klantmails";
 import { esc, layout, mailKnop, stuurMail } from "@/lib/mail";
 import { NAAR_STATUS, prullenbak, type AanvraagSoort, type Fase } from "@/lib/overzicht";
@@ -222,11 +222,14 @@ export async function bewaarGebruikerActie(_: BeheerUitkomst, fd: FormData): Pro
   const rechten = gekozen.length || tekst(fd, "bestaand") ? gekozen : ROLLEN[rol].rechten;
   const actief = tekst(fd, "bestaand") ? fd.get("actief") === "ja" : true;
   if (email === ik.email && !rechten.includes("gebruikers")) return { status: "fout", melding: "U kunt uzelf het recht om gebruikers te beheren niet afnemen." };
+  const extra = tekst(fd, "extra_email").toLowerCase();
+  if (extra && (!/^\S+@\S+\.\S+$/.test(extra) || !(await adresVrij(extra, email)))) return { status: "fout", melding: "Het tweede e-mailadres is ongeldig of al in gebruik." };
+  const oudExtra = (await alleGebruikers()).find((x) => x.email === email)?.extra_email ?? "";
   const nieuw = !(await gebruikerOpEmail(email)) && !tekst(fd, "bestaand");
   try {
-    await bewaarGebruiker({ email, naam, rol, rechten, actief });
+    await bewaarGebruiker({ email, naam, rol, rechten, actief, ...(extra !== oudExtra ? { extra_email: extra || null } : {}) });
   } catch (e) {
-    return { status: "fout", melding: `Opslaan mislukt: ${e instanceof Error ? e.message : e}. Is 015_beheer.sql al uitgevoerd in Supabase?` };
+    return { status: "fout", melding: `Opslaan mislukt: ${e instanceof Error ? e.message : e}. Zijn 015_beheer.sql en 017_extra_email.sql al uitgevoerd in Supabase?` };
   }
   if (nieuw) {
     const url = `${await basisUrl()}/beheer/inloggen`;
@@ -249,4 +252,28 @@ export async function verwijderGebruikerActie(fd: FormData) {
   const email = tekst(fd, "email");
   if (email !== ik.email && !vasteBeheerders().includes(email)) await verwijderGebruiker(email);
   revalidatePath("/beheer/gebruikers");
+}
+
+/** Eigen profiel: naam en tweede e-mailadres. Rol en rechten blijven zoals ze zijn. */
+export async function bewaarProfielActie(_: BeheerUitkomst, fd: FormData): Promise<BeheerUitkomst> {
+  const ik = await vereisRecht();
+  const naam = tekst(fd, "naam");
+  const extra = tekst(fd, "extra_email").toLowerCase();
+  if (naam.length < 2) return { status: "fout", melding: "Vul uw naam in." };
+  if (extra && !/^\S+@\S+\.\S+$/.test(extra)) return { status: "fout", melding: "Vul een geldig tweede e-mailadres in, of laat het leeg." };
+  if (extra && !(await adresVrij(extra, ik.email))) return { status: "fout", melding: "Dit tweede e-mailadres is al in gebruik." };
+  const gewijzigd = extra !== (ik.extra_email ?? "");
+  try {
+    await bewaarGebruiker({ email: ik.email, naam, rol: ik.rol, rechten: ik.rechten, actief: ik.actief, ...(gewijzigd ? { extra_email: extra || null } : {}) });
+  } catch (e) {
+    return { status: "fout", melding: `Opslaan mislukt: ${e instanceof Error ? e.message : e}. Is 017_extra_email.sql al uitgevoerd in Supabase?` };
+  }
+  if (gewijzigd) {
+    // Melding naar het hoofdadres, zodat een wijziging door iemand anders opvalt.
+    const t = extra ? `Het tweede e-mailadres van uw beheeraccount is gewijzigd in ${extra}. Inloglinks en meldingen gaan voortaan ook naar dat adres.` : "Het tweede e-mailadres van uw beheeraccount is verwijderd.";
+    const slot = "Heeft u dit niet zelf gedaan? Neem dan direct contact op via info@autowaarderapport.nl.";
+    await stuurMail(ik.email, "Uw beheerprofiel is gewijzigd", layout("Uw beheerprofiel is gewijzigd", `<p>${esc(t)}</p><p>${slot}</p>`), `${t}\n\n${slot}`);
+  }
+  revalidatePath("/beheer", "layout");
+  return { status: "ok", melding: "Opgeslagen." };
 }

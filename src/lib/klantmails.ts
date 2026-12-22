@@ -102,7 +102,7 @@ export function mailAfspraakHerinnering(a: Afspraak, wanneer: "dag" | "uur") {
 export function mailRapportVragenlijst(product: "basis" | "uitgebreid", v: VoertuigKort, dossierUrl: string) {
   return maakMail(
     "rapport_vragenlijst",
-    { auto: autoKort(v), product: product === "uitgebreid" ? "uitgebreid waarderapport" : "online waarderapport" },
+    { auto: autoKort(v), product: product === "uitgebreid" ? "uitgebreid waarderapport" : "online waarderapport", rapportpagina: product === "uitgebreid" ? "/uitgebreid-waarderapport" : "/waarderapport" },
     { knop: knop(dossierUrl, "Naar de vragenlijst") },
   );
 }

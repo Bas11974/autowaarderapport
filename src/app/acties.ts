@@ -59,6 +59,7 @@ import { taxateurOpId } from "@/lib/taxateurs";
 import { bewaarWaarnemingen, soortVanBron, type Waarneming } from "@/lib/waardes";
 import { afgeleidInstellingen, AFGELEID_STANDAARD, band, drieWaarden, kortingPct, zetAfgeleid, zetKortingPct, type Afgeleid } from "@/lib/waardemodel";
 import { draaiImport } from "@/lib/rdw-import";
+import { adressenVan, gebruikerOpAdres } from "@/lib/gebruikers";
 import { basisUrl, huidigeEmail, isBeheerder, SESSIE_COOKIE, zetSessie } from "@/lib/sessie";
 import { isGeldigKentekenFormaat, kentekenMetStreepjes, normaliseerKenteken } from "@/lib/vehicle";
 import { binnenLimiet, bezoekerIp } from "@/lib/limiet";
@@ -105,16 +106,17 @@ export async function vraagBeheerInloglinkAan(_: Uitkomst, fd: FormData): Promis
   if (!binnenLimiet(`inlog:${await bezoekerIp()}`, 5, 600)) return { status: "fout", melding: "Te veel aanvragen achter elkaar. Probeer het over een paar minuten opnieuw." };
   const email = tekst(fd, "email").toLowerCase();
   if (!z.email().safeParse(email).success) return { status: "fout", melding: "Vul een geldig e-mailadres in.", velden: velden(fd) };
-  if (!(await isBeheerder(email))) {
+  const gebruiker = await gebruikerOpAdres(email);
+  if (!gebruiker) {
     console.warn("[inloggen] beheerlink gevraagd voor onbekend adres");
     return { status: "ok" };
   }
   try {
-    if ((await recenteLinks(email)) >= 3) return { status: "ok" };
-    const token = await maakInloglink(email, "garage");
+    if ((await recenteLinks(gebruiker.email)) >= 3) return { status: "ok" };
+    const token = await maakInloglink(gebruiker.email, "garage");
     const url = `${await basisUrl()}/inloggen/bevestigen?t=${token}&naar=beheer`;
     const m = mailInloglink("beheer", url);
-    await stuurMail(email, m.onderwerp, m.html, m.tekst);
+    await Promise.all(adressenVan(gebruiker).map((adres) => stuurMail(adres, m.onderwerp, m.html, m.tekst)));
   } catch {
     return { status: "fout", melding: "Er ging iets mis. Probeer het over een paar minuten opnieuw.", velden: velden(fd) };
   }

@@ -109,6 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 ["/waarderapport", "Online waarderapport"],
                 ["/uitgebreid-waarderapport", "Uitgebreid waarderapport"],
                 ["/fotos-voor-taxatie", "Foto's maken voor uw rapport"],
+                ["/voorbereiding-taxatie", "Voorbereiden op uw taxatie"],
               ]}
             />
             <FooterKolom

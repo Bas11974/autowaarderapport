@@ -366,7 +366,7 @@ ${tabel(`
   <li><strong>3. Opname:</strong> de taxateur bekijkt de auto bij u thuis, op de zaak of in de stalling. Hij controleert de identiteit van de auto, beoordeelt carrosserie, interieur en techniek, en maakt een fotoreportage.</li>
   <li><strong>4. Rapport:</strong> de waarde wordt onderbouwd met vergelijkbare auto's en veilingresultaten. U ontvangt een ondertekend rapport.</li>
 </ul>
-<p>Legt u het kentekenbewijs, de onderhoudshistorie en eventuele facturen van restauratie of aanpassingen klaar. Dat maakt de onderbouwing sterker.</p>
+<p>Legt u het kentekenbewijs, de onderhoudshistorie en eventuele facturen van restauratie of aanpassingen klaar. Dat maakt de onderbouwing sterker. Bekijk de complete <a href="/voorbereiding-taxatie">checklist voor uw taxatie</a>.</p>
 
 <h2>Wat kost een taxatie op locatie?</h2>
 <p>De prijs hangt af van het soort voertuig. Het rapport wordt geaccepteerd door verzekeraars en de Belastingdienst.</p>

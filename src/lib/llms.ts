@@ -36,6 +36,7 @@ export async function llmsGroepen(): Promise<Groep[]> {
         ...situaties.map((p) => ({ titel: p.h1, pad: p.slug, toelichting: p.excerpt })),
         ...TAXATIE_PAGINAS.map((p) => ({ titel: p.titel, pad: `/${p.pad}`, toelichting: p.beschrijving })),
         { titel: "Foto's maken voor een taxatie", pad: "/fotos-voor-taxatie" },
+        { titel: "Voorbereiden op een taxatie: checklist met documenten", pad: "/voorbereiding-taxatie" },
       ],
     },
     {

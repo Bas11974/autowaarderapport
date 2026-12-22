@@ -25,7 +25,7 @@ async function Inhoud() {
             <details>
               <summary className="flex cursor-pointer flex-wrap items-center gap-3 px-5 py-3">
                 <span className="font-semibold">{g.naam}</span>
-                <span className="text-ink-soft">{g.email}</span>
+                <span className="text-ink-soft">{[g.email, g.extra_email].filter(Boolean).join(", ")}</span>
                 <span className="rounded-md bg-mist px-2 py-0.5 text-sm">{ROLLEN[g.rol]?.naam ?? g.rol}</span>
                 {!g.actief && <span className="rounded-md bg-alert/10 px-2 py-0.5 text-sm text-alert">Inactief</span>}
                 {g.vast && <span className="text-sm text-ink-soft">vaste beheerder (Vercel)</span>}

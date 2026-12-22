@@ -4,7 +4,7 @@ import { esc, layout } from "@/lib/mail";
 
 /**
  * E-mailsjablonen die in het beheer te wijzigen zijn.
- * Tekst: alinea's gescheiden door een lege regel. {{variabele}} wordt ingevuld; **tekst** wordt vet.
+ * Tekst: alinea's gescheiden door een lege regel. {{variabele}} wordt ingevuld; **tekst** wordt vet; [tekst](/pagina) wordt een link naar onze site.
  * Een regel met alleen {{knop}} of {{gegevens}} wordt vervangen door de knop of de gegevenstabel.
  * Staat er geen eigen versie in de database, dan gebruiken we de standaardtekst hieronder.
  */
@@ -31,7 +31,7 @@ export const SJABLONEN: SjabloonDef[] = [
     wanneer: "Direct nadat de klant op de site een taxatie op locatie aanvraagt. Bevat de link naar de planner.",
     titel: "Wij hebben uw aanvraag ontvangen",
     onderwerp: "Wij hebben uw aanvraag ontvangen",
-    tekst: "Hartelijk dank voor uw aanvraag voor een fysieke taxatie van uw {{auto}}. Klik op de link om de afspraak compleet te maken.\n\n{{knop}}\n\nDeze link is persoonlijk. Stuur deze e-mail niet door.",
+    tekst: "Hartelijk dank voor uw aanvraag voor een fysieke taxatie van uw {{auto}}. Klik op de link om de afspraak compleet te maken.\n\n{{knop}}\n\n**Goed voorbereid:** bekijk [wat u klaarlegt voor de taxateur](/voorbereiding-taxatie).\n\nDeze link is persoonlijk. Stuur deze e-mail niet door.",
     variabelen: ["naam", "auto"],
     blokken: ["knop"],
   },
@@ -53,7 +53,7 @@ export const SJABLONEN: SjabloonDef[] = [
     wanneer: "Als een beheerder in het beheer op 'Bevestiging naar klant sturen' klikt.",
     titel: "Uw afspraak staat vast",
     onderwerp: "Afspraakbevestiging taxatie op locatie: {{datum}}",
-    tekst: `Geachte {{naam}},\n\nHierbij bevestigen wij de afspraak voor de taxatie op locatie. De taxateur komt op het onderstaande adres.\n\n{{gegevens}}\n\nWilt u ervoor zorgen dat de auto bereikbaar is en dat het kentekenbewijs en eventuele onderhoudshistorie klaarliggen? U ontvangt een dag van tevoren en drie uur van tevoren een herinnering.\n\nPast het toch niet? Beantwoord dan deze e-mail, dan zoeken wij samen een ander moment.\n\n${GROET}`,
+    tekst: `Geachte {{naam}},\n\nHierbij bevestigen wij de afspraak voor de taxatie op locatie. De taxateur komt op het onderstaande adres.\n\n{{gegevens}}\n\nWilt u ervoor zorgen dat de auto bereikbaar is en dat het kentekenbewijs en eventuele onderhoudshistorie klaarliggen? In onze [checklist](/voorbereiding-taxatie) ziet u wat verder van pas komt. U ontvangt een dag van tevoren en drie uur van tevoren een herinnering.\n\nPast het toch niet? Beantwoord dan deze e-mail, dan zoeken wij samen een ander moment.\n\n${GROET}`,
     variabelen: ["naam", "auto", "datum", "tijd", "adres", "prijs", "referentie"],
     blokken: ["gegevens"],
   },
@@ -64,7 +64,7 @@ export const SJABLONEN: SjabloonDef[] = [
     wanneer: "Automatisch 24 uur voor een bevestigde afspraak.",
     titel: "Morgen komt de taxateur",
     onderwerp: "Herinnering: morgen komt de taxateur",
-    tekst: `Geachte {{naam}},\n\nMorgen komt de taxateur bij u langs voor de taxatie op locatie.\n\n{{gegevens}}\n\nWilt u ervoor zorgen dat de auto bereikbaar is en dat het kentekenbewijs klaarligt? Komt er iets tussen? Beantwoord dan zo snel mogelijk deze e-mail.\n\n${GROET}`,
+    tekst: `Geachte {{naam}},\n\nMorgen komt de taxateur bij u langs voor de taxatie op locatie.\n\n{{gegevens}}\n\nWilt u ervoor zorgen dat de auto bereikbaar is en dat het kentekenbewijs klaarligt? In onze [checklist](/voorbereiding-taxatie) ziet u wat verder van pas komt. Komt er iets tussen? Beantwoord dan zo snel mogelijk deze e-mail.\n\n${GROET}`,
     variabelen: ["naam", "auto", "datum", "tijd", "adres", "referentie"],
     blokken: ["gegevens"],
   },
@@ -86,8 +86,8 @@ export const SJABLONEN: SjabloonDef[] = [
     wanneer: "Na een aanvraag voor het online of uitgebreid waarderapport. Bevat de link naar de vragenlijst.",
     titel: "Wij hebben uw aanvraag ontvangen",
     onderwerp: "Wij hebben uw aanvraag ontvangen",
-    tekst: "Hartelijk dank voor uw aanvraag voor een {{product}} van uw {{auto}}.\n\n**Volgende stap:** wilt u de vragenlijst invullen en foto's van uw auto uploaden? Op basis daarvan bepaalt de taxateur de waarde. U kunt tussendoor stoppen; uw antwoorden worden bewaard.\n\n{{knop}}\n\nDeze link is persoonlijk. Bewaar deze e-mail, dan kunt u later verdergaan.",
-    variabelen: ["auto", "product"],
+    tekst: "Hartelijk dank voor uw aanvraag voor een {{product}} van uw {{auto}}.\n\n**Volgende stap:** wilt u de vragenlijst invullen en foto's van uw auto uploaden? Op basis daarvan bepaalt de taxateur de waarde. U kunt tussendoor stoppen; uw antwoorden worden bewaard.\n\n{{knop}}\n\n**Handig om vooraf te bekijken:**\n[Zo maakt u goede foto's, met voorbeelden](/fotos-voor-taxatie)\n[Dit legt u klaar](/voorbereiding-taxatie)\n[Uitleg over uw rapport]({{rapportpagina}})\n\nDeze link is persoonlijk. Bewaar deze e-mail, dan kunt u later verdergaan.",
+    variabelen: ["auto", "product", "rapportpagina"],
     blokken: ["knop"],
   },
   {
@@ -178,6 +178,10 @@ export type Blokken = Partial<Record<"knop" | "gegevens", { html: string; tekst:
 
 const vul = (s: string, vars: Record<string, string>) => s.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, k: string) => vars[k] ?? "");
 
+/** [tekst](/pagina), alleen naar pagina's op onze eigen site. */
+const LINK = /\[([^\]\n]+)\]\((?:https:\/\/autowaarderapport\.nl)?(\/[\w/#-]*)\)/g;
+const SITE = "https://autowaarderapport.nl";
+
 /** Zet een sjabloon om in onderwerp, html en platte tekst. */
 export function zetOm(def: Pick<SjabloonDef, "titel">, inhoud: { onderwerp: string; tekst: string }, vars: Record<string, string>, blokken: Blokken = {}) {
   const alineas = inhoud.tekst.replace(/\r\n/g, "\n").split(/\n\s*\n/);
@@ -196,9 +200,9 @@ export function zetOm(def: Pick<SjabloonDef, "titel">, inhoud: { onderwerp: stri
     }
     const gevuld = vul(a, vars).trim();
     if (!gevuld) continue;
-    tekst.push(gevuld.replace(/\*\*/g, ""));
+    tekst.push(gevuld.replace(/\*\*/g, "").replace(LINK, (_, t: string, pad: string) => `${t}: ${SITE}${pad}`));
     // Eerst escapen, dan pas vet en regeleinden, zodat ingevulde waarden nooit als html tellen.
-    html.push(`<p>${esc(gevuld).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`);
+    html.push(`<p>${esc(gevuld).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(LINK, `<a href="${SITE}$2" style="color:#15202b">$1</a>`).replace(/\n/g, "<br>")}</p>`);
   }
   const titel = vul(def.titel, vars);
   return { onderwerp: vul(inhoud.onderwerp, vars).replace(/\s+/g, " ").trim(), html: layout(titel, html.join("\n")), tekst: tekst.join("\n\n") };
@@ -217,6 +221,7 @@ export const VOORBEELD: Record<string, string> = {
   aanhef: "Geachte heer De Vries,",
   auto: "Fiat Nuova 500 (96-09-UD)",
   product: "uitgebreid waarderapport",
+  rapportpagina: "/uitgebreid-waarderapport",
   voorkeursdatum: "dinsdag 22 december 2026",
   datum: "dinsdag 22 december 2026",
   dagdeel: "ochtend",

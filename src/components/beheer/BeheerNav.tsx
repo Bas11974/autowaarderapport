@@ -63,6 +63,9 @@ export function BeheerNav({ items, naam, uitloggen }: { items: NavItem[]; naam: 
         </nav>
         <div className="mt-8 border-t border-line px-3 pt-4 text-sm">
           <p className="truncate text-ink-soft">{naam}</p>
+          <Link href="/beheer/profiel" onClick={() => setOpen(false)} className="mt-1 block text-eu underline underline-offset-4">
+            Mijn profiel
+          </Link>
           <form action={uitloggen}>
             <button type="submit" className="mt-1 text-eu underline underline-offset-4">
               Uitloggen

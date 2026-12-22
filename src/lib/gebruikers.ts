@@ -28,6 +28,8 @@ export const ROLLEN: Record<string, { naam: string; rechten: Recht[] }> = {
 
 export type Gebruiker = {
   email: string;
+  /** Tweede adres: krijgt dezelfde inloglinks en meldingen. */
+  extra_email?: string | null;
   naam: string;
   rol: string;
   rechten: Recht[];
@@ -73,10 +75,25 @@ export async function gebruikerOpEmail(email: string | null | undefined): Promis
   return gev && gev.actief ? gev : null;
 }
 
+/** Alle adressen waarop een gebruiker mail krijgt. */
+export const adressenVan = (g: Pick<Gebruiker, "email" | "extra_email">) => [...new Set([g.email, g.extra_email].filter((e): e is string => !!e))];
+
+/** Zoekt op het hoofdadres of het tweede adres, bijvoorbeeld bij het aanvragen van een inloglink. */
+export async function gebruikerOpAdres(adres: string): Promise<Gebruiker | null> {
+  const e = adres.trim().toLowerCase();
+  const direct = await gebruikerOpEmail(e);
+  return direct ?? (await alleGebruikers()).find((x) => x.actief && x.extra_email === e) ?? null;
+}
+
+/** Is dit adres vrij als tweede adres van deze gebruiker? */
+export async function adresVrij(adres: string, eigenaar: string) {
+  return !(await alleGebruikers()).some((x) => x.email === adres || (x.email !== eigenaar && x.extra_email === adres));
+}
+
 export async function bewaarGebruiker(x: Omit<Gebruiker, "vast" | "aangemaakt_op">) {
   const rij = { ...x, email: x.email.trim().toLowerCase() };
   const c = db();
-  if (!c) return void mem().set(rij.email, { ...rij, aangemaakt_op: new Date().toISOString() });
+  if (!c) return void mem().set(rij.email, { ...mem().get(rij.email), ...rij, aangemaakt_op: new Date().toISOString() });
   const { error } = await c.from("beheer_gebruikers").upsert(rij);
   if (error) throw new Error(error.message);
 }
@@ -90,5 +107,5 @@ export async function verwijderGebruiker(email: string) {
 
 /** Wie krijgt een melding bij een nieuw afspraakverzoek. */
 export async function meldingOntvangers(): Promise<string[]> {
-  return (await alleGebruikers()).filter((x) => x.actief && x.rechten.includes("meldingen")).map((x) => x.email);
+  return (await alleGebruikers()).filter((x) => x.actief && x.rechten.includes("meldingen")).flatMap(adressenVan);
 }
