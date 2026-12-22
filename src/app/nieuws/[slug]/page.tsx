@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { BERICHTEN, verschenenOp, type Bericht } from "@/lib/nieuws";
+import { BERICHTEN, verschenenOp, type Bericht, type Blok } from "@/lib/nieuws";
 import { TekstMetLinks } from "@/components/TekstMetLinks";
 
 export function generateStaticParams() {
@@ -13,7 +13,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/nieuws/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const bericht = BERICHTEN.find((x) => x.slug === slug);
-  return bericht ? { title: bericht.metaTitel, description: bericht.metaBeschrijving } : {};
+  if (!bericht) return {};
+  const beeld = bericht.afbeelding ? [{ url: bericht.afbeelding.src, width: 1200, height: 630, alt: bericht.afbeelding.alt }] : undefined;
+  return {
+    title: bericht.metaTitel,
+    description: bericht.metaBeschrijving,
+    openGraph: { title: bericht.metaTitel, description: bericht.metaBeschrijving, type: "article", images: beeld },
+    twitter: beeld ? { card: "summary_large_image", images: beeld.map((x) => x.url) } : undefined,
+  };
 }
 
 const datum = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" });
@@ -25,6 +32,41 @@ async function Artikel({ slug }: { slug: string }) {
   return <Inhoud b={b} />;
 }
 
+function BlokWeergave({ blok }: { blok: Blok }) {
+  if ("p" in blok) return <p><TekstMetLinks tekst={blok.p} /></p>;
+  if ("h" in blok) return <h2 className="font-display pt-4 text-2xl font-bold text-ink">{blok.h}</h2>;
+  if ("h3" in blok) return <h3 className="pt-2 text-xl font-bold text-ink">{blok.h3}</h3>;
+  if ("ul" in blok) return <ul className="list-disc space-y-1 pl-6">{blok.ul.map((x) => <li key={x}><TekstMetLinks tekst={x} /></li>)}</ul>;
+  if ("checklist" in blok)
+    return (
+      <ul className="checklist">
+        {blok.checklist.map(([kern, uitleg]) => <li key={kern}><strong>{kern}:</strong> <TekstMetLinks tekst={uitleg} /></li>)}
+      </ul>
+    );
+  if ("img" in blok)
+    return (
+      <figure className="py-2">
+        {/* SVG-infographics: gewone img, zodat de vector scherp blijft op elk scherm. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* Op smalle schermen niet kleiner dan 600px, anders wordt de tekst in de infographic onleesbaar; dan horizontaal scrollen. */}
+        <div className="overflow-x-auto rounded-lg">
+          <img src={blok.img} alt={blok.alt} width={blok.breedte} height={blok.hoogte} loading="lazy" decoding="async" className="h-auto w-full min-w-[600px] rounded-lg border border-line" />
+        </div>
+        {blok.bijschrift && <figcaption className="mt-2 text-sm text-ink-soft">{blok.bijschrift}</figcaption>}
+      </figure>
+    );
+  const [kop, ...rijen] = blok.tabel;
+  const uitlijning = (k: number) => (blok.rechts?.includes(k) ? "text-right" : "text-left");
+  return (
+    <div className="overflow-x-auto">
+      <table className="mx-auto w-full max-w-[720px] border-collapse rounded-lg bg-white text-base">
+        <thead><tr>{kop.map((c, k) => <th key={k} scope="col" className={`border-b border-line px-3 py-2 font-semibold text-ink ${uitlijning(k)}`}>{c}</th>)}</tr></thead>
+        <tbody>{rijen.map((r, j) => <tr key={j} className="border-t border-line first:border-t-0">{r.map((c, k) => <td key={k} className={`px-3 py-2 ${uitlijning(k)}`}>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+}
+
 function Inhoud({ b }: { b: Bericht }) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -32,17 +74,14 @@ function Inhoud({ b }: { b: Bericht }) {
     headline: b.titel,
     datePublished: verschenenOp(b).toISOString(),
     publisher: { "@type": "Organization", name: "AutoWaardeRapport" },
+    ...(b.afbeelding ? { image: `https://autowaarderapport.nl${b.afbeelding.src}` } : {}),
   };
   return (
     <article>
       <p className="text-sm text-ink-soft">{datum.format(verschenenOp(b))}</p>
       <h1 className="font-display mt-2 text-[clamp(1.9rem,4vw,2.9rem)] font-extrabold leading-tight tracking-tight">{b.titel}</h1>
-      <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/85">
-        {b.inhoud.map((blok, i) =>
-          "p" in blok ? <p key={i}><TekstMetLinks tekst={blok.p} /></p> :
-          "h" in blok ? <h2 key={i} className="font-display pt-4 text-2xl font-bold text-ink">{blok.h}</h2> :
-          <ul key={i} className="list-disc space-y-1 pl-6">{blok.ul.map((x) => <li key={x}><TekstMetLinks tekst={x} /></li>)}</ul>,
-        )}
+      <div className="nieuws-inhoud mt-6 space-y-4 text-lg leading-relaxed text-ink/85">
+        {b.inhoud.map((blok, i) => <BlokWeergave key={i} blok={blok} />)}
       </div>
       {b.bronnen.length > 0 && (
         <div className="mt-10 border-t border-line pt-4 text-sm text-ink-soft">

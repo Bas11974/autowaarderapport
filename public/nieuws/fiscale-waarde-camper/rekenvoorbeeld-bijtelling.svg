@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Rekenvoorbeeld bijtelling en pseudo-eindheffing per jaar" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="560" rx="16" fill="#ffffff"/>
+<text x="40" y="64" font-size="34" font-weight="800" fill="#15202b">Wat het scheelt per jaar</text>
+<text x="40" y="100" font-size="19" fill="#46535e">Hymer B680MC uit 2020, over € 64.705 of over € 130.144</text>
+<rect x="40" y="124" width="18" height="18" rx="3" fill="#c99700"/><text x="66" y="139" font-size="17" fill="#15202b">Over de bpm-waarde</text>
+<rect x="300" y="124" width="18" height="18" rx="3" fill="#2f5fb3"/><text x="326" y="139" font-size="17" fill="#15202b">Over de complete camper</text>
+<text x="40" y="220" font-size="19" font-weight="700" fill="#15202b">Bijtelling (22%)</text>
+<text x="40" y="246" font-size="16" fill="#46535e">verschil € 14.397</text>
+<path d="M420,186 H705.4449999999999 Q709.4449999999999,186 709.4449999999999,190 V216 Q709.4449999999999,220 705.4449999999999,220 H420 Z" fill="#c99700"/>
+<text x="719.4449999999999" y="210" font-size="17" font-weight="600" fill="#15202b">€ 14.235</text>
+<path d="M420,224 H998.184 Q1002.184,224 1002.184,228 V254 Q1002.184,258 998.184,258 H420 Z" fill="#2f5fb3"/>
+<text x="1012.184" y="248" font-size="17" font-weight="600" fill="#15202b">€ 28.632</text>
+<text x="40" y="330" font-size="19" font-weight="700" fill="#15202b">Belasting op bijtelling (49,5%)</text>
+<text x="40" y="356" font-size="16" fill="#46535e">verschil € 7.127</text>
+<path d="M420,296 H559.2686666666666 Q563.2686666666666,296 563.2686666666666,300 V326 Q563.2686666666666,330 559.2686666666666,330 H420 Z" fill="#c99700"/>
+<text x="573.2686666666666" y="320" font-size="17" font-weight="600" fill="#15202b">€ 7.046</text>
+<path d="M420,334 H704.1843333333334 Q708.1843333333334,334 708.1843333333334,338 V364 Q708.1843333333334,368 704.1843333333334,368 H420 Z" fill="#2f5fb3"/>
+<text x="718.1843333333334" y="358" font-size="17" font-weight="600" fill="#15202b">€ 14.173</text>
+<text x="40" y="440" font-size="19" font-weight="700" fill="#15202b">Pseudo-eindheffing werkgever (12%)</text>
+<text x="40" y="466" font-size="16" fill="#46535e">verschil € 7.852</text>
+<path d="M420,406 H573.8883333333333 Q577.8883333333333,406 577.8883333333333,410 V436 Q577.8883333333333,440 573.8883333333333,440 H420 Z" fill="#c99700"/>
+<text x="587.8883333333333" y="430" font-size="17" font-weight="600" fill="#15202b">€ 7.765</text>
+<path d="M420,444 H733.5456666666666 Q737.5456666666666,444 737.5456666666666,448 V474 Q737.5456666666666,478 733.5456666666666,478 H420 Z" fill="#2f5fb3"/>
+<text x="747.5456666666666" y="468" font-size="17" font-weight="600" fill="#15202b">€ 15.617</text>
+<text x="1168" y="540" text-anchor="end" font-size="15" fill="#46535e">Bron: RDW Open Data (21-12-2026), bewerking autowaarderapport.nl</text>
+</svg>

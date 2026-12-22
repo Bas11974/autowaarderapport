@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-label="Alleen bpm-waarde geregistreerd: 88% van geïmporteerde campers, 40% van nieuw in Nederland geleverde campers" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="470" rx="16" fill="#ffffff"/>
+<text x="40" y="64" font-size="34" font-weight="800" fill="#15202b">Bij welk deel staat alleen de bpm-waarde in het register?</text>
+<text x="40" y="100" font-size="19" fill="#46535e">Campers vanaf bouwjaar 2012 met catalogusprijs en bpm in het kentekenregister</text>
+<text x="40" y="178" font-size="21" font-weight="700" fill="#15202b">Geïmporteerd</text>
+<text x="40" y="204" font-size="16" fill="#46535e">41.538 van 47.142</text>
+<rect x="380" y="158" width="670" height="48" rx="4" fill="#eef2f4"/>
+<path d="M380,158 H966.27 Q970.27,158 970.27,162 V202 Q970.27,206 966.27,206 H380 Z" fill="#c99700"/>
+<text x="984.27" y="192" font-size="26" font-weight="800" fill="#15202b">88%</text>
+<text x="40" y="268" font-size="21" font-weight="700" fill="#15202b">Nieuw in Nederland geleverd</text>
+<text x="40" y="294" font-size="16" fill="#46535e">14.612 van 36.961</text>
+<rect x="380" y="248" width="670" height="48" rx="4" fill="#eef2f4"/>
+<path d="M380,248 H640.6500000000001 Q644.6500000000001,248 644.6500000000001,252 V292 Q644.6500000000001,296 640.6500000000001,296 H380 Z" fill="#c99700"/>
+<text x="658.6500000000001" y="282" font-size="26" font-weight="800" fill="#15202b">40%</text>
+<text x="40" y="358" font-size="21" font-weight="700" fill="#15202b">Alle campers</text>
+<text x="40" y="384" font-size="16" fill="#46535e">56.150 van 84.103</text>
+<rect x="380" y="338" width="670" height="48" rx="4" fill="#eef2f4"/>
+<path d="M380,338 H823.56 Q827.56,338 827.56,342 V382 Q827.56,386 823.56,386 H380 Z" fill="#46535e"/>
+<text x="841.56" y="372" font-size="26" font-weight="800" fill="#15202b">67%</text>
+<text x="1168" y="450" text-anchor="end" font-size="15" fill="#46535e">Bron: RDW Open Data (21-12-2026), bewerking autowaarderapport.nl</text>
+</svg>

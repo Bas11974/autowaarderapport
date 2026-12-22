@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Eén camper, twee fiscale waarden: bpm-grondslag € 64.705 tegenover complete camper € 130.144" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="640" rx="16" fill="#ffffff"/>
+<text x="40" y="64" font-size="34" font-weight="800" fill="#15202b">Eén camper, twee fiscale waarden</text>
+<text x="40" y="100" font-size="19" fill="#46535e">Hymer B680MC, bouwjaar 2020, 130 kW: mediane geregistreerde catalogusprijs</text>
+<text x="40" y="146" font-size="20" font-weight="700" fill="#15202b">Grondslag bpm, vaak zo in het RDW-register</text>
+<path d="M40,160 H463.5748401770347 Q467.5748401770347,160 467.5748401770347,164 V242 Q467.5748401770347,246 463.5748401770347,246 H40 Z" fill="#c99700"/>
+<text x="58" y="198" font-size="18" font-weight="700" fill="#15202b">Vergelijkbare gesloten bestelauto</text>
+<text x="58" y="224" font-size="16" fill="#15202b">incl. opbouw, btw en bpm</text>
+<text x="483.5748401770347" y="214" font-size="30" font-weight="800" fill="#15202b">€ 64.705</text>
+<text x="40" y="316" font-size="20" font-weight="700" fill="#15202b">Grondslag bijtelling en pseudo-eindheffing</text>
+<path d="M40,330 H466.5748401770347 V416 H40 Z" fill="#c99700"/>
+<path d="M468.5748401770347,330 H896.0 Q900.0,330 900.0,334 V412 Q900.0,416 896.0,416 H468.5748401770347 Z" fill="#2f5fb3"/>
+<text x="58" y="382" font-size="18" font-weight="700" fill="#15202b">Bestelauto + opbouw</text>
+<text x="487.5748401770347" y="368" font-size="18" font-weight="700" fill="#ffffff">+ kampeerinrichting</text>
+<text x="487.5748401770347" y="394" font-size="16" fill="#ffffff">keuken, bedden, sanitair, meubilair</text>
+<text x="916.0" y="384" font-size="30" font-weight="800" fill="#15202b">€ 130.144</text>
+<rect x="40" y="470" width="1120" height="110" rx="10" fill="#eef2f4"/>
+<text x="64" y="512" font-size="22" font-weight="800" fill="#15202b">Verschil in bijtelling (22%): € 14.397 per jaar</text>
+<text x="64" y="548" font-size="18" fill="#46535e">De vrijstelling voor de kampeerinrichting geldt alleen voor de bpm, niet voor de bijtelling.</text>
+<text x="1168" y="620" text-anchor="end" font-size="15" fill="#46535e">Bron: RDW Open Data (21-12-2026), bewerking autowaarderapport.nl</text>
+</svg>

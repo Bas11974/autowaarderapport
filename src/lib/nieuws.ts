@@ -4,7 +4,17 @@
  * Geschreven: 22 november 2026 (t/m 18 december) en 22 november 2026 (21 december t/m 15 januari). Feiten met bron; bijgewerkt na de stemming in de Eerste Kamer (15 december 2026).
  * Tekst in p- en ul-blokken mag interne links bevatten als [tekst](/pad).
  */
-export type Blok = { p: string } | { h: string } | { ul: string[] };
+export type Blok =
+  | { p: string }
+  | { h: string }
+  | { h3: string }
+  | { ul: string[] }
+  /** Checklist: per regel een vetgedrukt kernbegrip en een toelichting. */
+  | { checklist: [string, string][] }
+  /** Afbeelding of infographic uit /public, met vaste afmetingen tegen verspringen. */
+  | { img: string; alt: string; breedte: number; hoogte: number; bijschrift?: string }
+  /** Tabel: eerste rij is de kop. Kolommen in `rechts` (0-based) worden rechts uitgelijnd. */
+  | { tabel: string[][]; rechts?: number[] };
 
 export type Bericht = {
   slug: string;
@@ -16,6 +26,8 @@ export type Bericht = {
   excerpt: string;
   inhoud: Blok[];
   bronnen: { titel: string; url: string }[];
+  /** Optioneel: afbeelding voor social media (og:image) en schema.org, pad in /public. */
+  afbeelding?: { src: string; alt: string };
 };
 
 export const BERICHTEN: Bericht[] = [
@@ -313,6 +325,126 @@ export const BERICHTEN: Bericht[] = [
       { titel: "Taxlive: Fiscale verzamelwet 2027 in Staatsblad", url: "https://www.taxlive.nl/nl/documenten/vn-vandaag/fiscale-verzamelwet-2027-in-staatsblad/" },
       { titel: "EY: Fiscale verzamelwet 2027", url: "https://www.ey.com/nl_nl/technical/tax/tax-updates/fiscale-verzamelwet-2027" },
       { titel: "Rijksoverheid: Motorrijtuigenbelasting auto", url: "https://www.rijksoverheid.nl/onderwerpen/belastingen-op-auto-en-motor/motorrijtuigenbelasting-auto-mrb" },
+    ],
+  },
+  {
+    slug: "fiscale-waarde-camper-bijtelling-catalogusprijs",
+    datum: "2026-12-22",
+    onderwerp: "bijtelling",
+    titel: "Fiscale waarde van uw camper: bij veel campers mist de opbouw in de catalogusprijs",
+    metaTitel: "Fiscale waarde camper: opbouw mist vaak in catalogusprijs",
+    metaBeschrijving: "RDW-onderzoek: bij 88% van de importcampers ontbreekt de kampeerinrichting in de catalogusprijs. Gevolgen voor bijtelling, pseudo-eindheffing en verzekering.",
+    excerpt: "Het kentekenregister toont bij de meeste geïmporteerde campers alleen de bpm-waarde, zonder kampeerinrichting. Wij analyseerden ruim 183.000 campers in de RDW-data. Dezelfde camper kan op papier de helft waard zijn van een identiek exemplaar dat hier nieuw werd geleverd.",
+    afbeelding: { src: "/nieuws/fiscale-waarde-camper/og-fiscale-waarde-camper.png", alt: "Eén camper, twee fiscale waarden: bpm-grondslag tegenover de complete camper" },
+    inhoud: [
+      { p: "De afgelopen weken ging het in de autobranche vooral over de [pseudo-eindheffing](/nieuws/pseudo-eindheffing-per-2027-wat-werkgevers-moeten-weten) die op 1 januari 2027 ingaat. Werkgevers betalen dan 12% extra over de fiscale waarde van fossiele auto's van de zaak die ook privé worden gebruikt. Uit onderzoek van Autoblog en Youngtimer Magazine bleek dat bij ruim een miljoen auto's in het kentekenregister geen bruikbare catalogusprijs staat." },
+      { p: "Voor campers speelt nog een tweede probleem, dat minder bekend is. Ook als er wél een catalogusprijs in het register staat, is dat bij veel campers niet de prijs van de camper. Het is de prijs van een vergelijkbare bestelauto, zonder de kampeerinrichting. Wij hebben de RDW-data van alle Nederlandse campers doorgerekend om te zien hoe groot dat verschil in de praktijk is." },
+      { h: "Waarom de catalogusprijs van een camper vaak te laag is" },
+      { p: "Het verschil ontstaat bij de bpm. Voor een kampeerauto wordt de bpm berekend over de catalogusprijs van een vergelijkbare gesloten bestelauto. Het deel van de prijs dat hoort bij de recreatieve inrichting, zoals keuken, bedden, sanitair en meubilair, blijft buiten de bpm. Bij een camper die op een chassis-cabine is gebouwd, wordt de opbouw zelf wel meegeteld, maar de kampeerinrichting niet." },
+      { p: "Die bpm-grondslag komt bij veel campers ook als catalogusprijs in het kentekenregister terecht. Voor de bijtelling geldt die uitzondering niet. De [bijtelling](/bijtelling) wordt berekend over de catalogusprijs van de auto zoals die aan particulieren wordt verkocht, inclusief btw en bpm. Bij een camper is dat de prijs van de complete camper, dus inclusief opbouw en inrichting. Rechters hebben benadrukt dat de goedkeuring om de recreatieve inrichting buiten beschouwing te laten alleen voor de bpm geldt." },
+      { img: "/nieuws/fiscale-waarde-camper/twee-fiscale-waarden.svg", alt: "Infographic: de bpm-grondslag van een Hymer B680MC uit 2020 is € 64.705, de complete camper inclusief kampeerinrichting € 130.144. Het verschil in bijtelling is € 14.397 per jaar.", breedte: 1200, hoogte: 640 },
+      { checklist: [
+        ["Bpm", "berekend over de prijs van een vergelijkbare gesloten bestelauto, zonder kampeerinrichting."],
+        ["Bijtelling", "berekend over de catalogusprijs van de complete camper, inclusief btw, bpm, opbouw en inrichting."],
+        ["Pseudo-eindheffing", "gaat uit van dezelfde cataloguswaarde als de bijtelling. Alleen bij auto's ouder dan 25 jaar telt de waarde in het economisch verkeer."],
+      ] },
+      { p: "Wie op de website van de Belastingdienst zoekt naar de catalogusprijs, wordt doorverwezen naar de kentekencheck van de RDW. Voor een camper kan dat dus een bedrag opleveren dat lager is dan de grondslag die de wet bedoelt." },
+      { h: "Ons onderzoek: 183.249 campers in de RDW-data" },
+      { p: "Wij hebben alle voertuigen met de inrichting kampeerwagen uit RDW Open Data gehaald. Daarvan staan er 183.249 als personenauto geregistreerd en zijn niet geëxporteerd. Een camper rekenen wij als import als hij meer dan 90 dagen na de eerste toelating pas in Nederland op kenteken kwam." },
+      { tabel: [
+        ["Bouwjaar", "Aantal campers", "Zonder catalogusprijs", "Geïmporteerd"],
+        ["Tot en met 2009", "73.728", "99%", "54%"],
+        ["2010 tot en met 2014", "33.080", "35%", "58%"],
+        ["2015 tot en met 2019", "39.926", "14%", "65%"],
+        ["2020 tot en met 2026", "36.445", "0%", "48%"],
+      ], rechts: [1, 2, 3] },
+      { p: "Van de 151.943 campers met bouwjaar 2002 of later, die vanaf 2027 voor de pseudo-eindheffing nog over de cataloguswaarde gaan, hebben er 58.785 (39%) geen catalogusprijs in het register. Dat is hetzelfde probleem dat ook bij gewone auto's speelt." },
+      { h3: "Bij twee derde staat alleen de bpm-waarde in het register" },
+      { p: "Bij campers met een catalogusprijs hebben wij gekeken of die prijs gelijk is aan de bpm-grondslag. Dat kan omdat het register ook de bruto bpm bevat. Met het bpm-tarief voor kampeerauto's (37,7% van de netto-catalogusprijs, met een correctie voor diesel of benzine) en 21% btw rekenen wij terug naar de catalogusprijs die bij die bpm hoort. Komt de geregistreerde catalogusprijs daar binnen 3% mee overeen, dan staat er in het register alleen de bpm-waarde, zonder kampeerinrichting." },
+      { img: "/nieuws/fiscale-waarde-camper/aandeel-bpm-waarde-import.svg", alt: "Grafiek: bij 88% van de geïmporteerde campers en 40% van de nieuw in Nederland geleverde campers staat alleen de bpm-waarde in het register, gemiddeld 67%.", breedte: 1200, hoogte: 470 },
+      { p: "Bij geïmporteerde campers is de geregistreerde catalogusprijs vrijwel altijd gelijk aan de bpm-grondslag. Bij campers die nieuw in Nederland zijn geleverd, staat bij ongeveer zes op de tien een hogere prijs geregistreerd, die dichter bij de prijs van de complete camper ligt. Bij de andere vier staat ook daar alleen de bpm-waarde." },
+      { h: "Zelfde camper, zelfde bouwjaar, zelfde motor: twee keer zo duur op papier" },
+      { p: "Om appels met appels te vergelijken, hebben wij campers gegroepeerd op merk, handelsbenaming, bouwjaar en motorvermogen. Binnen zo'n groep gaat het om hetzelfde model. Toch lopen de geregistreerde catalogusprijzen sterk uiteen, afhankelijk van hoe de camper is geregistreerd." },
+      { img: "/nieuws/fiscale-waarde-camper/zelfde-model-andere-waarde.svg", alt: "Grafiek: mediane geregistreerde catalogusprijs per model. Bij de Hymer B680MC uit 2020 € 64.705 met alleen de bpm-waarde tegenover € 130.144 met een hogere prijs; bij andere modellen een factor 1,5 tot 2,3.", breedte: 1200, hoogte: 816 },
+      { tabel: [
+        ["Model (handelsbenaming RDW)", "Bouwjaar, vermogen", "Alleen bpm-waarde", "Hogere prijs", "Factor"],
+        ["Hymer B680MC", "2020, 130 kW", "€ 64.705", "€ 130.144", "2,0"],
+        ["Hymer B600MC", "2022, 125 kW", "€ 64.387", "€ 141.490", "2,2"],
+        ["Hymer B780ML", "2021, 125 kW", "€ 69.205", "€ 157.970", "2,3"],
+        ["Knaus R16", "2020, 103 kW", "€ 49.120", "€ 80.454", "1,6"],
+        ["Adria Twin 640 SLB", "2021, 118 kW", "€ 54.674", "€ 81.231", "1,5"],
+        ["Weinsberg R57", "2022, 103 kW", "€ 49.505", "€ 72.822", "1,5"],
+      ], rechts: [2, 3, 4] },
+      { p: "Bij de Hymer B680MC uit 2020 is 91% van de campers met alleen de bpm-waarde geïmporteerd. Van de exemplaren met de hogere prijs is 97% nieuw in Nederland geleverd. De camper is hetzelfde, het verschil zit in de registratie." },
+      { p: "Kijken wij breder naar alle campers met hetzelfde bouwjaar en hetzelfde vermogen, dan ligt de duurste 10% gemiddeld twee keer zo hoog als de goedkoopste 10%, met uitschieters tot ruim drie keer. Dat verschil komt deels doordat een buscamper en een integraal dezelfde motor kunnen hebben. De modelvergelijking laat zien dat de registratiewijze een groot deel van het verschil verklaart." },
+      { h: "Is de opbouw 5 tot 8 keer zo duur als het chassis?" },
+      { p: "Dat wordt vaak gezegd, maar de RDW-data bevestigt het niet als algemene regel. Bij campers waar een hogere prijs dan de bpm-waarde is geregistreerd, is die prijs in de helft van de gevallen minder dan 1,6 keer de bpm-waarde. Bij 90% blijft de factor onder 2,5. Een factor van 5 of meer zien wij bij ongeveer 1% van de campers, en een deel daarvan lijkt een invoerfout in het register." },
+      { p: "Daarbij een kanttekening: de bpm-waarde is de prijs van een vergelijkbare gesloten bestelauto, inclusief de opbouw maar zonder de kampeerinrichting. Ten opzichte van een kaal chassis-cabine is de factor hoger. Zeker bij luxe integralen kan het verschil groot zijn. Maar voor de meeste campers op de Nederlandse markt ligt de complete camper eerder 1,5 tot 2,5 keer boven de geregistreerde bpm-waarde dan 5 tot 8 keer." },
+      { h: "Rekenvoorbeeld: wat scheelt dit in bijtelling en pseudo-eindheffing?" },
+      { p: "Neem de Hymer B680MC uit 2020. Bij 22% bijtelling en de twee geregistreerde waarden uit het onderzoek ziet het er zo uit:" },
+      { img: "/nieuws/fiscale-waarde-camper/rekenvoorbeeld-bijtelling.svg", alt: "Grafiek: bijtelling € 14.235 of € 28.632, belasting daarover € 7.046 of € 14.173, pseudo-eindheffing € 7.765 of € 15.617 per jaar.", breedte: 1200, hoogte: 560 },
+      { tabel: [
+        ["Per jaar", "Over € 64.705", "Over € 130.144", "Verschil"],
+        ["Bijtelling (22%)", "€ 14.235", "€ 28.632", "€ 14.397"],
+        ["Belasting daarover bij 49,5%", "€ 7.046", "€ 14.173", "€ 7.127"],
+        ["Pseudo-eindheffing werkgever (12%)", "€ 7.765", "€ 15.617", "€ 7.852"],
+      ], rechts: [1, 2, 3] },
+      { p: "Het verschil in bijtelling is bijna € 1.200 per maand. Over vijf jaar loopt het belastingverschil voor de berijder op tot ruim € 35.000. Voor een bv die vanaf 2027 een camper aan de directeur-grootaandeelhouder ter beschikking stelt, komt daar de pseudo-eindheffing bij. Bestaande terbeschikkingstellingen vallen tot en met 2030 onder het [overgangsrecht](/nieuws/overgangsrecht-pseudo-eindheffing)." },
+      { p: "Ondernemers met een eenmanszaak of vof krijgen geen pseudo-eindheffing, want daar is geen werkgever. De bijtelling in de winst volgt wel dezelfde catalogusprijs. Rijdt u aantoonbaar niet meer dan 500 kilometer per jaar privé, dan geldt geen bijtelling. Bij een camper is dat in de praktijk zelden aan te tonen." },
+      { h: "Geïmporteerd of nieuw in Nederland: wat is het verschil?" },
+      { p: "Het verschil tussen import en Nederlandse levering zie je in elke vermogensklasse terug. Bij campers uit 2024 met 125 kW is de mediane geregistreerde catalogusprijs van nieuw in Nederland geleverde campers € 142.605, tegen € 68.977 bij geïmporteerde exemplaren. Bij 103 kW uit 2023 is dat € 85.946 tegen € 53.437." },
+      { p: "Dat betekent niet dat een geïmporteerde camper fiscaal goedkoper is. De wet kijkt naar de catalogusprijs van de complete camper, niet naar de manier waarop hij is ingevoerd. Een importcamper met alleen de bpm-waarde in het register heeft dus geen lagere bijtellingsgrondslag. Er staat alleen een lager getal in het register." },
+      { h: "Betaalt u met een lage registerwaarde ook minder verzekering?" },
+      { p: "Dat kan. Verzekeraars kunnen de cataloguswaarde gebruiken om de premie te bepalen. Sommige verzekeraars vragen bij het afsluiten naar de oorspronkelijke cataloguswaarde, andere werken met het aankoopbedrag. Geeft u een te lage cataloguswaarde op, dan betaalt u mogelijk minder premie. Maar de waarde speelt ook een rol bij de schadevergoeding." },
+      { checklist: [
+        ["Nieuwwaarderegeling", "bij diefstal of total loss van een nieuwe camper wordt de nieuwwaarde of cataloguswaarde uitgekeerd. Staat daar alleen de bpm-waarde, dan krijgt u mogelijk veel minder dan de camper kostte."],
+        ["Dagwaarde", "na de nieuwwaarde- of aanschafwaardeperiode keert de verzekeraar meestal de dagwaarde uit. Bij campers is die lastig vast te stellen, omdat geen twee campers precies hetzelfde zijn."],
+        ["Taxatiewaarde", "bij een aantal verzekeraars wordt bij schade de getaxeerde waarde uitgekeerd als het taxatierapport niet ouder is dan een bepaalde termijn, bijvoorbeeld vijf jaar. Zo ligt de waarde vooraf vast."],
+      ] },
+      { p: "Lage premie en lage uitkering gaan dus samen. Controleer welke waarde op uw polis staat en of die past bij de werkelijke waarde van uw camper. Lees meer op [taxatie voor de verzekering](/taxatie/verzekering)." },
+      { h: "Bent u strafbaar als u bijtelling over de bpm-waarde betaalt?" },
+      { p: "Te weinig bijtelling is in de eerste plaats een fiscaal probleem, geen strafzaak. Stelt de Belastingdienst vast dat de bijtelling over een te lage waarde is berekend, dan volgt een naheffing of navordering, met belastingrente. Bij een bv gaat het om loonheffingen, bij een eenmanszaak om de inkomstenbelasting." },
+      { checklist: [
+        ["Boete alleen bij opzet of grove schuld", "de inspecteur moet bewijzen dat u opzettelijk of met grove schuld te weinig belasting heeft betaald. Bij een pleitbaar standpunt kan geen vergrijpboete worden opgelegd."],
+        ["Uitgaan van het register", "het ministerie van Financiën verwacht niet dat de Belastingdienst van de geregistreerde cataloguswaarde afwijkt, tenzij die ontbreekt of evident onjuist is. Bij een camper die u voor € 130.000 kocht en waarvan u bijtelling betaalt over € 65.000, is de vraag of de registerwaarde nog als niet evident onjuist geldt."],
+        ["Wetenschap telt", "wie weet dat de camper veel duurder was dan de registerwaarde, kan zich minder goed beroepen op goede trouw. Dat vergroot de kans op een vergrijpboete."],
+        ["Strafrecht", "bij opzettelijk onjuiste aangifte is strafvervolging wettelijk mogelijk. De gebruikelijke route bij bijtelling is een naheffing, eventueel met een bestuurlijke boete."],
+      ] },
+      { p: "Twijfelt u over de catalogusprijs van uw camper? Leg dan vast hoe u de waarde heeft bepaald, met de aankoopfactuur, de prijslijst en de uitrusting, en bespreek het met uw belastingadviseur. Wij zijn geen belastingadviseur en dit artikel is geen fiscaal advies." },
+      { h: "Wanneer helpt een taxatie bij een camper?" },
+      { p: "Bij een camper jonger dan de youngtimergrens telt voor de bijtelling de catalogusprijs, niet de huidige waarde. Een taxatie verlaagt die grondslag dus niet. Er zijn wel situaties waarin een onderbouwde [waarde in het economisch verkeer (WEV)](/nieuws/waarde-in-het-economisch-verkeer-onderbouwen) nodig is:" },
+      { checklist: [
+        ["Youngtimer camper", "voor oudere campers gaat de bijtelling over de WEV in plaats van de catalogusprijs. Zie de [youngtimerregeling](/youngtimerregeling) en [taxatie voor de Belastingdienst](/taxatie/belastingdienst)."],
+        ["Camper ouder dan 25 jaar", "voor de pseudo-eindheffing telt dan de waarde in het economisch verkeer."],
+        ["Camper naar de zaak of naar privé", "bij overdracht tussen privé en onderneming moet de waarde zakelijk onderbouwd zijn."],
+        ["Verzekering", "een taxatierapport legt de waarde vooraf vast, zodat er bij schade geen discussie is over de dagwaarde."],
+        ["Import met schade", "voor de bpm mag een taxatierapport alleen in specifieke gevallen. Zie [taxatierapport voor BPM](/taxatie/bpm-import)."],
+      ] },
+      { p: "Een taxatierapport legt daarnaast vast welke opbouw en uitrusting uw camper heeft. Dat helpt bij het reconstrueren van de juiste catalogusprijs met uw adviseur." },
+      { h: "Controleer de waarde van uw camper" },
+      { p: "Vul uw kenteken in en ontvang gratis een autorapport met de gegevens uit het kentekenregister, waaronder de geregistreerde catalogusprijs. Zo ziet u direct of daar de prijs van de complete camper staat of alleen de bpm-waarde. Wilt u de waarde laten vastleggen voor de verzekering of de Belastingdienst? Voor campers werken wij met een [taxatie op locatie](/taxatie/fysiek) door een beëdigd taxateur, bij u thuis of in de stalling." },
+      { h: "Veelgestelde vragen" },
+      { h3: "Welke catalogusprijs geldt voor de bijtelling van een camper?" },
+      { p: "De catalogusprijs van de complete camper zoals die aan particulieren wordt verkocht, inclusief btw, bpm, opbouw en kampeerinrichting. De uitzondering voor de recreatieve inrichting geldt alleen voor de bpm." },
+      { h3: "Hoe zie ik of in het register alleen de bpm-waarde staat?" },
+      { p: "Vergelijk de geregistreerde catalogusprijs met wat de camper nieuw kostte. Ligt de registerwaarde ver onder de nieuwprijs van de complete camper, dan staat er waarschijnlijk alleen de bpm-waarde. In ons gratis autorapport ziet u de geregistreerde catalogusprijs en de bruto bpm naast elkaar." },
+      { h3: "Geldt de pseudo-eindheffing ook voor campers?" },
+      { p: "Een camper is fiscaal een personenauto. Stelt een werkgever, bijvoorbeeld uw eigen bv, vanaf 2027 een camper op diesel of benzine ter beschikking voor privégebruik, dan geldt de pseudo-eindheffing van 12% over dezelfde cataloguswaarde als de bijtelling. Bestaande terbeschikkingstellingen zijn tot en met 2030 vrijgesteld." },
+      { h3: "Is een geïmporteerde camper fiscaal voordeliger?" },
+      { p: "Nee. In het register staat bij importcampers vaker een lagere catalogusprijs, maar de wettelijke grondslag voor de bijtelling is de prijs van de complete camper, ongeacht hoe hij is ingevoerd." },
+      { h3: "Hoe is dit onderzoek uitgevoerd?" },
+      { p: "Met de datasets Gekentekende voertuigen en Gekentekende voertuigen brandstof van RDW Open Data, opgehaald op 21 december 2026. Selectie: inrichting kampeerwagen, voertuigsoort personenauto, niet geëxporteerd. Import: eerste tenaamstelling in Nederland meer dan 90 dagen na de eerste toelating. Bpm-waarde: de geregistreerde catalogusprijs wijkt minder dan 3% af van de prijs die volgt uit de bruto bpm volgens het kampeerautotarief plus 21% btw. Medianen en percentielen beperken het effect van invoerfouten in het register." },
+    ],
+    bronnen: [
+      { titel: "RDW Open Data: Gekentekende voertuigen", url: "https://opendata.rdw.nl/Voertuigen/Open-Data-RDW-Gekentekende_voertuigen/m9d7-ebf2" },
+      { titel: "Belastingdienst: Hoe bereken ik de bpm voor een kampeerauto?", url: "https://www.belastingdienst.nl/wps/wcm/connect/nl/bpm/content/kampeerauto-bpm-tarief-berekenen" },
+      { titel: "Staatscourant 2024, 38718: Besluit bpm, maatstaf van heffing kampeerauto", url: "https://zoek.officielebekendmakingen.nl/stcrt-2024-38718.html" },
+      { titel: "Hoge Raad 20 mei 2022, ECLI:NL:HR:2022:640", url: "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:HR:2022:640" },
+      { titel: "Conclusie A-G, ECLI:NL:PHR:2016:339", url: "https://uitspraken.rechtspraak.nl/inziendocument?id=ECLI:NL:PHR:2016:339" },
+      { titel: "Rechtbank Zeeland-West-Brabant, ECLI:NL:RBZWB:2015:1599", url: "https://uitspraken.rechtspraak.nl/inziendocument?id=ECLI:NL:RBZWB:2015:1599" },
+      { titel: "Autoblog: Nieuwprijs ruim 1 miljoen auto's onbekend", url: "https://www.autoblog.nl/nieuws/chaos-troef-bij-pseudo-eindheffing-nieuwprijs-ruim-1-miljoen-auto-s-onbekend" },
+      { titel: "Autoblog: Werkgever kan niet blind vertrouwen op RDW", url: "https://www.autoblog.nl/nieuws/pseudo-eindheffing-werkgever-kan-niet-blind-vertrouwen-op-rdw" },
+      { titel: "Univé: Cataloguswaarde van je camper", url: "https://www.unive.nl/camperverzekering/cataloguswaarde-camper" },
     ],
   },
   {
