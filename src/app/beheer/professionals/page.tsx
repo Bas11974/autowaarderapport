@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { zetVerzoekStatus } from "@/app/acties";
+import { PrullenbakKnop } from "@/components/beheer/PrullenbakBlok";
 import { alleAanbrengers, alleVerzoeken, type VerzoekStatus } from "@/lib/opslag";
 import { vereisRecht } from "@/lib/sessie";
 
@@ -13,8 +14,10 @@ const datum = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "short",
 
 async function Inhoud() {
   await connection();
-  await vereisRecht("instellingen");
-  const [verzoeken, aanbrengers] = await Promise.all([alleVerzoeken(), alleAanbrengers()]);
+  const g = await vereisRecht("instellingen");
+  const magVerwijderen = g.rechten.includes("aanvragen") && g.rechten.includes("gebruikers");
+  const [alle, aanbrengers] = await Promise.all([alleVerzoeken(), alleAanbrengers()]);
+  const verzoeken = alle.filter((v) => !v.verwijderd_op);
   const perId = new Map(aanbrengers.map((a) => [a.id, a]));
   const uitbetalen = aanbrengers
     .map((a) => ({ a, n: verzoeken.filter((v) => v.aanbrenger_id === a.id && v.dienst === "fysiek" && v.status === "uitgevoerd").length }))
@@ -58,6 +61,14 @@ async function Inhoud() {
                       Opslaan
                     </button>
                   </form>
+                  {magVerwijderen && (
+                    <details className="md:col-span-2">
+                      <summary className="cursor-pointer text-sm text-ink-soft">Meer</summary>
+                      <div className="mt-2">
+                        <PrullenbakKnop sleutel={`verzoek:${v.id}`} omschrijving={`${v.klant_naam}, ${v.kenteken ?? "geen kenteken"}`} soort="verzoek" actie="weggooien" />
+                      </div>
+                    </details>
+                  )}
                 </li>
               );
             })}

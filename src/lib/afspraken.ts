@@ -41,6 +41,9 @@ export type Afspraak = {
   bevestigd_op?: string | null;
   herinnering_dag_op?: string | null;
   herinnering_uur_op?: string | null;
+  /** Staat in de prullenbak sinds; leeg als de aanvraag gewoon actief is. */
+  verwijderd_op?: string | null;
+  verwijderd_door?: string | null;
 };
 
 export const AFSPRAAK_STATUS_NAAM: Record<AfspraakStatus, string> = {
@@ -91,10 +94,10 @@ export async function maakAfspraak(a: Pick<Afspraak, "naam" | "email" | "telefoo
 export async function afspraakOpToken(token: string): Promise<Afspraak | null> {
   if (!token || token.length < 20) return null;
   const c = db();
-  if (!c) return [...mem().values()].find((a) => a.token === token) ?? null;
+  if (!c) return [...mem().values()].find((a) => a.token === token && !a.verwijderd_op) ?? null;
   const { data, error } = await c.from("afspraken").select("*").eq("token", token).maybeSingle();
   fout("afspraak lezen", error);
-  return data;
+  return data?.verwijderd_op ? null : data; // in de prullenbak: de link van de klant werkt niet meer
 }
 
 export async function afspraakOpId(id: string): Promise<Afspraak | null> {
@@ -116,13 +119,13 @@ export async function alleAfspraken(): Promise<Afspraak[]> {
 /** Bevestigde afspraken op de gegeven datums, voor de herinneringen. */
 export async function bevestigdeAfspraken(datums: string[]): Promise<Afspraak[]> {
   const c = db();
-  if (!c) return [...mem().values()].filter((a) => a.status === "bevestigd" && a.datum && datums.includes(a.datum));
+  if (!c) return [...mem().values()].filter((a) => a.status === "bevestigd" && !a.verwijderd_op && a.datum && datums.includes(a.datum));
   const { data, error } = await c.from("afspraken").select("*").eq("status", "bevestigd").in("datum", datums);
   fout("afspraken lezen", error);
-  return data ?? [];
+  return (data ?? []).filter((a) => !a.verwijderd_op); // geen herinneringen voor de prullenbak
 }
 
-/** Verwijdert een afspraak definitief. De klant krijgt hier geen bericht van. */
+/** Verwijdert een afspraak definitief, vanuit de prullenbak. */
 export async function verwijderAfspraak(id: string) {
   const c = db();
   if (!c) return void mem().delete(id);

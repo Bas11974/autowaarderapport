@@ -30,6 +30,8 @@ export type AanvraagRij = {
   eigenaar: string;
   bedrag: number | null;
   betaald: boolean;
+  verwijderd_op: string | null;
+  verwijderd_door: string | null;
   aangemaakt_op: string;
   href: string;
   aandacht: boolean; // vraagt actie van ons en ligt er al langer dan een werkdag
@@ -72,6 +74,8 @@ function vanAfspraak(a: Afspraak): AanvraagRij {
     betaald: false,
     aangemaakt_op: a.aangemaakt_op,
     href: `/beheer/afspraken/${a.id}`,
+    verwijderd_op: a.verwijderd_op ?? null,
+    verwijderd_door: a.verwijderd_door ?? null,
     aandacht: fase === "plannen" && oud(a.aangevraagd_op),
   };
 }
@@ -99,6 +103,8 @@ function vanDossier(d: Dossier): AanvraagRij {
     betaald: d.betaling?.status === "betaald",
     aangemaakt_op: d.aangemaakt_op,
     href: `/beheer/dossiers/${d.id}`,
+    verwijderd_op: d.verwijderd_op ?? null,
+    verwijderd_door: d.verwijderd_door ?? null,
     aandacht: fase === "beoordelen" && oud(d.ingediend_op),
   };
 }
@@ -125,11 +131,13 @@ function vanVerzoek(v: Verzoek, via: string): AanvraagRij {
     betaald: false,
     aangemaakt_op: v.aangemaakt_op,
     href: `/beheer/professionals#verzoek-${v.id}`,
+    verwijderd_op: v.verwijderd_op ?? null,
+    verwijderd_door: v.verwijderd_door ?? null,
     aandacht: fase === "plannen" && oud(v.geboekt_op),
   };
 }
 
-export async function alleAanvragen(): Promise<AanvraagRij[]> {
+async function rijenMetPrullenbak(): Promise<AanvraagRij[]> {
   const [afspraken, dossiers, verzoeken, aanbrengers, gebruikers] = await Promise.all([
     alleAfspraken().catch(() => []),
     alleDossiers().catch(() => []),
@@ -143,6 +151,16 @@ export async function alleAanvragen(): Promise<AanvraagRij[]> {
   return [...afspraken.map(vanAfspraak), ...dossiers.map(vanDossier), ...verzoeken.map((v) => vanVerzoek(v, via.get(v.aanbrenger_id) ?? ""))].map(metNaam).sort((a, b) =>
     b.aangemaakt_op.localeCompare(a.aangemaakt_op),
   );
+}
+
+/** Alle actieve aanvragen, dus zonder de prullenbak. */
+export async function alleAanvragen(): Promise<AanvraagRij[]> {
+  return (await rijenMetPrullenbak()).filter((r) => !r.verwijderd_op);
+}
+
+/** Aanvragen in de prullenbak, laatst verwijderde eerst. */
+export async function prullenbak(): Promise<AanvraagRij[]> {
+  return (await rijenMetPrullenbak()).filter((r) => r.verwijderd_op).sort((a, b) => b.verwijderd_op!.localeCompare(a.verwijderd_op!));
 }
 
 // ---------- contacten ----------

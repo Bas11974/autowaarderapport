@@ -36,7 +36,7 @@ async function Inhoud({ params }: { params: PageProps<"/bestellen/[token]">["par
 
   if (link.dossier_id) {
     const d = await dossierOpId(link.dossier_id).catch(() => null);
-    if (d)
+    if (d && !d.verwijderd_op)
       return (
         <div>
           <p className="text-lg">U heeft het uitgebreid waarderapport voor deze auto al aangevraagd.</p>

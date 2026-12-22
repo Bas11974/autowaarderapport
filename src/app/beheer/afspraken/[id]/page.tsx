@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { stuurPlannerOpnieuw } from "@/app/beheer/acties";
+import { PrullenbakBlok } from "@/components/beheer/PrullenbakBlok";
 import { PlanFormulier } from "@/components/beheer/BeheerFormulieren";
 import { DAGDEEL_NAAM, datumVoluit, euroPrecies, kalender } from "@/lib/afspraak-kalender";
 import { adresTekst, afspraaknummer, AFSPRAAK_STATUS_NAAM, afspraakOpId, autoVan } from "@/lib/afspraken";
@@ -28,12 +29,12 @@ function Rij({ k, children }: { k: string; children: React.ReactNode }) {
 
 async function Inhoud({ params, searchParams }: { params: PageProps<"/beheer/afspraken/[id]">["params"]; searchParams: PageProps<"/beheer/afspraken/[id]">["searchParams"] }) {
   await connection();
-  await vereisRecht("aanvragen");
+  const g = await vereisRecht("aanvragen");
   const { id } = await params;
   const sp = await searchParams;
   const a = await afspraakOpId(id).catch(() => null);
   if (!a) notFound();
-  const gebruikers = (await alleGebruikers()).filter((g) => g.actief).map((g) => ({ email: g.email, naam: g.naam }));
+  const gebruikers = (await alleGebruikers()).filter((x) => x.actief).map((x) => ({ email: x.email, naam: x.naam }));
   const prijzen = Object.fromEntries(kalender().filter((d) => d.prijs !== null).map((d) => [d.datum, d.prijs!]));
   const plannerUrl = `${await basisUrl()}/afspraak/${a.token}`;
 
@@ -119,6 +120,7 @@ async function Inhoud({ params, searchParams }: { params: PageProps<"/beheer/afs
           </dl>
         </section>
       </div>
+      <PrullenbakBlok sleutel={`afspraak:${a.id}`} omschrijving={`${a.naam}, ${autoVan(a)}`} soort="afspraak" verwijderdOp={a.verwijderd_op} verwijderdDoor={a.verwijderd_door} magVerwijderen={g.rechten.includes("gebruikers")} betaald={false} />
     </>
   );
 }

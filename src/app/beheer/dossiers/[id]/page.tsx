@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { haalAutotelexOp, maakFactuurActie, markeerBetaaldActie } from "@/app/acties";
 import { factuurInMoneybird, moneybirdActief, PRIJS } from "@/lib/moneybird";
+import { PrullenbakBlok } from "@/components/beheer/PrullenbakBlok";
 import { AntwoordVeld } from "@/components/AntwoordVeld";
 import { BeheerFotos } from "@/components/BeheerFotos";
 import { BeoordelingFormulier } from "@/components/BeoordelingFormulier";
@@ -26,7 +27,7 @@ const STATUS = { open: "Klant vult in", ingediend: "Te beoordelen", meer_info: "
 
 async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["params"] }) {
   await connection();
-  await vereisRecht("rapporten");
+  const g = await vereisRecht("rapporten");
   const { id } = await params;
   const d = await dossierOpId(id).catch(() => null);
   if (!d) notFound();
@@ -292,6 +293,8 @@ async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["
             Ondertekend door {d.beoordeeld_door}: {d.waarde.soortWaarde?.toLowerCase() ?? "waarde"} {euro(d.waarde.economisch)}.
             {d.waarde.ondertekend && ` Controlecode ${d.waarde.ondertekend.code}.`}
           </p>
+        ) : d.verwijderd_op ? (
+          <p className="mt-3 text-ink-soft">Zet het dossier eerst terug uit de prullenbak om het te beoordelen.</p>
         ) : d.status === "ingediend" ? (
           <div className="mt-4">
             <BeoordelingFormulier id={d.id} antwoorden={d.antwoorden} merk={d.voertuig.merk} model={d.voertuig.model} bouwjaar={d.voertuig.bouwjaar} bestaand={d.waarde} taxateur={d.beoordeeld_door} rapportUrl={`/api/rapport/${d.token}`} lezen={advertentieLezenActief()} />
@@ -302,6 +305,7 @@ async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["
           </p>
         )}
       </section>
+      <PrullenbakBlok sleutel={`dossier:${d.id}`} omschrijving={`${naamVan(d.antwoorden, false) || d.email}, ${d.voertuig.merk} ${d.voertuig.model}`} soort="dossier" verwijderdOp={d.verwijderd_op} verwijderdDoor={d.verwijderd_door} magVerwijderen={g.rechten.includes("aanvragen") && g.rechten.includes("gebruikers")} betaald={d.betaling?.status === "betaald"} />
     </>
   );
 }

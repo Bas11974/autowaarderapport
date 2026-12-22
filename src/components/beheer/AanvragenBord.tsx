@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { verplaatsAanvraag } from "@/app/beheer/acties";
-import { VerwijderKnop } from "@/components/beheer/VerwijderKnop";
 import type { AanvraagRij } from "@/lib/overzicht";
 import { NAAR_STATUS, type AanvraagSoort, type Fase } from "@/lib/fasen";
 
@@ -43,7 +42,7 @@ function Waarschuwing() {
   );
 }
 
-export function AanvragenBord({ rijen, magVerwijderen = false }: { rijen: AanvraagRij[]; magVerwijderen?: boolean }) {
+export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
   const router = useRouter();
   const sp = useSearchParams();
   const [weergave, setWeergave] = useState<"lijst" | "kanban">(sp.get("weergave") === "kanban" ? "kanban" : "lijst");
@@ -170,11 +169,6 @@ export function AanvragenBord({ rijen, magVerwijderen = false }: { rijen: Aanvra
                     {k}
                   </th>
                 ))}
-                {magVerwijderen && (
-                  <th className="px-4 py-3">
-                    <span className="sr-only">Verwijderen</span>
-                  </th>
-                )}
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -197,16 +191,11 @@ export function AanvragenBord({ rijen, magVerwijderen = false }: { rijen: Aanvra
                   <td className="whitespace-nowrap px-4 py-3">{r.planning}</td>
                   <td className="px-4 py-3 text-sm">{r.eigenaar}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-sm">{datumKort.format(new Date(r.aangemaakt_op))}</td>
-                  {magVerwijderen && (
-                    <td className="cursor-default px-4 py-3 text-right" onClick={(e) => e.stopPropagation()}>
-                      <VerwijderKnop rij={r} />
-                    </td>
-                  )}
                 </tr>
               ))}
               {gefilterd.length === 0 && (
                 <tr>
-                  <td colSpan={magVerwijderen ? 10 : 9} className="px-4 py-10 text-center text-ink-soft">
+                  <td colSpan={9} className="px-4 py-10 text-center text-ink-soft">
                     Geen aanvragen gevonden.
                   </td>
                 </tr>

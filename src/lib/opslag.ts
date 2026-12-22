@@ -36,6 +36,9 @@ export type Verzoek = {
   telefoon?: string | null;
   voorkeur?: string | null;
   geboekt_op?: string | null;
+  /** Staat in de prullenbak sinds; leeg als de aanvraag gewoon actief is. */
+  verwijderd_op?: string | null;
+  verwijderd_door?: string | null;
 };
 
 export type GarageAuto = {
@@ -235,7 +238,7 @@ export async function verzoekenVan(aanbrengerId: string): Promise<Verzoek[]> {
   const c = db();
   if (!c)
     return [...mem().verzoeken.values()]
-      .filter((v) => v.aanbrenger_id === aanbrengerId)
+      .filter((v) => v.aanbrenger_id === aanbrengerId && !v.verwijderd_op)
       .sort((a, b) => b.aangemaakt_op.localeCompare(a.aangemaakt_op));
   const { data, error } = await c
     .from("portaal_verzoeken")
@@ -244,15 +247,15 @@ export async function verzoekenVan(aanbrengerId: string): Promise<Verzoek[]> {
     .order("aangemaakt_op", { ascending: false })
     .limit(200);
   fout("verzoeken lezen", error);
-  return data ?? [];
+  return (data ?? []).filter((v) => !v.verwijderd_op);
 }
 
 export async function verzoekOpToken(token: string): Promise<Verzoek | null> {
   const c = db();
-  if (!c) return [...mem().verzoeken.values()].find((v) => v.token === token) ?? null;
+  if (!c) return [...mem().verzoeken.values()].find((v) => v.token === token && !v.verwijderd_op) ?? null;
   const { data, error } = await c.from("portaal_verzoeken").select("*").eq("token", token).maybeSingle();
   fout("verzoek lezen", error);
-  return data;
+  return data?.verwijderd_op ? null : data;
 }
 
 export async function werkVerzoekBij(id: string, wijziging: Partial<Verzoek>) {
@@ -394,6 +397,9 @@ export type Dossier = {
   beoordeeld_op?: string | null;
   autotelex?: import("@/lib/autotelex").AutotelexGegevens | null;
   betaling?: import("@/lib/moneybird").Betaling | null;
+  /** Staat in de prullenbak sinds; leeg als de aanvraag gewoon actief is. */
+  verwijderd_op?: string | null;
+  verwijderd_door?: string | null;
 };
 
 export const dossiernummer = (d: Pick<Dossier, "aangemaakt_op" | "id">) =>
@@ -434,10 +440,10 @@ export async function maakDossier(
 
 export async function dossierOpToken(token: string): Promise<Dossier | null> {
   const c = db();
-  if (!c) return [...dmem().dossiers.values()].find((d) => d.token === token) ?? null;
+  if (!c) return [...dmem().dossiers.values()].find((d) => d.token === token && !d.verwijderd_op) ?? null;
   const { data, error } = await c.from("dossiers").select("*").eq("token", token).maybeSingle();
   fout("dossier lezen", error);
-  return data;
+  return data?.verwijderd_op ? null : data; // in de prullenbak: de link van de klant werkt niet meer
 }
 
 export async function dossierOpId(id: string): Promise<Dossier | null> {
@@ -544,7 +550,7 @@ export async function verwijderFoto(foto: DossierFoto) {
   fout("foto verwijderen", (await c.from("dossier_fotos").delete().eq("id", foto.id)).error);
 }
 
-/** Verwijdert een dossier definitief, met de foto's in de opslag. Facturen in Moneybird en betalingen in Mollie blijven staan. */
+/** Verwijdert een dossier definitief (vanuit de prullenbak), met de foto's in de opslag. Facturen in Moneybird en betalingen in Mollie blijven staan. */
 export async function verwijderDossier(id: string) {
   const fotos = await fotosVan(id);
   const c = db();

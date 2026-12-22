@@ -18,6 +18,7 @@ async function Zijbalk() {
       ? [{ href: "/beheer/aanvragen", label: "Aanvragen", icoon: "aanvragen" as const, teller: rijen.filter((x) => x.fase === "plannen" || x.fase === "beoordelen").length }]
       : []),
     ...(r.has("contacten") ? [{ href: "/beheer/contacten", label: "Contacten", icoon: "contacten" as const }] : []),
+    ...(r.has("aanvragen") && r.has("gebruikers") ? [{ href: "/beheer/prullenbak", label: "Prullenbak", icoon: "prullenbak" as const }] : []),
     ...(r.has("instellingen")
       ? [
           { href: "/beheer/professionals", label: "Professionals", icoon: "professionals" as const },

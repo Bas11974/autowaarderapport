@@ -19,6 +19,7 @@ const ICONEN = {
   waardes: pad("M4 19V5M4 19h16M8 15l3-4 3 2 4-6"),
   info: pad("M4 5h16v14H4zM8 9h8M8 13h8M8 17h5"),
   mail: pad("M3 6h18v12H3zM3 7l9 6 9-6"),
+  prullenbak: pad("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"),
   gebruikers: pad("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"),
 };
 

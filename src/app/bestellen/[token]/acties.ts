@@ -15,7 +15,7 @@ export async function bestelUitgebreid(token: string): Promise<{ fout: string } 
 
   if (link.dossier_id) {
     const bestaand = await dossierOpId(link.dossier_id).catch(() => null);
-    if (bestaand) redirect(`/dossier/${bestaand.token}`);
+    if (bestaand && !bestaand.verwijderd_op) redirect(`/dossier/${bestaand.token}`);
   }
 
   const v = link.voertuig;

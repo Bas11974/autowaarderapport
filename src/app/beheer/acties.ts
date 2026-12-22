@@ -7,7 +7,7 @@ import { afspraakOpId, maakAfspraak, verwijderAfspraak, werkAfspraakBij, type Af
 import { ALLE_RECHTEN, bewaarGebruiker, gebruikerOpEmail, ROLLEN, verwijderGebruiker, vasteBeheerders, type Recht } from "@/lib/gebruikers";
 import { mailAfspraakBevestigd, mailFysiekAanvraag } from "@/lib/klantmails";
 import { esc, layout, mailKnop, stuurMail } from "@/lib/mail";
-import { NAAR_STATUS, type AanvraagSoort, type Fase } from "@/lib/overzicht";
+import { NAAR_STATUS, prullenbak, type AanvraagSoort, type Fase } from "@/lib/overzicht";
 import { verwijderDossier, verwijderVerzoek, werkDossierBij, werkVerzoekBij, type DossierStatus, type VerzoekStatus } from "@/lib/opslag";
 import { zoekKenteken } from "@/lib/rdw";
 import { basisprijsOpLocatie } from "@/lib/tarieven";
@@ -38,21 +38,30 @@ export async function verplaatsAanvraag(sleutel: string, fase: Fase): Promise<Be
   return { status: "ok" };
 }
 
-/** Definitief verwijderen. Alleen voor beheerders (wie ook gebruikers mag beheren). */
-export async function verwijderAanvraag(sleutel: string): Promise<BeheerUitkomst> {
+// ---------- prullenbak ----------
+
+/** Naar de prullenbak, terugzetten of (alleen vanuit de prullenbak) definitief verwijderen. Alleen voor beheerders. */
+export async function prullenbakActie(sleutel: string, actie: "weggooien" | "terugzetten" | "definitief"): Promise<BeheerUitkomst> {
   const g = await vereisRecht("aanvragen");
-  if (!g.rechten.includes("gebruikers")) return { status: "fout", melding: "Alleen een beheerder kan aanvragen verwijderen." };
+  if (!g.rechten.includes("gebruikers")) return { status: "fout", melding: "Alleen een beheerder kan aanvragen verwijderen of terugzetten." };
   const [soort, id] = String(sleutel).split(":");
-  if (!/^[0-9a-f-]{36}$/i.test(id ?? "")) return { status: "fout", melding: "Onbekende aanvraag." };
+  if (!/^[0-9a-f-]{36}$/i.test(id ?? "") || !["afspraak", "dossier", "verzoek"].includes(soort)) return { status: "fout", melding: "Onbekende aanvraag." };
   try {
-    if (soort === "afspraak") await verwijderAfspraak(id);
-    else if (soort === "dossier") await verwijderDossier(id);
-    else if (soort === "verzoek") await verwijderVerzoek(id);
-    else return { status: "fout", melding: "Onbekende aanvraag." };
+    if (actie === "definitief") {
+      if (!(await prullenbak()).some((r) => r.sleutel === sleutel)) return { status: "fout", melding: "Deze aanvraag staat niet in de prullenbak." };
+      if (soort === "afspraak") await verwijderAfspraak(id);
+      else if (soort === "dossier") await verwijderDossier(id);
+      else await verwijderVerzoek(id);
+    } else if (actie === "weggooien" || actie === "terugzetten") {
+      const w = actie === "weggooien" ? { verwijderd_op: new Date().toISOString(), verwijderd_door: g.email } : { verwijderd_op: null, verwijderd_door: null };
+      if (soort === "afspraak") await werkAfspraakBij(id, w);
+      else if (soort === "dossier") await werkDossierBij(id, w);
+      else await werkVerzoekBij(id, w);
+    } else return { status: "fout", melding: "Onbekende actie." };
   } catch {
-    return { status: "fout", melding: "Verwijderen lukte niet. Probeer het opnieuw." };
+    return { status: "fout", melding: actie === "definitief" ? "Verwijderen lukte niet. Probeer het opnieuw." : "Dit lukte niet. Is 016_prullenbak.sql al uitgevoerd in Supabase?" };
   }
-  console.log("[beheer] aanvraag verwijderd", soort, id, "door", g.email);
+  console.log("[beheer] prullenbak", actie, soort, id, "door", g.email);
   revalidatePath("/beheer", "layout");
   return { status: "ok" };
 }
@@ -65,6 +74,7 @@ export async function bewaarAfspraak(_: BeheerUitkomst, fd: FormData): Promise<B
   const g = await vereisRecht("aanvragen");
   const a = await afspraakOpId(tekst(fd, "id"));
   if (!a) return { status: "fout", melding: "Afspraak niet gevonden." };
+  if (a.verwijderd_op) return { status: "fout", melding: "Deze afspraak staat in de prullenbak. Zet hem eerst terug." };
   const actie = tekst(fd, "actie");
   const datum = tekst(fd, "datum") || null;
   const tijd_van = tekst(fd, "tijd_van") || null;
