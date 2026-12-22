@@ -73,14 +73,54 @@ function BlokWeergave({ blok }: { blok: Blok }) {
   );
 }
 
+/** Vragen (h3) met antwoorden (p) onder de kop "Veelgestelde vragen", tot de volgende h2. Links worden platte tekst. */
+function vraagEnAntwoord(inhoud: Blok[]): [string, string][] {
+  const start = inhoud.findIndex((x) => "h" in x && /^veelgestelde vragen$/i.test(x.h));
+  if (start < 0) return [];
+  const uit: [string, string][] = [];
+  for (const blok of inhoud.slice(start + 1)) {
+    if ("h" in blok) break;
+    if ("h3" in blok) uit.push([blok.h3, ""]);
+    else if ("p" in blok && uit.length) {
+      const tekst = blok.p.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+      uit[uit.length - 1][1] = (uit[uit.length - 1][1] + " " + tekst).trim();
+    }
+  }
+  return uit.filter(([, a]) => a);
+}
+
 function Inhoud({ b }: { b: Bericht }) {
+  const url = `https://autowaarderapport.nl/nieuws/${b.slug}`;
+  const faq = vraagEnAntwoord(b.inhoud);
+  const organisatie = { "@type": "Organization", "@id": "https://autowaarderapport.nl/#organisatie", name: "AutoWaardeRapport", url: "https://autowaarderapport.nl" };
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    headline: b.titel,
-    datePublished: verschenenOp(b).toISOString(),
-    publisher: { "@type": "Organization", name: "AutoWaardeRapport" },
-    ...(b.afbeelding || b.foto ? { image: `https://autowaarderapport.nl${(b.afbeelding ?? b.foto)!.src}` } : {}),
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": `${url}#artikel`,
+        mainEntityOfPage: url,
+        headline: b.titel,
+        description: b.metaBeschrijving,
+        inLanguage: "nl-NL",
+        datePublished: verschenenOp(b).toISOString(),
+        dateModified: verschenenOp(b).toISOString(),
+        author: organisatie,
+        publisher: organisatie,
+        ...(b.afbeelding || b.foto ? { image: `https://autowaarderapport.nl${(b.afbeelding ?? b.foto)!.src}` } : {}),
+        ...(b.bronnen.length ? { citation: b.bronnen.map((x) => ({ "@type": "CreativeWork", name: x.titel, url: x.url })) } : {}),
+      },
+      ...(faq.length
+        ? [{
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            url,
+            inLanguage: "nl-NL",
+            isPartOf: { "@id": `${url}#artikel` },
+            mainEntity: faq.map(([v, a]) => ({ "@type": "Question", name: v, acceptedAnswer: { "@type": "Answer", text: a } })),
+          }]
+        : []),
+    ],
   };
   return (
     <article>
