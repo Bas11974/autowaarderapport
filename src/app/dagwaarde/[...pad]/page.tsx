@@ -75,6 +75,12 @@ function faqVoor(g: Generatie): [string, string][] {
       `Betaal ik motorrijtuigenbelasting voor mijn ${n}?`,
       `Voertuigen van 40 jaar en ouder zijn vrijgesteld van motorrijtuigenbelasting. Voor jongere ${meervoud(g.categorie)} hangt het tarief af van onder meer het gewicht, de brandstof en of het voertuig als kampeerauto of als bestelauto is geregistreerd.`,
     ]);
+  } else if (g.segment === "klassieke-bedrijfswagen") {
+    // Pick-ups en andere klassieke bedrijfswagens zonder camperinrichting: geen youngtimerregeling.
+    lijst.splice(2, 0, [
+      `Betaal ik motorrijtuigenbelasting voor mijn ${n}?`,
+      `Voertuigen van 40 jaar en ouder zijn vrijgesteld van motorrijtuigenbelasting. ${g.tot <= PEILJAAR - 40 ? `Alle ${meervoudModel(n)} zijn inmiddels zo oud.` : g.vanaf <= PEILJAAR - 40 ? `In ${PEILJAAR} geldt dat voor exemplaren met bouwjaar ${PEILJAAR - 40} of eerder.` : `De ${n} is daarvoor nog te jong.`}`,
+    ]);
   } else if (g.categorie === "motor") {
     lijst.splice(2, 0, [
       `Betaal ik motorrijtuigenbelasting voor mijn ${n}?`,
@@ -170,7 +176,7 @@ export default async function Page({ params }: PageProps<"/dagwaarde/[...pad]">)
         <div><dt className="text-sm text-ink-soft">Uitvoeringen</dt><dd className="font-semibold">{g.carrosserie.join(", ")}</dd></div>
         {g.segment === "greentimer" ? (
           <div><dt className="text-sm text-ink-soft">Greentimer</dt><dd className="font-semibold">vanaf 2029, 5 tot 8 jaar oud</dd></div>
-        ) : g.categorie === "auto" ? (
+        ) : g.categorie === "auto" && g.segment !== "klassieke-bedrijfswagen" ? (
           <div><dt className="text-sm text-ink-soft">Youngtimer in {PEILJAAR}</dt><dd className="font-semibold">bouwjaar t/m {PEILJAAR - grens}</dd></div>
         ) : (
           <div><dt className="text-sm text-ink-soft">Leeftijd in {PEILJAAR}</dt><dd className="font-semibold">{PEILJAAR - g.tot} tot {PEILJAAR - g.vanaf} jaar</dd></div>

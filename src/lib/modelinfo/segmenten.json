@@ -2534,7 +2534,7 @@
    "model": "vrachtwagen",
    "rdwAantal": 3925,
    "bouwjaren": "1950-2001",
-   "status": "open"
+   "status": "overgeslagen", "notitie": "RDW-namen zijn typecodes zonder afgebakende generatie (22-12)"
   },
   {
    "segment": "klassieke-bedrijfswagen",
@@ -2543,7 +2543,7 @@
    "model": "vrachtwagen",
    "rdwAantal": 3157,
    "bouwjaren": "1949-2001",
-   "status": "open"
+   "status": "overgeslagen", "notitie": "RDW-namen zijn typecodes zonder afgebakende generatie (22-12)"
   },
   {
    "segment": "klassieke-bedrijfswagen",
@@ -2552,7 +2552,7 @@
    "model": "C/K Pick-up en 3100",
    "rdwAantal": 2782,
    "bouwjaren": "1927-2001",
-   "status": "open"
+   "status": "open", "notitie": "3100/3200/3600 (1947-1959) klaar 2026-12-22 als chevrolet/3100; C/K nog open"
   },
   {
    "segment": "klassieke-bedrijfswagen",
