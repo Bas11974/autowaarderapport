@@ -78,6 +78,18 @@ export const CHEVROLET_3100: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/1957_Chevrolet_3100_in_Kyiv_01.jpg?width=1600",
+        onderschrift: "Oranje Chevrolet 3100 Task Force uit 1957 op een autoshow",
+        fotograaf: "Novoklimov",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User:Novoklimov",
+        pagina: "https://commons.wikimedia.org/wiki/File:1957_Chevrolet_3100_in_Kyiv_01.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC0 1.0",
+        licentieUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        titel: "1957 Chevrolet 3100 in Kyiv 01",
+        gecontroleerd: "2026-12-23",
+      },
       onderschrift: "Een Chevrolet 3100 Advance-Design pick-up op een Nederlands erf",
       prompt:
         "1952 Chevrolet 3100 Advance-Design stepside pickup truck in faded green paint parked on a Dutch farmyard with a brick barn, overcast daylight, editorial photography, 35mm, realistic, no people, no text --ar 16:9 --style raw --v 7",

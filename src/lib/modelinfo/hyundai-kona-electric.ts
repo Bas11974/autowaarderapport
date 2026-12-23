@@ -77,6 +77,18 @@ export const HYUNDAI_KONA_ELECTRIC: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/0_Hyundai_Kona_Electric_(OS)_1.jpg?width=1600",
+        onderschrift: "Zwarte Hyundai Kona Electric van de eerste generatie (voor de facelift)",
+        fotograaf: "Benespit",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User:Benespit",
+        pagina: "https://commons.wikimedia.org/wiki/File:0_Hyundai_Kona_Electric_(OS)_1.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 4.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        titel: "0 Hyundai Kona Electric (OS) 1",
+        gecontroleerd: "2026-12-23",
+      },
       onderschrift: "Een blauwe Hyundai Kona Electric aan een laadpaal in een Nederlandse woonwijk",
       prompt:
         "blue 2021 Hyundai Kona Electric compact electric SUV with closed front grille charging at a public charging post in a Dutch residential street, overcast daylight, editorial photography, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

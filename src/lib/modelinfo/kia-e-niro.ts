@@ -77,6 +77,18 @@ export const KIA_E_NIRO: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Kia_e-Niro_(DE;_2018).jpg?width=1600",
+        onderschrift: "Grijze Kia e-Niro van de eerste generatie op een parkeerplaats",
+        fotograaf: "Jakub CA",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User:Jakub_CA",
+        pagina: "https://commons.wikimedia.org/wiki/File:Kia_e-Niro_(DE;_2018).jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 4.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        titel: "Kia e-Niro (DE; 2018)",
+        gecontroleerd: "2026-12-23",
+      },
       onderschrift: "Een witte Kia e-Niro aan een laadpaal in een Nederlandse straat",
       prompt:
         "white 2020 Kia e-Niro compact electric crossover charging at a public charging post in a Dutch residential street with brick houses, soft overcast daylight, editorial photography, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

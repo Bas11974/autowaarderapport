@@ -84,6 +84,18 @@ export const BMW_5_SERIE_E60: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/2003_BMW_520i_SE_2.2_Front.jpg?width=1600",
+        onderschrift: "Blauwe BMW 520i (E60) uit 2003",
+        fotograaf: "Vauxford",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User:Vauxford",
+        pagina: "https://commons.wikimedia.org/wiki/File:2003_BMW_520i_SE_2.2_Front.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 4.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        titel: "2003 BMW 520i SE 2.2 Front",
+        gecontroleerd: "2026-12-23",
+      },
       onderschrift: "Een donkerblauwe BMW 5-serie E61 Touring op een Nederlandse provinciale weg",
       prompt:
         "dark blue 2008 BMW 5 Series E61 Touring estate driving on a Dutch provincial road between green fields, overcast daylight, editorial photography, 35mm, realistic, no people visible, no text, no license plate --ar 16:9 --style raw --v 7",

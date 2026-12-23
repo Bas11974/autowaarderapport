@@ -68,6 +68,17 @@ export const HONDA_CBR_600_F: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Honda_CBR_600_F_(PC_31),_Bj._1998_B.jpg?width=1600",
+        onderschrift: "Zwart-rode Honda CBR 600 F (PC31) uit 1998",
+        fotograaf: "Ritzel",
+        pagina: "https://commons.wikimedia.org/wiki/File:Honda_CBR_600_F_(PC_31),_Bj._1998_B.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY 4.0",
+        licentieUrl: "https://creativecommons.org/licenses/by/4.0/",
+        titel: "Honda CBR 600 F (PC 31), Bj. 1998 B",
+        gecontroleerd: "2026-12-23",
+      },
       onderschrift: "Een Honda CBR 600 F uit de jaren negentig op een Nederlandse dijk",
       prompt:
         "1993 Honda CBR600F PC25 fully faired sport motorcycle in red, white and blue, parked on a Dutch dike road, soft morning light, shot on Kodak Portra 400, 50mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

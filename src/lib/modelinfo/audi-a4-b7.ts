@@ -76,6 +76,18 @@ export const AUDI_A4_B7: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Audi_A4_(B7)_Limousine_in_Tiefgr%C3%BCn_Perleffekt,_Ickelheim,_Bad_Windsheim.jpg?width=1600",
+        onderschrift: "Donkergroene Audi A4 (B7) sedan in een Duitse straat",
+        fotograaf: "Kai Kemmann",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User:KaiKemmann",
+        pagina: "https://commons.wikimedia.org/wiki/File:Audi_A4_(B7)_Limousine_in_Tiefgr%C3%BCn_Perleffekt,_Ickelheim,_Bad_Windsheim.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 4.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        titel: "Audi A4 (B7) Limousine in Tiefgrün Perleffekt, Ickelheim, Bad Windsheim",
+        gecontroleerd: "2026-12-23",
+      },
       onderschrift: "Een zwarte Audi A4 Avant B7 in een Nederlandse straat",
       prompt:
         "2007 Audi A4 Avant B7 estate in black metallic, parked in a quiet Dutch residential street with brick houses, soft overcast light, shot on Kodak Portra 400, 35mm, realistic, no people, no text, no logos --ar 16:9 --style raw --v 7",

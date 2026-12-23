@@ -69,6 +69,18 @@ export const CHEVROLET_CK_SQUARE_BODY: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/1978_Chevrolet_K10_Scottsdale_6.5%27_Fleetside_with_Chevy_Sport_package,_front_right_(2022_Ellwood_City_Fall_Fest_%26_Car_Cruise).jpg?width=1600",
+        onderschrift: "Gele Chevrolet K10 Scottsdale Fleetside uit 1978 op een autoshow",
+        fotograaf: "MercurySable99",
+        fotograafUrl: "https://commons.wikimedia.org/wiki/User:MercurySable99",
+        pagina: "https://commons.wikimedia.org/wiki/File:1978_Chevrolet_K10_Scottsdale_6.5%27_Fleetside_with_Chevy_Sport_package,_front_right_(2022_Ellwood_City_Fall_Fest_%26_Car_Cruise).jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 4.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        titel: "1978 Chevrolet K10 Scottsdale 6.5' Fleetside with Chevy Sport package, front right",
+        gecontroleerd: "2026-12-23",
+      },
       onderschrift: "Een Chevrolet C10 square body pick-up bij een Nederlandse boerderij",
       prompt:
         "1979 Chevrolet C10 Silverado square body fleetside pickup truck in two-tone red and white, parked next to a Dutch farmhouse with a thatched roof, overcast daylight, editorial photography, 35mm, realistic, no people, no text, no license plate --ar 16:9 --style raw --v 7",

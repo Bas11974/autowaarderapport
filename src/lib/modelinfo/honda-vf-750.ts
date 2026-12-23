@@ -71,6 +71,17 @@ export const HONDA_VF_750: ModelInfo = {
   beelden: [
     {
       slot: "hoofd",
+      foto: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/1983_Honda_Interceptor_VF750F.jpg?width=1600",
+        onderschrift: "Honda VF 750 F Interceptor uit 1983 in de blauw-wit-rode kleurstelling",
+        fotograaf: "Nedhills",
+        pagina: "https://commons.wikimedia.org/wiki/File:1983_Honda_Interceptor_VF750F.jpg",
+        bron: "Wikimedia Commons",
+        licentie: "CC BY-SA 3.0",
+        licentieUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        titel: "1983 Honda Interceptor VF750F",
+        gecontroleerd: "2026-12-23",
+      },
       onderschrift: "Een Honda VF 750 C Magna uit de jaren negentig op een Nederlandse dijk",
       prompt:
         "1995 Honda VF750C Magna V4 cruiser motorcycle in black with chrome, parked on a Dutch dike road with fields and a windmill in the distance, soft evening light, editorial photography, 35mm, realistic, no people, no text --ar 16:9 --style raw --v 7",
