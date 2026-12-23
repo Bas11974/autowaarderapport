@@ -23,6 +23,7 @@ import {
   maakInloglink,
   maakVerzoek,
   recenteLinks,
+  magPortaalIn,
   registreerAanbrenger,
   verwijderAuto,
   verzoekOpToken,
@@ -194,6 +195,7 @@ async function ingelogdeAanbrenger() {
   if (!email) redirect("/inloggen?doel=portaal");
   const a = await vindAanbrenger(email);
   if (!a) redirect("/portaal/aanmelden");
+  if (!magPortaalIn(a)) redirect("/portaal/overzicht");
   return a;
 }
 

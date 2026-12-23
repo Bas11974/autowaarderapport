@@ -68,7 +68,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/taxateurs/mtn" className="hover:text-ink">Over ons</Link>
               <Link href="/youngtimerregeling" className="hover:text-ink">Youngtimerregeling</Link>
               <Link href="/nieuws" className="hover:text-ink">Nieuws</Link>
-              <Link href="/portaal" className="hover:text-ink">Voor professionals</Link>
             </nav>
             <MobielMenu />
           </div>
@@ -129,6 +128,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 ["/veelgestelde-vragen", "Veelgestelde vragen"],
                 ["/dagwaarde", "Dagwaarde per model"],
                 ["/portaal", "Voor professionals"],
+                ["/inloggen?doel=portaal", "Inloggen professionals"],
                 ["/voorwaarden", "Voorwaarden"],
                 ["/privacy", "Privacy"],
               ]}

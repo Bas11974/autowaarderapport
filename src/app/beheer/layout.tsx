@@ -35,8 +35,9 @@ async function Zijbalk() {
 export default function BeheerLayout({ children }: LayoutProps<"/beheer">) {
   return (
     <div data-beheer className="flex min-h-[70vh] flex-col bg-[#fafafa] lg:flex-row">
-      {/* In het beheer geen publieke footer, WhatsApp-knop en cookiemelding (geen analytics nodig). */}
-      <style>{`body:has([data-beheer]) > footer, body:has([data-beheer]) > a.fixed, body:has([data-beheer]) [data-cookiemelding] { display: none !important; }`}</style>
+      {/* In het beheer geen publieke footer, WhatsApp-knop en cookiemelding (geen analytics nodig).
+          Na doorklikken naar de site houdt Next.js het beheer verborgen in de pagina (style="display: none"); dan geldt dit niet, anders bleef de footer weg. */}
+      <style>{`body:has([data-beheer]:not([style*="display"])) > footer, body:has([data-beheer]:not([style*="display"])) > a.fixed, body:has([data-beheer]:not([style*="display"])) [data-cookiemelding] { display: none !important; }`}</style>
       <Suspense fallback={null}>
         <Zijbalk />
       </Suspense>

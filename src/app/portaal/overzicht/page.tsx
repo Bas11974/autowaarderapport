@@ -4,7 +4,8 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { uitloggen } from "@/app/acties";
 import { VerzoekFormulier } from "@/components/Formulieren";
-import { verzoekenVan, vindAanbrenger, type VerzoekStatus } from "@/lib/opslag";
+import { euroPrecies } from "@/lib/afspraak-kalender";
+import { magPortaalIn, provisieVan, verzoekenVan, vindAanbrenger, type VerzoekStatus } from "@/lib/opslag";
 import { huidigeEmail } from "@/lib/sessie";
 
 export const metadata: Metadata = { title: "Portaal", robots: { index: false } };
@@ -25,6 +26,17 @@ async function Inhoud() {
   if (!email) redirect("/inloggen?doel=portaal");
   const a = await vindAanbrenger(email);
   if (!a) redirect("/portaal/aanmelden");
+  if (!magPortaalIn(a))
+    return (
+      <div className="rounded-lg border border-line bg-white px-6 py-6">
+        <h1 className="font-display text-2xl font-bold">Uw account is niet actief</h1>
+        <p className="mt-2 text-ink-soft">U kunt op dit moment geen klanten uitnodigen. Heeft u vragen? Mail naar info@autowaarderapport.nl.</p>
+        <form action={uitloggen} className="mt-4">
+          <button type="submit" className="text-eu underline underline-offset-4">Uitloggen</button>
+        </form>
+      </div>
+    );
+  const vergoeding = provisieVan(a);
   const verzoeken = await verzoekenVan(a.id);
   const uitgevoerd = verzoeken.filter((v) => v.dienst === "fysiek" && v.status === "uitgevoerd").length;
   const lopend = verzoeken.filter((v) => v.status === "verstuurd" || v.status === "geopend" || v.status === "geboekt").length;
@@ -47,7 +59,7 @@ async function Inhoud() {
         {[
           ["Uitnodigingen", String(verzoeken.length)],
           ["Lopend", String(lopend)],
-          ["Uw vergoeding", `€ ${uitgevoerd * 10}`],
+          ["Uw vergoeding", euroPrecies(uitgevoerd * vergoeding)],
         ].map(([k, w]) => (
           <div key={k} className="bg-white px-4 py-4">
             <dt className="text-sm text-ink-soft">{k}</dt>
@@ -55,7 +67,7 @@ async function Inhoud() {
           </div>
         ))}
       </dl>
-      <p className="mt-2 text-sm text-ink-soft">€ 10 per uitgevoerde taxatie op locatie. We betalen maandelijks uit.</p>
+      <p className="mt-2 text-sm text-ink-soft">{euroPrecies(vergoeding)} per uitgevoerde taxatie op locatie. We betalen maandelijks uit.</p>
 
       <div className="mt-10">
         <VerzoekFormulier />

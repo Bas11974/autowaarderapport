@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { zetVerzoekStatus } from "@/app/acties";
 import { PrullenbakKnop } from "@/components/beheer/PrullenbakBlok";
-import { alleAanbrengers, alleVerzoeken, type VerzoekStatus } from "@/lib/opslag";
+import { euroPrecies } from "@/lib/afspraak-kalender";
+import { alleAanbrengers, alleVerzoeken, provisieVan, type VerzoekStatus } from "@/lib/opslag";
 import { vereisRecht } from "@/lib/sessie";
 
 export const metadata: Metadata = { title: "Professionals", robots: { index: false, follow: false } };
@@ -88,7 +90,7 @@ async function Inhoud() {
                   {a.naam}, {a.kantoor} <span className="text-ink-soft">{a.kvk ? `KvK ${a.kvk}` : "geen KvK"}</span>
                 </span>
                 <span className="font-semibold">
-                  {n} × € 10 = € {n * 10}
+                  {n} × {euroPrecies(provisieVan(a))} = {euroPrecies(n * provisieVan(a))}
                 </span>
               </li>
             ))}
@@ -99,9 +101,17 @@ async function Inhoud() {
       <section className="mt-10">
         <h2 className="font-display text-2xl font-bold">Professionals</h2>
         <ul className="mt-4 divide-y divide-line rounded-lg border border-line bg-white">
-          {aanbrengers.map((a) => (
-            <li key={a.id} className="px-5 py-3">
-              <span className="font-semibold">{a.naam}</span>, {a.kantoor} <span className="text-ink-soft">· {a.soort} · {a.email}{a.telefoon ? ` · ${a.telefoon}` : ""}</span>
+          {aanbrengers.filter((a) => !a.verwijderd_op).map((a) => (
+            <li key={a.id}>
+              <Link href={`/beheer/professionals/${a.id}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3 hover:bg-mist/40">
+                <span className="min-w-0 break-words">
+                  <span className="font-semibold">{a.kantoor}</span> <span className="text-ink-soft">· {a.naam} · {a.soort} · {a.email}{a.telefoon ? ` · ${a.telefoon}` : ""}</span>
+                </span>
+                <span className="flex items-center gap-3">
+                  {a.actief === false && <span className="rounded-md bg-alert/10 px-2 py-0.5 text-sm text-alert">Inactief</span>}
+                  <span className="font-semibold text-eu">Openen</span>
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

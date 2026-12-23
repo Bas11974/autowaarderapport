@@ -2,14 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { prullenbakActie } from "@/app/beheer/acties";
+import { professionalPrullenbakActie, prullenbakActie } from "@/app/beheer/acties";
 import type { AanvraagSoort } from "@/lib/fasen";
 
+type Soort = AanvraagSoort | "professional";
 type Actie = "weggooien" | "terugzetten" | "definitief";
 const datum = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" });
 
 /** Knop voor de prullenbak. Weggooien en definitief verwijderen vragen eerst om bevestiging. */
-export function PrullenbakKnop({ sleutel, omschrijving, soort, actie, betaald, naar }: { sleutel: string; omschrijving: string; soort: AanvraagSoort; actie: Actie; betaald?: boolean; naar?: string }) {
+export function PrullenbakKnop({ sleutel, omschrijving, soort, actie, betaald, naar }: { sleutel: string; omschrijving: string; soort: Soort; actie: Actie; betaald?: boolean; naar?: string }) {
   const venster = useRef<HTMLDialogElement>(null);
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState<string | null>(null);
@@ -19,7 +20,7 @@ export function PrullenbakKnop({ sleutel, omschrijving, soort, actie, betaald, n
   async function voerUit() {
     setBezig(true);
     setFout(null);
-    const u = await prullenbakActie(sleutel, actie).catch(() => ({ status: "fout" as const, melding: "Dit lukte niet. Controleer uw internetverbinding." }));
+    const u = await (soort === "professional" ? professionalPrullenbakActie(sleutel, actie) : prullenbakActie(sleutel, actie)).catch(() => ({ status: "fout" as const, melding: "Dit lukte niet. Controleer uw internetverbinding." }));
     setBezig(false);
     if (u.status === "fout") return setFout(u.melding ?? "Dit lukte niet.");
     venster.current?.close();
@@ -61,8 +62,10 @@ export function PrullenbakKnop({ sleutel, omschrijving, soort, actie, betaald, n
         {betaald && <p className="mt-3 font-semibold text-alert">Let op: deze aanvraag is betaald.</p>}
         <p className="mt-3 text-ink-soft">
           {definitief
-            ? `Dit kan niet ongedaan worden gemaakt.${soort === "dossier" ? " Ook de foto's worden verwijderd. Een factuur in Moneybird en een betaling in Mollie blijven staan." : ""}`
-            : `U kunt de aanvraag later terugzetten. Zolang hij in de prullenbak staat, werkt de link van de klant niet${soort === "afspraak" ? " en gaan er geen herinneringen uit" : ""}. De klant krijgt geen bericht.`}
+            ? `Dit kan niet ongedaan worden gemaakt.${soort === "professional" ? " Ook de notities en de aanvragen van deze professional die in de prullenbak staan, worden verwijderd." : ""}${soort === "dossier" ? " Ook de foto's worden verwijderd. Een factuur in Moneybird en een betaling in Mollie blijven staan." : ""}`
+            : soort === "professional"
+              ? "U kunt de professional later terugzetten. Zolang hij in de prullenbak staat, kan hij geen klanten uitnodigen. Links van bestaande klanten blijven werken. Hij krijgt geen bericht."
+              : `U kunt de aanvraag later terugzetten. Zolang hij in de prullenbak staat, werkt de link van de klant niet${soort === "afspraak" ? " en gaan er geen herinneringen uit" : ""}. De klant krijgt geen bericht.`}
         </p>
         {melding}
         <div className="mt-6 flex justify-end gap-3">
@@ -90,7 +93,7 @@ export function PrullenbakBlok({
 }: {
   sleutel: string;
   omschrijving: string;
-  soort: AanvraagSoort;
+  soort: Soort;
   verwijderdOp?: string | null;
   verwijderdDoor?: string | null;
   magVerwijderen: boolean;
@@ -106,14 +109,14 @@ export function PrullenbakBlok({
             {verwijderdDoor && ` (${verwijderdDoor})`}
           </strong>
         ) : (
-          "Is dit een test of dubbele aanvraag? Verplaats hem naar de prullenbak."
+          soort === "professional" ? "Deze professional verwijderen? Tijdelijk stoppen kan ook: zet hem dan op inactief." : "Is dit een test of dubbele aanvraag? Verplaats hem naar de prullenbak."
         )}
       </p>
       {magVerwijderen &&
         (verwijderdOp ? (
           <PrullenbakKnop sleutel={sleutel} omschrijving={omschrijving} soort={soort} actie="terugzetten" />
         ) : (
-          <PrullenbakKnop sleutel={sleutel} omschrijving={omschrijving} soort={soort} actie="weggooien" betaald={betaald} naar="/beheer/aanvragen" />
+          <PrullenbakKnop sleutel={sleutel} omschrijving={omschrijving} soort={soort} actie="weggooien" betaald={betaald} naar={soort === "professional" ? "/beheer/professionals" : "/beheer/aanvragen"} />
         ))}
     </section>
   );

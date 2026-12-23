@@ -8,7 +8,7 @@ import { adressenVan, adresVrij, ALLE_RECHTEN, alleGebruikers, bewaarGebruiker, 
 import { mailAfspraakBevestigd, mailAfspraakIntern, mailFysiekAanvraag } from "@/lib/klantmails";
 import { esc, layout, mailDossierIntern, mailKnop, stuurMail } from "@/lib/mail";
 import { NAAR_STATUS, prullenbak, type AanvraagSoort, type Fase } from "@/lib/overzicht";
-import { dossierOpId, verwijderDossier, verwijderVerzoek, werkDossierBij, werkVerzoekBij, type DossierStatus, type VerzoekStatus } from "@/lib/opslag";
+import { aanbrengerOpId, alleVerzoeken, dossierOpId, maakNotitie, verwijderAanbrenger, verwijderDossier, werkAanbrengerBij, verwijderVerzoek, werkDossierBij, werkVerzoekBij, type DossierStatus, type VerzoekStatus } from "@/lib/opslag";
 import { wachtOpBetaling } from "@/lib/moneybird";
 import { zoekKenteken } from "@/lib/rdw";
 import { basisprijsOpLocatie } from "@/lib/tarieven";
@@ -304,4 +304,84 @@ export async function stuurMeldingActie(_: BeheerUitkomst, fd: FormData): Promis
   const mis = uit.filter((x) => !x.r.verstuurd).map((x) => x.adres);
   if (mis.length) return { status: "fout", melding: `Niet verstuurd naar ${mis.join(", ")}.${mis.length < adressen.length ? " Naar de andere adressen wel." : ""}` };
   return { status: "ok", melding: `Verstuurd naar ${adressen.join(", ")}.` };
+}
+
+// ---------- professionals ----------
+
+const PROFESSIONAL_SOORTEN = ["Accountant", "Boekhouder", "Belastingadviseur", "Autodealer", "Anders"];
+
+/** Gegevens en provisieafspraken op de klantenkaart van een professional. */
+export async function bewaarProfessionalActie(_: BeheerUitkomst, fd: FormData): Promise<BeheerUitkomst> {
+  await vereisRecht("instellingen");
+  const a = await aanbrengerOpId(tekst(fd, "id")).catch(() => null);
+  if (!a) return { status: "fout", melding: "Professional niet gevonden." };
+  const kantoor = tekst(fd, "kantoor");
+  const naam = tekst(fd, "naam");
+  const soort = tekst(fd, "soort");
+  const kvk = tekst(fd, "kvk").replace(/\s/g, "");
+  const postcode = tekst(fd, "postcode").replace(/\s/g, "").toUpperCase();
+  const provisieTekst = tekst(fd, "provisie_fysiek").replace(/[€\s]/g, "").replace(",", ".");
+  const provisie = provisieTekst === "" ? null : Number(provisieTekst);
+  if (kantoor.length < 2 || naam.length < 2) return { status: "fout", melding: "Vul de bedrijfsnaam en de contactpersoon in." };
+  if (!PROFESSIONAL_SOORTEN.includes(soort)) return { status: "fout", melding: "Kies het soort professional." };
+  if (kvk && !/^\d{8}$/.test(kvk)) return { status: "fout", melding: "Een KvK-nummer heeft 8 cijfers." };
+  if (provisie !== null && !(provisie >= 0 && provisie <= 1000 && /^\d+(\.\d{1,2})?$/.test(provisieTekst))) return { status: "fout", melding: "Vul de provisie in als bedrag, bijvoorbeeld 10 of 12,50." };
+  try {
+    await werkAanbrengerBij(a.id, {
+      kantoor,
+      naam,
+      soort,
+      kvk: kvk || null,
+      telefoon: tekst(fd, "telefoon").slice(0, 20) || null,
+      straat: tekst(fd, "straat").slice(0, 120) || null,
+      postcode: postcode.replace(/^(\d{4})([A-Z]{2})$/, "$1 $2").slice(0, 10) || null,
+      plaats: tekst(fd, "plaats").slice(0, 80) || null,
+      website: tekst(fd, "website").slice(0, 200) || null,
+      btw_nummer: tekst(fd, "btw_nummer").slice(0, 20) || null,
+      provisie_fysiek: provisie,
+      provisie_afspraken: tekst(fd, "provisie_afspraken").slice(0, 4000) || null,
+      actief: fd.get("actief") === "ja",
+    });
+  } catch {
+    return { status: "fout", melding: "Opslaan lukte niet. Is 018_professionals.sql al uitgevoerd in Supabase?" };
+  }
+  revalidatePath("/beheer", "layout");
+  return { status: "ok", melding: "Opgeslagen." };
+}
+
+export async function voegNotitieToeActie(_: BeheerUitkomst, fd: FormData): Promise<BeheerUitkomst> {
+  const g = await vereisRecht("instellingen");
+  const id = tekst(fd, "id");
+  const notitie = tekst(fd, "tekst").slice(0, 4000);
+  if (!notitie) return { status: "fout", melding: "Schrijf eerst een notitie." };
+  try {
+    await maakNotitie({ aanbrenger_id: id, auteur: g.naam, tekst: notitie });
+  } catch {
+    return { status: "fout", melding: "Opslaan lukte niet. Is 018_professionals.sql al uitgevoerd in Supabase?" };
+  }
+  revalidatePath(`/beheer/professionals/${id}`);
+  return { status: "ok", melding: "Notitie toegevoegd." };
+}
+
+/** Prullenbak voor professionals. Definitief verwijderen kan alleen als er geen actieve aanvragen meer aan hangen. */
+export async function professionalPrullenbakActie(id: string, actie: "weggooien" | "terugzetten" | "definitief"): Promise<BeheerUitkomst> {
+  const g = await vereisRecht("instellingen");
+  if (!g.rechten.includes("gebruikers")) return { status: "fout", melding: "Alleen een beheerder kan professionals verwijderen of terugzetten." };
+  const a = await aanbrengerOpId(String(id)).catch(() => null);
+  if (!a) return { status: "fout", melding: "Professional niet gevonden." };
+  try {
+    if (actie === "definitief") {
+      if (!a.verwijderd_op) return { status: "fout", melding: "Deze professional staat niet in de prullenbak." };
+      const actieveAanvragen = (await alleVerzoeken()).filter((v) => v.aanbrenger_id === a.id && !v.verwijderd_op).length;
+      if (actieveAanvragen) return { status: "fout", melding: `Er ${actieveAanvragen === 1 ? "hangt nog 1 aanvraag" : `hangen nog ${actieveAanvragen} aanvragen`} aan deze professional. Verplaats die eerst naar de prullenbak.` };
+      await verwijderAanbrenger(a.id);
+    } else if (actie === "weggooien") await werkAanbrengerBij(a.id, { verwijderd_op: new Date().toISOString(), verwijderd_door: g.email });
+    else if (actie === "terugzetten") await werkAanbrengerBij(a.id, { verwijderd_op: null, verwijderd_door: null });
+    else return { status: "fout", melding: "Onbekende actie." };
+  } catch {
+    return { status: "fout", melding: "Dit lukte niet. Is 018_professionals.sql al uitgevoerd in Supabase?" };
+  }
+  console.log("[beheer] professional", actie, a.id, "door", g.email);
+  revalidatePath("/beheer", "layout");
+  return { status: "ok" };
 }

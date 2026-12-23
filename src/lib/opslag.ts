@@ -19,7 +19,27 @@ export type Aanbrenger = {
   soort: string;
   telefoon?: string | null;
   kvk?: string | null;
+  aangemaakt_op?: string;
+  straat?: string | null;
+  postcode?: string | null;
+  plaats?: string | null;
+  website?: string | null;
+  btw_nummer?: string | null;
+  /** Vergoeding per uitgevoerde taxatie op locatie; leeg = de standaardvergoeding. */
+  provisie_fysiek?: number | null;
+  provisie_afspraken?: string | null;
+  actief?: boolean;
+  verwijderd_op?: string | null;
+  verwijderd_door?: string | null;
 };
+
+export type ProfessionalNotitie = { id: string; aanbrenger_id: string; aangemaakt_op: string; auteur: string; tekst: string };
+
+/** Standaardvergoeding in euro's per uitgevoerde taxatie op locatie. */
+export const PROVISIE_STANDAARD = 10;
+export const provisieVan = (a: Pick<Aanbrenger, "provisie_fysiek">) => (a.provisie_fysiek == null ? PROVISIE_STANDAARD : Number(a.provisie_fysiek));
+/** Mag deze professional het portaal gebruiken? */
+export const magPortaalIn = (a: Aanbrenger) => a.actief !== false && !a.verwijderd_op;
 
 export type Verzoek = {
   id: string;
@@ -213,6 +233,45 @@ export async function registreerAanbrenger(a: Omit<Aanbrenger, "id">): Promise<A
   if (!c) mem().aanbrengers.set(nieuw.id, nieuw);
   else fout("aanbrenger opslaan", (await c.from("aanbrengers").insert(nieuw)).error);
   return nieuw;
+}
+
+export async function werkAanbrengerBij(id: string, wijziging: Partial<Aanbrenger>) {
+  const c = db();
+  if (!c) {
+    const a = mem().aanbrengers.get(id);
+    if (a) Object.assign(a, wijziging);
+    return;
+  }
+  fout("professional bijwerken", (await c.from("aanbrengers").update(wijziging).eq("id", id)).error);
+}
+
+/** Definitief verwijderen, vanuit de prullenbak. Aanvragen en notities van deze professional gaan mee (cascade in de database). */
+export async function verwijderAanbrenger(id: string) {
+  const c = db();
+  if (!c) {
+    for (const v of [...mem().verzoeken.values()]) if (v.aanbrenger_id === id) mem().verzoeken.delete(v.id);
+    mem().aanbrengers.delete(id);
+    return;
+  }
+  fout("professional verwijderen", (await c.from("aanbrengers").delete().eq("id", id)).error);
+}
+
+const ng = globalThis as unknown as { __awrNotities?: ProfessionalNotitie[] };
+const nmem = () => (ng.__awrNotities ??= []);
+
+export async function notitiesVan(aanbrengerId: string): Promise<ProfessionalNotitie[]> {
+  const c = db();
+  if (!c) return nmem().filter((n) => n.aanbrenger_id === aanbrengerId).reverse();
+  const { data, error } = await c.from("professional_notities").select("*").eq("aanbrenger_id", aanbrengerId).order("aangemaakt_op", { ascending: false }).limit(200);
+  fout("notities lezen", error);
+  return data ?? [];
+}
+
+export async function maakNotitie(n: Pick<ProfessionalNotitie, "aanbrenger_id" | "auteur" | "tekst">) {
+  const nieuw: ProfessionalNotitie = { ...n, id: randomUUID(), aangemaakt_op: new Date().toISOString() };
+  const c = db();
+  if (!c) return void nmem().push(nieuw);
+  fout("notitie opslaan", (await c.from("professional_notities").insert(nieuw)).error);
 }
 
 // ---------- verzoeken ----------

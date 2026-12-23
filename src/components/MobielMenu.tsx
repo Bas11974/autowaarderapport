@@ -10,7 +10,6 @@ const LINKS: [string, string][] = [
   ["/youngtimerregeling", "Youngtimerregeling"],
   ["/nieuws", "Nieuws"],
   ["/veelgestelde-vragen", "Veelgestelde vragen"],
-  ["/portaal", "Voor professionals"],
 ];
 
 export function MobielMenu() {
