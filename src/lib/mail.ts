@@ -1,4 +1,5 @@
 import "server-only";
+import { modelPagina } from "@/lib/modelpagina";
 import type { Tellerstand } from "@/lib/vehicle";
 import { GRATIS_NAAM, GRATIS_NAAM_KLEIN, WAARDEMODEL_ACTIEF } from "@/lib/gratis-rapport";
 import type { Indicatie } from "@/lib/waardemodel";
@@ -48,7 +49,7 @@ export function layout(titel: string, inhoud: string, voet = "") {
 export const mailKnop = (href: string, label: string, primair = false) =>
   `<p style="margin:12px 0"><a href="${esc(href)}" style="display:inline-block;background:${primair ? "#f2c200" : "#15202b"};color:${primair ? "#15202b" : "#fff"};${primair ? "border:2px solid #15202b;" : ""}padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:bold">${esc(label)}</a></p>`;
 
-export type VoertuigKort = { kenteken: string; merk: string; model: string; bouwjaar?: number; catalogusprijs?: number };
+export type VoertuigKort = { kenteken: string; merk: string; model: string; bouwjaar?: number; catalogusprijs?: number; brandstof?: string };
 
 const euro = (n: number) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
 
@@ -93,16 +94,20 @@ export function mailDagwaarde(
       : indicatie
       ? `De prijsindicatie is gebaseerd op ${indicatie.aantal} vergelijkbare auto's die op ${datum(indicatie.datum)} te koop stonden: hetzelfde merk en model, bouwjaar binnen een jaar, dezelfde brandstof en een vergelijkbare kilometerstand. Vraagprijzen liggen meestal hoger dan wat een auto opbrengt; daarvoor hebben we ${String(indicatie.kortingPct).replace(".", ",")}% van de vraagprijzen afgetrokken. Staat en onderhoud van uw auto zijn niet meegewogen.`
       : `Voor uw auto staan te weinig vergelijkbare auto's te koop voor een betrouwbare indicatie. In het <a href="${online}" style="color:#0a3a8f">online waarderapport</a> zoeken we breder en wegen we de staat en het onderhoud van uw auto mee.`;
+  const mp = modelPagina(v.merk, v.model, v.bouwjaar, v.brandstof);
+  const mpUrl = mp ? `https://autowaarderapport.nl${mp.href}` : null;
+  const modelHtml = mp ? `<p><strong>Meer weten over de ${esc(mp.naam)}?</strong> <a href="${mpUrl}" style="color:#0a3a8f">Kijk hier</a> voor de geschiedenis, de uitvoeringen en wat hij nu waard is.</p>` : "";
+  const modelTekst = mp ? `\n\nMeer weten over de ${mp.naam}? Kijk hier: ${mpUrl}` : "";
   const html = layout(
     titel,
     `<p>Hartelijk dank voor uw aanvraag. Hieronder vindt u de gegevens van uw auto zoals de RDW die kent.</p>${tabel}
-<p>${waardeTekst}</p>
+<p>${waardeTekst}</p>${modelHtml}
 <p>Dit rapport is geen taxatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst? Kies dan het uitgebreide waarderapport, beoordeeld en ondertekend door een beëdigd taxateur.</p>
 ${links ? mailKnop(links.pdf, "Download hier het uitgebreide gratis rapport") : ""}
 ${mailKnop(links?.bestellen ?? "https://autowaarderapport.nl/uitgebreid-waarderapport", "Uitgebreid waarderapport opvragen", true)}
 ${links ? `<p style="font-size:14px;color:#46535e">Deze links zijn persoonlijk en 30 dagen geldig. Stuur deze e-mail niet door.</p>` : ""}`,
   );
-  const tekst = `${titel}\n\n${rijen.map(([k, w]) => `${k}: ${w}`).join("\n")}\n\n${waardeTekst.replace(/<[^>]+>/g, "")}${WAARDEMODEL_ACTIEF && indicatie ? "" : ` (${online})`}\n\nDit rapport is geen taxatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst? Kies dan het uitgebreide waarderapport, beoordeeld en ondertekend door een beëdigd taxateur.${links ? `\n\nDownload hier het uitgebreide gratis rapport: ${links.pdf}\nUitgebreid waarderapport opvragen: ${links.bestellen}\n\nDeze links zijn persoonlijk en 30 dagen geldig.` : ""}`;
+  const tekst = `${titel}\n\n${rijen.map(([k, w]) => `${k}: ${w}`).join("\n")}\n\n${waardeTekst.replace(/<[^>]+>/g, "")}${WAARDEMODEL_ACTIEF && indicatie ? "" : ` (${online})`}${modelTekst}\n\nDit rapport is geen taxatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst? Kies dan het uitgebreide waarderapport, beoordeeld en ondertekend door een beëdigd taxateur.${links ? `\n\nDownload hier het uitgebreide gratis rapport: ${links.pdf}\nUitgebreid waarderapport opvragen: ${links.bestellen}\n\nDeze links zijn persoonlijk en 30 dagen geldig.` : ""}`;
   return { onderwerp: titel, html, tekst };
 }
 

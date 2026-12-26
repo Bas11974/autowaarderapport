@@ -109,7 +109,7 @@ export async function POST(req: Request) {
     // Nieuwprijs en brandstof halen we zelf bij de RDW op, zodat we niet op de browser hoeven te vertrouwen.
     const rdw = d.vehicle.kenteken && d.vehicle.bron === "rdw" ? await zoekKenteken(d.vehicle.kenteken).catch(() => null) : null;
     const rv = rdw?.status === "gevonden" ? rdw.vehicle : null;
-    const kort = { ...v, kenteken: rv?.kentekenWeergave ?? v.kenteken, catalogusprijs: rv?.catalogusprijs };
+    const kort = { ...v, kenteken: rv?.kentekenWeergave ?? v.kenteken, catalogusprijs: rv?.catalogusprijs, brandstof: rv?.brandstof ?? d.vehicle.brandstof };
     const indicatie = await dagwaardeIndicatie(
       { kenteken: d.vehicle.kenteken, merk: v.merk, model: v.model, bouwjaar: v.bouwjaar, brandstof: rv?.brandstof ?? d.vehicle.brandstof, km: km ?? 0 },
       "gratis_rapport",

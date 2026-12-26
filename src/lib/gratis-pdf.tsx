@@ -6,6 +6,7 @@ import { aantalInRegister } from "@/lib/rdw-import";
 import { haalRdwVolledig, type RdwVolledig, type Regel } from "@/lib/rdw-volledig";
 import { maakBestelLinkVoorPdf, type RapportLink } from "@/lib/rapportlinks";
 import { GRATIS_NAAM } from "@/lib/gratis-rapport";
+import { modelPagina } from "@/lib/modelpagina";
 import { LOGO_PDF, LOGO_VERHOUDING } from "@/lib/logo-pdf";
 import { EX_BTW, prijsTekst } from "@/lib/tarieven";
 import type { Tellerstand } from "@/lib/vehicle";
@@ -214,6 +215,24 @@ function GratisDocument({ link, rdw, teller, inRegister, bestel }: Gegevens) {
           ) : (
             <Leeg tekst="Voor dit model is geen telling beschikbaar." />
           )}
+
+          {(() => {
+            const mp = modelPagina(v.merk, v.model, v.bouwjaar, v.brandstof);
+            if (!mp) return null;
+            const url = `https://autowaarderapport.nl${mp.href}`;
+            return (
+              <View wrap={false}>
+                <Text style={s.rubriek}>Meer weten over dit model?</Text>
+                <Text style={s.alinea}>
+                  {`Over de ${mp.naam} schreven we een uitgebreide pagina met de geschiedenis, de uitvoeringen en wat hij nu waard is. `}
+                  <Link src={url} style={s.link}>
+                    Kijk hier
+                  </Link>
+                  .
+                </Text>
+              </View>
+            );
+          })()}
 
           <Text style={[s.alinea, s.klein, { marginTop: 18 }]}>
             Bron voertuiggegevens: RDW Open Data, opgevraagd op {vandaag()}. AutoWaardeRapport is niet verantwoordelijk voor fouten in de gegevens van de RDW.

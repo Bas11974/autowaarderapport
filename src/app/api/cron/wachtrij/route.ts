@@ -52,7 +52,7 @@ export async function GET(req: Request) {
     }).catch(() => null);
     const basis = "https://autowaarderapport.nl";
     const m = mailDagwaarde(
-      { kenteken: v.kentekenWeergave, merk: v.merk, model: v.model, bouwjaar: v.bouwjaar, catalogusprijs: v.catalogusprijs },
+      { kenteken: v.kentekenWeergave, merk: v.merk, model: v.model, bouwjaar: v.bouwjaar, catalogusprijs: v.catalogusprijs, brandstof: v.brandstof },
       r.kilometerstand,
       null,
       indicatie,
