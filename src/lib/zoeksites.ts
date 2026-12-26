@@ -90,7 +90,11 @@ export const ZOEKSITES: ZoekSite[] = [
     naam: "Marktplaats",
     land: "NL",
     domeinen: ["marktplaats.nl"],
-    link: ({ merk, model }) => `https://www.marktplaats.nl/l/auto-s/q/${q(`${merk} ${model}`).replace(/%20/g, "+")}/`,
+    // Merkcategorie + model als zoekterm, bouwjaren en prijsvolgorde als filter achter het #.
+    link: ({ merk, model, van, tot }) => {
+      const f = [van && `constructionYearFrom:${van}`, tot && `constructionYearTo:${tot}`, "sortBy:PRICE", "sortOrder:INCREASING"].filter(Boolean);
+      return `https://www.marktplaats.nl/l/auto-s/${slug(merk)}/q/${q(model).replace(/%20/g, "+")}/#${f.join("|")}`;
+    },
   },
 ];
 
