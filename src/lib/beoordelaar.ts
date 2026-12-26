@@ -18,7 +18,7 @@ const PROFIELEN: { naam: RegExp; ervaring: string[]; omschrijving: string }[] = 
     omschrijving: "een ervaren en onafhankelijke autowaardespecialist met 40 jaar ervaring in de autobranche",
     ervaring: [
       "10 jaar inkooptaxaties voor een grote autodealer",
-      "2 jaar autodemontage, met schadevoertuigen en voertuigen aan het einde van hun levensduur",
+      "1 jaar en 9 maanden inkooptaxatie in de autodemontagebranche voor export-, schade- en demontagevoertuigen bij de Nederlandse marktleider",
       "10 jaar bemiddeling en waardebepaling bij ikwilvanmijnautoaf.nl",
     ],
   },
