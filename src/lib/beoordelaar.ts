@@ -2,6 +2,7 @@
  * Wie het rapport beoordeelt, bepaalt wat erin mag staan.
  * Alleen een rapport van een beëdigde taxateur van MTN heet "Taxatierapport" en verwijst naar artikel 7:960 BW.
  * In een rapport zonder zo'n taxateur komt het woord "taxatie" niet voor (besluit Bas 26-12-2026): het is een waardebepaling.
+ * Enige uitzondering: de verwijzing naar de dienst "taxatie op locatie".
  * In alle andere gevallen, ook als er nog geen naam is ingevuld, is het een "Uitgebreid autowaarderapport".
  */
 const ERKEND = /\b(de klerk|van den broek|lambalk|van schoonhoven|verstrate)\b/i;

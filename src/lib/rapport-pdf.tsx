@@ -320,7 +320,7 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
               <Text style={s.vet}>{fiscaal ? "Gebruik voor de Belastingdienst. " : "Gebruik voor uw verzekeraar of de Belastingdienst. "}</Text>
               {fiscaal ? "De wet schrijft voor het bepalen van de waarde in het economisch verkeer geen specifieke beroepsgroep voor. " : ""}
               {omschrijvingVan(taxateur) ? `Dit rapport is opgemaakt door ${omschrijvingVan(taxateur)}. ` : ""}
-              Wilt u zekerheid en een waardebepaling door een erkende registertaxateur, vraag dan een waardebepaling op locatie aan.
+              Wilt u zekerheid en een waardebepaling door een erkende registertaxateur, vraag dan een taxatie op locatie aan.
             </Text>
           </>
         ) : null}
