@@ -237,17 +237,17 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
           </>
         ) : null}
 
-        <Text style={s.rubriek}>B. {eigenBeoordeling ? "Rapport" : "Taxatie"} ten behoeve van</Text>
+        <Text style={s.rubriek}>B. {erkend ? "Taxatie" : "Waardebepaling"} ten behoeve van</Text>
         <Rij k="Opdrachtgever" w={naam} />
         <Rij k="Adres" w={adresVan(a) || undefined} />
-        <Rij k="Doel" w={a.doel} />
+        <Rij k="Doel" w={erkend ? a.doel : a.doel?.replace("taxatiewaarde", "waarde")} />
         <Rij k="Toelichting" w={a.doel_toelichting} />
 
         <Text style={s.rubriek}>D. Diverse informatie</Text>
         <Rij k="Onderhoud" w={g("onderhoud")} />
         <Rij k="Documentatie" w={g("documentatie")} />
         <Rij k="Aankoopnota" w={a.aankoopnota?.startsWith("Ja") ? "Aanwezig volgens opgave" : a.aankoopnota} />
-        <Rij k="Eerder taxatierapport" w={a.eerder_rapport?.startsWith("Ja,") ? (a.eerder_rapport.includes("upload") ? "Ja, rapport aanwezig volgens opgave" : "Ja, rapport niet beschikbaar") : a.eerder_rapport} />
+        <Rij k={erkend ? "Eerder taxatierapport" : "Eerder waarderapport"} w={a.eerder_rapport?.startsWith("Ja,") ? (a.eerder_rapport.includes("upload") ? "Ja, rapport aanwezig volgens opgave" : "Ja, rapport niet beschikbaar") : a.eerder_rapport} />
         <Rij k="Aantal sleutels" w={g("sleutels")} />
         <Rij k="Restauratie volgens opgave" w={g("restauratie")} />
         <Rij k="Schadeverleden volgens opgave" w={g("schade")} />
@@ -313,14 +313,14 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
               ) : null}
               <Text style={[s.alinea, { marginTop: 6 }]}>
                 De beoordelaar is geen beëdigd taxateur en staat niet ingeschreven in een taxateursregister, zoals VRT, TMV of RETM. Dit rapport is een onderbouwde
-                waardebepaling en geen taxatie in de zin van artikel 7:960 van het Burgerlijk Wetboek.
+                waardebepaling en geen deskundigenrapport in de zin van artikel 7:960 van het Burgerlijk Wetboek.
               </Text>
             </View>
             <Text style={s.alinea} wrap={false}>
               <Text style={s.vet}>{fiscaal ? "Gebruik voor de Belastingdienst. " : "Gebruik voor uw verzekeraar of de Belastingdienst. "}</Text>
               {fiscaal ? "De wet schrijft voor het bepalen van de waarde in het economisch verkeer geen specifieke beroepsgroep voor. " : ""}
               {omschrijvingVan(taxateur) ? `Dit rapport is opgemaakt door ${omschrijvingVan(taxateur)}. ` : ""}
-              Wilt u zekerheid en een taxatie door een erkende registertaxateur, vraag dan een taxatie op locatie aan.
+              Wilt u zekerheid en een waardebepaling door een erkende registertaxateur, vraag dan een waardebepaling op locatie aan.
             </Text>
           </>
         ) : null}
@@ -390,7 +390,7 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
           ...(uitgebreid ? [`Bij ${LOCATIE_NODIG} is een fysieke inspectie op locatie nodig.`] : []),
           "Deze rapportage is geen technische keuring en kan nooit als zodanig worden uitgelegd.",
           "De vastgestelde waarde geldt op de datum van beoordeling. Zij houdt geen garantie in dat deze waarde bij verkoop of inruil wordt gerealiseerd.",
-          "Of een verzekeraar of de Belastingdienst deze rapportage accepteert, bepalen zij zelf. De geldigheidsduur voor verzekeringsdoeleinden volgt uit de polisvoorwaarden; wij adviseren een hertaxatie na uiterlijk 3 jaar.",
+          "Of een verzekeraar of de Belastingdienst deze rapportage accepteert, bepalen zij zelf. De geldigheidsduur voor verzekeringsdoeleinden volgt uit de polisvoorwaarden; wij adviseren een " + (erkend ? "hertaxatie" : "nieuwe waardebepaling") + " na uiterlijk 3 jaar.",
           "De rapportage is uitsluitend bestemd voor de opdrachtgever en voor het hierboven genoemde doel, en is niet overdraagbaar.",
         ].map((t, i) => (
           <View key={i} style={{ flexDirection: "row", marginBottom: 4 }} wrap={false}>

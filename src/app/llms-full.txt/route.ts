@@ -21,5 +21,5 @@ export async function GET(request: NextRequest) {
     );
     delen.push(...stuk.filter(Boolean));
   }
-  return new Response(`${llmsKop()}\n\n${delen.join("\n\n")}`, { headers: { ...MD_HEADERS, "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(`${llmsKop()}\n\n${delen.join("\n\n")}`, { headers: { ...MD_HEADERS, "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" } });
 }

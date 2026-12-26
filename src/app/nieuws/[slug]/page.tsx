@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { BERICHTEN, verschenenOp, type Bericht, type Blok } from "@/lib/nieuws";
+import { verschenenBerichten } from "@/lib/nieuws-zichtbaar";
 import { TekstMetLinks } from "@/components/TekstMetLinks";
 import { StartBlok } from "@/components/StartBlok";
 
@@ -160,13 +161,19 @@ function Inhoud({ b }: { b: Bericht }) {
 
 export default async function Page({ params }: PageProps<"/nieuws/[slug]">) {
   const { slug } = await params;
+  const b = (await verschenenBerichten()).includes(slug) ? BERICHTEN.find((x) => x.slug === slug) : undefined;
   return (
     <div className="mx-auto max-w-3xl px-5 pt-12">
       <nav className="text-sm text-ink-soft"><Link href="/nieuws" className="underline underline-offset-2">Nieuws</Link></nav>
       <div className="mt-4">
-        <Suspense fallback={<p className="text-ink-soft">Laden…</p>}>
-          <Artikel slug={slug} />
-        </Suspense>
+        {/* Verschenen: vast in de HTML. Nog niet verschenen (of net): per verzoek controleren. */}
+        {b ? (
+          <Inhoud b={b} />
+        ) : (
+          <Suspense fallback={<p className="text-ink-soft">Laden…</p>}>
+            <Artikel slug={slug} />
+          </Suspense>
+        )}
       </div>
     </div>
   );

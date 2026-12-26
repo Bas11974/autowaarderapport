@@ -7,5 +7,5 @@ export async function GET() {
   await connection();
   const groepen = await llmsGroepen();
   const tekst = [llmsKop(), ...groepen.map((g) => [`## ${g.kop}`, "", ...g.links.map(llmsRegel)].join("\n")), "## Optioneel", "", "- [Volledige tekst van de belangrijkste pagina's](https://autowaarderapport.nl/llms-full.txt)"].join("\n\n");
-  return new Response(`${tekst}\n`, { headers: { ...MD_HEADERS, "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(`${tekst}\n`, { headers: { ...MD_HEADERS, "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" } });
 }

@@ -21,7 +21,10 @@ function naarMarkdown(request: NextRequest, pad: string, via: "url" | "negotiati
   doel.pathname = pad === "/" ? "/md" : `/md${pad}`;
   const headers = new Headers(request.headers);
   headers.set("x-awr-via", via);
-  return NextResponse.rewrite(doel, { request: { headers } });
+  const res = NextResponse.rewrite(doel, { request: { headers } });
+  // Alleen de aparte .md-URL is noindex. Op de gewone URL zou noindex tegen OAI-SearchBot en PerplexityBot zeggen dat de pagina zelf niet getoond mag worden.
+  if (via === "url") res.headers.set("X-Robots-Tag", "noindex");
+  return res;
 }
 
 export function proxy(request: NextRequest) {

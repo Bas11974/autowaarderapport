@@ -137,6 +137,4 @@ export const MD_HEADERS = {
   "Content-Type": "text/markdown; charset=utf-8",
   // Een dag in de cache van Vercel, daarna een week oude versie leveren terwijl een nieuwe wordt gemaakt.
   "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
-  // De Markdown is een andere weergave van dezelfde pagina; zoekmachines indexeren de html.
-  "X-Robots-Tag": "noindex",
 };
