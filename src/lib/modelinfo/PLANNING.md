@@ -9,6 +9,9 @@ beginnend bij de populairste klassiekers. 5 pagina's per dag, met telkens een uu
 2. Onderzoek met WebSearch/WebFetch (voorkeur: persomgeving en museum van het merk, Wikipedia als aanvulling, gespecialiseerde clubs,
    Auto motor und sport, Auto Bild, Hagerty, Classic Driver, Bring a Trailer voor veilingen). Alleen feiten die je bij een bron vindt;
    twijfel = weglaten. Productieaantallen en veilingbedragen altijd met bron.
+   Veilingbedragen in euro: `bedrag` in euro (afgerond op € 100, vanaf € 100.000 op € 1.000), omgerekend met de ECB-koers
+   van de veilingdatum (pip-pakket CurrencyConverter bevat de ECB-reeks), en het originele bedrag in `origineel`.
+   Ook in lopende tekst en FAQ's een veilingbedrag in euro noemen, met het origineel tussen haakjes.
 3. Schrijf `src/lib/modelinfo/{sleutel-met-streepjes}.ts` volgens `types.ts` en het voorbeeld `volkswagen-kever.ts`
    en registreer het in `index.ts`. Op de site "u", natuurlijk Nederlands, geen em dashes, geen superlatieven.
    - kerncijfers, historie (3 tot 5 delen), tijdlijn van oud naar nieuw (inclusief latere generaties of opvolgers),
