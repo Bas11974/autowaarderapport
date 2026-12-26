@@ -354,6 +354,9 @@ export function DossierFormulier({
 
       {product === "uitgebreid" && stap === 0 && (
         <p className="mt-5 rounded-lg border-2 border-ink bg-white px-5 py-4">
+          <strong>Wie beoordeelt uw auto?</strong> Een ervaren autowaardespecialist bepaalt de waarde op basis van uw gegevens en foto&apos;s. Het rapport is geen taxatie door een beëdigd taxateur. Heeft u het nodig voor
+          uw verzekeraar of de Belastingdienst, kies dan een taxatie op locatie.
+          <br />
           <strong>Niet elke auto is op foto&apos;s te beoordelen.</strong> Bij {LOCATIE_NODIG} is een fysieke inspectie op locatie nodig. Geldt dat voor uw auto?{" "}
           <a href="/taxatie/fysiek" target="_blank" rel="noopener" className="font-semibold text-eu underline underline-offset-4">Kies dan een taxatie op locatie</a>.
         </p>

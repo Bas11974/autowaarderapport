@@ -64,8 +64,8 @@ async function Inhoud({ params }: { params: PageProps<"/bestellen/[token]">["par
   return (
     <div>
       <p className="text-lg leading-relaxed">
-        Uw gegevens staan al klaar. Na het starten vult u een korte vragenlijst in, uploadt u foto's van uw auto en rekent u af. Een beëdigd
-        taxateur beoordeelt daarna uw auto en ondertekent het rapport.
+        Uw gegevens staan al klaar. Na het starten vult u een korte vragenlijst in, uploadt u foto's van uw auto en rekent u af. Een ervaren
+        autowaardespecialist beoordeelt daarna uw auto.
       </p>
       <dl className="my-8 rounded-lg border border-line bg-white px-5 py-2">
         <Rij k="Rapport" w={PRODUCT.naam} />

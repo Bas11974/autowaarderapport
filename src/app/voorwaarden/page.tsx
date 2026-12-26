@@ -18,7 +18,7 @@ const ARTIKELEN: Artikel[] = [
     "Consument: een klant die handelt voor doeleinden buiten zijn bedrijf of beroep.",
     "Rapport: het gratis rapport, het online waarderapport of het uitgebreide waarderapport.",
     "Taxatie op locatie: een inspectie van het voertuig door een beëdigd taxateur van Motorvoertuigentaxaties Nederland.",
-    "Taxateur: een beëdigd taxateur van Motorvoertuigentaxaties Nederland, die de uitgebreide waarderapporten ondertekent en de taxaties op locatie uitvoert.",
+    "Taxateur: een beëdigd taxateur van Motorvoertuigentaxaties Nederland, die de taxaties op locatie uitvoert.",
     "Aanbrenger: een professional die via het portaal taxaties voor zijn klanten aanvraagt.",
   ]},
   { titel: "Toepasselijkheid", leden: [
@@ -27,14 +27,14 @@ const ARTIKELEN: Artikel[] = [
   ]},
   { titel: "Onze diensten", leden: [
     "Het gratis rapport en het online waarderapport zijn indicatief. Ze zijn gebaseerd op gegevens van de RDW, vergelijkbare aanbiedingen en uw eigen opgaven, en worden niet door een taxateur beoordeeld.",
-    "Het uitgebreide waarderapport wordt beoordeeld en ondertekend door een beëdigd taxateur, op basis van de gegevens en foto's die u aanlevert.",
+    "Het uitgebreide waarderapport wordt beoordeeld door een ervaren autowaardespecialist, op basis van de gegevens en foto's die u aanlevert. Het is geen taxatie door een beëdigd taxateur, tenzij het rapport vermeldt dat een taxateur het heeft ondertekend.",
     "Een taxatie op locatie wordt uitgevoerd door een beëdigd taxateur van Motorvoertuigentaxaties Nederland. De taxateur is verantwoordelijk voor de inhoud van zijn taxatierapport.",
     "Een waardebepaling is een deskundige schatting op een bepaald moment. Wij garanderen niet dat de auto voor dat bedrag verkocht, verzekerd of door de Belastingdienst geaccepteerd wordt.",
     "Of een verzekeraar of de Belastingdienst een rapport accepteert, bepalen zij zelf. Controleer dat vooraf.",
   ]},
   { titel: "Uw gegevens en foto's", leden: [
     "U bent verantwoordelijk voor de juistheid van de gegevens en foto's die u aanlevert. U bevestigt bij het indienen dat ze naar waarheid zijn.",
-    "Blijken gegevens onjuist of onvolledig, dan kan de waarde in het rapport afwijken. De taxateur mag een rapport in dat geval aanpassen of weigeren te ondertekenen.",
+    "Blijken gegevens onjuist of onvolledig, dan kan de waarde in het rapport afwijken. De beoordelaar of taxateur mag een rapport in dat geval aanpassen of weigeren te ondertekenen.",
   ]},
   { titel: "Prijzen en betaling", leden: [
     "Op de website ziet u prijzen standaard exclusief btw. Onderaan elke pagina kunt u kiezen voor prijzen inclusief btw. U betaalt altijd het bedrag inclusief 21% btw; voordat u betaalt, ziet u dat totaalbedrag. Actuele prijzen staan op de website.",
@@ -81,7 +81,7 @@ export default function Page() {
   return (
     <JuridischePagina
       titel="Algemene voorwaarden"
-      versie="Versie 22 november 2026"
+      versie="Versie 26 december 2026"
       intro="Deze voorwaarden gelden als u een rapport, taxatie of abonnement afneemt via AutoWaardeRapport, of als u als professional het portaal gebruikt."
       artikelen={ARTIKELEN}
     />

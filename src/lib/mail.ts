@@ -99,12 +99,9 @@ export function mailDagwaarde(
   const mpUrl = mp ? `https://autowaarderapport.nl${mp.href}` : null;
   const modelHtml = mp ? `<p><strong>Meer weten over de ${esc(mp.naam)}?</strong> <a href="${mpUrl}" style="color:#0a3a8f">Kijk hier</a> voor de geschiedenis, de uitvoeringen en wat hij nu waard is.</p>` : "";
   const modelTekst = mp ? `\n\nMeer weten over de ${mp.naam}? Kijk hier: ${mpUrl}` : "";
-  const ondertekendTekst = bijUitgebreid(
-    "Kies dan het uitgebreide waarderapport, beoordeeld en ondertekend door een beëdigd taxateur.",
-    "Kies dan een taxatie op locatie: een beëdigd taxateur komt bij u langs en ondertekent het rapport.",
-  );
-  const ondertekendUrl = bijUitgebreid(links?.bestellen ?? "https://autowaarderapport.nl/uitgebreid-waarderapport", "https://autowaarderapport.nl/taxatie/fysiek");
-  const ondertekendLabel = bijUitgebreid("Uitgebreid waarderapport opvragen", "Taxatie op locatie aanvragen");
+  const ondertekendTekst = "Kies dan een taxatie op locatie: een beëdigd taxateur komt bij u langs en ondertekent het rapport.";
+  const ondertekendUrl = "https://autowaarderapport.nl/taxatie/fysiek";
+  const ondertekendLabel = "Taxatie op locatie aanvragen";
   const html = layout(
     titel,
     `<p>Hartelijk dank voor uw aanvraag. Hieronder vindt u de gegevens van uw auto zoals de RDW die kent.</p>${tabel}

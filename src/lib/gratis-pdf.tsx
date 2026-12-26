@@ -108,7 +108,7 @@ function GratisDocument({ link, rdw, teller, inRegister, bestel }: Gegevens) {
             <View style={s.qrTekst}>
               <Text style={s.qrKop}>Niet geschikt voor de Belastingdienst of uw verzekeraar</Text>
               <Text style={s.alinea}>
-                Dit rapport is geen taxatie. Voor de Belastingdienst (bijvoorbeeld de bijtelling van een youngtimer) of uw verzekeraar heeft u {bijUitgebreid(`het uitgebreide waarderapport nodig: beoordeeld en ondertekend door een beëdigd taxateur, ${prijsTekst(EX_BTW.online, { vanaf: true })}.`, `een taxatie op locatie nodig: een beëdigd taxateur komt bij u langs en ondertekent het rapport, ${prijsTekst(OP_LOCATIE_VANAF_EX, { vanaf: true })}.`)}
+                Dit rapport is geen taxatie. Voor de Belastingdienst (bijvoorbeeld de bijtelling van een youngtimer) of uw verzekeraar heeft u {`een taxatie op locatie nodig: een beëdigd taxateur komt bij u langs en ondertekent het rapport, ${prijsTekst(OP_LOCATIE_VANAF_EX, { vanaf: true })}.`}
               </Text>
               {bestel && UITGEBREID_TE_KOOP ? (
                 <Text>

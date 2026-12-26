@@ -302,7 +302,7 @@ function DoelgroepUitleg({ info, camper }: { info: DoelgroepInfo; camper?: boole
         <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.98rem] leading-relaxed">
           <li>Voor een cascoverzekering vragen verzekeraars meestal een taxatierapport. Staat de getaxeerde waarde op uw polis, dan is die het uitgangspunt bij diefstal of total loss.</li>
           <li>Veel verzekeraars accepteren een rapport tot maximaal 3 jaar oud. Is uw rapport ouder, dan krijgt u bij schade vaak alleen de dagwaarde.</li>
-          <li>Bij een taxatie op locatie beoordeelt een beëdigd taxateur de staat, de originaliteit en de historie ter plekke.{UITGEBREID_TE_KOOP && " Voor een gangbare klassieker in normale staat is het uitgebreid waarderapport vaak voldoende."}</li>
+          <li>Bij een taxatie op locatie beoordeelt een beëdigd taxateur de staat, de originaliteit en de historie ter plekke.{UITGEBREID_TE_KOOP && " Het uitgebreid waarderapport is geen taxatie door een beëdigd taxateur."}</li>
         </ul>
       ) : (
         <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.98rem] leading-relaxed">

@@ -304,8 +304,8 @@ export default function Page() {
       <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/85">
         <p>
           Bij het {UITGEBREID_TE_KOOP ? <Link href="/uitgebreid-waarderapport" className="underline underline-offset-4">uitgebreid waarderapport</Link> : "uitgebreid waarderapport"} beoordeelt
-          een beëdigd taxateur uw auto aan de hand van uw foto&apos;s. Hoe beter de foto&apos;s, hoe nauwkeuriger de waarde en hoe minder vragen
-          achteraf. Met goede foto&apos;s is een online taxatie bijna net zo betrouwbaar als een taxatie op locatie.
+          een ervaren autowaardespecialist uw auto aan de hand van uw foto&apos;s. Hoe beter de foto&apos;s, hoe nauwkeuriger de waarde en hoe minder vragen
+          achteraf. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst, kies dan een taxatie op locatie.
         </p>
         <p>
           Op deze pagina ziet u per foto wat de taxateur nodig heeft, met voorbeelden van echte auto&apos;s. Maak de foto&apos;s het liefst vooraf,
@@ -419,7 +419,7 @@ export default function Page() {
         <h2 className="font-display text-2xl font-bold">Alles klaar? Vraag uw rapport aan</h2>
         <p className="mt-3 text-white/85">
           Vul uw kenteken in en kies het uitgebreid waarderapport. Na uw aanvraag beantwoordt u een paar vragen over de staat van de auto en uploadt u
-          de foto&apos;s. Bij elke stap ziet u wat er nodig is. Een beëdigd taxateur beoordeelt het rapport en ondertekent het.
+          de foto&apos;s. Bij elke stap ziet u wat er nodig is. Een ervaren autowaardespecialist beoordeelt uw auto.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link

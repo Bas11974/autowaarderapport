@@ -46,6 +46,6 @@ export function bepaalDoelgroep(v: Vehicle, peildatum = new Date()): DoelgroepIn
   // Een auto die dit kalenderjaar de grens bereikt, telt mee: dan is de waarde rond dat moment nodig.
   const leeftijdEindeJaar = leeftijdInJaren(v, new Date(jaar, 11, 31));
   if (isAuto && leeftijdEindeJaar !== null && leeftijdEindeJaar >= grens)
-    return { doelgroep: "youngtimer", leeftijd, aanbevolen: UITGEBREID_TE_KOOP ? "uitgebreid" : "fysiek", grens };
+    return { doelgroep: "youngtimer", leeftijd, aanbevolen: "fysiek", grens };
   return { doelgroep: "overig", leeftijd, grens };
 }

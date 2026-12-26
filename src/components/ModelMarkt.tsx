@@ -59,7 +59,7 @@ export async function ModelMarkt({ g }: { g: Generatie }) {
       ) : (
         <p className="mt-3 text-lg text-ink/85">
           Wij hebben nog te weinig vergelijkbare verkopen om hier een betrouwbare bandbreedte te tonen (minimaal {MIN_WAARNEMINGEN}). Vul uw kenteken in voor een
-          indicatie, {bijUitgebreid("of vraag een uitgebreid waarderapport aan: dan zoekt een taxateur vergelijkbare advertenties en veilingresultaten voor uw auto.", "of kies een taxatie op locatie: dan beoordeelt een taxateur uw auto en zoekt hij vergelijkbare advertenties en veilingresultaten.")}
+          indicatie, {bijUitgebreid("of vraag een uitgebreid waarderapport aan: dan zoekt een autowaardespecialist vergelijkbare advertenties en veilingresultaten voor uw auto.", "of kies een taxatie op locatie: dan beoordeelt een taxateur uw auto en zoekt hij vergelijkbare advertenties en veilingresultaten.")}
         </p>
       )}
       {d.register && totaal > 0 && (

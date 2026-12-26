@@ -28,10 +28,7 @@ const FAQ: [string, string][] = [
   ],
   [
     `Is ${GRATIS_LIDWOORD} ${GRATIS_NAAM_KLEIN} geschikt voor mijn verzekeraar?`,
-    bijUitgebreid(
-      "Nee. Het gratis rapport en het online waarderapport zijn indicatief. Verzekeraars en de Belastingdienst vragen een rapport van een onafhankelijk taxateur. Kies daarvoor het uitgebreide waarderapport of een taxatie op locatie; die worden ondertekend door een beëdigd taxateur.",
-      "Nee. Het gratis rapport en het online waarderapport zijn indicatief. Verzekeraars en de Belastingdienst vragen een rapport van een onafhankelijk taxateur. Kies daarvoor een taxatie op locatie; dat rapport wordt ondertekend door een beëdigd taxateur.",
-    ),
+    "Nee. Het gratis rapport en het online waarderapport zijn indicatief. Verzekeraars en de Belastingdienst vragen een rapport van een onafhankelijk taxateur. Kies daarvoor een taxatie op locatie; dat rapport wordt ondertekend door een beëdigd taxateur.",
   ],
   [
     "Wat is het verschil tussen dagwaarde, handelsprijs en inruilprijs?",
@@ -108,7 +105,7 @@ export default function Home() {
           {[
             ["Kenteken", "We halen bouwjaar, uitvoering, nieuwprijs en APK op uit het register van de RDW."],
             ["Marktonderzoek", "We zoeken vergelijkbare auto's die te koop staan in Nederland, Duitsland en België, en veilingresultaten van dezelfde uitvoering."],
-            ["Uw auto", `Kilometerstand, onderhoud en staat bepalen waar uw auto binnen die markt valt. ${bijUitgebreid("Bij het uitgebreide rapport kijkt een taxateur mee.", "Bij een taxatie op locatie beoordeelt een taxateur uw auto zelf.")}`],
+            ["Uw auto", `Kilometerstand, onderhoud en staat bepalen waar uw auto binnen die markt valt. ${bijUitgebreid("Bij het uitgebreide rapport kijkt een autowaardespecialist mee.", "Bij een taxatie op locatie beoordeelt een taxateur uw auto zelf.")}`],
           ].map(([titel, tekst], i) => (
             <li key={titel} className="border-t-[3px] border-ink pt-4">
               <p className="font-display text-sm font-bold text-ink-soft">Stap {i + 1}</p>
@@ -146,7 +143,7 @@ export default function Home() {
                     </span>
                   </th>
                   <td className="px-5 py-4 align-top text-ink-soft">{p.voorWie}</td>
-                  <td className="px-5 py-4 align-top">{p.ondertekend ? "Ja, ondertekend door taxateur" : "Nee, indicatief"}</td>
+                  <td className="px-5 py-4 align-top">{p.ondertekend ? "Ja, ondertekend door taxateur" : p.id === "uitgebreid" ? "Nee, beoordeeld door een autowaardespecialist" : "Nee, indicatief"}</td>
                   <td className="whitespace-nowrap px-5 py-4 text-right align-top font-display text-lg font-bold">{p.ex ? <Prijs ex={p.ex} vanaf={p.vanaf} /> : p.prijs}</td>
                 </tr>
               ))}
@@ -158,7 +155,7 @@ export default function Home() {
           </div>
         </div>
         <p className="mt-4 text-ink-soft">
-          {bijUitgebreid("De uitgebreide rapporten en de", "De")} taxaties op locatie worden verzorgd door de beëdigde taxateurs van{" "}
+          De taxaties op locatie worden verzorgd door de beëdigde taxateurs van{" "}
           <Link href="/taxateurs/mtn" className="text-eu underline underline-offset-4">
             Motorvoertuigentaxaties Nederland
           </Link>

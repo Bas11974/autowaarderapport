@@ -173,7 +173,7 @@ export function VerzoekFormulier() {
         <Veld label="Wat heeft uw klant nodig?">
           <select name="dienst" defaultValue={v.dienst ?? "fysiek"} className={invoer}>
             <option value="fysiek">Taxatie op locatie</option>
-            {UITGEBREID_TE_KOOP && <option value="uitgebreid">Uitgebreid waarderapport (ondertekend)</option>}
+            {UITGEBREID_TE_KOOP && <option value="uitgebreid">Uitgebreid waarderapport (op foto's)</option>}
             <option value="basis">Online waarderapport</option>
           </select>
         </Veld>
