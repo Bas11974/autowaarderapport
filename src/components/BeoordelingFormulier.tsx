@@ -1,5 +1,6 @@
 "use client";
 
+import { EIGEN_BEOORDELAARS, isBeoordelaar, MTN_TAXATEURS } from "@/lib/beoordelaar";
 import { useActionState, useRef, useState } from "react";
 import { voorstelToelichting } from "@/lib/toelichting-voorstel";
 import { beoordeelDossier, type Uitkomst } from "@/app/acties";
@@ -269,8 +270,21 @@ export function BeoordelingFormulier({
           </div>
           <label className="block">
             <span className="block font-semibold">Naam beoordelaar</span>
-            <span className="block text-sm text-ink-soft">Alleen met de naam van een beëdigde taxateur van MTN heet het rapport &quot;Taxatierapport&quot;. Vul de naam in van wie de beoordeling echt heeft gedaan.</span>
-            <input name="taxateur" defaultValue={w("taxateur", taxateur ?? undefined)} className={`${invoer} mt-1`} />
+            <span className="block text-sm text-ink-soft">Kies wie de auto echt heeft beoordeeld. Dit bepaalt ook de titel en de tekst van het uitgebreide rapport.</span>
+            <select key={`beoordelaar-${u.n}`} name="taxateur" defaultValue={w("taxateur", taxateur ?? undefined)} className={`${invoer} mt-1`}>
+              <option value="">Maak een keuze</option>
+              <optgroup label="Beëdigde taxateurs van MTN (Taxatierapport)">
+                {MTN_TAXATEURS.map((n) => (
+                  <option key={n}>{n}</option>
+                ))}
+              </optgroup>
+              <optgroup label="Eigen beoordelaar (Uitgebreid autowaarderapport)">
+                {EIGEN_BEOORDELAARS.map((n) => (
+                  <option key={n}>{n}</option>
+                ))}
+              </optgroup>
+              {taxateur && !isBeoordelaar(taxateur) && <option>{taxateur}</option>}
+            </select>
           </label>
 
           <div className="space-y-4 rounded-md bg-mist px-4 py-4">

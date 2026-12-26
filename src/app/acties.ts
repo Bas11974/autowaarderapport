@@ -56,6 +56,7 @@ import { koppelWebhook, maakFactuur, moneybirdActief, PRIJS, wachtOpBetaling } f
 import { prijsMetCode } from "@/lib/korting";
 import { haalBetaling, maakBetaling, mollieActief } from "@/lib/mollie";
 import { stuurRapportNaarKlant, verwerkBetaling } from "@/lib/rapport-versturen";
+import { isBeoordelaar } from "@/lib/beoordelaar";
 import { taxateurOpId } from "@/lib/taxateurs";
 import { bewaarWaarnemingen, soortVanBron, type Waarneming } from "@/lib/waardes";
 import { afgeleidInstellingen, AFGELEID_STANDAARD, band, drieWaarden, kortingPct, zetAfgeleid, zetKortingPct, type Afgeleid } from "@/lib/waardemodel";
@@ -505,7 +506,8 @@ export async function beoordeelDossier(_: Uitkomst, fd: FormData): Promise<Uitko
     const economisch = bedrag(fd, "economisch");
     if (!economisch) return { status: "fout", melding: "Vul ten minste de getaxeerde waarde in.", velden: velden(fd) };
     const taxateur = tekst(fd, "taxateur");
-    if (actie === "goedkeuren" && taxateur.length < 3) return { status: "fout", melding: "Vul de naam van de taxateur in.", velden: velden(fd) };
+    if (actie === "goedkeuren" && taxateur.length < 3) return { status: "fout", melding: "Kies wie de auto heeft beoordeeld.", velden: velden(fd) };
+    if (taxateur && taxateur !== d.beoordeeld_door && !isBeoordelaar(taxateur)) return { status: "fout", melding: "Kies een beoordelaar uit de lijst.", velden: velden(fd) };
     if (actie === "goedkeuren" && tekst(fd, "gecontroleerd") !== "ja")
       return { status: "fout", melding: "Bevestig dat u het rapport heeft gecontroleerd voordat u ondertekent.", velden: velden(fd) };
 

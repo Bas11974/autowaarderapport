@@ -5,6 +5,12 @@
  * Enige uitzondering: de verwijzing naar de dienst "taxatie op locatie".
  * In alle andere gevallen, ook als er nog geen naam is ingevuld, is het een "Uitgebreid autowaarderapport".
  */
+/** Keuzelijst in het beheer. Een nieuwe MTN-taxateur ook toevoegen aan TEAMFOTOS (components/Taxateurs.tsx) en aan ERKEND hieronder. */
+export const MTN_TAXATEURS = ["Christiaan de Klerk", "Jeroen van den Broek", "Jeroen Lambalk", "Chris van Schoonhoven", "Joël Verstrate"];
+export const EIGEN_BEOORDELAARS = ["Bas Oude Luttikhuis"];
+export const isBeoordelaar = (naam: string) => [...MTN_TAXATEURS, ...EIGEN_BEOORDELAARS].includes(naam);
+
+/** Op achternaam, zodat ook oude dossiers met een vrij ingevulde naam ("C. de Klerk") kloppen. */
 const ERKEND = /\b(de klerk|van den broek|lambalk|van schoonhoven|verstrate)\b/i;
 export const isErkendTaxateur = (naam?: string | null) => ERKEND.test(naam ?? "");
 
