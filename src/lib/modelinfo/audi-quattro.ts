@@ -84,14 +84,14 @@ export const AUDI_UR_QUATTRO: ModelInfo = {
     {
       datum: "januari 2025",
       auto: "Sport quattro uit 1984",
-      bedrag: "$ 758.500",
+      bedrag: "€ 736.000", origineel: "$ 758.500",
       veiling: "RM Sotheby's, Arizona",
       bron: "https://hagerty.com/media/?p=464593",
     },
     {
       datum: "31 juli 2021",
       auto: "quattro 20V uit 1991, de laatste rechtsgestuurde 20V uit de fabriek",
-      bedrag: "£ 163.125",
+      bedrag: "€ 191.000", origineel: "£ 163.125",
       veiling: "Iconic Auctioneers (Silverstone Auctions)",
       bron: "https://www.iconicauctioneers.com/1991-audi-quattro-20v-rec10661-1-silverston-0721",
     },

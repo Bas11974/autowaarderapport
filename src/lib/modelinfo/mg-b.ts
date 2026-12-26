@@ -92,7 +92,7 @@ export const MG_B: ModelInfo = {
     {
       datum: "januari 2024",
       auto: "Frontline MGB GT LE50 (restomod op basis van een GT uit 1973, geen originele MGB)",
-      bedrag: "£ 72.086",
+      bedrag: "€ 83.700", origineel: "£ 72.086",
       veiling: "The Market by Bonhams (inclusief opgeld)",
       bron: "https://themarket.co.uk/en/listings/frontline-mgb/gt-le50/52c0e00e-0ad7-4680-9855-b284ce5880a3",
     },

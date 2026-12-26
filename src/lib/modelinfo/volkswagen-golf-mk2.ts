@@ -87,7 +87,7 @@ export const VOLKSWAGEN_GOLF_MK2: ModelInfo = {
     {
       datum: "21 augustus 2023",
       auto: "Rallye Golf G60 uit 1989 met 99.100 mijl",
-      bedrag: "$ 39.500",
+      bedrag: "€ 36.200", origineel: "$ 39.500",
       veiling: "Cars & Bids",
       bron: "https://classic.com/veh/1989-volkswagen-rallye-golf-g60-wvwzzz1gzkb115542-nQN8QwW",
     },

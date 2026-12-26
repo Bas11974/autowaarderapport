@@ -90,14 +90,14 @@ export const PORSCHE_911_964: ModelInfo = {
     {
       datum: "maart 2018",
       auto: "Carrera RS 3.8 uit 1993 met 6.825 km",
-      bedrag: "$ 1.655.000",
+      bedrag: "€ 1.341.000", origineel: "$ 1.655.000",
       veiling: "RM Sotheby's, Amelia Island",
       bron: "https://rmsothebys.com/auctions/am18/lots/r0015-1993-porsche-911-carrera-rs-38/",
     },
     {
       datum: "2 december 2023",
       auto: "Turbo S Flachbau (X85) uit 1994 met 39 mijl",
-      bedrag: "$ 1.462.500",
+      bedrag: "€ 1.345.000", origineel: "$ 1.462.500",
       veiling: "RM Sotheby's, The White Collection, Houston",
       bron: "https://www.classic.com/a/rm-sothebys-the-white-collection-2023-8pJa0aW/lots/1992-porsche-911-carrera-rs-4a95yg4",
     },

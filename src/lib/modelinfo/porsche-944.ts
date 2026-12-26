@@ -89,14 +89,14 @@ export const PORSCHE_944: ModelInfo = {
     {
       datum: "10 januari 2022",
       auto: "944 Turbo uit 1989 in vrijwel nieuwstaat",
-      bedrag: "$ 140.944",
+      bedrag: "€ 125.000", origineel: "$ 140.944",
       veiling: "Bring a Trailer",
       bron: "https://www.sportscarmarket.com/?p=779408",
     },
     {
       datum: "27 oktober 2024",
       auto: "944 Turbo S uit 1988 met 24.000 mijl",
-      bedrag: "$ 75.500",
+      bedrag: "€ 69.800", origineel: "$ 75.500",
       veiling: "Bring a Trailer",
       bron: "https://www.classic.com/veh/1988-porsche-944-turbo-s-wp0aa2956jn151716-pEj0dN4",
     },

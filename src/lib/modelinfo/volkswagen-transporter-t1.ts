@@ -80,14 +80,14 @@ export const VOLKSWAGEN_T1: ModelInfo = {
     {
       datum: "2022",
       auto: "Samba met 21 ramen uit 1964 (Deluxe Microbus)",
-      bedrag: "$ 184.800",
+      bedrag: "€ 177.000", origineel: "$ 184.800",
       veiling: "RM Sotheby's, Arizona",
       bron: "https://rmsothebys.com/auctions/az22/lots/r0035-1964-volkswagen-type-2-deluxe-21window-microbus",
     },
     {
       datum: "januari 2025",
       auto: "Samba met 21 ramen en schuifdak uit 1967",
-      bedrag: "$ 145.600",
+      bedrag: "€ 141.000", origineel: "$ 145.600",
       veiling: "RM Sotheby's",
       bron: "https://classic.com/veh/1967-volkswagen-samba-conversion-257052732-knXVQbp",
     },

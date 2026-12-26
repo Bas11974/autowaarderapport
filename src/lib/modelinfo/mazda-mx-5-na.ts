@@ -71,7 +71,7 @@ export const MAZDA_MX5_NA: ModelInfo = {
     { naam: "UK Limited Edition", jaar: "1991", aantal: "250", tekst: "British Racing Green met lichtbruin leer, ter ere van het eerste jaar van de MX-5 in Groot-Brittannië." },
     { naam: "BBR Turbo", jaar: "1991", aantal: "850 (Groot-Brittannië)", tekst: "1.6 met Garrett-turbo, ongeveer 150 pk en 0 tot 96 km/u in 6,8 seconden." },
     { naam: "Le Mans", jaar: "1991", aantal: "24", tekst: "BBR Turbo in de oranje-groene kleuren van de Mazda 787B die in 1991 Le Mans won." },
-    { naam: "Limited Edition", jaar: "1993", aantal: "1.500", tekst: "Speciale serie; een exemplaar haalde bij Bring a Trailer $ 36.750, destijds een record voor een standaard MX-5." },
+    { naam: "Limited Edition", jaar: "1993", aantal: "1.500", tekst: "Speciale serie; een exemplaar haalde bij Bring a Trailer $ 36.750 (ruim € 30.000), destijds een record voor een standaard MX-5." },
     { naam: "Berkeley", jaar: "1998", aantal: "400", tekst: "Afscheidsserie voor Groot-Brittannië." },
   ],
   mijlpalen: [
@@ -86,7 +86,7 @@ export const MAZDA_MX5_NA: ModelInfo = {
     {
       datum: "juni 2024",
       auto: "MX-5 Miata uit 1990 met 38 mijl, sinds 1990 gestald",
-      bedrag: "$ 40.500",
+      bedrag: "€ 37.900", origineel: "$ 40.500",
       veiling: "Bring a Trailer (record voor een standaard NA op dat platform)",
       bron: "https://www.carscoops.com/2024/06/this-mazda-mx-5-na-sold-for-40500-but-thats-not-as-impressive-as-you-may-think/",
     },

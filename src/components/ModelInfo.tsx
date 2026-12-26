@@ -298,6 +298,7 @@ export function ModelInfo({ info, naam }: { info: Info; naam: string }) {
             {info.veilingen.map((v) => (
               <li key={v.auto + v.bedrag} className="rounded-lg border border-line bg-white p-4">
                 <p className="text-xl font-bold">{v.bedrag}</p>
+                {v.origineel && <p className="text-sm text-ink-soft">Omgerekend van {v.origineel}</p>}
                 <p className="text-ink/85">{v.auto}</p>
                 <p className="text-sm text-ink-soft">
                   {v.datum}, {v.veiling}.{" "}
@@ -308,7 +309,7 @@ export function ModelInfo({ info, naam }: { info: Info; naam: string }) {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-ink-soft">Veilingrecords zeggen weinig over de waarde van een gewone auto. Bijzondere herkomst en filmhistorie spelen daar een grote rol.</p>
+          <p className="mt-3 text-sm text-ink-soft">Veilingrecords zeggen weinig over de waarde van een gewone auto. Bijzondere herkomst en filmhistorie spelen daar een grote rol.{info.veilingen.some((v) => v.origineel) && " Bedragen in andere valuta zijn omgerekend naar euro met de koers van de Europese Centrale Bank op de veilingdatum, afgerond."}</p>
         </>
       )}
 

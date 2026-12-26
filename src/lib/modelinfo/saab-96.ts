@@ -87,7 +87,7 @@ export const SAAB_96: ModelInfo = {
     {
       datum: "20 maart 2026",
       auto: "96 uit 1966, opgebouwd volgens Monte Carlo 850-specificatie (geen fabrieks-Monte Carlo)",
-      bedrag: "$ 63.500",
+      bedrag: "€ 55.000", origineel: "$ 63.500",
       veiling: "Bring a Trailer",
       bron: "https://www.saabplanet.com/1966-saab-96-monte-carlo-style-bat-auction-63500/",
     },

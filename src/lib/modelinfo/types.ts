@@ -6,7 +6,8 @@
 export type Tijdlijnpunt = { jaar: string; titel: string; tekst: string };
 export type Motor = { naam: string; cc?: number; pk?: string; jaren: string; opmerking?: string };
 export type Actiemodel = { naam: string; jaar: string; aantal?: string; tekst: string };
-export type Veiling = { datum: string; auto: string; bedrag: string; veiling: string; bron: string };
+/** bedrag in euro; origineel: het bedrag in de valuta van de veiling, omgerekend met de ECB-koers van de veilingdatum. */
+export type Veiling = { datum: string; auto: string; bedrag: string; origineel?: string; veiling: string; bron: string };
 export type Bron = { titel: string; url: string };
 
 /** Een beeld dat Bas met Midjourney maakt en in beheer uploadt (slot = bestandsnaam). */

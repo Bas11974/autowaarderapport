@@ -93,7 +93,7 @@ export const BMW_Z3: ModelInfo = {
     {
       datum: "30 juli 2025",
       auto: "M Coupé uit 1999 met 650 mijl",
-      bedrag: "£ 51.188",
+      bedrag: "€ 59.400", origineel: "£ 51.188",
       veiling: "H&H Classics, Buxton",
       bron: "https://www.handh.co.uk/auction/lot/73-1999-bmw-z3m-coupe/?lot=62253",
     },

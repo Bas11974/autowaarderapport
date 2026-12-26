@@ -72,7 +72,7 @@ export const TRIUMPH_SPITFIRE: ModelInfo = {
     {
       datum: "20 augustus 2016",
       auto: "Spitfire 4 Mk2 uit 1965 met 9.000 mijl",
-      bedrag: "£ 22.400",
+      bedrag: "€ 25.900", origineel: "£ 22.400",
       veiling: "Historics, Brooklands",
       bron: "https://www.classic.com/a/historics-uk-brooklands-museum-20th-august-2016-vnm8eO4/lots/1965-triumph-spitfire-four-mk-ii-nQJXVgW",
     },

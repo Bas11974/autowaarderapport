@@ -94,14 +94,14 @@ export const VOLVO_240: ModelInfo = {
     {
       datum: "14 december 2020",
       auto: "242 Turbo uit 1983 met platte motorkap (homologatie-uitvoering)",
-      bedrag: "$ 21.000",
+      bedrag: "€ 17.300", origineel: "$ 21.000",
       veiling: "Bring a Trailer",
       bron: "https://hagerty.com/media/?p=351583",
     },
     {
       datum: "4 april 2025",
       auto: "245 DL stationwagen uit 1985",
-      bedrag: "$ 26.027",
+      bedrag: "€ 23.500", origineel: "$ 26.027",
       veiling: "Bring a Trailer",
       bron: "https://classic.com/veh/1985-volvo-245-dl-wagon-yv1ax8850f1656887-n1Mkkqn",
     },

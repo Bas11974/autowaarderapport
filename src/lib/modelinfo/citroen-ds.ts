@@ -93,7 +93,7 @@ export const CITROEN_DS: ModelInfo = {
     {
       datum: "2023",
       auto: "DS 19 cabriolet van Chapron uit 1965",
-      bedrag: "$ 291.000",
+      bedrag: "€ 268.000", origineel: "$ 291.000",
       veiling: "RM Sotheby's, Monterey",
       bron: "https://rmsothebys.com/auctions/mo23/lots/r0174-1965-citroen-ds-19-cabriolet-by-chapron",
     },

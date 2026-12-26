@@ -86,7 +86,7 @@ export const VOLKSWAGEN_T3: ModelInfo = {
     {
       datum: "25 september 2022",
       auto: "Club Joker Syncro van Westfalia uit 1986 met 800 mijl",
-      bedrag: "$ 55.500",
+      bedrag: "€ 57.300", origineel: "$ 55.500",
       veiling: "Bring a Trailer",
       bron: "https://classic.com/veh/1986-volkswagen-club-joker-3-syncro-westfalia-5-sp-nKJjz84",
     },

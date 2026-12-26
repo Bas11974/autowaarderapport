@@ -98,7 +98,7 @@ export const LANCIA_FULVIA: ModelInfo = {
     {
       datum: "november 2016",
       auto: "1.6 HF 'Fanalone' uit 1970",
-      bedrag: "$ 83.888",
+      bedrag: "€ 77.900", origineel: "$ 83.888",
       veiling: "RM Sotheby's, Milaan",
       bron: "https://www.hagerty.com/valuation-tools/past-sales/1970-lancia-fulvia/818540001891/3b562144-5843-4609-a2fb-0a14f6a841b0",
     },

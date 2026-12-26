@@ -99,14 +99,14 @@ export const BMW_E30: ModelInfo = {
     {
       datum: "8 juli 2026",
       auto: "M3 Sport Evolution uit 1990 met 4.503 km",
-      bedrag: "£ 404.375",
+      bedrag: "€ 473.000", origineel: "£ 404.375",
       veiling: "RM Sotheby's, Woodcote Park (Engeland)",
       bron: "https://rmsothebys.com/auctions/wp26/lots/r0021-1990-bmw-m3-sport-evolution",
     },
     {
       datum: "maart 2024",
       auto: "M3 Sport Evolution uit 1990",
-      bedrag: "$ 268.800",
+      bedrag: "€ 247.000", origineel: "$ 268.800",
       veiling: "RM Sotheby's, Miami",
       bron: "https://rmsothebys.com/auctions/mi24/lots/r0017-1990-bmw-m3-sport-evolution",
     },
@@ -147,7 +147,7 @@ export const BMW_E30: ModelInfo = {
   faq: [
     ["Hoeveel BMW E30's zijn er gebouwd?", "Volgens BMW 2.220.225, van eind 1982 tot 1994, in München, Regensburg en Zuid-Afrika. Elders noemt BMW 'meer dan 2,3 miljoen verkocht'."],
     ["Hoe herkent u een E30 van na de modelwijziging?", "Vanaf september 1987 (modeljaar 1988) heeft de E30 kunststof bumpers in plaats van chroom, een nieuwe voorschort en geen chromen sierlijsten meer."],
-    ["Welke E30 is het meest waard?", "De M3, en vooral de M3 Sport Evolution (600 stuks). Een goed bewaarde Sport Evolution bracht in 2026 bij RM Sotheby's £ 404.375 op. Bij de gewone modellen zijn 325i, Cabrio en Touring gewild."],
+    ["Welke E30 is het meest waard?", "De M3, en vooral de M3 Sport Evolution (600 stuks). Een goed bewaarde Sport Evolution bracht in 2026 bij RM Sotheby's omgerekend zo'n € 473.000 op (£ 404.375). Bij de gewone modellen zijn 325i, Cabrio en Touring gewild."],
     ["Waar let een taxateur op bij een E30?", "Op roest aan dorpels, wielkasten, achterpanelen en rond de ruiten, aanpassingen of ombouw (veel E30's zijn verlaagd of gemodificeerd), het onderhoud van de distributieriem bij de zescilinders, en of uitvoering en motor overeenkomen met de papieren."],
   ],
   bronnen: [

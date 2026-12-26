@@ -75,7 +75,7 @@ export const TOYOTA_CELICA_A20_A30: ModelInfo = {
     {
       datum: "29 november 2021",
       auto: "Celica GT uit 1974 met vijfbak",
-      bedrag: "$ 61.000",
+      bedrag: "€ 54.100", origineel: "$ 61.000",
       veiling: "Bring a Trailer",
       bron: "https://japanesenostalgiccar.com/a-1974-toyota-celica-has-sold-for-61000/",
     },

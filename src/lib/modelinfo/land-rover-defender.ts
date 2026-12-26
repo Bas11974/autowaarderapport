@@ -42,7 +42,7 @@ export const LAND_ROVER_DEFENDER: ModelInfo = {
     {
       kop: "Het einde in Solihull",
       tekst: [
-        "In 2015 bracht Land Rover drie afscheidsseries uit: Heritage, Adventure en Autobiography. Op 16 december 2015 werd de Defender 2,000,000 bij Bonhams verkocht voor £ 400.000, ten bate van het Rode Kruis en de Born Free Foundation.",
+        "In 2015 bracht Land Rover drie afscheidsseries uit: Heritage, Adventure en Autobiography. Op 16 december 2015 werd de Defender 2,000,000 bij Bonhams verkocht voor £ 400.000 (omgerekend zo'n € 549.000), ten bate van het Rode Kruis en de Born Free Foundation.",
         "Op 29 januari 2016 liep de laatste klassieke Defender van de band, het 2.016.933ste Series-model of Defender uit Solihull. Het is een 90 Heritage Soft Top die in de collectie van Jaguar Land Rover blijft. In 2018 bouwde Land Rover Classic nog maximaal 150 Defender Works V8's met een 5,0 liter V8. De nieuwe Defender uit 2020 is een geheel ander model.",
       ],
     },
@@ -90,15 +90,15 @@ export const LAND_ROVER_DEFENDER: ModelInfo = {
     { naam: "Defender 50th Anniversary", jaar: "1998", aantal: "385 voor Groot-Brittannië", tekst: "4,0 liter V8 met automaat, genummerd plaatje achterop en een rolkooi van Safety Devices." },
     { naam: "Heritage Edition", jaar: "2015", aantal: "400 voor Groot-Brittannië", tekst: "Geïnspireerd op de eerste Land Rover 'Huey' (HUE 166), met 2,2 liter diesel." },
     { naam: "Adventure Edition", jaar: "2015", aantal: "600 voor Groot-Brittannië", tekst: "Met eigen striping en leren interieur, als 90 en 110 Station Wagon." },
-    { naam: "Autobiography Edition", jaar: "2015", aantal: "80 voor Groot-Brittannië", tekst: "Alleen als 90 Station Wagon, met tweekleurige lak; vanaf £ 61.845." },
+    { naam: "Autobiography Edition", jaar: "2015", aantal: "80 voor Groot-Brittannië", tekst: "Alleen als 90 Station Wagon, met tweekleurige lak; vanaf £ 61.845 (toen omgerekend zo'n € 85.000)." },
     { naam: "Defender 2,000,000", jaar: "2015", aantal: "1", tekst: "Eenmalig exemplaar ter ere van het twee miljoenste Series-model of Defender uit Solihull." },
-    { naam: "Defender Works V8", jaar: "2018", aantal: "maximaal 150", tekst: "Bestaande Defenders met 5,0 liter V8 van 405 pk, vanaf £ 150.000 voor de 90." },
+    { naam: "Defender Works V8", jaar: "2018", aantal: "maximaal 150", tekst: "Bestaande Defenders met 5,0 liter V8 van 405 pk, vanaf £ 150.000 voor de 90 (toen omgerekend zo'n € 170.000)." },
   ],
   mijlpalen: [
     { jaar: "1983", titel: "One Ten", tekst: "Debuut op de autosalon van Genève." },
     { jaar: "1984", titel: "Ninety", tekst: "De korte wielbasis." },
     { jaar: "1990", titel: "Defender", tekst: "De naam wordt ingevoerd." },
-    { jaar: "2015", titel: "Twee miljoen", tekst: "Defender 2,000,000 verkocht voor £ 400.000." },
+    { jaar: "2015", titel: "Twee miljoen", tekst: "Defender 2,000,000 verkocht voor omgerekend zo'n € 549.000 (£ 400.000)." },
     { jaar: "2016", titel: "Einde", tekst: "29 januari, nummer 2.016.933." },
     { jaar: "2018", titel: "Works V8", tekst: "Maximaal 150 door Land Rover Classic." },
   ],
@@ -106,7 +106,7 @@ export const LAND_ROVER_DEFENDER: ModelInfo = {
     {
       datum: "16 december 2015",
       auto: "Defender 2,000,000 (eenmalig exemplaar, liefdadigheidsveiling)",
-      bedrag: "£ 400.000",
+      bedrag: "€ 549.000", origineel: "£ 400.000",
       veiling: "Bonhams, Londen",
       bron: "https://media.landrover.com/news/2015/12/land-rover-defender-2000000-sells-record-ps400000-bonhams-charity-auction",
     },

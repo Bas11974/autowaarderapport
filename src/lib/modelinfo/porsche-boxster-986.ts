@@ -81,7 +81,7 @@ export const PORSCHE_BOXSTER_986: ModelInfo = {
     {
       datum: "23 september 2025",
       auto: "Boxster S 50 jaar 550 Spyder uit 2004, nummer 952, met 50.000 mijl",
-      bedrag: "£ 20.950 (omgerekend)",
+      bedrag: "€ 24.000", origineel: "£ 20.950 (omgerekend)",
       veiling: "Bring a Trailer",
       bron: "https://www.theclassicvaluer.com/vehicle-details/bring-a-trailer-2025-09-23-porsche-boxster-986-s-anniversary-edition-1a875a",
     },

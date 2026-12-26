@@ -87,7 +87,7 @@ export const BMW_3_SERIE_E46: ModelInfo = {
     {
       datum: "24 augustus 2025",
       auto: "M3 coupé uit 2002 in Titanium Silver",
-      bedrag: "£ 30.375",
+      bedrag: "€ 35.100", origineel: "£ 30.375",
       veiling: "Iconic Auctioneers, Silverstone",
       bron: "https://www.iconicauctioneers.com/2002-bmw-m3-rec15313-1-silverston-0825",
     },

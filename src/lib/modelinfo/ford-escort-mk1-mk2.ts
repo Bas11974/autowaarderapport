@@ -89,14 +89,14 @@ export const FORD_ESCORT_MK1_MK2: ModelInfo = {
     {
       datum: "19 juli 2025",
       auto: "RS1800 uit 1976, voormalige persauto van Ford",
-      bedrag: "£ 276.848",
+      bedrag: "€ 320.000", origineel: "£ 276.848",
       veiling: "Historics, Windsorview Lakes",
       bron: "https://www.octane-magazine.com/news/mk2-ford-escort-rs1800-sells-for-world-record-276848-at-auction/",
     },
     {
       datum: "24 augustus 2024",
       auto: "RS2000 automaat uit 1976, de eigen auto van Henry Ford II",
-      bedrag: "£ 59.063",
+      bedrag: "€ 69.700", origineel: "£ 59.063",
       veiling: "Iconic Auctioneers, Silverstone",
       bron: "https://iconicauctioneers.com/1976-ford-escort-rs2000-rec13232-5-silverston-0824",
     },

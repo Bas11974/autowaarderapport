@@ -78,14 +78,14 @@ export const TOYOTA_LAND_CRUISER_KLASSIEK: ModelInfo = {
     {
       datum: "januari 2016",
       auto: "FJ40 uit 1978, gerestaureerd, matching numbers",
-      bedrag: "$ 82.500",
+      bedrag: "€ 75.600", origineel: "$ 82.500",
       veiling: "RM Sotheby's, Arizona",
       bron: "https://rmsothebys.com/auctions/az16/lots/r124-1978-toyota-fj40-land-cruiser/",
     },
     {
       datum: "augustus 2015",
       auto: "FJ40 uit 1968, gerestaureerd met nieuwe originele onderdelen",
-      bedrag: "$ 74.250",
+      bedrag: "€ 66.600", origineel: "$ 74.250",
       veiling: "RM Sotheby's, Monterey",
       bron: "https://rmsothebys.com/auctions/mo15/lots/r197-1968-toyota-fj40-land-cruiser/",
     },

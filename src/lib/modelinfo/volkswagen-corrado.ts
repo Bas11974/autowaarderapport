@@ -75,7 +75,7 @@ export const VOLKSWAGEN_CORRADO: ModelInfo = {
     {
       datum: "8 november 2025",
       auto: "Corrado VR6 uit 1995, handgeschakeld",
-      bedrag: "£ 27.000",
+      bedrag: "€ 30.700", origineel: "£ 27.000",
       veiling: "Iconic Auctioneers",
       bron: "https://www.theclassicvaluer.com/vehicle-details/iconic-auctioneers-2025-11-08-volkswagen-corrado-vr6-e0c409",
     },

@@ -90,14 +90,14 @@ export const PORSCHE_911_993: ModelInfo = {
     {
       datum: "2016",
       auto: "911 GT2 uit 1995",
-      bedrag: "$ 2.476.320 (£ 1.848.000)",
+      bedrag: "€ 2.224.000", origineel: "$ 2.476.320 (£ 1.848.000)",
       veiling: "RM Sotheby's, Londen",
       bron: "https://www.hagerty.com/media/?p=8236",
     },
     {
       datum: "mei 2024",
       auto: "911 GT2 Clubsport uit 1996",
-      bedrag: "$ 2.012.500",
+      bedrag: "€ 1.858.000", origineel: "$ 2.012.500",
       veiling: "RM Sotheby's, Monaco",
       bron: "https://rmsothebys.com/auctions/mo24/lots/r0001-1996-porsche-911-gt2-clubsport/",
     },

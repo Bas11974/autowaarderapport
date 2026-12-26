@@ -87,7 +87,7 @@ export const JAGUAR_E_TYPE: ModelInfo = {
     {
       datum: "19 januari 2017",
       auto: "E-Type Lightweight uit 1963, winnaar van het Australian GT Championship",
-      bedrag: "$ 7.370.000",
+      bedrag: "€ 6.909.000", origineel: "$ 7.370.000",
       veiling: "Bonhams, Scottsdale (duurste E-Type ooit op een veiling)",
       bron: "https://hagerty.com/media/?p=3544",
     },
@@ -128,7 +128,7 @@ export const JAGUAR_E_TYPE: ModelInfo = {
   faq: [
     ["Hoeveel E-Types zijn er gebouwd?", "Ongeveer 72.500, van 1961 tot 1975: zo'n 38.400 Series 1, 18.800 Series 2 en 15.300 Series 3. De bronnen verschillen onderling enkele tientallen auto's."],
     ["Wat is het verschil tussen Series 1, 2 en 3?", "De Series 1 (1961 tot 1968) is de oorspronkelijke vorm, met 3,8 of 4,2 liter. De Series 2 (1968 tot 1971) is aangepast voor de Amerikaanse regels, met doorlopende bumpers en een grotere grille. De Series 3 (1971 tot 1975) heeft een V12 en alleen de lange wielbasis."],
-    ["Welke E-Type is het meest waard?", "Van de gewone modellen meestal de vroege Series 1-roadster. De duurste ooit was een Lightweight-racewagen uit 1963, die in 2017 bij Bonhams $ 7,37 miljoen opbracht."],
+    ["Welke E-Type is het meest waard?", "Van de gewone modellen meestal de vroege Series 1-roadster. De duurste ooit was een Lightweight-racewagen uit 1963, die in 2017 bij Bonhams omgerekend zo'n € 6,9 miljoen opbracht ($ 7,37 miljoen)."],
     ["Waar let een taxateur op bij een E-Type?", "Op roest in de dorpels, bodem en de middensectie, matching numbers van motor en carrosserie, de kwaliteit van eerdere restauraties en of een auto later is omgebouwd, bijvoorbeeld van coupé naar roadster of van links- naar rechtsgestuurd."],
   ],
   bronnen: [

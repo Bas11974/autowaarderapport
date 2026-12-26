@@ -97,14 +97,14 @@ export const MERCEDES_G_KLASSE: ModelInfo = {
     {
       datum: "30 november 2019",
       auto: "G 63 AMG 6x6 uit 2015 met minder dan 225 km",
-      bedrag: "$ 748.750",
+      bedrag: "€ 681.000", origineel: "$ 748.750",
       veiling: "RM Sotheby's, Abu Dhabi",
       bron: "https://rmsothebys.com/auctions/ad19/lots/r0012-2015-mercedesbenz-g63-amg-66/",
     },
     {
       datum: "2024",
       auto: "500 GE 6.0 AMG uit 1993",
-      bedrag: "$ 218.500",
+      bedrag: "€ 203.000", origineel: "$ 218.500",
       veiling: "RM Sotheby's, Dubai",
       bron: "https://rmsothebys.com/auctions/ds24/lots/r0012-1993-mercedesbenz-500-ge-60-amg/",
     },

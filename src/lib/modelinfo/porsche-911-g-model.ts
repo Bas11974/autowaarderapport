@@ -91,14 +91,14 @@ export const PORSCHE_911_G: ModelInfo = {
     {
       datum: "RM Sotheby's",
       auto: "911 Carrera Club Sport uit 1988",
-      bedrag: "$ 434.000",
+      bedrag: "€ 399.000", origineel: "$ 434.000",
       veiling: "RM Sotheby's, Porsche-veiling",
       bron: "https://roarington.com/media-house/stories/porsche-like-gold-perhaps-even-better-and-rm-sothebys-is-savouring-the",
     },
     {
       datum: "december 2015",
       auto: "911 Turbo uit 1975",
-      bedrag: "$ 330.000",
+      bedrag: "€ 300.000", origineel: "$ 330.000",
       veiling: "RM Sotheby's, New York",
       bron: "https://www.classic.com/a/rm-sothebys-new-york-driven-by-disruption-2015-anO1Ap9/lots/1973-porsche-911-carrera-rs-27-touring-nlZ2Zyp",
     },

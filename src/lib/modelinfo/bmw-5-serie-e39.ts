@@ -81,14 +81,14 @@ export const BMW_5_SERIE_E39: ModelInfo = {
     {
       datum: "27 april 2025",
       auto: "M5 uit 2002 in Le Mans Blue met 59.308 mijl",
-      bedrag: "£ 25.750",
+      bedrag: "€ 30.200", origineel: "£ 25.750",
       veiling: "Collecting Cars",
       bron: "https://classic.com/a/collecting-cars-auctions-e45zAkn/lots/2002-bmw-m5-WR8a1l4",
     },
     {
       datum: "9 november 2025",
       auto: "M5 uit 2000 in Avus Blue, rechtsgestuurd",
-      bedrag: "£ 17.437",
+      bedrag: "€ 19.800", origineel: "£ 17.437",
       veiling: "Iconic Auctioneers",
       bron: "https://www.theclassicvaluer.com/vehicle-details/iconic-auctioneers-2025-11-09-bmw-5-series-e39-m5-a99a97",
     },

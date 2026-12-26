@@ -80,14 +80,14 @@ export const JAGUAR_XJ_SERIES: ModelInfo = {
     {
       datum: "november 2025",
       auto: "XJ-C coupé",
-      bedrag: "£ 157.500 (inclusief kosten)",
+      bedrag: "€ 178.000 (inclusief kosten)", origineel: "£ 157.500 (inclusief kosten)",
       veiling: "Iconic Auctioneers, NEC Birmingham",
       bron: "https://jec.org.uk/2025/iconic-auctioneers-at-the-nec-2025-celebrity-cats-record-prices-and-what-they-tell-us-about-the-market/",
     },
     {
       datum: "30 april 2024",
       auto: "XJ-C 5.3 uit 1978",
-      bedrag: "£ 27.100",
+      bedrag: "€ 31.700", origineel: "£ 27.100",
       veiling: "The Market (Bonhams), online",
       bron: "https://themarket.co.uk//listings/jaguar/xjc-53/4b1237e6-54a9-4559-ba05-d40df3f3d6ae",
     },

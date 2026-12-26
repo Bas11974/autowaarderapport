@@ -86,7 +86,7 @@ export const OPEL_MANTA_B: ModelInfo = {
     {
       datum: "februari 2024",
       auto: "Manta 400 uit 1982, origineel en nooit in wedstrijden gebruikt",
-      bedrag: "£ 90.000",
+      bedrag: "€ 105.000", origineel: "£ 90.000",
       veiling: "Iconic Auctioneers, Stoneleigh",
       bron: "https://iconicauctioneers.com/1982-opel-manta-rec13270-1-stoneleigh-0224",
     },

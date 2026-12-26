@@ -88,14 +88,14 @@ export const FIAT_500_KLASSIEK: ModelInfo = {
     {
       datum: "2023",
       auto: "Fiat 500 Jolly-strandauto van Ghia uit 1959",
-      bedrag: "$ 164.095",
+      bedrag: "€ 151.000", origineel: "$ 164.095",
       veiling: "Bonhams, The Zoute Sale (België)",
       bron: "https://www.conceptcarz.com/profile/32822,15424/fiat-500.aspx",
     },
     {
       datum: "2022",
       auto: "Fiat 500 Jolly uit 1959, carrosserie van Ghia",
-      bedrag: "$ 145.600",
+      bedrag: "€ 140.000", origineel: "$ 145.600",
       veiling: "Gooding & Company, Amelia Island (Verenigde Staten)",
       bron: "https://www.goodingco.com/lot/1959-fiat-500-jolly",
     },

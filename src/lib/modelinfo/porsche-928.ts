@@ -85,14 +85,14 @@ export const PORSCHE_928: ModelInfo = {
     {
       datum: "augustus 2022",
       auto: "928 GTS uit 1995",
-      bedrag: "$ 406.500",
+      bedrag: "€ 399.000", origineel: "$ 406.500",
       veiling: "RM Sotheby's, Monterey",
       bron: "https://rmsothebys.com/auctions/mo22/lots/r0106-1995-porsche-928-gts/",
     },
     {
       datum: "2021",
       auto: "928 uit 1979 uit de film Risky Business (filmauto)",
-      bedrag: "$ 1,98 miljoen",
+      bedrag: "€ 1.666.000", origineel: "$ 1,98 miljoen",
       veiling: "Barrett-Jackson",
       bron: "https://www.stuttcars.com/?p=597722",
     },

@@ -78,14 +78,14 @@ export const MERCEDES_W126: ModelInfo = {
     {
       datum: "2022",
       auto: "560 SEC AMG 6.0 'Wide-Body' uit 1987 (AMG-ombouw)",
-      bedrag: "$ 720.000",
+      bedrag: "€ 691.000", origineel: "$ 720.000",
       veiling: "RM Sotheby's, Miami",
       bron: "https://rmsothebys.com/auctions/mi22/lots/r0014-1987-mercedesbenz-560-sec-amg-60-widebody",
     },
     {
       datum: "1 maart 2024",
       auto: "560 SEC 6.0 AMG 'Wide-Body' uit 1990 (AMG-ombouw)",
-      bedrag: "$ 582.500",
+      bedrag: "€ 539.000", origineel: "$ 582.500",
       veiling: "RM Sotheby's, Miami",
       bron: "https://rmsothebys.com/en/auctions/mi24/miami/lots/r0090-1990-mercedes-benz-560-sec-amg-60-wide-body/1445733",
     },

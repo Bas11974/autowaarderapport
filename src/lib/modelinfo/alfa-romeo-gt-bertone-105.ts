@@ -94,7 +94,7 @@ export const ALFA_GT_BERTONE: ModelInfo = {
     {
       datum: "augustus 2014",
       auto: "Giulia GTA 1300 Junior Stradale uit 1968 met 7.325 mijl",
-      bedrag: "$ 220.000",
+      bedrag: "€ 164.000", origineel: "$ 220.000",
       veiling: "RM Sotheby's, Monterey",
       bron: "https://rmsothebys.com/auctions/mo14/lots/r110-1968-alfa-romeo-giulia-gta-1300-junior-stradale-by-bertone",
     },

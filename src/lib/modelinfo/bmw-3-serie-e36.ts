@@ -87,14 +87,14 @@ export const BMW_3_SERIE_E36: ModelInfo = {
     {
       datum: "24 januari 2025",
       auto: "M3 uit 1995",
-      bedrag: "$ 89.600",
+      bedrag: "€ 85.600", origineel: "$ 89.600",
       veiling: "RM Sotheby's Arizona",
       bron: "https://classic.com/a/rm-sothebys-arizona-2025-knXe91W/lots/1995-bmw-m3-4Zl6M9W",
     },
     {
       datum: "9 april 2025",
       auto: "M3 Evolution cabriolet uit 1999 met 43.000 mijl",
-      bedrag: "£ 18.675",
+      bedrag: "€ 21.600", origineel: "£ 18.675",
       veiling: "H&H Classics, Duxford",
       bron: "https://www.handh.co.uk/auction/lot/104-1999-bmw-m3-evolution-convertible/?lot=61637",
     },

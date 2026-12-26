@@ -91,7 +91,7 @@ export const ALFA_SPIDER_105: ModelInfo = {
     {
       datum: "15 september 2023",
       auto: "1600 Duetto uit 1966 (Iseli Collection)",
-      bedrag: "CHF 92.000",
+      bedrag: "€ 96.300", origineel: "CHF 92.000",
       veiling: "RM Sotheby's, St. Moritz",
       bron: "https://rmsothebys.com/en/auctions/sm23/st--moritz/lots/p0011-1966-alfa-romeo-1600-duetto-spider/1339338",
     },

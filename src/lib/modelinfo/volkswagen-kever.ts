@@ -103,14 +103,14 @@ export const VOLKSWAGEN_KEVER: ModelInfo = {
     {
       datum: "augustus 2025",
       auto: "Kever uit 1969, omgebouwd tot limousine met vier deuren",
-      bedrag: "$ 300.000",
-      veiling: "veiling in de Verenigde Staten",
+      bedrag: "€ 257.000", origineel: "$ 300.000",
+      veiling: "Heritage Auctions, Verenigde Staten",
       bron: "https://www.theautopian.com/a-volkswagen-beetle-sold-for-300000-at-auction-setting-a-new-record/",
     },
     {
-      datum: "eerder record",
+      datum: "december 2022",
       auto: "Herbie uit de films van Disney",
-      bedrag: "$ 212.500",
+      bedrag: "€ 200.000", origineel: "$ 212.500",
       veiling: "veiling in de Verenigde Staten",
       bron: "https://www.theautopian.com/the-most-expensive-vw-beetle-ever-sold-is-a-ratty-herbie-from-the-ceiling-of-planet-hollywood-check-it-out/",
     },

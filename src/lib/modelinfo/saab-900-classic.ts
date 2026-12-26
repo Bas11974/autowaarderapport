@@ -87,7 +87,7 @@ export const SAAB_900_CLASSIC: ModelInfo = {
     {
       datum: "augustus 2022",
       auto: "900 Turbo cabriolet uit 1987 met 246 mijl op de teller",
-      bedrag: "$ 145.000",
+      bedrag: "€ 142.000", origineel: "$ 145.000",
       veiling: "Bring a Trailer",
       bron: "https://www.thedrive.com/news/someone-paid-145000-for-a-1987-saab-900-on-bring-a-trailer",
     },

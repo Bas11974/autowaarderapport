@@ -91,14 +91,14 @@ export const MERCEDES_W124: ModelInfo = {
     {
       datum: "24 oktober 2019",
       auto: "E 60 AMG uit 1995",
-      bedrag: "£ 138.000",
+      bedrag: "€ 160.000", origineel: "£ 138.000",
       veiling: "RM Sotheby's, Londen",
       bron: "https://rmsothebys.com/auctions/lf19/lots/r0013-1995-mercedesbenz-e-60-amg/",
     },
     {
       datum: "2026",
       auto: "500 E van Jerry Seinfeld",
-      bedrag: "$ 320.000",
+      bedrag: "€ 281.000", origineel: "$ 320.000",
       veiling: "Amelia Island",
       bron: "https://www.motor1.com/news/790033/jerry-seinfeld-mercedes-sold/",
     },

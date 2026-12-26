@@ -21,7 +21,7 @@ export const FORD_MUSTANG_1: ModelInfo = {
     {
       kop: "Een auto voor een nieuwe generatie",
       tekst: [
-        "In oktober 1962 liet Ford in Watkins Glen een eerste concept met de naam Mustang zien, een tweezitter met middenmotor. Het productiemodel kreeg een heel andere opzet: een betaalbare auto met lange motorkap en korte achterkant, op de techniek van de Falcon. De standaardmotor was een zescilinder van 170 kubieke inch, de auto woog 2.572 pond.",
+        "In oktober 1962 liet Ford in Watkins Glen een eerste concept met de naam Mustang zien, een tweezitter met middenmotor. Het productiemodel kreeg een heel andere opzet: een betaalbare auto met lange motorkap en korte achterkant, op de techniek van de Falcon. De standaardmotor was een zescilinder van 170 kubieke inch, de auto woog 2.572 pond (ongeveer 1.170 kg).",
         "Op 17 april 1964 werd de Mustang gepresenteerd op de wereldtentoonstelling in New York en stond hij tegelijk bij de dealers. Ford kocht voor het eerst tegelijk zendtijd op alle drie de grote Amerikaanse tv-zenders. Er waren eerst een hardtop en een cabriolet; in juni volgde de fastback.",
       ],
     },
@@ -41,8 +41,8 @@ export const FORD_MUSTANG_1: ModelInfo = {
     {
       kop: "De grootste Mustang en het einde",
       tekst: [
-        "In 1971 werd de Mustang de grootste ooit: bijna een voet langer en ongeveer 700 pond zwaarder dan het origineel. Boss 302, Boss 429 en de Shelby's verdwenen; nieuw was de Boss 351. In 1972 kwam het Sprint-pakket in rood, wit en blauw.",
-        "Brandstoftekorten, hogere verzekeringspremies en emissie-eisen maakten een einde aan het muscle-car-tijdperk. 1973 was het laatste jaar van de eerste generatie en van de cabriolet. De Mustang II uit 1974 was 19 inch korter, 490 pond lichter en had geen V8 meer.",
+        "In 1971 werd de Mustang de grootste ooit: bijna een voet langer en ongeveer 700 pond (320 kg) zwaarder dan het origineel. Boss 302, Boss 429 en de Shelby's verdwenen; nieuw was de Boss 351. In 1972 kwam het Sprint-pakket in rood, wit en blauw.",
+        "Brandstoftekorten, hogere verzekeringspremies en emissie-eisen maakten een einde aan het muscle-car-tijdperk. 1973 was het laatste jaar van de eerste generatie en van de cabriolet. De Mustang II uit 1974 was 19 inch korter, 220 kg lichter en had geen V8 meer.",
       ],
     },
   ],
@@ -76,7 +76,7 @@ export const FORD_MUSTANG_1: ModelInfo = {
     { jaar: "1964 tot 1966", titel: "De eerste Mustang", tekst: "De compacte eerste versie, als hardtop, cabriolet en fastback." },
     { jaar: "1967 tot 1968", titel: "Groter", tekst: "Langere neus, grotere grille, drievoudige achterlichten; de fastback krijgt een doorlopende daklijn." },
     { jaar: "1969 tot 1970", titel: "Muscle car", tekst: "Nieuwe carrosserie, fastback heet SportsRoof; Mach 1, Boss en Grande. Vanaf 1970 de Shaker-luchtinlaat op motoren vanaf 351." },
-    { jaar: "1971 tot 1973", titel: "De grootste", tekst: "Bijna een voet langer en zo'n 700 pond zwaarder dan het origineel." },
+    { jaar: "1971 tot 1973", titel: "De grootste", tekst: "Bijna een voet langer en zo'n 320 kg zwaarder dan het origineel." },
   ],
   actiemodellen: [
     { naam: "Shelby GT350", jaar: "1965 tot 1970", tekst: "Op basis van de fastback, met 289 V8 van 306 pk. Drie SCCA-kampioenschappen op rij." },
@@ -100,14 +100,14 @@ export const FORD_MUSTANG_1: ModelInfo = {
     {
       datum: "10 januari 2020",
       auto: "De Mustang GT uit 1968 uit de film Bullitt",
-      bedrag: "$ 3.740.000",
+      bedrag: "€ 3.372.000", origineel: "$ 3.740.000",
       veiling: "Mecum, Kissimmee (inclusief opgeld; duurste Mustang ooit)",
       bron: "https://hagerty.com/media/?p=7364",
     },
     {
       datum: "januari 2019",
       auto: "Shelby GT500 'Super Snake' uit 1967",
-      bedrag: "$ 2.200.000",
+      bedrag: "€ 1.926.000", origineel: "$ 2.200.000",
       veiling: "Mecum, Kissimmee",
       bron: "https://www.bloomberg.com/news/articles/2020-01-10/steve-mcqueen-bullitt-mustang-sells-for-3-4-million",
     },
@@ -148,7 +148,7 @@ export const FORD_MUSTANG_1: ModelInfo = {
   faq: [
     ["Wanneer kwam de eerste Mustang?", "Op 17 april 1964, op de wereldtentoonstelling in New York. Deze vroege auto's worden vaak 1964½ genoemd."],
     ["Wat is het verschil tussen een Mach 1, Boss en Shelby?", "De Mach 1 was een sportieve uitvoering van Ford met keuze uit veel motoren. De Boss 302 en Boss 429 waren kleine series voor de autosport. De Shelby GT350 en GT500 werden door Carroll Shelby aangepast. Shelby en Boss zijn het zeldzaamst en het meest waard."],
-    ["Wat is de duurste Mustang ooit?", "De groene Mustang GT uit de film Bullitt, verkocht op 10 januari 2020 bij Mecum voor $ 3,74 miljoen inclusief opgeld."],
+    ["Wat is de duurste Mustang ooit?", "De groene Mustang GT uit de film Bullitt, verkocht op 10 januari 2020 bij Mecum voor omgerekend zo'n € 3,4 miljoen inclusief opgeld ($ 3,74 miljoen)."],
     ["Waar let een taxateur op bij een klassieke Mustang?", "Op roest, de originaliteit van motor en uitvoering (een 'clone' van een Shelby, Boss of Mach 1 is veel minder waard), de codes op het typeplaatje en de papieren, en de kwaliteit van eerdere restauraties."],
   ],
   bronnen: [

@@ -97,14 +97,14 @@ export const VOLKSWAGEN_GOLF_MK1: ModelInfo = {
     {
       datum: "februari 2025",
       auto: "Golf GTI Campaign uit 1983",
-      bedrag: "£ 23.848",
+      bedrag: "€ 28.700", origineel: "£ 23.848",
       veiling: "The Market, Verenigd Koninkrijk (inclusief opgeld)",
       bron: "https://themarket.co.uk/en/listings/volkswagen/golf-gti-mk1-campaign/66783966-b5ec-4e3e-855a-ba6d36e4768a",
     },
     {
       datum: "september 2019",
       auto: "Rabbit GTI uit 1983, één eigenaar",
-      bedrag: "$ 33.000",
+      bedrag: "€ 29.900", origineel: "$ 33.000",
       veiling: "Bring a Trailer, Verenigde Staten",
       bron: "https://www.motoringresearch.com/car-news/record-breaking-volkswagen-rabbit-gti/",
     },

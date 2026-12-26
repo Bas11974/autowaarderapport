@@ -87,14 +87,14 @@ export const VOLVO_P1800: ModelInfo = {
     {
       datum: "juni 2014",
       auto: "1800ES uit 1973 met 13.000 mijl",
-      bedrag: "$ 92.400",
+      bedrag: "€ 68.300", origineel: "$ 92.400",
       veiling: "Bonhams, Greenwich Concours d'Elegance",
       bron: "https://www.volvocars.com/intl/media/press-releases/E5DF0C12F299B334/",
     },
     {
       datum: "2018",
       auto: "1800ES uit 1972",
-      bedrag: "$ 92.400",
+      bedrag: "€ 79.300", origineel: "$ 92.400",
       veiling: "Bonhams, The Quail",
       bron: "https://hagerty.com/media/?p=5299",
     },

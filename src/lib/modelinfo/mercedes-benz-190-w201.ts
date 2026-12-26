@@ -88,7 +88,7 @@ export const MERCEDES_190_W201: ModelInfo = {
     {
       datum: "17 november 2023",
       auto: "190 E 2.5-16 Evolution II uit 1990",
-      bedrag: "$ 544.000",
+      bedrag: "€ 500.000", origineel: "$ 544.000",
       veiling: "RM Sotheby's, Las Vegas",
       bron: "https://rmsothebys.com/auctions/lv23/lots/r0002-1990-mercedesbenz-190-e-2516-evolution-ii",
     },

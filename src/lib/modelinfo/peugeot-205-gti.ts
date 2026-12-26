@@ -83,7 +83,7 @@ export const PEUGEOT_205_GTI: ModelInfo = {
     {
       datum: "juli 2017",
       auto: "205 GTI 1.9 uit 1988 met 5.726 mijl",
-      bedrag: "£ 38.480",
+      bedrag: "€ 43.800", origineel: "£ 38.480",
       veiling: "Silverstone Auctions, Silverstone Classic",
       bron: "https://www.iconicauctioneers.com/1988-peugeot-205-rec06106-1-silverston-0717",
     },

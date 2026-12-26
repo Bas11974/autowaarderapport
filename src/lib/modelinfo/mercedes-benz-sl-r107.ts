@@ -92,14 +92,14 @@ export const MERCEDES_SL_R107: ModelInfo = {
     {
       datum: "augustus 2024",
       auto: "560 SL uit 1989 met 122 mijl (196 km) op de teller",
-      bedrag: "$ 260.400",
+      bedrag: "€ 236.000", origineel: "$ 260.400",
       veiling: "Broad Arrow, Monterey",
       bron: "https://www.hagerty.co.uk/articles/market-analysis/a-122-mile-mercedes-pushes-the-envelope-on-the-value-of-low-mileage",
     },
     {
       datum: "2022",
       auto: "560 SL uit 1989 met minder dan 10.000 mijl",
-      bedrag: "$ 145.600",
+      bedrag: "€ 140.000", origineel: "$ 145.600",
       veiling: "RM Sotheby's, Arizona",
       bron: "https://rmsothebys.com/auctions/az22/lots/r0057-1989-mercedesbenz-560-sl/",
     },
