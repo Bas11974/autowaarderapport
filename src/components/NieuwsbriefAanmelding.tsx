@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PrivacyRegel } from "./PrivacyRegel";
 
 /** Losse aanmelding, voor de footer en de nieuwspagina. */
 export function NieuwsbriefAanmelding({ donker = false }: { donker?: boolean }) {
@@ -65,6 +66,7 @@ export function NieuwsbriefAanmelding({ donker = false }: { donker?: boolean }) 
       >
         {status === "bezig" ? "Bezig met aanmelden…" : "Meld me aan voor de nieuwsbrief"}
       </button>
+      <PrivacyRegel nieuwsbrief={false} donker={donker} />
     </form>
   );
 }

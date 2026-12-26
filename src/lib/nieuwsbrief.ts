@@ -4,6 +4,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 export type Frequentie = "week" | "maand";
 
+/** De tekst die de bezoeker zag toen hij voor de nieuwsbrief koos. Bij een wijziging van de tekst in NieuwsbriefKeuze ook hier aanpassen. */
+export const TOESTEMMING_TEKST = "Nieuws over autowaarde, bijtelling en de youngtimerregeling. Met de nieuwste berichten van onze site. Afmelden kan in elke mail.";
+
 const geheim = () => process.env.CRON_SECRET ?? process.env.SUPABASE_SECRET_KEY ?? "lokaal";
 
 /** Token voor de afmeldlink, zodat niemand een ander kan afmelden. */
@@ -27,6 +30,11 @@ export function afmeldUrl(email: string) {
  */
 export async function aanmelden(client: SupabaseClient, email: string, bron: string, frequentie: Frequentie = "week") {
   const adres = email.trim().toLowerCase();
+  // Bewijs van toestemming (art. 7 lid 1 AVG): wanneer, waar en met welke tekst. Kolommen uit supabase/019_toestemming.sql.
+  const bewijs = { toestemming_op: new Date().toISOString(), toestemming_tekst: `${TOESTEMMING_TEKST} Frequentie: ${frequentie}.` };
+  const { error: e0 } = await client.from("nieuwsbrief").upsert({ email: adres, bron, frequentie, ...bewijs });
+  if (!e0) return true;
+  console.warn("[nieuwsbrief] opslaan met toestemmingsbewijs mislukt (draai 019_toestemming.sql):", e0.message);
   const { error } = await client.from("nieuwsbrief").upsert({ email: adres, bron, frequentie });
   if (error) {
     console.warn("[nieuwsbrief] opslaan met frequentie mislukt, zonder geprobeerd:", error.message);

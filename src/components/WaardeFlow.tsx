@@ -10,6 +10,7 @@ import { Prijs } from "./Prijs";
 import { BtwSchakelaar } from "./BtwSchakelaar";
 import { AutoKaart } from "./AutoKaart";
 import { NieuwsbriefKeuze, type Frequentie } from "./NieuwsbriefKeuze";
+import { PrivacyRegel } from "./PrivacyRegel";
 import { Kentekenplaat } from "./Kentekenplaat";
 import { EenheidKeuze } from "./EenheidKeuze";
 import { naarKm, type Eenheid } from "@/lib/tellerstand";
@@ -543,6 +544,7 @@ function Gegevens({
         />
       </Veld>
       <NieuwsbriefKeuze waarde={frequentie} onKies={setFrequentie} />
+      <PrivacyRegel />
       {fout && (
         <p role="alert" className="text-alert">
           {fout}
@@ -623,6 +625,7 @@ function Storing({
           <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-md border border-line px-3 py-2.5 text-lg" />
         </Veld>
         <NieuwsbriefKeuze waarde={frequentie} onKies={setFrequentie} />
+      <PrivacyRegel />
         {fout && <p className="text-alert">{fout}</p>}
         <button type="submit" disabled={bezig} className="rounded-md bg-ink px-6 py-3 text-lg font-semibold text-white hover:bg-ink/90 disabled:opacity-60">
           {bezig ? "Bezig met versturen…" : "Stuur mijn rapport later"}
