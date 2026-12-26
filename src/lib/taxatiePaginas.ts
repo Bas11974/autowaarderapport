@@ -309,7 +309,7 @@ ${tabel(`
 
 <h2>Andere fiscale situaties</h2>
 <ul class="checklist">
-  <li><strong>Auto naar privé of naar de zaak:</strong> bij een overdracht tussen privé en onderneming moet de waarde zakelijk onderbouwd zijn.</li>
+  <li><strong><a href="/taxatie/auto-van-zaak-naar-prive">Auto naar privé</a> of naar de zaak:</strong> bij een overdracht tussen privé en onderneming moet de waarde zakelijk onderbouwd zijn.</li>
   <li><strong>Pseudo-eindheffing:</strong> voor een auto van de zaak ouder dan 25 jaar betaalt de werkgever 12% over de WEV in plaats van over de cataloguswaarde. Zie <a href="/pseudo-eindheffing">pseudo-eindheffing</a>.</li>
   <li><strong>Bijtelling algemeen:</strong> zie <a href="/bijtelling">bijtelling</a> en <a href="/greentimer">greentimer</a>.</li>
   <li><strong>BPM bij import:</strong> daarvoor gelden aparte, strengere eisen. Zie <a href="/taxatie/bpm-import">taxatierapport voor BPM</a>.</li>
@@ -443,6 +443,126 @@ ${tarieftabel()}
       { q: "Kan het sneller?", a: `Het uitgebreid waarderapport kunt u met spoed aanvragen voor ${T.spoed}. U ontvangt het dan de volgende werkdag.` },
     ],
   },
+
+  // 8. BEDRIJFSWAGENS EN WAGENPARK
+  {
+    slug: "/taxatie/bedrijfswagens",
+    metaTitle: "Bestelauto, vrachtwagen of wagenpark laten taxeren | AutoWaardeRapport",
+    metaDescription:
+      "Taxatie van bedrijfswagens bij overname, lease of bedrijfsbeëindiging. Een beëdigd taxateur komt langs en ondertekent het rapport. Bekijk de tarieven.",
+    excerpt:
+      "Een onderbouwde waarde voor uw bestelauto, vrachtwagen of wagenpark, op locatie vastgesteld door een beëdigd taxateur.",
+    h1: "Bedrijfswagen of wagenpark laten taxeren",
+    intro:
+      `Een beëdigd taxateur van Motorvoertuigentaxaties Nederland taxeert uw bestelauto, vrachtwagen of wagenpark op locatie en legt de waarde vast in een ondertekend rapport. Een bestelauto kost ${prijsTekst(EX_BTW.bestelauto)}, een vrachtwagen ${prijsTekst(EX_BTW.vrachtwagen)}.`,
+    image: {
+      src: img("1761917904658-2a9ecb84a169"),
+      alt: "Autotransporter met auto's op de snelweg",
+      credit: "Cooper White",
+      creditUrl: "https://unsplash.com/photos/car-carrier-truck-transporting-vehicles-on-a-road-q36Yp9RpHa0",
+    },
+    html: `
+<h2>Wanneer laat u een bedrijfswagen taxeren?</h2>
+<ul class="checklist">
+  <li><strong>Bedrijfsovername:</strong> koper en verkoper willen weten wat de voertuigen op de balans werkelijk waard zijn.</li>
+  <li><strong>Lease of financiering:</strong> een leasemaatschappij of financier kan om een taxatierapport van een gebruikte bestelauto of vrachtwagen vragen.</li>
+  <li><strong>Bedrijfsbeëindiging:</strong> u stopt en neemt een voertuig over naar privé, of verkoopt het. Lees meer over een <a href="/taxatie/auto-van-zaak-naar-prive">auto van de zaak naar privé</a>.</li>
+  <li><strong>Inbreng of uittreding:</strong> een vennoot brengt voertuigen in of neemt ze mee.</li>
+  <li><strong>Verzekering of schade:</strong> bij een bijzondere opbouw of inrichting zegt een standaardtabel weinig. Zie <a href="/taxatie/verzekering">taxatie voor de verzekering</a>.</li>
+</ul>
+
+<h2>Wie taxeert een vrachtwagen of bestelauto?</h2>
+<p>De taxaties worden uitgevoerd door de beëdigde taxateurs van <a href="/taxateurs/mtn">Motorvoertuigentaxaties Nederland</a>. De taxateur komt naar uw bedrijf of stalling, door heel Nederland. Bij een bedrijfswagen telt meer mee dan leeftijd en kilometerstand:</p>
+<ul class="checklist">
+  <li><strong>Opbouw en inrichting:</strong> laadbak, koeling, laadklep, kraan of werkplaatsinrichting.</li>
+  <li><strong>Gebruik en staat:</strong> kilometerstand, onderhoud, schade en slijtage van de laadruimte.</li>
+  <li><strong>Emissieklasse:</strong> die bepaalt mede waar u met het voertuig mag rijden en hoe goed het verkoopt.</li>
+  <li><strong>Markt:</strong> vergelijkbare voertuigen die te koop staan of zijn verkocht.</li>
+</ul>
+
+<h2>Wat kost de taxatie van een bedrijfswagen?</h2>
+${tabel(`
+<tr><th ${TH}>Voertuig</th><th ${TH}>Prijs ${btwLabelHtml}</th></tr>
+<tr><td style="padding:.5rem">Bestelauto</td><td style="padding:.5rem">${prijsHtml(EX_BTW.bestelauto, { label: false })}</td></tr>
+<tr><td style="padding:.5rem">Vrachtwagen</td><td style="padding:.5rem">${prijsHtml(EX_BTW.vrachtwagen, { label: false })}</td></tr>
+<tr><td style="padding:.5rem">Personenauto</td><td style="padding:.5rem">${prijsHtml(EX_BTW.auto, { label: false })}</td></tr>`)}
+<p>Laat u meer voertuigen op hetzelfde adres en dezelfde dag taxeren, dan krijgt u 10% korting op elk extra voertuig. Voor spoed en zaterdag geldt een toeslag. Alle tarieven staan op <a href="/taxatie/kosten">wat kost een autotaxatie</a>.</p>
+
+<h2>Een wagenpark laten taxeren: zo bereidt u het voor</h2>
+<ul class="checklist">
+  <li><strong>Lijst met kentekens:</strong> zet per voertuig de kilometerstand en de standplaats erbij.</li>
+  <li><strong>Doel van de taxatie:</strong> overname, financiering, verzekering of administratie. Dat bepaalt welke waarde de taxateur vaststelt.</li>
+  <li><strong>Peildatum:</strong> spreek met uw adviseur af per welke datum de waarde moet gelden.</li>
+  <li><strong>Documenten:</strong> onderhoudshistorie, facturen van opbouw en eventuele schaderapporten. Gebruik de <a href="/voorbereiding-taxatie">checklist voor uw taxatie</a>.</li>
+</ul>
+<p>Heeft u meer voertuigen of een bijzondere opbouw? Stuur de lijst via <a href="${WA}">WhatsApp</a> of <a href="mailto:info@autowaarderapport.nl">info@autowaarderapport.nl</a>. U hoort de prijs vooraf.</p>
+
+<h2>Voor accountants en overnameadviseurs</h2>
+<p>Begeleidt u een overname of bedrijfsbeëindiging? Via het <a href="/portaal">portaal voor professionals</a> nodigt u uw klant uit en volgt u de status. Uw klant regelt en betaalt de taxatie zelf.</p>
+<p><a class="button" href="/#kenteken">Vul het kenteken in</a></p>
+`,
+    faq: [
+      { q: "Mijn leasemaatschappij vraagt een taxatierapport voor een gebruikte vrachtwagen. Wie maakt dat?", a: `Een beëdigd taxateur van Motorvoertuigentaxaties Nederland taxeert de vrachtwagen op locatie en ondertekent het rapport. De prijs is ${prijsTekst(EX_BTW.vrachtwagen)}. Vraag uw leasemaatschappij vooraf welke eisen zij aan het rapport stelt.` },
+      { q: "Welke taxateur stelt de waarde van een wagenpark vast bij een bedrijfsovername?", a: "De taxateurs van Motorvoertuigentaxaties Nederland taxeren meerdere voertuigen op één locatie. U ontvangt per voertuig een onderbouwde waarde. Op elk extra voertuig op hetzelfde adres en dezelfde dag krijgt u 10% korting." },
+      { q: "Kan ik een bestelauto online laten taxeren?", a: "Voor een rapport van een bedrijfswagen adviseren wij een taxatie op locatie. De taxateur ziet dan ook de laadruimte, de opbouw en de inrichting." },
+    ],
+  },
+
+  // 9. AUTO VAN DE ZAAK NAAR PRIVE
+  {
+    slug: "/taxatie/auto-van-zaak-naar-prive",
+    metaTitle: "Auto van de zaak naar privé: taxatierapport | AutoWaardeRapport",
+    metaDescription:
+      "Neemt u uw auto van de zaak over? Lees waarom de marktwaarde telt, wie het taxatierapport opstelt en wat het kost. Start met uw kenteken.",
+    excerpt:
+      "Haalt u een auto uit de onderneming, dan telt wat hij op dat moment waard is. Met een ondertekend rapport legt u die waarde vast.",
+    h1: "Auto van de zaak naar privé: de waarde vastleggen",
+    intro:
+      `Neemt u een auto van de zaak over naar privé, dan moet de waarde kloppen met de markt. Een beëdigd taxateur legt die vast in een ondertekend rapport. Online kan dat voor ${T.uitgebreid}, op locatie ${T.locatieVanaf}.`,
+    image: {
+      src: img("1750558222639-3573a142508d"),
+      alt: "Autosleutel naast een notitieboek",
+      credit: "Prince Prajapati",
+      creditUrl: "https://unsplash.com/photos/a-car-key-lies-next-to-a-notebook-EYS24QX2ERY",
+    },
+    html: `
+<h2>Waarom telt de marktwaarde bij een overname naar privé?</h2>
+<p>De auto staat in de boeken voor de aanschafprijs min de afschrijving: de boekwaarde. Wat hij werkelijk opbrengt, is de marktwaarde. Het verschil tussen die twee is winst of verlies voor de onderneming. Is de auto in de boeken bijna afgeschreven maar op de markt nog veel waard, dan kan dat flink schelen.</p>
+<p>Een bedrag uit het hoofd of een losse advertentie is lastig te onderbouwen als de Belastingdienst ernaar vraagt. Een taxatierapport laat zien hoe de waarde tot stand kwam en op welke datum.</p>
+
+<h2>Eenmanszaak of bv: wat is het verschil?</h2>
+${tabel(`
+<tr><th ${TH}>Rechtsvorm</th><th ${TH}>Wat gebeurt er</th></tr>
+<tr><td style="padding:.5rem;vertical-align:top">Eenmanszaak</td><td style="padding:.5rem">U haalt de auto uit de onderneming. Het verschil tussen boekwaarde en marktwaarde telt mee in de winst. Heeft u btw afgetrokken, dan rekent u mogelijk btw af.</td></tr>
+<tr><td style="padding:.5rem;vertical-align:top">Bv of vof</td><td style="padding:.5rem">U koopt de auto van de onderneming. De onderneming verwerkt de opbrengst en draagt btw af over de verkoop. Het kenteken moet op uw naam worden gezet.</td></tr>`)}
+<p>Bron: <a href="https://www.kvk.nl/stoppen-en-uitschrijven/wat-moet-ik-doen-met-de-auto-als-ik-mijn-bedrijf-uitschrijf/" target="_blank" rel="noopener">KVK, wat moet ik doen met de auto als ik mijn bedrijf uitschrijf</a>. Uw situatie kan afwijken. Laat uw boekhouder of accountant de fiscale verwerking bepalen.</p>
+
+<h2>Wie kan het taxatierapport maken?</h2>
+<p>Een onafhankelijk taxateur. De beëdigde taxateurs van <a href="/taxateurs/mtn">Motorvoertuigentaxaties Nederland</a> beoordelen de auto en ondertekenen het rapport. U kiest uit twee mogelijkheden:</p>
+<ul class="checklist">
+  <li><strong><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a>:</strong> ${H.uitgebreid}. U maakt zelf foto's, de taxateur beoordeelt en ondertekent. Geschikt voor een gangbare auto in normale staat.</li>
+  <li><strong><a href="/taxatie/fysiek">Taxatie op locatie</a>:</strong> ${H.locatieVanaf}. De taxateur komt langs. Verstandig bij een klassieker, een bijzondere auto of een <a href="/taxatie/bedrijfswagens">bestelauto of vrachtwagen</a>.</li>
+</ul>
+<p>Het gratis autorapport en het online waarderapport zijn indicaties. Ze zijn handig om te beslissen of u de auto wilt overnemen, maar niet ondertekend.</p>
+
+<h2>Zo pakt u de overname aan</h2>
+<ul class="checklist">
+  <li><strong>1. Overleg:</strong> bespreek met uw boekhouder de datum van overname en de gevolgen voor winst en btw.</li>
+  <li><strong>2. Taxatie:</strong> laat de waarde vaststellen rond de datum van overname. Noteer de kilometerstand.</li>
+  <li><strong>3. Overdracht:</strong> leg de overname vast en zet het kenteken zo nodig over bij de RDW.</li>
+  <li><strong>4. Administratie:</strong> bewaar het rapport bij de stukken van dat boekjaar.</li>
+</ul>
+
+<h2>Is de auto een youngtimer?</h2>
+<p>De leeftijdsgrens van de <a href="/youngtimerregeling">youngtimerregeling</a> gaat vanaf 2027 stap voor stap omhoog. Voor sommige ondernemers is dat een reden om opnieuw te kijken of de auto op de zaak moet blijven. Wat de Belastingdienst van de waarde verwacht, leest u bij <a href="/taxatie/belastingdienst">WEV-taxatie voor de Belastingdienst</a>.</p>
+<p><a class="button" href="/#kenteken">Vul uw kenteken in</a> of stel uw vraag via <a href="${WA}">WhatsApp</a>.</p>
+`,
+    faq: [
+      { q: "Wie kan een taxatierapport maken voor de overname van mijn auto van de zaak?", a: `Een onafhankelijk taxateur. Bij AutoWaardeRapport beoordeelt en ondertekent een beëdigd taxateur van Motorvoertuigentaxaties Nederland het rapport. Online kost dat ${T.uitgebreid}, op locatie ${T.locatieVanaf}.` },
+      { q: "Wie taxeert mijn auto als ik mijn bedrijf beëindig?", a: "Dat doet een beëdigd taxateur. Laat de auto taxeren rond de datum waarop u stopt en stem die datum af met uw boekhouder." },
+      { q: "Mag ik de auto voor de boekwaarde overnemen?", a: "De boekwaarde is een administratief bedrag en kan afwijken van de marktwaarde. Overleg met uw boekhouder welke waarde u gebruikt en hoe het verschil wordt verwerkt." },
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -571,6 +691,8 @@ export const footerTaxaties = [
   { label: "Taxatie voor de verzekering", href: "/taxatie/verzekering" },
   { label: "Taxatie voor de Belastingdienst", href: "/taxatie/belastingdienst" },
   { label: "Taxatie na schade", href: "/taxatie/schade" },
+  { label: "Bedrijfswagens en wagenpark", href: "/taxatie/bedrijfswagens" },
+  { label: "Auto van de zaak naar privé", href: "/taxatie/auto-van-zaak-naar-prive" },
   { label: "BPM-taxatie bij import", href: "/taxatie/bpm-import" },
   { label: "Kosten autotaxatie", href: "/taxatie/kosten" },
 ];
