@@ -65,6 +65,7 @@ import { basisUrl, huidigeEmail, isBeheerder, SESSIE_COOKIE, zetSessie } from "@
 import { isGeldigKentekenFormaat, kentekenMetStreepjes, normaliseerKenteken } from "@/lib/vehicle";
 import { binnenLimiet, bezoekerIp } from "@/lib/limiet";
 import { koppelBrowser, wisBrowserKoppeling } from "@/lib/inlogbrowser";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 export type Uitkomst = { status: "leeg" | "ok" | "fout"; melding?: string; velden?: Record<string, string>; naar?: string };
 
@@ -220,6 +221,7 @@ export async function maakKlantVerzoek(_: Uitkomst, fd: FormData): Promise<Uitko
   });
   if (!p.success) return { status: "fout", melding: p.error.issues[0].message, velden: velden(fd) };
   const d = p.data;
+  if (d.dienst === "uitgebreid" && !UITGEBREID_TE_KOOP) return { status: "fout", melding: "Het uitgebreid waarderapport is tijdelijk niet beschikbaar. Kies een andere dienst.", velden: velden(fd) };
   const kenteken = d.kenteken ? kentekenMetStreepjes(normaliseerKenteken(d.kenteken)) : null;
   try {
     const v = await maakVerzoek({ aanbrenger_id: a.id, klant_naam: d.klant_naam, klant_email: d.klant_email, kenteken, dienst: d.dienst, notitie: d.notitie || null });

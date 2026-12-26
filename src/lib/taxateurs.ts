@@ -1,4 +1,5 @@
 import { EX_BTW, OP_LOCATIE_VANAF_EX } from "@/lib/tarieven";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 /**
  * Taxateurs. Alleen Motorvoertuigentaxaties Nederland (MTN) is actief: de taxaties en ondertekende rapporten van
  * AutoWaardeRapport worden door hun beëdigde taxateurs verzorgd. /taxateurs/mtn is de pagina "Over ons".
@@ -128,7 +129,7 @@ export const TAXATEURS: Taxateur[] = [
     diensten: ["verzekering", "wev", "oldtimer", "camper", "motor", "bpm", "online"],
     prijzen: [
       { omschrijving: "Online waarderapport via AutoWaardeRapport", bedrag: EX_BTW.basis, btw: "excl" },
-      { omschrijving: "Uitgebreid waarderapport via AutoWaardeRapport, ondertekend door de taxateur", bedrag: EX_BTW.online, btw: "excl" },
+      ...(UITGEBREID_TE_KOOP ? [{ omschrijving: "Uitgebreid waarderapport via AutoWaardeRapport, ondertekend door de taxateur", bedrag: EX_BTW.online, btw: "excl" as const }] : []),
       { omschrijving: "Taxatie op locatie", bedrag: OP_LOCATIE_VANAF_EX, vanaf: true, btw: "excl" },
     ],
     prijsVanaf: EX_BTW.basis,
@@ -142,7 +143,7 @@ export const TAXATEURS: Taxateur[] = [
     ],
     reviews: [],
     intro:
-      "Landelijk taxatiebureau voor oldtimers, youngtimers, campers en motoren. Taxeert voor de verzekering en voor de WEV en komt daarvoor bij u langs. De uitgebreide waarderapporten van AutoWaardeRapport worden door deze taxateurs gecontroleerd en ondertekend.",
+      "Landelijk taxatiebureau voor oldtimers, youngtimers, campers en motoren. Taxeert voor de verzekering en voor de WEV en komt daarvoor bij u langs." + (UITGEBREID_TE_KOOP ? " De uitgebreide waarderapporten van AutoWaardeRapport worden door deze taxateurs gecontroleerd en ondertekend." : ""),
     partner: true,
     actief: true,
   },

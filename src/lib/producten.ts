@@ -1,5 +1,6 @@
 import { EX_BTW, OP_LOCATIE_VANAF_EX, prijsTekst, UITGEBREID_SPOED_EX } from "@/lib/tarieven";
 import { GRATIS_NAAM, WAARDEMODEL_ACTIEF } from "./gratis-rapport";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 export type ProductId = "gratis" | "basis" | "uitgebreid" | "fysiek";
 
@@ -77,3 +78,6 @@ export const PRODUCTEN: Product[] = [
     ondertekend: true,
   },
 ];
+
+/** Wat de bezoeker nu kan kiezen. PRODUCTEN blijft volledig, omdat lopende dossiers er ook naar verwijzen. */
+export const AANBOD: Product[] = PRODUCTEN.filter((p) => p.id !== "uitgebreid" || UITGEBREID_TE_KOOP);

@@ -14,6 +14,7 @@ import { maakRapportLinks } from "@/lib/rapportlinks";
 import { maakAfspraak } from "@/lib/afspraken";
 import { MIJL } from "@/lib/tellerstand";
 import { binnenLimiet, bezoekerIp } from "@/lib/limiet";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 const Aanvraag = z.object({
   product: z.enum(["gratis", "basis", "uitgebreid", "fysiek"]),
@@ -49,6 +50,8 @@ export async function POST(req: Request) {
   }
 
   const d = parsed.data;
+  // Een pagina die nog openstond van vóór het verbergen mag geen nieuwe aanvraag starten.
+  if (d.product === "uitgebreid" && !UITGEBREID_TE_KOOP) return Response.json({ status: "niet_beschikbaar" }, { status: 400 });
   const km = d.kilometerstand === undefined ? undefined : d.eenheid === "mijl" ? Math.round(d.kilometerstand * MIJL) : d.kilometerstand;
   const client = db();
   if (client) {

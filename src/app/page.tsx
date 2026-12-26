@@ -8,10 +8,11 @@ import { WaardeFlow } from "@/components/WaardeFlow";
 import { LaatsteNieuws } from "@/components/LaatsteNieuws";
 import { TaxateursRij } from "@/components/Taxateurs";
 import { Suspense } from "react";
-import { PRODUCTEN } from "@/lib/producten";
+import { AANBOD } from "@/lib/producten";
 import { GRATIS_LIDWOORD, GRATIS_NAAM_KLEIN } from "@/lib/gratis-rapport";
 import type { Metadata } from "next";
 import { deelMetadata } from "@/lib/seo";
+import { bijUitgebreid } from "@/lib/aanbod";
 
 // Titel en beschrijving van de homepage staan in de layout; hier alleen canonical en deelgegevens.
 export const metadata: Metadata = deelMetadata(
@@ -27,7 +28,10 @@ const FAQ: [string, string][] = [
   ],
   [
     `Is ${GRATIS_LIDWOORD} ${GRATIS_NAAM_KLEIN} geschikt voor mijn verzekeraar?`,
-    "Nee. Het gratis rapport en het online waarderapport zijn indicatief. Verzekeraars en de Belastingdienst vragen een rapport van een onafhankelijk taxateur. Kies daarvoor het uitgebreide waarderapport of een taxatie op locatie; die worden ondertekend door een beëdigd taxateur.",
+    bijUitgebreid(
+      "Nee. Het gratis rapport en het online waarderapport zijn indicatief. Verzekeraars en de Belastingdienst vragen een rapport van een onafhankelijk taxateur. Kies daarvoor het uitgebreide waarderapport of een taxatie op locatie; die worden ondertekend door een beëdigd taxateur.",
+      "Nee. Het gratis rapport en het online waarderapport zijn indicatief. Verzekeraars en de Belastingdienst vragen een rapport van een onafhankelijk taxateur. Kies daarvoor een taxatie op locatie; dat rapport wordt ondertekend door een beëdigd taxateur.",
+    ),
   ],
   [
     "Wat is het verschil tussen dagwaarde, handelsprijs en inruilprijs?",
@@ -104,7 +108,7 @@ export default function Home() {
           {[
             ["Kenteken", "We halen bouwjaar, uitvoering, nieuwprijs en APK op uit het register van de RDW."],
             ["Marktonderzoek", "We zoeken vergelijkbare auto's die te koop staan in Nederland, Duitsland en België, en veilingresultaten van dezelfde uitvoering."],
-            ["Uw auto", "Kilometerstand, onderhoud en staat bepalen waar uw auto binnen die markt valt. Bij het uitgebreide rapport kijkt een taxateur mee."],
+            ["Uw auto", `Kilometerstand, onderhoud en staat bepalen waar uw auto binnen die markt valt. ${bijUitgebreid("Bij het uitgebreide rapport kijkt een taxateur mee.", "Bij een taxatie op locatie beoordeelt een taxateur uw auto zelf.")}`],
           ].map(([titel, tekst], i) => (
             <li key={titel} className="border-t-[3px] border-ink pt-4">
               <p className="font-display text-sm font-bold text-ink-soft">Stap {i + 1}</p>
@@ -116,7 +120,7 @@ export default function Home() {
       </section>
 
       <section id="rapporten" aria-labelledby="rapporten-titel" className="mx-auto max-w-6xl px-5 pt-24">
-        <h2 id="rapporten-titel" className="font-display text-3xl font-bold">Vier rapporten, van indicatie tot taxatie</h2>
+        <h2 id="rapporten-titel" className="font-display text-3xl font-bold">{bijUitgebreid("Vier", "Drie")} rapporten, van indicatie tot taxatie</h2>
         <div className="mt-8 overflow-x-auto rounded-lg border border-line bg-white">
           <table className="w-full min-w-[720px] text-left">
             <thead className="border-b border-line bg-mist/60 text-sm text-ink-soft">
@@ -128,7 +132,7 @@ export default function Home() {
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {PRODUCTEN.map((p) => (
+              {AANBOD.map((p) => (
                 <tr key={p.id}>
                   <th scope="row" className="px-5 py-4 align-top font-semibold">
                     {p.naam}
@@ -154,7 +158,7 @@ export default function Home() {
           </div>
         </div>
         <p className="mt-4 text-ink-soft">
-          De uitgebreide rapporten en de taxaties op locatie worden verzorgd door de beëdigde taxateurs van{" "}
+          {bijUitgebreid("De uitgebreide rapporten en de", "De")} taxaties op locatie worden verzorgd door de beëdigde taxateurs van{" "}
           <Link href="/taxateurs/mtn" className="text-eu underline underline-offset-4">
             Motorvoertuigentaxaties Nederland
           </Link>

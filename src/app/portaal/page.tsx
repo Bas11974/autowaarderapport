@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AanmeldFormulier } from "@/components/Formulieren";
 import { PAGINAS } from "@/lib/paginas";
 import { paginaMetadata } from "@/lib/seo";
+import { bijUitgebreid } from "@/lib/aanbod";
 
 const P = PAGINAS.find((p) => p.pad === "portaal")!;
 export const metadata: Metadata = paginaMetadata(`/${P.pad}`, P.metaTitel, P.beschrijving);
@@ -35,7 +36,7 @@ const STAPPEN: [string, string][] = [
 
 const VRAGEN: [string, string][] = [
   ["Wat kost het mij?", "Niets. Aanmelden is gratis, er is geen abonnement en u zit nergens aan vast. Uw klant betaalt de taxatie of het rapport."],
-  ["Wat kan mijn klant krijgen?", "Een taxatie op locatie, een uitgebreid waarderapport dat door een taxateur is ondertekend, of een online waarderapport."],
+  ["Wat kan mijn klant krijgen?", bijUitgebreid("Een taxatie op locatie, een uitgebreid waarderapport dat door een taxateur is ondertekend, of een online waarderapport.", "Een taxatie op locatie met een ondertekend rapport, of een online waarderapport.")],
   ["Wie voert de taxatie uit?", "Taxateurs die zijn ingeschreven bij VRT en RETM en erkend door de FEHAC. Zij werken in heel Nederland."],
   ["Ontvang ik het rapport ook?", "Het rapport gaat naar uw klant. Heeft u het nodig voor uw dossier, vraag uw klant dan om het met u te delen."],
   ["Mag ik de gegevens van mijn klant doorgeven?", "Vertel uw klant vooraf dat u hem uitnodigt. Wij gebruiken zijn gegevens alleen voor deze aanvraag."],

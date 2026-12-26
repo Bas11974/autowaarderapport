@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { UITGEBREID_TE_KOOP } from "./src/lib/aanbod";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -35,6 +36,8 @@ const nextConfig: NextConfig = {
   // autotaxatieportaal.nl is het domein voor professionals: altijd naar het portaal.
   async redirects() {
     return [
+      // Tijdelijk (307): het uitgebreid waarderapport is nu niet te bestellen, zie src/lib/aanbod.ts.
+      ...(UITGEBREID_TE_KOOP ? [] : [{ source: "/uitgebreid-waarderapport", destination: "/taxatie/fysiek", permanent: false }]),
       // De vergelijker is vervallen; de pagina "Over ons" van Motorvoertuigentaxaties Nederland komt ervoor in de plaats.
       { source: "/taxateurs-vergelijken", destination: "/taxateurs/mtn", permanent: true },
       // De oude BPM-pagina is opgegaan in de uitgebreidere pagina over BPM bij import.

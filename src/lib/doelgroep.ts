@@ -1,5 +1,6 @@
 import type { ProductId } from "@/lib/producten";
 import type { Vehicle } from "@/lib/vehicle";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 /**
  * Welke funnel past bij deze auto? Alleen op basis van de leeftijd sinds de eerste toelating (RDW).
@@ -45,6 +46,6 @@ export function bepaalDoelgroep(v: Vehicle, peildatum = new Date()): DoelgroepIn
   // Een auto die dit kalenderjaar de grens bereikt, telt mee: dan is de waarde rond dat moment nodig.
   const leeftijdEindeJaar = leeftijdInJaren(v, new Date(jaar, 11, 31));
   if (isAuto && leeftijdEindeJaar !== null && leeftijdEindeJaar >= grens)
-    return { doelgroep: "youngtimer", leeftijd, aanbevolen: "uitgebreid", grens };
+    return { doelgroep: "youngtimer", leeftijd, aanbevolen: UITGEBREID_TE_KOOP ? "uitgebreid" : "fysiek", grens };
   return { doelgroep: "overig", leeftijd, grens };
 }

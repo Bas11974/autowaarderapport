@@ -6,6 +6,7 @@ import { mailRapportVragenlijst } from "@/lib/klantmails";
 import { dossierOpId, maakDossier } from "@/lib/opslag";
 import { binnenLimiet, hashToken, koppelDossier, zoekRapportLink } from "@/lib/rapportlinks";
 import { basisUrl } from "@/lib/sessie";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 /** Start het uitgebreid waarderapport met de gegevens die bij de link horen. Het e-mailadres komt alleen van de server. */
 export async function bestelUitgebreid(token: string): Promise<{ fout: string } | void> {
@@ -17,6 +18,8 @@ export async function bestelUitgebreid(token: string): Promise<{ fout: string } 
     const bestaand = await dossierOpId(link.dossier_id).catch(() => null);
     if (bestaand && !bestaand.verwijderd_op) redirect(`/dossier/${bestaand.token}`);
   }
+
+  if (!UITGEBREID_TE_KOOP) return { fout: "Het uitgebreid waarderapport is tijdelijk niet te bestellen. Een taxatie op locatie kan wel." };
 
   const v = link.voertuig;
   const c = db();

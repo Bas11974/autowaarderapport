@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { paginaMetadata } from "@/lib/seo";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 export const metadata: Metadata = paginaMetadata(
   "/fotos-voor-taxatie",
@@ -293,9 +294,16 @@ export default function Page() {
       <h1 className="mt-1 font-display text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-tight tracking-tight">
         Foto&apos;s maken voor uw uitgebreid waarderapport
       </h1>
+      {!UITGEBREID_TE_KOOP && (
+        <p className="mt-6 rounded-lg border-2 border-ink bg-white p-5">
+          Het uitgebreid waarderapport is tijdelijk niet aan te vragen. Heeft u al een aanvraag lopen, dan kunt u de instructie hieronder gewoon
+          gebruiken. Heeft u nu een ondertekend rapport nodig? Kies dan een{" "}
+          <Link href="/taxatie/fysiek" className="underline underline-offset-4">taxatie op locatie</Link>.
+        </p>
+      )}
       <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/85">
         <p>
-          Bij het <Link href="/uitgebreid-waarderapport" className="underline underline-offset-4">uitgebreid waarderapport</Link> beoordeelt
+          Bij het {UITGEBREID_TE_KOOP ? <Link href="/uitgebreid-waarderapport" className="underline underline-offset-4">uitgebreid waarderapport</Link> : "uitgebreid waarderapport"} beoordeelt
           een beëdigd taxateur uw auto aan de hand van uw foto&apos;s. Hoe beter de foto&apos;s, hoe nauwkeuriger de waarde en hoe minder vragen
           achteraf. Met goede foto&apos;s is een online taxatie bijna net zo betrouwbaar als een taxatie op locatie.
         </p>
@@ -406,6 +414,7 @@ export default function Page() {
         </details>
       </section>
 
+      {UITGEBREID_TE_KOOP && (
       <section className="mt-12 rounded-lg bg-ink p-6 text-white">
         <h2 className="font-display text-2xl font-bold">Alles klaar? Vraag uw rapport aan</h2>
         <p className="mt-3 text-white/85">
@@ -424,6 +433,7 @@ export default function Page() {
           </Link>
         </div>
       </section>
+      )}
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </article>

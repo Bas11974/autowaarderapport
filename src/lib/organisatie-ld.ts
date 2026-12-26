@@ -1,4 +1,4 @@
-import { PRODUCTEN } from "@/lib/producten";
+import { AANBOD } from "@/lib/producten";
 import { BASIS } from "@/lib/ai-crawlers";
 
 /**
@@ -33,7 +33,7 @@ export const organisatieLd = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Waarderapporten en taxaties",
-        itemListElement: PRODUCTEN.map((p) => ({
+        itemListElement: AANBOD.map((p) => ({
           "@type": "Offer",
           url: `${BASIS}${PAD[p.id]}`,
           itemOffered: { "@type": "Service", name: p.naam, description: `${p.voorWie} ${p.bevat.join(", ")}.`, areaServed: "NL" },

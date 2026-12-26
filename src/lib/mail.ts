@@ -4,6 +4,7 @@ import type { Tellerstand } from "@/lib/vehicle";
 import { GRATIS_NAAM, GRATIS_NAAM_KLEIN, WAARDEMODEL_ACTIEF } from "@/lib/gratis-rapport";
 import type { Indicatie } from "@/lib/waardemodel";
 import { Resend } from "resend";
+import { bijUitgebreid } from "@/lib/aanbod";
 
 const AFZENDER = "AutoWaardeRapport <rapport@autowaarderapport.nl>";
 const ANTWOORD = "info@autowaarderapport.nl";
@@ -98,16 +99,22 @@ export function mailDagwaarde(
   const mpUrl = mp ? `https://autowaarderapport.nl${mp.href}` : null;
   const modelHtml = mp ? `<p><strong>Meer weten over de ${esc(mp.naam)}?</strong> <a href="${mpUrl}" style="color:#0a3a8f">Kijk hier</a> voor de geschiedenis, de uitvoeringen en wat hij nu waard is.</p>` : "";
   const modelTekst = mp ? `\n\nMeer weten over de ${mp.naam}? Kijk hier: ${mpUrl}` : "";
+  const ondertekendTekst = bijUitgebreid(
+    "Kies dan het uitgebreide waarderapport, beoordeeld en ondertekend door een beëdigd taxateur.",
+    "Kies dan een taxatie op locatie: een beëdigd taxateur komt bij u langs en ondertekent het rapport.",
+  );
+  const ondertekendUrl = bijUitgebreid(links?.bestellen ?? "https://autowaarderapport.nl/uitgebreid-waarderapport", "https://autowaarderapport.nl/taxatie/fysiek");
+  const ondertekendLabel = bijUitgebreid("Uitgebreid waarderapport opvragen", "Taxatie op locatie aanvragen");
   const html = layout(
     titel,
     `<p>Hartelijk dank voor uw aanvraag. Hieronder vindt u de gegevens van uw auto zoals de RDW die kent.</p>${tabel}
 <p>${waardeTekst}</p>${modelHtml}
-<p>Dit rapport is geen taxatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst? Kies dan het uitgebreide waarderapport, beoordeeld en ondertekend door een beëdigd taxateur.</p>
+<p>Dit rapport is geen taxatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst? ${ondertekendTekst}</p>
 ${links ? mailKnop(links.pdf, "Download hier het uitgebreide gratis rapport") : ""}
-${mailKnop(links?.bestellen ?? "https://autowaarderapport.nl/uitgebreid-waarderapport", "Uitgebreid waarderapport opvragen", true)}
+${mailKnop(ondertekendUrl, ondertekendLabel, true)}
 ${links ? `<p style="font-size:14px;color:#46535e">Deze links zijn persoonlijk en 30 dagen geldig. Stuur deze e-mail niet door.</p>` : ""}`,
   );
-  const tekst = `${titel}\n\n${rijen.map(([k, w]) => `${k}: ${w}`).join("\n")}\n\n${waardeTekst.replace(/<[^>]+>/g, "")}${WAARDEMODEL_ACTIEF && indicatie ? "" : ` (${online})`}${modelTekst}\n\nDit rapport is geen taxatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst? Kies dan het uitgebreide waarderapport, beoordeeld en ondertekend door een beëdigd taxateur.${links ? `\n\nDownload hier het uitgebreide gratis rapport: ${links.pdf}\nUitgebreid waarderapport opvragen: ${links.bestellen}\n\nDeze links zijn persoonlijk en 30 dagen geldig.` : ""}`;
+  const tekst = `${titel}\n\n${rijen.map(([k, w]) => `${k}: ${w}`).join("\n")}\n\n${waardeTekst.replace(/<[^>]+>/g, "")}${WAARDEMODEL_ACTIEF && indicatie ? "" : ` (${online})`}${modelTekst}\n\nDit rapport is geen taxatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst? ${ondertekendTekst}${links ? `\n\nDownload hier het uitgebreide gratis rapport: ${links.pdf}\n${ondertekendLabel}: ${ondertekendUrl}\n\nDeze links zijn persoonlijk en 30 dagen geldig.` : ""}`;
   return { onderwerp: titel, html, tekst };
 }
 

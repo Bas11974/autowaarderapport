@@ -2,11 +2,12 @@ import sitemap from "@/app/sitemap";
 import { GENERATIES, merken, naam, pad, SEGMENTEN, zichtbareSegmenten } from "@/lib/modellen";
 import { BERICHTEN } from "@/lib/nieuws";
 import { PAGINAS, TAXATIE_PAGINAS } from "@/lib/paginas";
-import { PRODUCTEN } from "@/lib/producten";
+import { AANBOD } from "@/lib/producten";
 import { prijsTekst, TARIEFLIJST } from "@/lib/tarieven";
 import { taxatiePaginas } from "@/lib/taxatiePaginas";
 import { ACTIEVE_TAXATEURS } from "@/lib/taxateurs";
 import { BASIS, mdUrl } from "@/lib/markdown";
+import { bijUitgebreid } from "@/lib/aanbod";
 
 /** Alle openbare, indexeerbare paden: precies wat in de sitemap staat. Alleen daarvan maken we Markdown. */
 export async function publiekePaden(): Promise<Set<string>> {
@@ -83,12 +84,14 @@ function dedup(links: Link[]): Link[] {
 
 /** Vaste feiten bovenaan llms.txt: wie we zijn, wat we leveren en wat het kost. */
 export function llmsKop(): string {
-  const producten = PRODUCTEN.map((p) => `- ${p.naam}: ${p.prijs}. ${p.levertijd}. ${p.voorWie}${p.ondertekend ? " Ondertekend door een beëdigd taxateur." : " Indicatief, niet ondertekend."}`);
+  const producten = AANBOD.map((p) => `- ${p.naam}: ${p.prijs}. ${p.levertijd}. ${p.voorWie}${p.ondertekend ? " Ondertekend door een beëdigd taxateur." : " Indicatief, niet ondertekend."}`);
   const tarieven = TARIEFLIJST.map((t) => `- ${t.soort}: ${t.ex === null ? "op aanvraag" : prijsTekst(t.ex)}`);
   return [
     "# AutoWaardeRapport",
     "",
-    "> AutoWaardeRapport (autowaarderapport.nl) levert waarderapporten en taxaties van auto's, oldtimers, youngtimers, campers en motoren in Nederland. Op kenteken: van een gratis autorapport met RDW-gegevens tot een ondertekend taxatierapport voor verzekeraar of Belastingdienst (WEV). Uitgebreide rapporten en taxaties op locatie worden verzorgd door de beëdigde taxateurs van Motorvoertuigentaxaties Nederland.",
+    "> AutoWaardeRapport (autowaarderapport.nl) levert waarderapporten en taxaties van auto's, oldtimers, youngtimers, campers en motoren in Nederland. Op kenteken: van een gratis autorapport met RDW-gegevens tot een ondertekend taxatierapport voor verzekeraar of Belastingdienst (WEV). " +
+      bijUitgebreid("Uitgebreide rapporten en taxaties op locatie", "Taxaties op locatie") +
+      " worden verzorgd door de beëdigde taxateurs van Motorvoertuigentaxaties Nederland.",
     "",
     "Alle pagina's zijn ook als Markdown beschikbaar: zet .md achter de URL (de homepage is /index.md). Bedragen staan vermeld exclusief en inclusief 21% btw.",
     "",

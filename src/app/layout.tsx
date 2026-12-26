@@ -16,6 +16,7 @@ import { BtwSchakelaar, btwScript } from "@/components/BtwSchakelaar";
 import { BTW_STANDAARD } from "@/lib/tarieven";
 import { organisatieLd } from "@/lib/organisatie-ld";
 import "./globals.css";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 const display = localFont({
   src: "../fonts/archivo.woff2",
@@ -106,8 +107,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               links={[
                 ["/dagwaarde-rapport", GRATIS_NAAM],
                 ["/waarderapport", "Online waarderapport"],
-                ["/uitgebreid-waarderapport", "Uitgebreid waarderapport"],
-                ["/fotos-voor-taxatie", "Foto's maken voor uw rapport"],
+                ...(UITGEBREID_TE_KOOP ? ([["/uitgebreid-waarderapport", "Uitgebreid waarderapport"]] as [string, string][]) : []),
+                ...(UITGEBREID_TE_KOOP ? ([["/fotos-voor-taxatie", "Foto's maken voor uw rapport"]] as [string, string][]) : []),
                 ["/voorbereiding-taxatie", "Voorbereiden op uw taxatie"],
               ]}
             />

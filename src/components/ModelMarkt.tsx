@@ -3,6 +3,7 @@ import { euro } from "@/lib/euro";
 import { type Generatie, meervoudModel, naam, pad, RDW_ZOEK } from "@/lib/modellen";
 import { registerLive, registerVoorModel } from "@/lib/rdw-import";
 import { MIN_WAARNEMINGEN, waardeVoor } from "@/lib/waardes";
+import { bijUitgebreid } from "@/lib/aanbod";
 
 /** Grens van de RDW-cijfers: alleen auto's van 15 jaar en ouder. */
 const GRENS = new Date().getUTCFullYear() - 15;
@@ -58,7 +59,7 @@ export async function ModelMarkt({ g }: { g: Generatie }) {
       ) : (
         <p className="mt-3 text-lg text-ink/85">
           Wij hebben nog te weinig vergelijkbare verkopen om hier een betrouwbare bandbreedte te tonen (minimaal {MIN_WAARNEMINGEN}). Vul uw kenteken in voor een
-          indicatie, of vraag een uitgebreid waarderapport aan: dan zoekt een taxateur vergelijkbare advertenties en veilingresultaten voor uw auto.
+          indicatie, {bijUitgebreid("of vraag een uitgebreid waarderapport aan: dan zoekt een taxateur vergelijkbare advertenties en veilingresultaten voor uw auto.", "of kies een taxatie op locatie: dan beoordeelt een taxateur uw auto en zoekt hij vergelijkbare advertenties en veilingresultaten.")}
         </p>
       )}
       {d.register && totaal > 0 && (

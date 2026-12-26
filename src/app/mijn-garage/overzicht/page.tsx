@@ -8,6 +8,7 @@ import { AutoBewerkenFormulier, AutoToevoegenFormulier } from "@/components/Form
 import { youngtimerGrens } from "@/lib/fiscaal";
 import { autosVan, type GarageAuto } from "@/lib/opslag";
 import { huidigeEmail } from "@/lib/sessie";
+import { bijUitgebreid } from "@/lib/aanbod";
 
 export const metadata: Metadata = { title: "Mijn Garage", robots: { index: false } };
 
@@ -81,7 +82,7 @@ async function Inhoud() {
                 <div className="space-y-4 px-6 py-5">
                   <p className={h.urgent ? "font-semibold text-alert" : "text-ink-soft"}>{h.tekst}</p>
                   {h.urgent && (
-                    <Link href="/uitgebreid-waarderapport" className="inline-block rounded-md bg-plate px-5 py-2.5 font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)]">
+                    <Link href={bijUitgebreid("/uitgebreid-waarderapport", "/taxatie/fysiek")} className="inline-block rounded-md bg-plate px-5 py-2.5 font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)]">
                       Vraag een nieuw rapport aan
                     </Link>
                   )}

@@ -8,8 +8,9 @@ import { maakBestelLinkVoorPdf, type RapportLink } from "@/lib/rapportlinks";
 import { GRATIS_NAAM } from "@/lib/gratis-rapport";
 import { modelPagina } from "@/lib/modelpagina";
 import { LOGO_PDF, LOGO_VERHOUDING } from "@/lib/logo-pdf";
-import { EX_BTW, prijsTekst } from "@/lib/tarieven";
+import { EX_BTW, OP_LOCATIE_VANAF_EX, prijsTekst } from "@/lib/tarieven";
 import type { Tellerstand } from "@/lib/vehicle";
+import { bijUitgebreid, UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 // Zelfde huisstijl als de mail: inkt, mist, lijn en kentekengeel.
 const INK = "#15202b";
@@ -107,21 +108,20 @@ function GratisDocument({ link, rdw, teller, inRegister, bestel }: Gegevens) {
             <View style={s.qrTekst}>
               <Text style={s.qrKop}>Niet geschikt voor de Belastingdienst of uw verzekeraar</Text>
               <Text style={s.alinea}>
-                Dit rapport is geen taxatie. Voor de Belastingdienst (bijvoorbeeld de bijtelling van een youngtimer) of uw verzekeraar heeft u het uitgebreide
-                waarderapport nodig: beoordeeld en ondertekend door een beëdigd taxateur, {prijsTekst(EX_BTW.online, { vanaf: true })}.
+                Dit rapport is geen taxatie. Voor de Belastingdienst (bijvoorbeeld de bijtelling van een youngtimer) of uw verzekeraar heeft u {bijUitgebreid(`het uitgebreide waarderapport nodig: beoordeeld en ondertekend door een beëdigd taxateur, ${prijsTekst(EX_BTW.online, { vanaf: true })}.`, `een taxatie op locatie nodig: een beëdigd taxateur komt bij u langs en ondertekent het rapport, ${prijsTekst(OP_LOCATIE_VANAF_EX, { vanaf: true })}.`)}
               </Text>
-              {bestel ? (
+              {bestel && UITGEBREID_TE_KOOP ? (
                 <Text>
                   Scan de QR-code: uw kenteken en kilometerstand staan dan al ingevuld. Of ga naar{" "}
                   <Link src="https://autowaarderapport.nl/uitgebreid-waarderapport" style={s.link}>autowaarderapport.nl/uitgebreid-waarderapport</Link>.
                 </Text>
               ) : (
                 <Text>
-                  Ga naar <Link src="https://autowaarderapport.nl/uitgebreid-waarderapport" style={s.link}>autowaarderapport.nl/uitgebreid-waarderapport</Link>.
+                  Ga naar <Link src={`https://autowaarderapport.nl/${bijUitgebreid("uitgebreid-waarderapport", "taxatie/fysiek")}`} style={s.link}>autowaarderapport.nl/{bijUitgebreid("uitgebreid-waarderapport", "taxatie/fysiek")}</Link>.
                 </Text>
               )}
             </View>
-            {bestel ? (
+            {bestel && UITGEBREID_TE_KOOP ? (
               <Link src={bestel.url}>
                 {/* eslint-disable-next-line jsx-a11y/alt-text */}
                 <Image src={bestel.qr} style={s.qr} />

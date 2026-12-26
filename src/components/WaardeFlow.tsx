@@ -14,9 +14,10 @@ import { PrivacyRegel } from "./PrivacyRegel";
 import { Kentekenplaat } from "./Kentekenplaat";
 import { EenheidKeuze } from "./EenheidKeuze";
 import { naarKm, type Eenheid } from "@/lib/tellerstand";
-import { PRODUCTEN, type ProductId } from "@/lib/producten";
+import { AANBOD, PRODUCTEN, type ProductId } from "@/lib/producten";
 import { GRATIS_NAAM_KLEIN } from "@/lib/gratis-rapport";
 import { isGeldigKentekenFormaat, kentekenMetStreepjes, normaliseerKenteken, type Vehicle } from "@/lib/vehicle";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 type Stap = "kenteken" | "storing" | "handmatig" | "keuze" | "gegevens" | "klaar" | "wachtrij";
 
@@ -301,7 +302,7 @@ function DoelgroepUitleg({ info, camper }: { info: DoelgroepInfo; camper?: boole
         <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.98rem] leading-relaxed">
           <li>Voor een cascoverzekering vragen verzekeraars meestal een taxatierapport. Staat de getaxeerde waarde op uw polis, dan is die het uitgangspunt bij diefstal of total loss.</li>
           <li>Veel verzekeraars accepteren een rapport tot maximaal 3 jaar oud. Is uw rapport ouder, dan krijgt u bij schade vaak alleen de dagwaarde.</li>
-          <li>Bij een taxatie op locatie beoordeelt een beëdigd taxateur de staat, de originaliteit en de historie ter plekke. Voor een gangbare klassieker in normale staat is het uitgebreid waarderapport vaak voldoende.</li>
+          <li>Bij een taxatie op locatie beoordeelt een beëdigd taxateur de staat, de originaliteit en de historie ter plekke.{UITGEBREID_TE_KOOP && " Voor een gangbare klassieker in normale staat is het uitgebreid waarderapport vaak voldoende."}</li>
         </ul>
       ) : (
         <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.98rem] leading-relaxed">
@@ -337,7 +338,7 @@ function ProductKeuze({
   const prijsVan = (p: (typeof PRODUCTEN)[number]) =>
     p.id === "fysiek" ? (locatie.ex.length ? Math.min(...locatie.ex) : Infinity) : "ex" in p && p.ex ? p.ex : 0;
   const camper = isCamper(vehicle);
-  const volgorde = [...PRODUCTEN].filter((p) => !camper || p.id === "fysiek").sort((a, b) => prijsVan(a) - prijsVan(b));
+  const volgorde = [...AANBOD].filter((p) => !camper || p.id === "fysiek").sort((a, b) => prijsVan(a) - prijsVan(b));
   const label = volgorde.length > 1 ? voorkeur(info, vehicle) : null;
   return (
     <fieldset>

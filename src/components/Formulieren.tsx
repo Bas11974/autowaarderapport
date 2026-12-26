@@ -14,6 +14,7 @@ import {
   type Uitkomst,
 } from "@/app/acties";
 import { EenheidKeuze } from "@/components/EenheidKeuze";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 type Poging = Uitkomst & { n: number };
 const START: Poging = { status: "leeg", n: 0 };
@@ -172,7 +173,7 @@ export function VerzoekFormulier() {
         <Veld label="Wat heeft uw klant nodig?">
           <select name="dienst" defaultValue={v.dienst ?? "fysiek"} className={invoer}>
             <option value="fysiek">Taxatie op locatie</option>
-            <option value="uitgebreid">Uitgebreid waarderapport (ondertekend)</option>
+            {UITGEBREID_TE_KOOP && <option value="uitgebreid">Uitgebreid waarderapport (ondertekend)</option>}
             <option value="basis">Online waarderapport</option>
           </select>
         </Veld>

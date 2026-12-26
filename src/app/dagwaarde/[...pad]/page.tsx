@@ -8,9 +8,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GENERATIES, generatiesVanMerk, meervoudModel, merken, naam, pad, slugify, type Generatie } from "@/lib/modellen";
 import { PEILJAAR, youngtimerGrens } from "@/lib/fiscaal";
-import { EX_BTW, prijsTekst } from "@/lib/tarieven";
+import { EX_BTW, OP_LOCATIE_VANAF_EX, prijsTekst } from "@/lib/tarieven";
 import { StartBlok } from "@/components/StartBlok";
 import { paginaMetadata } from "@/lib/seo";
+import { bijUitgebreid } from "@/lib/aanbod";
 
 export function generateStaticParams() {
   const modellen = GENERATIES.map((g) => ({ pad: pad(g) }));
@@ -61,7 +62,7 @@ function faqVoor(g: Generatie): [string, string][] {
     [`Wat is een ${n} waard?`, `Dat hangt vooral af van ${g.letOp.slice(0, 2).map((x) => x.toLowerCase()).join(" en ")}. Vul uw kenteken in voor een gratis indicatie op basis van vergelijkbare ${meervoud(g.categorie)} die nu te koop staan.`],
     [`Waar let een taxateur op bij een ${n}?`, `Onder meer: ${g.letOp.map((x) => x.toLowerCase()).join("; ")}. Een complete onderhoudshistorie en originele staat verhogen de waarde.`],
     [`Heb ik een taxatierapport nodig voor mijn ${n}?`, `Voor een klassiekerverzekering met vaste verzekerde waarde vraagt de verzekeraar vrijwel altijd een taxatierapport. Zonder rapport krijgt u bij schade of diefstal vaak alleen de dagwaarde vergoed.`],
-    [`Wat kost een taxatie van een ${n}?`, `Een online waarderapport kost ${prijsTekst(EX_BTW.basis)}. Een uitgebreid waarderapport, beoordeeld en ondertekend door een beëdigd taxateur, kost ${prijsTekst(EX_BTW.online)}. Wilt u dat een taxateur bij u langskomt, vergelijk dan de prijzen van taxateurs bij u in de buurt.`],
+    [`Wat kost een taxatie van een ${n}?`, `Een online waarderapport kost ${prijsTekst(EX_BTW.basis)}. ${bijUitgebreid(`Een uitgebreid waarderapport, beoordeeld en ondertekend door een beëdigd taxateur, kost ${prijsTekst(EX_BTW.online)}. `, "")}Een taxatie op locatie, waarbij een beëdigd taxateur bij u langskomt en het rapport ondertekent, kost ${prijsTekst(OP_LOCATIE_VANAF_EX, { vanaf: true })}.`],
     [`Hoe vaak moet ik mijn ${n} opnieuw laten taxeren?`, `De meeste verzekeraars vragen elke twee tot drie jaar een nieuw rapport. Met Mijn Garage krijgt u elke twee jaar automatisch een bijgewerkt, ondertekend rapport.`],
   ];
   if (g.segment === "greentimer") {
@@ -77,7 +78,7 @@ function faqVoor(g: Generatie): [string, string][] {
     // Campers en klassieke bedrijfswagens: geen youngtimerregeling, campers alleen op locatie.
     lijst[3] = [
       `Wat kost een taxatie van een ${n}?`,
-      `Een camper taxeren wij alleen op locatie: de opbouw, de inrichting en de installaties zijn op foto's niet goed te beoordelen. Een taxatie op locatie kost vanaf ${prijsTekst(EX_BTW.buscamper)} voor een buscamper. Een gesloten bestelwagen of bus zonder camperinrichting kan ook met een uitgebreid waarderapport (${prijsTekst(EX_BTW.online)}).`,
+      `Een camper taxeren wij alleen op locatie: de opbouw, de inrichting en de installaties zijn op foto's niet goed te beoordelen. Een taxatie op locatie kost vanaf ${prijsTekst(EX_BTW.buscamper)} voor een buscamper.${bijUitgebreid(` Een gesloten bestelwagen of bus zonder camperinrichting kan ook met een uitgebreid waarderapport (${prijsTekst(EX_BTW.online)}).`, "")}`,
     ];
     lijst.splice(3, 0, [
       `Betaal ik motorrijtuigenbelasting voor mijn ${n}?`,
@@ -111,7 +112,7 @@ function MerkPagina({ merkSlug }: { merkSlug: string }) {
   const m = gens[0].merk;
   const faq: [string, string][] = [
     [`Wat is mijn ${m} waard?`, `Vul uw kenteken in voor een gratis indicatie. Voor klassiekers en youngtimers vergelijken wij uw ${m} met vergelijkbare exemplaren die te koop staan en met veilingresultaten.`],
-    [`Waar laat ik een klassieke ${m} taxeren?`, `U kunt online een uitgebreid waarderapport aanvragen op basis van uw eigen foto's, of een taxateur bij u langs laten komen. Beide rapporten worden ondertekend door een beëdigd taxateur.`],
+    [`Waar laat ik een klassieke ${m} taxeren?`, bijUitgebreid("U kunt online een uitgebreid waarderapport aanvragen op basis van uw eigen foto's, of een taxateur bij u langs laten komen. Beide rapporten worden ondertekend door een beëdigd taxateur.", "Een beëdigd taxateur komt bij u langs, bekijkt de auto en ondertekent het rapport. Dat kan in heel Nederland.")],
   ];
   const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return (
@@ -235,7 +236,7 @@ export default async function Page({ params }: PageProps<"/dagwaarde/[...pad]">)
         {g.letOp.map((x) => <li key={x}>{x}</li>)}
       </ul>
       <p className="mt-4 text-lg leading-relaxed text-ink/85">
-        Vul uw kenteken in voor een gratis indicatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst, kies dan het uitgebreide waarderapport of een taxatie op locatie, ondertekend door een beëdigd taxateur.
+        Vul uw kenteken in voor een gratis indicatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst, kies dan {bijUitgebreid("het uitgebreide waarderapport of een taxatie op locatie", "een taxatie op locatie")}, ondertekend door een beëdigd taxateur.
       </p>
       <Situaties g={g} />
       <StartBlok titel={`Wat is uw ${g.model} waard?`} tekst={`Vul het kenteken van uw ${g.model} in. U ziet direct de gegevens van de RDW en kiest daarna of u een gratis indicatie, een onderbouwd waarderapport of een taxatie door een beëdigd taxateur wilt.`} />

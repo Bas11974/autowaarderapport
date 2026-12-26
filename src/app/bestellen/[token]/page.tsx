@@ -7,6 +7,7 @@ import { dossierOpId } from "@/lib/opslag";
 import { PRODUCTEN } from "@/lib/producten";
 import { binnenLimiet, maskeerEmail, zoekRapportLink } from "@/lib/rapportlinks";
 import { BestelKnop } from "./BestelKnop";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 export const metadata: Metadata = {
   title: "Uitgebreid waarderapport bestellen",
@@ -46,6 +47,19 @@ async function Inhoud({ params }: { params: PageProps<"/bestellen/[token]">["par
         </div>
       );
   }
+
+  if (!UITGEBREID_TE_KOOP)
+    return (
+      <div>
+        <p className="text-lg leading-relaxed">
+          Het uitgebreid waarderapport is tijdelijk niet te bestellen. Heeft u een ondertekend rapport nodig voor uw verzekeraar of de
+          Belastingdienst? Dan kunt u een taxatie op locatie aanvragen. Een beëdigd taxateur komt bij u langs.
+        </p>
+        <Link href="/taxatie/fysiek" className="mt-6 inline-block rounded-md bg-ink px-6 py-3 font-semibold text-white">
+          Bekijk de taxatie op locatie
+        </Link>
+      </div>
+    );
 
   return (
     <div>

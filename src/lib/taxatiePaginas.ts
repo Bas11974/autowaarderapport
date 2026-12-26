@@ -15,6 +15,7 @@ export type TaxatiePagina = {
 };
 
 import { btwLabelHtml, EX_BTW, OP_LOCATIE_VANAF_EX, prijsHtml, prijsTekst, TARIEFLIJST, UITGEBREID_SPOED_EX } from "@/lib/tarieven";
+import { bijUitgebreid } from "@/lib/aanbod";
 
 /** Bedragen in de artikeltekst: schakelen mee met de btw-keuze onderaan de pagina. */
 const H = {
@@ -106,7 +107,7 @@ export const taxatiePaginas: TaxatiePagina[] = [
 ${tabel(`
 <tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Rapport</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Prijs</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Geschikt voor oldtimers</th></tr>
 <tr><td style="padding:.5rem">Gratis autorapport</td><td style="padding:.5rem">Gratis</td><td style="padding:.5rem">Alleen als eerste indicatie</td></tr>
-<tr><td style="padding:.5rem">Uitgebreid waarderapport</td><td style="padding:.5rem">${H.uitgebreid} (${H.spoed} met spoed)</td><td style="padding:.5rem">Voor veelvoorkomende klassiekers in normale staat</td></tr>
+${bijUitgebreid(`<tr><td style="padding:.5rem">Uitgebreid waarderapport</td><td style="padding:.5rem">${H.uitgebreid} (${H.spoed} met spoed)</td><td style="padding:.5rem">Voor veelvoorkomende klassiekers in normale staat</td></tr>`, "")}
 <tr><td style="padding:.5rem">Taxatie op locatie</td><td style="padding:.5rem">${H.locatieVanaf}</td><td style="padding:.5rem">Aanbevolen voor verzekering en bijzondere auto's</td></tr>`)}
 <p>Alle prijzen en het verschil tussen de rapporten vindt u op de pagina <a href="/taxatie/kosten">wat kost een autotaxatie</a>. Wilt u eerst weten wat uw model ongeveer waard is? Bekijk de <a href="/dagwaarde">dagwaarde per model</a>.</p>
 
@@ -126,7 +127,7 @@ ${tabel(`
     slug: "/taxatie/verzekering",
     metaTitle: "Auto laten taxeren voor de verzekering | AutoWaardeRapport",
     metaDescription:
-      "Uw auto laten taxeren voor de verzekering? Lees wanneer een taxatierapport nodig is, hoe lang het geldig is en welk rapport u nodig heeft. Vanaf €100 excl. btw.",
+      `Uw auto laten taxeren voor de verzekering? Lees wanneer een taxatierapport nodig is, hoe lang het geldig is en welk rapport u nodig heeft. Vanaf €${bijUitgebreid(EX_BTW.online, OP_LOCATIE_VANAF_EX)} excl. btw.`,
     excerpt:
       "Met een taxatierapport legt u de waarde van uw auto vooraf vast. Zo voorkomt u discussie over de dagwaarde als het misgaat.",
     h1: "Auto laten taxeren voor de verzekering",
@@ -162,10 +163,10 @@ ${tabel(`
 <h2>Welk rapport kiest u?</h2>
 ${tabel(`
 <tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Situatie</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Advies</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Prijs</th></tr>
-<tr><td style="padding:.5rem">Gangbare auto, waarde vastleggen</td><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">${H.uitgebreid} (${H.spoed} met spoed)</td></tr>
-<tr><td style="padding:.5rem">Oldtimer, zeldzame of aangepaste auto</td><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">${H.locatieVanaf}</td></tr>
+${bijUitgebreid(`<tr><td style="padding:.5rem">Gangbare auto, waarde vastleggen</td><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">${H.uitgebreid} (${H.spoed} met spoed)</td></tr>`, "")}
+<tr><td style="padding:.5rem">${bijUitgebreid("Oldtimer, zeldzame of aangepaste auto", "Waarde vastleggen, ook voor een oldtimer of aangepaste auto")}</td><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">${H.locatieVanaf}</td></tr>
 <tr><td style="padding:.5rem">Eerst een indicatie</td><td style="padding:.5rem"><a href="/dagwaarde-rapport">Gratis autorapport</a></td><td style="padding:.5rem">Gratis</td></tr>`)}
-<p>Bij het uitgebreid waarderapport maakt u zelf foto's volgens een duidelijke instructie. Een beëdigd taxateur beoordeelt ze, past de waarde zo nodig aan en ondertekent het rapport. Het rapport ontvangt u binnen 3 werkdagen, of met spoed de volgende werkdag.</p>
+${bijUitgebreid(`<p>Bij het uitgebreid waarderapport maakt u zelf foto's volgens een duidelijke instructie. Een beëdigd taxateur beoordeelt ze, past de waarde zo nodig aan en ondertekent het rapport. Het rapport ontvangt u binnen 3 werkdagen, of met spoed de volgende werkdag.</p>`, `<p>Bij een taxatie op locatie bekijkt een beëdigd taxateur uw auto zelf en ondertekent hij het rapport.</p>`)}
 
 <h2>Taxatie aanvragen</h2>
 <p>Start met uw kenteken of stel eerst uw vraag via <a href="${WA}">WhatsApp</a>.</p>
@@ -216,7 +217,7 @@ ${tabel(`
 ${tabel(`
 <tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Rapport</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Wanneer</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Prijs</th></tr>
 <tr><td style="padding:.5rem"><a href="/waarderapport">Online waarderapport</a></td><td style="padding:.5rem">Snel zien of de dagwaarde van de verzekeraar klopt</td><td style="padding:.5rem">${H.basis}</td></tr>
-<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">Ondertekende onderbouwing voor de verzekeraar</td><td style="padding:.5rem">${H.uitgebreid} (${H.spoed} met spoed)</td></tr>
+${bijUitgebreid(`<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">Ondertekende onderbouwing voor de verzekeraar</td><td style="padding:.5rem">${H.uitgebreid} (${H.spoed} met spoed)</td></tr>`, "")}
 <tr><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">Bijzondere auto, taxateur beoordeelt ter plekke</td><td style="padding:.5rem">${H.locatieVanaf}</td></tr>`)}
 <p>Heeft u nog foto's van de auto van vóór de schade? Lever die aan. Die helpen om de staat vóór het ongeval te onderbouwen.</p>
 
@@ -287,7 +288,7 @@ ${tabel(`
     slug: "/taxatie/belastingdienst",
     metaTitle: "WEV-taxatie youngtimer voor de Belastingdienst | AutoWaardeRapport",
     metaDescription:
-      "Youngtimer van de zaak? De bijtelling gaat over de waarde in het economisch verkeer (WEV). Vraag een ondertekend WEV-rapport aan, vanaf €100 excl. btw.",
+      "Youngtimer van de zaak? De bijtelling gaat over de waarde in het economisch verkeer (WEV). Vraag een ondertekend WEV-rapport aan, " + bijUitgebreid(`vanaf €${EX_BTW.online}`, `voor €${EX_BTW.youngtimerWev}`) + " excl. btw.",
     excerpt:
       "Voor een youngtimer van de zaak berekent u de bijtelling over de waarde in het economisch verkeer. Die waarde onderbouwt u met een taxatierapport van een onafhankelijk taxateur.",
     h1: "Taxatie voor de Belastingdienst",
@@ -320,14 +321,14 @@ ${tabel(`
 <tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Rapport</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Geschikt voor de Belastingdienst</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Prijs</th></tr>
 <tr><td style="padding:.5rem"><a href="/dagwaarde-rapport">Gratis autorapport</a></td><td style="padding:.5rem">Nee, alleen indicatie</td><td style="padding:.5rem">Gratis</td></tr>
 <tr><td style="padding:.5rem"><a href="/waarderapport">Online waarderapport</a></td><td style="padding:.5rem">Nee, alleen indicatie</td><td style="padding:.5rem">${H.basis}</td></tr>
-<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td><td style="padding:.5rem">${H.uitgebreid} (${H.spoed} met spoed)</td></tr>
+${bijUitgebreid(`<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td><td style="padding:.5rem">${H.uitgebreid} (${H.spoed} met spoed)</td></tr>`, "")}
 <tr><td style="padding:.5rem"><a href="/taxatie/fysiek">WEV-taxatie op locatie</a></td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td><td style="padding:.5rem">${H.wev}</td></tr>`)}
 <p>Laat de taxatie uitvoeren rond het moment dat de auto op de zaak komt. Zo sluit de waarde aan bij de datum die voor de bijtelling telt.</p>
 <p><a class="button" href="/#kenteken">Vraag een WEV-rapport aan</a></p>
 `,
     faq: [
       { q: "Over welke waarde betaal ik bijtelling voor een youngtimer?", a: "Over de waarde in het economisch verkeer (WEV), niet over de cataloguswaarde. In 2026 is de bijtelling 35% van de WEV." },
-      { q: "Accepteert de Belastingdienst een online waarderapport?", a: "Een indicatief online rapport is niet genoeg. Gebruik het uitgebreid waarderapport of een taxatie op locatie, allebei ondertekend door een taxateur." },
+      { q: "Accepteert de Belastingdienst een online waarderapport?", a: "Een indicatief online rapport is niet genoeg. " + bijUitgebreid("Gebruik het uitgebreid waarderapport of een taxatie op locatie, allebei ondertekend door een taxateur.", "Kies een taxatie op locatie, met een rapport dat is ondertekend door een taxateur.") },
       { q: "Wat is de leeftijdsgrens voor een youngtimer in 2027?", a: "17 jaar in 2027, oplopend naar 20 jaar in 2030. Dit is definitief sinds de Eerste Kamer op 15 december 2026 het Belastingplan 2027 aannam." },
     ],
   },
@@ -371,7 +372,7 @@ ${tabel(`
 <h2>Wat kost een taxatie op locatie?</h2>
 <p>De prijs hangt af van het soort voertuig. Het rapport wordt geaccepteerd door verzekeraars en de Belastingdienst.</p>
 ${tarieftabel()}
-<p>Is uw auto een gangbaar model in normale staat? Dan is het <a href="/uitgebreid-waarderapport">uitgebreid waarderapport</a> van ${H.uitgebreid} vaak voldoende. Alle opties naast elkaar ziet u op <a href="/taxatie/kosten">wat kost een autotaxatie</a>.</p>
+<p>${bijUitgebreid(`Is uw auto een gangbaar model in normale staat? Dan is het <a href="/uitgebreid-waarderapport">uitgebreid waarderapport</a> van ${H.uitgebreid} vaak voldoende. `, "")}Alle opties naast elkaar ziet u op <a href="/taxatie/kosten">wat kost een autotaxatie</a>.</p>
 
 <h2>Taxatie op locatie in uw provincie</h2>
 <p>Wij taxeren door heel Nederland. Meer informatie per regio:</p>
@@ -413,7 +414,7 @@ ${tabel(`
 <tr><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Rapport</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Prijs</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Levertijd</th><th style="text-align:left;padding:.5rem;border-bottom:1px solid #ddd">Voor verzekeraar en Belastingdienst</th></tr>
 <tr><td style="padding:.5rem"><a href="/dagwaarde-rapport">Gratis autorapport</a></td><td style="padding:.5rem">Gratis</td><td style="padding:.5rem">Direct per e-mail</td><td style="padding:.5rem">Nee, indicatie</td></tr>
 <tr><td style="padding:.5rem"><a href="/waarderapport">Online waarderapport</a></td><td style="padding:.5rem">${H.basis}</td><td style="padding:.5rem">Binnen 1 werkdag</td><td style="padding:.5rem">Nee, indicatie</td></tr>
-<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">${H.uitgebreid} (${H.spoed} met spoed)</td><td style="padding:.5rem">Binnen 3 werkdagen, met spoed de volgende werkdag</td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td></tr>
+${bijUitgebreid(`<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a></td><td style="padding:.5rem">${H.uitgebreid} (${H.spoed} met spoed)</td><td style="padding:.5rem">Binnen 3 werkdagen, met spoed de volgende werkdag</td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td></tr>`, "")}
 <tr><td style="padding:.5rem"><a href="/taxatie/fysiek">Taxatie op locatie</a></td><td style="padding:.5rem">${H.locatieVanaf}</td><td style="padding:.5rem">Op afspraak</td><td style="padding:.5rem">Ja, ondertekend door een taxateur</td></tr>`)}
 
 <h2>Taxatie op locatie per soort voertuig</h2>
@@ -425,7 +426,7 @@ ${tarieftabel()}
   <li><strong>U wilt weten wat uw auto ongeveer waard is:</strong> begin met het <a href="/dagwaarde-rapport">gratis autorapport</a>.</li>
   <li><strong>U verkoopt of ruilt in:</strong> het <a href="/waarderapport">online waarderapport</a> geeft u inruilprijs, verkoopprijs en handelswaarde.</li>
   <li><strong>Youngtimer van de zaak:</strong> u heeft een ondertekend rapport nodig. Zie <a href="/taxatie/belastingdienst">taxatie voor de Belastingdienst</a>.</li>
-  <li><strong>Verzekering:</strong> voor een gangbare auto het uitgebreid waarderapport, voor een oldtimer een taxatie op locatie. Zie <a href="/taxatie/verzekering">taxatie voor de verzekering</a>.</li>
+  <li><strong>Verzekering:</strong> ${bijUitgebreid("voor een gangbare auto het uitgebreid waarderapport, voor een oldtimer een taxatie op locatie", "een taxatie op locatie, met een ondertekend rapport")}. Zie <a href="/taxatie/verzekering">taxatie voor de verzekering</a>.</li>
   <li><strong>Total loss en twijfel over de dagwaarde:</strong> zie <a href="/taxatie/schade">taxatie na schade</a>.</li>
   <li><strong>BPM bij import:</strong> altijd een fysieke opname. Zie <a href="/taxatie/bpm-import">taxatierapport voor BPM</a>.</li>
 </ul>
@@ -438,9 +439,9 @@ ${tarieftabel()}
 <p><a class="button" href="/#kenteken">Vul uw kenteken in</a></p>
 `,
     faq: [
-      { q: "Wat kost het om mijn auto te laten taxeren?", a: `Bij ons van gratis (indicatie) en ${T.basis} (online waarderapport) tot ${T.uitgebreid} voor een ondertekend uitgebreid waarderapport en ${T.locatieVanaf} voor een taxatie op locatie.` },
+      { q: "Wat kost het om mijn auto te laten taxeren?", a: `Bij ons van gratis (indicatie) en ${T.basis} (online waarderapport) tot ${bijUitgebreid(`${T.uitgebreid} voor een ondertekend uitgebreid waarderapport en `, "")}${T.locatieVanaf} voor een taxatie op locatie.` },
       { q: "Is er een gratis autotaxatie?", a: "Het gratis autorapport geeft een prijsindicatie op basis van uw kenteken. Het is niet ondertekend en daarom niet geschikt voor verzekeraar of Belastingdienst." },
-      { q: "Kan het sneller?", a: `Het uitgebreid waarderapport kunt u met spoed aanvragen voor ${T.spoed}. U ontvangt het dan de volgende werkdag.` },
+      { q: "Kan het sneller?", a: bijUitgebreid(`Het uitgebreid waarderapport kunt u met spoed aanvragen voor ${T.spoed}. U ontvangt het dan de volgende werkdag.`, "Ja. Kiest u voor de taxatie op locatie een van de eerstvolgende twee werkdagen, dan geldt een spoedtoeslag. U ziet de prijs per dag in de planner.") },
     ],
   },
 
@@ -518,7 +519,7 @@ ${tabel(`
       "Haalt u een auto uit de onderneming, dan telt wat hij op dat moment waard is. Met een ondertekend rapport legt u die waarde vast.",
     h1: "Auto van de zaak naar privé: de waarde vastleggen",
     intro:
-      `Neemt u een auto van de zaak over naar privé, dan moet de waarde kloppen met de markt. Een beëdigd taxateur legt die vast in een ondertekend rapport. Online kan dat voor ${T.uitgebreid}, op locatie ${T.locatieVanaf}.`,
+      `Neemt u een auto van de zaak over naar privé, dan moet de waarde kloppen met de markt. Een beëdigd taxateur legt die vast in een ondertekend rapport. ${bijUitgebreid(`Online kan dat voor ${T.uitgebreid}, op locatie ${T.locatieVanaf}.`, `Dat gebeurt op locatie, ${T.locatieVanaf}.`)}`,
     image: {
       src: img("1750558222639-3573a142508d"),
       alt: "Autosleutel naast een notitieboek",
@@ -538,10 +539,10 @@ ${tabel(`
 <p>Bron: <a href="https://www.kvk.nl/stoppen-en-uitschrijven/wat-moet-ik-doen-met-de-auto-als-ik-mijn-bedrijf-uitschrijf/" target="_blank" rel="noopener">KVK, wat moet ik doen met de auto als ik mijn bedrijf uitschrijf</a>. Uw situatie kan afwijken. Laat uw boekhouder of accountant de fiscale verwerking bepalen.</p>
 
 <h2>Wie kan het taxatierapport maken?</h2>
-<p>Een onafhankelijk taxateur. De beëdigde taxateurs van <a href="/taxateurs/mtn">Motorvoertuigentaxaties Nederland</a> beoordelen de auto en ondertekenen het rapport. U kiest uit twee mogelijkheden:</p>
+<p>Een onafhankelijk taxateur. De beëdigde taxateurs van <a href="/taxateurs/mtn">Motorvoertuigentaxaties Nederland</a> beoordelen de auto en ondertekenen het rapport.${bijUitgebreid(" U kiest uit twee mogelijkheden:", " Dat gaat zo:")}</p>
 <ul class="checklist">
-  <li><strong><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a>:</strong> ${H.uitgebreid}. U maakt zelf foto's, de taxateur beoordeelt en ondertekent. Geschikt voor een gangbare auto in normale staat.</li>
-  <li><strong><a href="/taxatie/fysiek">Taxatie op locatie</a>:</strong> ${H.locatieVanaf}. De taxateur komt langs. Verstandig bij een klassieker, een bijzondere auto of een <a href="/taxatie/bedrijfswagens">bestelauto of vrachtwagen</a>.</li>
+${bijUitgebreid(`  <li><strong><a href="/uitgebreid-waarderapport">Uitgebreid waarderapport</a>:</strong> ${H.uitgebreid}. U maakt zelf foto's, de taxateur beoordeelt en ondertekent. Geschikt voor een gangbare auto in normale staat.</li>`, "")}
+  <li><strong><a href="/taxatie/fysiek">Taxatie op locatie</a>:</strong> ${H.locatieVanaf}. De taxateur komt langs. ${bijUitgebreid("Verstandig bij", "Ook voor")} een klassieker, een bijzondere auto of een <a href="/taxatie/bedrijfswagens">bestelauto of vrachtwagen</a>.</li>
 </ul>
 <p>Het gratis autorapport en het online waarderapport zijn indicaties. Ze zijn handig om te beslissen of u de auto wilt overnemen, maar niet ondertekend.</p>
 
@@ -558,7 +559,7 @@ ${tabel(`
 <p><a class="button" href="/#kenteken">Vul uw kenteken in</a> of stel uw vraag via <a href="${WA}">WhatsApp</a>.</p>
 `,
     faq: [
-      { q: "Wie kan een taxatierapport maken voor de overname van mijn auto van de zaak?", a: `Een onafhankelijk taxateur. Bij AutoWaardeRapport beoordeelt en ondertekent een beëdigd taxateur van Motorvoertuigentaxaties Nederland het rapport. Online kost dat ${T.uitgebreid}, op locatie ${T.locatieVanaf}.` },
+      { q: "Wie kan een taxatierapport maken voor de overname van mijn auto van de zaak?", a: `Een onafhankelijk taxateur. Bij AutoWaardeRapport beoordeelt en ondertekent een beëdigd taxateur van Motorvoertuigentaxaties Nederland het rapport. ${bijUitgebreid(`Online kost dat ${T.uitgebreid}, op locatie ${T.locatieVanaf}.`, `Dat kost ${T.locatieVanaf}.`)}` },
       { q: "Wie taxeert mijn auto als ik mijn bedrijf beëindig?", a: "Dat doet een beëdigd taxateur. Laat de auto taxeren rond de datum waarop u stopt en stem die datum af met uw boekhouder." },
       { q: "Mag ik de auto voor de boekwaarde overnemen?", a: "De boekwaarde is een administratief bedrag en kan afwijken van de marktwaarde. Overleg met uw boekhouder welke waarde u gebruikt en hoe het verschil wordt verwerkt." },
     ],

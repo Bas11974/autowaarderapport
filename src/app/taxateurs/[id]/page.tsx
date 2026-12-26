@@ -11,6 +11,7 @@ import { BEELDEN } from "@/lib/beelden";
 import { reviewsVoor } from "@/lib/opslag";
 import { ACTIEVE_TAXATEURS, ERKENNING_UITLEG, euroPrijs, taxateurOpId, type Taxateur } from "@/lib/taxateurs";
 import { paginaMetadata } from "@/lib/seo";
+import { bijUitgebreid, UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 /**
  * Over ons: de pagina van Motorvoertuigentaxaties Nederland, de taxateurs achter AutoWaardeRapport.
@@ -187,8 +188,7 @@ export default async function Page({ params, searchParams }: PageProps<"/taxateu
                 Kever, Citroën 2CV, Land Rover en campers.
               </p>
               <p>
-                AutoWaardeRapport is onze online dienst. Hier vraagt u een dagwaarde of een online waarderapport aan, of een uitgebreid waarderapport
-                dat door een van onze taxateurs wordt gecontroleerd en ondertekend. Wilt u liever dat een taxateur bij u langskomt? Dat kan in heel
+                AutoWaardeRapport is onze online dienst. Hier vraagt u een dagwaarde of een online waarderapport aan{bijUitgebreid(", of een uitgebreid waarderapport dat door een van onze taxateurs wordt gecontroleerd en ondertekend", "")}. Wilt u liever dat een taxateur bij u langskomt? Dat kan in heel
                 Nederland.
               </p>
             </div>
@@ -263,7 +263,9 @@ export default async function Page({ params, searchParams }: PageProps<"/taxateu
               </h2>
               <ol className="mt-3 list-decimal space-y-2 pl-5">
                 <li>Vul uw kenteken in en kies het rapport dat bij uw situatie past.</li>
-                <li>Voor een uitgebreid waarderapport beantwoordt u vragen over de auto en uploadt u foto&apos;s. Een van onze taxateurs beoordeelt alles en ondertekent het rapport.</li>
+                {UITGEBREID_TE_KOOP && (
+                  <li>Voor een uitgebreid waarderapport beantwoordt u vragen over de auto en uploadt u foto&apos;s. Een van onze taxateurs beoordeelt alles en ondertekent het rapport.</li>
+                )}
                 <li>Voor een taxatie op locatie geeft u uw postcode en voorkeursdag op. Een taxateur neemt contact met u op voor de afspraak en komt bij u langs.</li>
               </ol>
               <table className="mt-6 w-full border-collapse text-left">

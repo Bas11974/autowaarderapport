@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { paginaMetadata } from "@/lib/seo";
+import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 export const metadata: Metadata = paginaMetadata(
   "/voorbereiding-taxatie",
@@ -61,8 +62,13 @@ const OP_LOCATIE: [string, string][] = [
 ];
 
 const ONLINE: [string, string][] = [
-  ["Papieren fotograferen", "Maak van de belangrijkste documenten een scherpe foto. U uploadt ze bij \"Facturen en documenten\"."],
-  ["Foto's van de auto", "Volg onze instructie met een voorbeeld per foto."],
+  // Foto's en documenten horen bij het uitgebreid waarderapport.
+  ...(UITGEBREID_TE_KOOP
+    ? ([
+      ["Papieren fotograferen", "Maak van de belangrijkste documenten een scherpe foto. U uploadt ze bij \"Facturen en documenten\"."],
+      ["Foto's van de auto", "Volg onze instructie met een voorbeeld per foto."],
+      ] as [string, string][])
+    : []),
   ["Kilometerstand", "Zet het contact aan en noteer de stand van dat moment."],
 ];
 
@@ -110,9 +116,9 @@ export default function Page() {
       <h2 className="mt-12 font-display text-3xl font-bold">Vraagt u het rapport online aan?</h2>
       <Checklist punten={ONLINE} />
       <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-        <Link href="/fotos-voor-taxatie" className={link}>Foto&apos;s maken, met voorbeelden</Link>
+        {UITGEBREID_TE_KOOP && <Link href="/fotos-voor-taxatie" className={link}>Foto&apos;s maken, met voorbeelden</Link>}
         <Link href="/waarderapport" className={link}>Uitleg online waarderapport</Link>
-        <Link href="/uitgebreid-waarderapport" className={link}>Uitleg uitgebreid waarderapport</Link>
+        {UITGEBREID_TE_KOOP && <Link href="/uitgebreid-waarderapport" className={link}>Uitleg uitgebreid waarderapport</Link>}
       </p>
 
       <section className="mt-12 rounded-lg bg-mist p-6">
