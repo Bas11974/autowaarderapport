@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { RdwKnop } from "@/components/RdwKnop";
 import { WaardeImport } from "@/components/WaardeImport";
+import { MarktwaardeProef } from "@/components/MarktwaardeProef";
 import { MarktwaardeTest } from "@/components/MarktwaardeTest";
 import { WaardemodelInstelling } from "@/components/WaardemodelInstelling";
 import { WAARDEMODEL_ACTIEF } from "@/lib/gratis-rapport";
@@ -42,6 +43,11 @@ async function Inhoud({ searchParams }: { searchParams: PageProps<"/beheer/waard
         <h3 className="mt-6 font-display text-lg font-bold">Marktwaarde-API van autokopen.nl testen</h3>
         <p className="mt-1 text-sm text-ink-soft">Elke test telt mee voor de limiet van 500 aanvragen per dag. Het rapport gebruikt de API vanzelf zodra AUTOKOPEN_KEY in Vercel staat; zonder antwoord valt het terug op het eigen model.</p>
         <MarktwaardeTest />
+        <h3 className="mt-6 font-display text-lg font-bold">Proef: modellen zonder prijsband</h3>
+        <p className="mt-1 text-sm text-ink-soft">
+          Vraagt per model de marktwaarde op van vijf auto&apos;s uit de RDW-data, met een aangenomen kilometerstand. Duurt ongeveer tien minuten; laat dit scherm open. Er wordt niets opgeslagen of op de site gezet.
+        </p>
+        <MarktwaardeProef />
         {berekeningen.length > 0 && (
           <table className="mt-4 w-full border-collapse text-left text-sm">
             <thead>

@@ -804,6 +804,18 @@ export async function testMarktwaardeActie(_: Uitkomst, fd: FormData): Promise<U
   return { status: "ok", melding: await marktwaardeTekst(u.marktwaarde) };
 }
 
+/** Beheer: modellen zonder prijsband, voor de proef met de Marktwaarde-API. */
+export async function proefLijstActie() {
+  if (!(await isBeheerder(await huidigeEmail()))) return [];
+  return (await import("@/lib/marktwaarde-proef")).modellenZonderBand();
+}
+
+/** Beheer: één model uit de proef. Slaat niets op. */
+export async function proefModelActie(sleutel: string): Promise<import("@/lib/marktwaarde-proef").ProefUitkomst> {
+  if (!(await isBeheerder(await huidigeEmail()))) return { sleutel: "", model: "", autos: [], stop: "Geen toegang." };
+  return (await import("@/lib/marktwaarde-proef")).proefModel(String(sleutel));
+}
+
 async function marktwaardeTekst(m: import("@/lib/autokopen-marktwaarde").Marktwaarde) {
   const e = (n: number) => `€ ${n.toLocaleString("nl-NL")}`;
   const [korting, afg] = await Promise.all([kortingPct(), afgeleidInstellingen()]);
