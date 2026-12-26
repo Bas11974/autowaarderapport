@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import type { Gelezen } from "@/lib/advertentie-lezen";
 import type { Vergelijkbaar } from "@/lib/opslag";
 import { verklein } from "@/lib/verklein";
-import { bronVanLink, ZOEKSITES } from "@/lib/zoeksites";
+import { bronVanLink, zoekModel, ZOEKSITES } from "@/lib/zoeksites";
 import { EenheidKeuze } from "@/components/EenheidKeuze";
 
 export type Rij = Vergelijkbaar & { prijsTekst?: string };
@@ -36,8 +36,7 @@ export function VergelijkbaarLijst({
   /** Staat de AI-uitlezing aan (ANTHROPIC_API_KEY in Vercel)? */
   lezen?: boolean;
 }) {
-  // Advertentiesites zoeken op de modelnaam ("Spider"), niet op de uitvoering ("Spider 2.0 Veloce").
-  const [zoek, setZoek] = useState({ merk, model: model.trim().split(/\s+/)[0] ?? model, van: bouwjaar ? bouwjaar - 2 : undefined, tot: bouwjaar ? bouwjaar + 2 : undefined });
+  const [zoek, setZoek] = useState({ merk, model: zoekModel(model), van: bouwjaar ? bouwjaar - 2 : undefined, tot: bouwjaar ? bouwjaar + 2 : undefined });
   const [upload, setUpload] = useState<number | null>(null);
   const [fout, setFout] = useState<string | null>(null);
   const [uitgelezen, setUitgelezen] = useState<Record<number, "ok" | "niets">>({});

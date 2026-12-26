@@ -25,6 +25,27 @@ export const slug = (t: string) =>
 
 const q = (t: string) => encodeURIComponent(t.trim());
 
+/** Modelnamen van meer dan één woord; die mogen niet worden afgekapt tot het eerste woord. */
+const MEERDERE_WOORDEN = [
+  "range rover sport", "range rover evoque", "range rover velar", "range rover",
+  "land cruiser", "grand cherokee", "grand vitara", "grand c-max", "grand scenic", "grand espace", "grand c4 picasso", "grand c4 spacetourer",
+  "new beetle", "golf plus", "golf sportsvan", "id. buzz", "c4 picasso", "c4 cactus", "xsara picasso", "zafira tourer", "meriva", "e-pace", "f-pace",
+];
+
+/**
+ * Advertentiesites zoeken op de modelnaam ("Spider"), niet op de uitvoering ("Spider 2.0 Veloce").
+ * Modelnamen van meer woorden ("Range Rover Sport", "Land Cruiser", "Model 3") blijven heel.
+ */
+export function zoekModel(model: string): string {
+  const schoon = model.trim().replace(/\s+/g, " ");
+  const klein = schoon.toLowerCase();
+  const hit = MEERDERE_WOORDEN.find((m) => klein === m || klein.startsWith(`${m} `));
+  if (hit) return schoon.slice(0, hit.length);
+  const woorden = schoon.split(" ");
+  if (/^model$/i.test(woorden[0]) && woorden[1]) return `${woorden[0]} ${woorden[1]}`;
+  return woorden[0] ?? schoon;
+}
+
 export const ZOEKSITES: ZoekSite[] = [
   {
     naam: "AutoScout24",
