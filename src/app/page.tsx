@@ -10,6 +10,15 @@ import { TaxateursRij } from "@/components/Taxateurs";
 import { Suspense } from "react";
 import { PRODUCTEN } from "@/lib/producten";
 import { GRATIS_LIDWOORD, GRATIS_NAAM_KLEIN } from "@/lib/gratis-rapport";
+import type { Metadata } from "next";
+import { deelMetadata } from "@/lib/seo";
+
+// Titel en beschrijving van de homepage staan in de layout; hier alleen canonical en deelgegevens.
+export const metadata: Metadata = deelMetadata(
+  "/",
+  "Wat is uw auto waard? Waarderapport en taxatie op kenteken",
+  "Vul uw kenteken in en zie direct uw auto zoals de RDW hem kent. Van gratis indicatie tot een rapport van een beëdigd taxateur.",
+);
 
 const FAQ: [string, string][] = [
   [

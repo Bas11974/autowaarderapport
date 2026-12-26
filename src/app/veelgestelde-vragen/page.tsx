@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { FAQ_GROEPEN } from "@/lib/faq";
+import { paginaMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Veelgestelde vragen over autowaarde en taxatie",
-  description: "Antwoorden over dagwaarde, taxatierapporten, verzekering, youngtimerregeling, bijtelling, pseudo-eindheffing en kosten.",
-};
+export const metadata: Metadata = paginaMetadata(
+  "/veelgestelde-vragen",
+  "Veelgestelde vragen over autowaarde en taxatie",
+  "Antwoorden over dagwaarde, taxatierapporten, verzekering, youngtimerregeling, bijtelling, pseudo-eindheffing en kosten.",
+);
 
 export default function Page() {
   const jsonLd = {

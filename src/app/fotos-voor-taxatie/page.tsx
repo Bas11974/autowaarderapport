@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { paginaMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Foto's maken voor uw uitgebreid waarderapport: instructie met voorbeelden",
-  description:
-    "Goed voorbereid uw uitgebreid waarderapport aanvragen? Bekijk per foto wat de taxateur nodig heeft, met voorbeeldfoto's van echte auto's en tips om het in één keer goed te doen.",
-};
+export const metadata: Metadata = paginaMetadata(
+  "/fotos-voor-taxatie",
+  "Foto's maken voor uw uitgebreid waarderapport: instructie met voorbeelden",
+  "Goed voorbereid uw uitgebreid waarderapport aanvragen? Bekijk per foto wat de taxateur nodig heeft, met voorbeeldfoto's van echte auto's en tips om het in één keer goed te doen.",
+);
 
 const MAP = "/fotos-voor-taxatie";
 

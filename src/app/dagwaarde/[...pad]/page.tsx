@@ -10,6 +10,7 @@ import { GENERATIES, generatiesVanMerk, meervoudModel, merken, naam, pad, slugif
 import { PEILJAAR, youngtimerGrens } from "@/lib/fiscaal";
 import { EX_BTW, prijsTekst } from "@/lib/tarieven";
 import { StartBlok } from "@/components/StartBlok";
+import { paginaMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   const modellen = GENERATIES.map((g) => ({ pad: pad(g) }));
@@ -29,20 +30,27 @@ export async function generateMetadata({ params }: PageProps<"/dagwaarde/[...pad
     const gens = generatiesVanMerk(p[0]);
     if (!gens.length) return {};
     const m = gens[0].merk;
-    return { title: `Dagwaarde ${m}: klassiekers en youngtimers taxeren`, description: `Wat is uw ${m} waard? Dagwaarde en taxatie per model en generatie, voor verzekering, verkoop of WEV.` };
+    return paginaMetadata(
+      `/dagwaarde/${p[0]}`,
+      `Dagwaarde ${m}: klassiekers en youngtimers taxeren`,
+      `Wat is uw ${m} waard? Dagwaarde en taxatie per model en generatie, voor verzekering, verkoop of WEV.`,
+    );
   }
   const g = vind(p);
   if (!g) return {};
   const n = naam(g);
+  const url = `/dagwaarde/${p.join("/")}`;
   if (MODELINFO[p.join("/")])
-    return {
-      title: `${n}: waarde, geschiedenis en uitvoeringen (${g.vanaf}-${g.tot})`,
-      description: `Wat is een ${n} waard? Actuele prijzen, aantal in Nederland per bouwjaar, geschiedenis, tijdlijn van alle modellen, motoren, actiemodellen en veilingrecords.`,
-    };
-  return {
-    title: `${n} waarde en dagwaarde (${g.vanaf}-${g.tot}) | Prijs, taxatie en kopen`,
-    description: `Wat is een ${n} waard? Actuele marktwaarde, aantal in Nederland per bouwjaar, uitvoeringen, waar u op let bij kopen en taxatie voor verzekering of bijtelling.`,
-  };
+    return paginaMetadata(
+      url,
+      `${n}: waarde, geschiedenis en uitvoeringen (${g.vanaf}-${g.tot})`,
+      `Wat is een ${n} waard? Actuele prijzen, aantal in Nederland per bouwjaar, geschiedenis, tijdlijn van alle modellen, motoren, actiemodellen en veilingrecords.`,
+    );
+  return paginaMetadata(
+    url,
+    `${n} waarde en dagwaarde (${g.vanaf}-${g.tot}) | Prijs, taxatie en kopen`,
+    `Wat is een ${n} waard? Actuele marktwaarde, aantal in Nederland per bouwjaar, uitvoeringen, waar u op let bij kopen en taxatie voor verzekering of bijtelling.`,
+  );
 }
 
 function faqVoor(g: Generatie): [string, string][] {
@@ -129,6 +137,23 @@ function MerkPagina({ merkSlug }: { merkSlug: string }) {
   );
 }
 
+/** Tekstlinks naar de taxatiepagina's die bij dit soort voertuig passen. */
+function Situaties({ g }: { g: Generatie }) {
+  const auto = g.categorie === "auto" && g.segment !== "klassieke-bedrijfswagen" && g.segment !== "greentimer";
+  const links: [string, string][] = [
+    ...(g.categorie === "motor" ? ([["/taxatie/motor", "Motor laten taxeren"]] as [string, string][]) : []),
+    ...(g.categorie === "camper" ? ([["/taxatie/camper", "Camper laten taxeren"]] as [string, string][]) : []),
+    ...(auto ? ([["/taxatie/oldtimer", "Oldtimer of klassieker laten taxeren"], ["/taxatie/belastingdienst", "WEV-taxatie voor de Belastingdienst"]] as [string, string][]) : []),
+    ["/taxatie/verzekering", "Taxatie voor de verzekering"],
+    ["/taxatie/kosten", "Wat kost een taxatie?"],
+  ];
+  return (
+    <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+      {links.map(([href, label]) => <li key={href}><Link href={href} className="text-eu underline underline-offset-4">{label}</Link></li>)}
+    </ul>
+  );
+}
+
 function Faq({ items }: { items: [string, string][] }) {
   return (
     <div className="mt-4 divide-y divide-line border-y border-line">
@@ -212,6 +237,7 @@ export default async function Page({ params }: PageProps<"/dagwaarde/[...pad]">)
       <p className="mt-4 text-lg leading-relaxed text-ink/85">
         Vul uw kenteken in voor een gratis indicatie. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst, kies dan het uitgebreide waarderapport of een taxatie op locatie, ondertekend door een beëdigd taxateur.
       </p>
+      <Situaties g={g} />
       <StartBlok titel={`Wat is uw ${g.model} waard?`} tekst={`Vul het kenteken van uw ${g.model} in. U ziet direct de gegevens van de RDW en kiest daarna of u een gratis indicatie, een onderbouwd waarderapport of een taxatie door een beëdigd taxateur wilt.`} />
       {info && <ModelInfo info={info} naam={info.weergave ?? (g.generatie ? n : g.model)} />}
       <h2 className="font-display mt-14 text-2xl font-bold">Veelgestelde vragen over de {n}</h2>

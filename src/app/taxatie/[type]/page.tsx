@@ -4,6 +4,7 @@ import { InhoudPagina } from "@/components/InhoudPagina";
 import { TaxatieArtikel, taxatieMetadata } from "@/components/TaxatieArtikel";
 import { TAXATIE_PAGINAS } from "@/lib/paginas";
 import { taxatiePaginas } from "@/lib/taxatiePaginas";
+import { paginaMetadata } from "@/lib/seo";
 
 const nieuw = (type: string) => taxatiePaginas.find((x) => x.slug === `/taxatie/${type}`);
 const oud = (type: string) => TAXATIE_PAGINAS.find((x) => x.pad === `taxatie/${type}`);
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/taxatie/[type]">)
   const n = nieuw(type);
   if (n) return taxatieMetadata(n);
   const p = oud(type);
-  return p ? { title: p.metaTitel, description: p.beschrijving } : {};
+  return p ? paginaMetadata(`/${p.pad}`, p.metaTitel, p.beschrijving) : {};
 }
 
 export default async function Page({ params }: PageProps<"/taxatie/[type]">) {

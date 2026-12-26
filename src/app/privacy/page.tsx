@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { JuridischePagina, type Artikel } from "@/components/JuridischePagina";
+import { paginaMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacyverklaring", description: "Hoe AutoWaardeRapport omgaat met uw persoonsgegevens." };
+export const metadata: Metadata = paginaMetadata(
+  "/privacy",
+  "Privacyverklaring",
+  "Hoe AutoWaardeRapport omgaat met uw persoonsgegevens.",
+);
 
 const ARTIKELEN: Artikel[] = [
   { titel: "Wie is verantwoordelijk?", leden: [

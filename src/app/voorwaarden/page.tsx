@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { JuridischePagina, type Artikel } from "@/components/JuridischePagina";
+import { paginaMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Algemene voorwaarden", description: "Algemene voorwaarden van AutoWaardeRapport, een dienst van Oude Luttikhuys BV." };
+export const metadata: Metadata = paginaMetadata(
+  "/voorwaarden",
+  "Algemene voorwaarden",
+  "Algemene voorwaarden van AutoWaardeRapport, een dienst van Oude Luttikhuys BV.",
+);
 
 const ARTIKELEN: Artikel[] = [
   { titel: "Wie wij zijn", leden: [

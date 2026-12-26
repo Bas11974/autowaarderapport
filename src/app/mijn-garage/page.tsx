@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { InhoudPagina } from "@/components/InhoudPagina";
 import { PAGINAS } from "@/lib/paginas";
+import { paginaMetadata } from "@/lib/seo";
 
 const P = PAGINAS.find((p) => p.pad === "mijn-garage")!;
-export const metadata: Metadata = { title: P.metaTitel, description: P.beschrijving };
+export const metadata: Metadata = paginaMetadata(`/${P.pad}`, P.metaTitel, P.beschrijving);
 
 const NU = ["Al uw auto's op één plek, op kenteken opgehaald bij de RDW", "Kilometerstand, taxatiedatum en notities per auto", "U ziet wanneer uw volgende hertaxatie nodig is"];
 const STRAKS = ["Documenten bewaren: facturen, APK-rapporten en foto's", "Advertenties en veilingresultaten voor uw model", "Elke 2 jaar een ondertekend hertaxatierapport"];

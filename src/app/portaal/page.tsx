@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { AanmeldFormulier } from "@/components/Formulieren";
 import { PAGINAS } from "@/lib/paginas";
+import { paginaMetadata } from "@/lib/seo";
 
 const P = PAGINAS.find((p) => p.pad === "portaal")!;
-export const metadata: Metadata = { title: P.metaTitel, description: P.beschrijving };
+export const metadata: Metadata = paginaMetadata(`/${P.pad}`, P.metaTitel, P.beschrijving);
 
 const PROBLEEM: [string, string][] = [
   ["Een schatting overtuigt niet", "Een advertentieprijs of een bedrag uit het hoofd is lastig te onderbouwen als de Belastingdienst of een verzekeraar ernaar vraagt."],

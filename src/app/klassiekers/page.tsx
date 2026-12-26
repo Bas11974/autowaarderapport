@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { populaireKlassiekers } from "@/lib/populair";
+import { paginaMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "De populairste klassiekers en youngtimers in Nederland",
-  description:
-    "Welke klassiekers en youngtimers staan het meest op kenteken in Nederland? Ranglijst op basis van RDW-cijfers, met per model de geschiedenis, uitvoeringen en waarde.",
-  alternates: { canonical: "/klassiekers" },
-};
+export const metadata: Metadata = paginaMetadata(
+  "/klassiekers",
+  "De populairste klassiekers en youngtimers in Nederland",
+  "Welke klassiekers en youngtimers staan het meest op kenteken in Nederland? Ranglijst op basis van RDW-cijfers, met per model de geschiedenis, uitvoeringen en waarde.",
+);
 
 const datum = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" });
 

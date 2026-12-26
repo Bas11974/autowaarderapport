@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GENERATIES, generatiesVanSegment, merken, naam, pad, SEGMENTEN, zichtbareSegmenten, type Categorie } from "@/lib/modellen";
+import { paginaMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Dagwaarde per merk en model",
-  description: "Dagwaarde en taxatie van klassiekers, youngtimers, motoren en campers per merk, model en generatie.",
-};
+export const metadata: Metadata = paginaMetadata(
+  "/dagwaarde",
+  "Dagwaarde per merk en model",
+  "Dagwaarde en taxatie van klassiekers, youngtimers, motoren en campers per merk, model en generatie.",
+);
 
 const KOPPEN: Record<Categorie, string> = { auto: "Auto's", motor: "Motoren", camper: "Campers" };
 

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { paginaMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Voorbereiden op een autotaxatie: checklist met documenten",
-  description: "Wat legt u klaar voor een autotaxatie? Checklist met kentekenbewijs, onderhoudsboekje, facturen, sleutels, eerdere taxaties en restauratiefoto's.",
-};
+export const metadata: Metadata = paginaMetadata(
+  "/voorbereiding-taxatie",
+  "Voorbereiden op een autotaxatie: checklist met documenten",
+  "Wat legt u klaar voor een autotaxatie? Checklist met kentekenbewijs, onderhoudsboekje, facturen, sleutels, eerdere taxaties en restauratiefoto's.",
+);
 
 type Groep = { titel: string; intro: string; punten: [string, string][] };
 

@@ -3,15 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MODELINFO } from "@/lib/modelinfo";
 import { generatiesVanSegment, MIN_PER_SEGMENT, naam, pad, SEGMENTEN, zichtbareSegmenten, type Segment } from "@/lib/modellen";
+import { paginaMetadata } from "@/lib/seo";
 
 export function segmentMetadata(segment: Segment): Metadata {
   const s = SEGMENTEN[segment];
   if (generatiesVanSegment(segment).length < MIN_PER_SEGMENT) return { robots: { index: false } };
-  return {
-    title: `${s.titel}: dagwaarde, geschiedenis en taxatie per model`,
-    description: s.intro,
-    alternates: { canonical: `/dagwaarde/${s.slug}` },
-  };
+  return paginaMetadata(`/dagwaarde/${s.slug}`, `${s.titel}: dagwaarde, geschiedenis en taxatie per model`, s.intro);
 }
 
 /** Overzicht van alle modelpagina's in één segment, gesorteerd op merk. */

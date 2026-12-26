@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/nieuws/[slug]">):
   return {
     title: bericht.metaTitel,
     description: bericht.metaBeschrijving,
-    openGraph: { title: bericht.metaTitel, description: bericht.metaBeschrijving, type: "article", images: beeld },
+    alternates: { canonical: `/nieuws/${bericht.slug}` },
+    openGraph: { url: `/nieuws/${bericht.slug}`, title: bericht.metaTitel, description: bericht.metaBeschrijving, type: "article", images: beeld },
     twitter: beeld ? { card: "summary_large_image", images: beeld.map((x) => x.url) } : undefined,
   };
 }

@@ -5,11 +5,13 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { NieuwsbriefAanmelding } from "@/components/NieuwsbriefAanmelding";
 import { BERICHTEN, verschenenOp } from "@/lib/nieuws";
+import { paginaMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Nieuws over autowaarde, bijtelling en youngtimers",
-  description: "Actueel nieuws over de youngtimerregeling, bijtelling, pseudo-eindheffing, greentimer en het taxeren van klassiekers.",
-};
+export const metadata: Metadata = paginaMetadata(
+  "/nieuws",
+  "Nieuws over autowaarde, bijtelling en youngtimers",
+  "Actueel nieuws over de youngtimerregeling, bijtelling, pseudo-eindheffing, greentimer en het taxeren van klassiekers.",
+);
 
 const datum = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" });
 

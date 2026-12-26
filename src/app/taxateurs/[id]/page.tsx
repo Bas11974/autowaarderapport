@@ -10,6 +10,7 @@ import { ReviewFormulier } from "@/components/Formulieren";
 import { BEELDEN } from "@/lib/beelden";
 import { reviewsVoor } from "@/lib/opslag";
 import { ACTIEVE_TAXATEURS, ERKENNING_UITLEG, euroPrijs, taxateurOpId, type Taxateur } from "@/lib/taxateurs";
+import { paginaMetadata } from "@/lib/seo";
 
 /**
  * Over ons: de pagina van Motorvoertuigentaxaties Nederland, de taxateurs achter AutoWaardeRapport.
@@ -25,12 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/taxateurs/[id]">)
   const { id } = await params;
   const t = taxateurOpId(id);
   if (!t) return {};
-  return {
-    title: `Over ons: ${t.naam}, beëdigde taxateurs sinds 2016`,
-    description:
-      "Motorvoertuigentaxaties Nederland taxeert sinds 2016 klassiekers, youngtimers, campers en motoren in heel Nederland. FEHAC-erkend en RETM-gecertificeerd, met notarieel beëdigde taxateurs die bij u langskomen.",
-    alternates: { canonical: `/taxateurs/${t.id}` },
-  };
+  return paginaMetadata(
+    `/taxateurs/${t.id}`,
+    `Over ons: ${t.naam}, beëdigde taxateurs sinds 2016`,
+    "Motorvoertuigentaxaties Nederland taxeert sinds 2016 klassiekers, youngtimers, campers en motoren in heel Nederland. FEHAC-erkend en RETM-gecertificeerd, met notarieel beëdigde taxateurs die bij u langskomen.",
+  );
 }
 
 const TAXATEURS_TEAM: { naam: string; tekst: string; foto: string }[] = [

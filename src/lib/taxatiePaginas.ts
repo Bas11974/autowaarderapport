@@ -566,6 +566,8 @@ ${p.regioTekst}
 export const footerTaxaties = [
   { label: "Taxatie op locatie", href: "/taxatie/fysiek" },
   { label: "Oldtimer taxatie", href: "/taxatie/oldtimer" },
+  { label: "Camper taxatie", href: "/taxatie/camper" },
+  { label: "Motor taxatie", href: "/taxatie/motor" },
   { label: "Taxatie voor de verzekering", href: "/taxatie/verzekering" },
   { label: "Taxatie voor de Belastingdienst", href: "/taxatie/belastingdienst" },
   { label: "Taxatie na schade", href: "/taxatie/schade" },
