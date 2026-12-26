@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
+import { voorstelToelichting } from "@/lib/toelichting-voorstel";
 import { beoordeelDossier, type Uitkomst } from "@/app/acties";
 import type { Waarde } from "@/lib/opslag";
 import { leegRij, VergelijkbaarLijst, type Rij } from "@/components/VergelijkbaarLijst";
@@ -50,6 +51,32 @@ export function BeoordelingFormulier({
   const [modus, setModus] = useState<"rapport" | "aanvulling">("rapport");
   // Buiten het formulier bewaard, zodat ingevulde advertenties blijven staan na opslaan of een foutmelding.
   const [rijen, setRijen] = useState<Rij[]>(() => (bestaand?.vergelijkbaar?.length ? bestaand.vergelijkbaar : [leegRij()]));
+  const toelichtingRef = useRef<HTMLTextAreaElement>(null);
+  const [voorstelMelding, setVoorstelMelding] = useState("");
+  const maakVoorstel = () => {
+    const veld = toelichtingRef.current;
+    if (!veld?.form) return;
+    if (veld.value.trim() && !window.confirm("Het voorstel vervangt de tekst die er nu staat. Doorgaan?")) return;
+    const fd = new FormData(veld.form);
+    const t = (n: string) => String(fd.get(n) ?? "").trim() || undefined;
+    veld.value = voorstelToelichting({
+      soortWaarde: t("soortWaarde"),
+      economisch: Number(t("economisch")?.replace(/\D/g, "")) || undefined,
+      doel: antwoorden.doel,
+      bouwjaar,
+      kmTekst: t("c_kilometerstand"),
+      klasse: t("klasse"),
+      tellerstand: t("tellerstand"),
+      onderhoud: t("c_onderhoud"),
+      documentatie: t("c_documentatie"),
+      schade: t("c_schade"),
+      gebreken: t("c_gebreken"),
+      restauratie: t("c_restauratie"),
+      vergelijkbaar: rijen,
+    });
+    veld.focus();
+    setVoorstelMelding("Voorstel ingevuld. Controleer de tekst en vul de punten tussen [ ] aan of haal ze weg.");
+  };
   const v = u.status === "fout" ? (u.velden ?? {}) : {};
   const b = bestaand ?? undefined;
   const bedrag = (n?: number) => (n ? String(n) : "");
@@ -230,8 +257,16 @@ export function BeoordelingFormulier({
           <label className="block">
             <span className="block font-semibold">Toelichting op de waardebepaling</span>
             <span className="block text-sm text-ink-soft">Rubriek G: hoe de waarde tot stand kwam.</span>
-            <textarea name="toelichting" rows={5} defaultValue={w("toelichting", b?.toelichting)} className={`${invoer} mt-1`} />
+            <textarea ref={toelichtingRef} name="toelichting" rows={10} defaultValue={w("toelichting", b?.toelichting)} className={`${invoer} mt-1`} />
           </label>
+          <div className="-mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={maakVoorstel} className="rounded-md border border-ink px-4 py-2 font-semibold">
+              Voorstel maken
+            </button>
+            <span className="text-sm text-ink-soft" role="status">
+              {voorstelMelding || "Op basis van het marktonderzoek, de staat en de getaxeerde waarde hierboven."}
+            </span>
+          </div>
           <label className="block">
             <span className="block font-semibold">Naam taxateur</span>
             <input name="taxateur" defaultValue={w("taxateur", taxateur ?? undefined)} className={`${invoer} mt-1`} />
