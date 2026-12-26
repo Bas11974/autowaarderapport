@@ -210,6 +210,7 @@ async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["
         </section>
       )}
 
+      {(autotelexBeschikbaar() || d.autotelex) && (
       <section className="mt-10 rounded-lg border border-line bg-white px-6 py-5" aria-labelledby="autotelex">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="autotelex" className="font-display text-2xl font-bold">
@@ -279,6 +280,7 @@ async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["
         )}
         {d.autotelex && <p className="mt-3 text-xs text-ink-soft">Opgehaald op {d.autotelex.opgehaaldOp.slice(0, 10)}. Neem over wat u in het rapport wilt tonen.</p>}
       </section>
+      )}
 
       <section className="mt-10" aria-labelledby="beoordeling">
         <div className="flex flex-wrap items-baseline justify-between gap-3">

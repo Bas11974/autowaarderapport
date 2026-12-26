@@ -64,6 +64,7 @@ import { adressenVan, gebruikerOpAdres, meldingOntvangers } from "@/lib/gebruike
 import { basisUrl, huidigeEmail, isBeheerder, SESSIE_COOKIE, zetSessie } from "@/lib/sessie";
 import { isGeldigKentekenFormaat, kentekenMetStreepjes, normaliseerKenteken } from "@/lib/vehicle";
 import { binnenLimiet, bezoekerIp } from "@/lib/limiet";
+import { koppelBrowser, wisBrowserKoppeling } from "@/lib/inlogbrowser";
 
 export type Uitkomst = { status: "leeg" | "ok" | "fout"; melding?: string; velden?: Record<string, string>; naar?: string };
 
@@ -75,7 +76,7 @@ const velden = (fd: FormData) => Object.fromEntries([...fd.entries()].filter(([k
 async function stuurInloglink(email: string, doel: Doel) {
   if ((await recenteLinks(email)) >= 3) return; // stil overslaan bij herhaald aanvragen
   const token = await maakInloglink(email, doel);
-  const url = `${await basisUrl()}/inloggen/bevestigen?t=${token}`;
+  const url = `${await basisUrl()}/inloggen/bevestigen?t=${token}&b=${await koppelBrowser()}`;
   const m = mailInloglink(doel, url);
   await stuurMail(email, m.onderwerp, m.html, m.tekst);
 }
@@ -115,7 +116,7 @@ export async function vraagBeheerInloglinkAan(_: Uitkomst, fd: FormData): Promis
   try {
     if ((await recenteLinks(gebruiker.email)) >= 3) return { status: "ok" };
     const token = await maakInloglink(gebruiker.email, "garage");
-    const url = `${await basisUrl()}/inloggen/bevestigen?t=${token}&naar=beheer`;
+    const url = `${await basisUrl()}/inloggen/bevestigen?t=${token}&naar=beheer&b=${await koppelBrowser()}`;
     const m = mailInloglink("beheer", url);
     await Promise.all(adressenVan(gebruiker).map((adres) => stuurMail(adres, m.onderwerp, m.html, m.tekst)));
   } catch {
@@ -136,6 +137,7 @@ export async function bevestigInloggen(fd: FormData) {
   const overzicht = (doel: Doel) => (naarBeheer ? "/beheer" : doel === "portaal" ? "/portaal/overzicht" : "/mijn-garage/overzicht");
   if (r.status === "ok") {
     await zetSessie(r.sessie);
+    await wisBrowserKoppeling();
     console.info(`[inloggen] gelukt (${r.doel})`);
     redirect(overzicht(r.doel));
   }
