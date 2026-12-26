@@ -1,5 +1,6 @@
 "use server";
 
+import { logDossier, wieNu } from "@/lib/dossier-log";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -424,6 +425,7 @@ export async function dienDossierIn(token: string, antwoorden: Record<string, st
   const korting = metKorting !== null || !!d.betaling?.korting;
   const prijs = metKorting ?? (d.betaling?.korting ? d.betaling.bedrag : undefined) ?? PRIJS[d.product];
   await werkDossierBij(d.id, { status: "ingediend", ingediend_op: new Date().toISOString() });
+  await logDossier(d.id, "ingediend", `Dossier ${d.status === "meer_info" ? "opnieuw " : ""}ingediend met ${fotos.length} foto's`, { wie: "Klant" });
   const basis = await basisUrl();
   // Met Mollie rekent de klant direct af; de factuur volgt na betaling. Zonder Mollie: factuur uit Moneybird.
   let naar: string | undefined;
@@ -432,20 +434,24 @@ export async function dienDossierIn(token: string, antwoorden: Record<string, st
       const b = await maakBetaling(d, prijs, dossiernummer(d), basis);
       await werkDossierBij(d.id, { betaling: { status: "open", via: "mollie", mollieId: b.mollieId, url: b.url, bedrag: prijs, korting } });
       naar = b.url;
+      await logDossier(d.id, "betaalverzoek", `Klant doorgestuurd naar iDEAL voor € ${prijs}`, { wie: "Systeem" });
     } catch (e) {
       console.error("[mollie] betaling maken mislukt", d.id, e instanceof Error ? e.message : e);
       await werkDossierBij(d.id, { betaling: { status: "open", via: "mollie", bedrag: prijs, korting } });
     }
   } else if (moneybirdActief() && !d.betaling) {
     try {
-      await werkDossierBij(d.id, { betaling: { ...(await maakFactuur(d, dossiernummer(d), { bedrag: prijs })), korting } });
+      const f = await maakFactuur(d, dossiernummer(d), { bedrag: prijs });
+      await werkDossierBij(d.id, { betaling: { ...f, korting } });
+      await logFactuur(d, f, "Systeem");
     } catch (e) {
       console.error("[moneybird] factuur maken mislukt", d.id, e instanceof Error ? e.message : e);
     }
   }
   const auto = `${d.voertuig.merk} ${d.voertuig.model}`;
   const k = await mailDossierIngediend(auto, `${basis}/dossier/${d.token}`, aanhefVan(d.antwoorden));
-  await stuurMail(d.email, k.onderwerp, k.html, k.tekst);
+  const bevestiging = await stuurMail(d.email, k.onderwerp, k.html, k.tekst);
+  await logDossier(d.id, "mail", bevestiging.verstuurd ? `Ontvangstbevestiging gemaild naar ${d.email}` : `Ontvangstbevestiging niet verstuurd: ${bevestiging.reden}`, { wie: "Systeem" });
   const i = mailDossierIntern(PRODUCT_NAAM[d.product], `${auto}${d.voertuig.kenteken ? ` (${d.voertuig.kenteken})` : ""}`, d.email, `${basis}/beheer/dossiers/${d.id}`, wachtOpBetaling((await dossierOpId(d.id).catch(() => null)) ?? d));
   const ontvangers = new Set(["info@autowaarderapport.nl", ...(await meldingOntvangers("rapporten").catch(() => []))]);
   await Promise.all([...ontvangers].map((e) => stuurMail(e, i.onderwerp, i.html, i.tekst).catch((f) => console.error("[dossier] melding mislukt", f))));
@@ -483,6 +489,25 @@ const bedrag = (fd: FormData, k: string) => {
   return t ? Number(t) : undefined;
 };
 
+const kort = (s?: string) => (!s ? "leeg" : s.length > 120 ? `${s.slice(0, 120)}…` : s);
+
+/** Welke onderdelen van de beoordeling zijn aangepast, voor het logboek. Bedragen met oud en nieuw. */
+function watVeranderde(d: Dossier, nieuw: Waarde, beoordelaar: string) {
+  const oud = d.waarde;
+  const b = (n?: number) => (n ? `€ ${n.toLocaleString("nl-NL")}` : "leeg");
+  const uit: string[] = [];
+  for (const [k, naam] of [["economisch", "waarde"], ["verkoopadvies", "verkoopadvies"], ["handel", "handelswaarde"], ["inruil", "inruilwaarde"]] as const)
+    if ((oud?.[k] || 0) !== (nieuw[k] || 0)) uit.push(`${naam} ${b(oud?.[k])} naar ${b(nieuw[k])}`);
+  const plat = (x: unknown) => JSON.stringify(x ?? null, (_k, v) => (v === "" || (v && typeof v === "object" && !Object.keys(v).length) ? undefined : v)) ?? "null";
+  for (const [k, naam] of [["toelichting", "toelichting"], ["soortWaarde", "soort waarde"], ["klasse", "kwaliteitsklasse"], ["oordeel", "oordeel"], ["staat", "staat"], ["bijzonderheden", "bijzonderheden"], ["vergelijkbaar", "marktonderzoek"], ["correcties", "gegevens voor het rapport"], ["eigenaren", "eigenaren"], ["tellerstand", "tellerstandoordeel"], ["historie", "historie"]] as const)
+    if (plat(oud?.[k] || undefined) !== plat(nieuw[k] || undefined)) uit.push(naam);
+  if ((d.beoordeeld_door ?? "") !== beoordelaar) uit.push(`beoordelaar ${d.beoordeeld_door || "leeg"} naar ${beoordelaar || "leeg"}`);
+  return uit.join(", ");
+}
+
+const logFactuur = (d: Dossier, f: { factuurNummer?: string | null; bedrag?: number; gemaild?: boolean }, wie?: string) =>
+  logDossier(d.id, "factuur", `Factuur ${f.factuurNummer ?? ""} van € ${f.bedrag} aangemaakt${f.gemaild ? ` en via Moneybird gemaild naar ${d.email}` : ", maar niet gemaild"}`, wie ? { wie } : {});
+
 export async function beoordeelDossier(_: Uitkomst, fd: FormData): Promise<Uitkomst> {
   const email = await huidigeEmail();
   if (!(await isBeheerder(email))) redirect("/beheer/inloggen");
@@ -497,7 +522,8 @@ export async function beoordeelDossier(_: Uitkomst, fd: FormData): Promise<Uitko
     if (bericht.length < 5) return { status: "fout", melding: "Schrijf wat de klant moet aanvullen.", velden: velden(fd) };
     await werkDossierBij(d.id, { status: "meer_info", bericht });
     const m = await mailAanvulling(auto, bericht, `${basis}/dossier/${d.token}`, aanhefVan(d.antwoorden));
-    await stuurMail(d.email, m.onderwerp, m.html, m.tekst);
+    const r = await stuurMail(d.email, m.onderwerp, m.html, m.tekst);
+    await logDossier(d.id, "vraag", `${r.verstuurd ? `Om aanvulling gevraagd, gemaild naar ${d.email}` : `Om aanvulling gevraagd, maar de mail is niet verstuurd (${r.reden})`}: ${bericht}`);
     revalidatePath(`/beheer/dossiers/${d.id}`);
     return { status: "ok", melding: "De klant heeft een mail gekregen met uw vraag." };
   }
@@ -553,7 +579,9 @@ export async function beoordeelDossier(_: Uitkomst, fd: FormData): Promise<Uitko
     };
 
     if (actie === "concept") {
+      const gewijzigd = watVeranderde(d, waarde, taxateur);
       await werkDossierBij(d.id, { waarde, beoordeeld_door: taxateur || null });
+      await logDossier(d.id, "concept", gewijzigd ? `Concept opgeslagen. Gewijzigd: ${gewijzigd}` : "Concept opgeslagen, geen wijzigingen");
       revalidatePath(`/beheer/dossiers/${d.id}`);
       return { status: "ok", melding: "Concept opgeslagen. Bekijk het voorbeeld van de pdf, pas zo nodig aan en onderteken daarna." };
     }
@@ -561,7 +589,9 @@ export async function beoordeelDossier(_: Uitkomst, fd: FormData): Promise<Uitko
     const op = new Date().toISOString();
     const code = createHash("sha256").update(JSON.stringify({ id: d.id, waarde, taxateur, op })).digest("hex").slice(0, 12).toUpperCase();
     waarde.ondertekend = { door: taxateur, op, code };
+    const gewijzigd = watVeranderde(d, waarde, taxateur);
     await werkDossierBij(d.id, { status: "goedgekeurd", waarde, beoordeeld_door: taxateur, beoordeeld_op: op, bericht: null });
+    await logDossier(d.id, "ondertekend", `Rapport ondertekend op naam van ${taxateur}, waarde € ${economisch.toLocaleString("nl-NL")}${gewijzigd ? `. Bij ondertekenen gewijzigd: ${gewijzigd}` : ""}`, { link: `/api/rapport/${d.token}` });
     // Waardedatabase: de getaxeerde waarde en het marktonderzoek worden waarnemingen.
     if (d.voertuig.bouwjaar) {
       const jaar = d.voertuig.bouwjaar;
@@ -593,6 +623,7 @@ export async function beoordeelDossier(_: Uitkomst, fd: FormData): Promise<Uitko
 
   if (actie === "annuleren") {
     await werkDossierBij(d.id, { status: "geannuleerd" });
+    await logDossier(d.id, "status", "Dossier geannuleerd");
     revalidatePath(`/beheer/dossiers/${d.id}`);
     return { status: "ok", melding: "Het dossier is geannuleerd." };
   }
@@ -607,7 +638,10 @@ export async function haalAutotelexOp(fd: FormData) {
   if (!d || !d.voertuig.kenteken || !autotelexBeschikbaar()) return;
   const km = kmUitAntwoorden(d.antwoorden) || d.kilometerstand || undefined;
   const at = await vraagAutotelex(d.voertuig.kenteken, km);
-  if (at) await werkDossierBij(d.id, { autotelex: at });
+  if (at) {
+    await werkDossierBij(d.id, { autotelex: at });
+    await logDossier(d.id, "gewijzigd", "Autotelex-gegevens opgehaald");
+  }
   revalidatePath(`/beheer/dossiers/${d.id}`);
 }
 
@@ -617,7 +651,9 @@ export async function maakFactuurActie(fd: FormData) {
   const d = await dossierOpId(tekst(fd, "id"));
   if (!d || d.betaling || !moneybirdActief()) return;
   try {
-    await werkDossierBij(d.id, { betaling: await maakFactuur(d, dossiernummer(d)) });
+    const f = await maakFactuur(d, dossiernummer(d));
+    await werkDossierBij(d.id, { betaling: f });
+    await logFactuur(d, f);
   } catch (e) {
     console.error("[moneybird] factuur maken mislukt", d.id, e instanceof Error ? e.message : e);
   }
@@ -629,7 +665,7 @@ export async function markeerBetaaldActie(fd: FormData) {
   if (!(await isBeheerder(await huidigeEmail()))) redirect("/beheer/inloggen");
   const d = await dossierOpId(tekst(fd, "id"));
   if (!d) return;
-  await verwerkBetaling(d, true);
+  await verwerkBetaling(d, true, undefined, await wieNu());
   revalidatePath(`/beheer/dossiers/${d.id}`);
 }
 
@@ -668,6 +704,7 @@ export async function wijzigAntwoordActie(id: string, veld: string, waarde: stri
     }
     if (sleutel === "kenteken") w = nieuw ? kentekenMetStreepjes(normaliseerKenteken(nieuw)) : undefined;
     await werkDossierBij(d.id, { voertuig: { ...d.voertuig, [sleutel]: w } });
+    if (String(d.voertuig[sleutel] ?? "") !== String(w ?? "")) await logDossier(d.id, "gewijzigd", `${sleutel[0].toUpperCase()}${sleutel.slice(1)}: "${d.voertuig[sleutel] ?? "leeg"}" werd "${w ?? "leeg"}"`);
   } else {
     const bekend = GELDIGE_VRAGEN.has(veld);
     if (!bekend) return { status: "fout", melding: "Onbekend veld." };
@@ -678,6 +715,8 @@ export async function wijzigAntwoordActie(id: string, veld: string, waarde: stri
     if (nieuw) antwoorden[veld] = nieuw;
     else delete antwoorden[veld];
     await werkDossierBij(d.id, { antwoorden });
+    const vraag = ONDERDELEN.flatMap((o) => o.vragen).find((v) => v.id === veld)?.vraag ?? veld;
+    if ((d.antwoorden[veld] ?? "") !== nieuw) await logDossier(d.id, "gewijzigd", `${vraag}: "${kort(d.antwoorden[veld])}" werd "${kort(nieuw)}"`);
   }
   revalidatePath(`/beheer/dossiers/${d.id}`);
   return { status: "ok" };

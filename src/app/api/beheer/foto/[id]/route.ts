@@ -1,3 +1,5 @@
+import { logDossier } from "@/lib/dossier-log";
+import { FOTOS } from "@/lib/vragenlijst";
 import sharp from "sharp";
 import { dossierOpId, fotoOpId, leesFotoBestand, slaFotoOp, verwijderFoto, werkDossierBij } from "@/lib/opslag";
 import { huidigeEmail, isBeheerder } from "@/lib/sessie";
@@ -43,5 +45,6 @@ export async function DELETE(_req: Request, ctx: RouteContext<"/api/beheer/foto/
   const foto = await fotoOpId(id).catch(() => null);
   if (!foto) return Response.json({ melding: "Foto niet gevonden." }, { status: 404 });
   await verwijderFoto(foto);
+  await logDossier(foto.dossier_id, "foto", `Afbeelding verwijderd: ${FOTOS.find((f) => f.id === foto.soort)?.label ?? foto.soort}`);
   return Response.json({ status: "verwijderd" });
 }

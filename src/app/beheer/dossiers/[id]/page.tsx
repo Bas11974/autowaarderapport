@@ -1,3 +1,5 @@
+import { MetLogboek } from "@/components/beheer/MetLogboek";
+import { logVan } from "@/lib/dossier-log";
 import type { Metadata } from "next";
 import { kmUitAntwoorden } from "@/lib/tellerstand";
 import Link from "next/link";
@@ -32,11 +34,11 @@ async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["
   const { id } = await params;
   const d = await dossierOpId(id).catch(() => null);
   if (!d) notFound();
-  const [fotos, teller] = await Promise.all([fotosVan(d.id), d.voertuig.kenteken ? haalTellerstand(d.voertuig.kenteken) : Promise.resolve(null)]);
+  const [fotos, log, teller] = await Promise.all([fotosVan(d.id), logVan(d), d.voertuig.kenteken ? haalTellerstand(d.voertuig.kenteken) : Promise.resolve(null)]);
   const leeftijd = d.voertuig.bouwjaar ? 2026 - d.voertuig.bouwjaar : null;
 
   return (
-    <>
+    <MetLogboek dossierId={d.id} regels={log.regels} actief={log.actief}>
       <Link href="/beheer" className="text-eu underline underline-offset-4">
         Terug naar beheer
       </Link>
@@ -310,16 +312,14 @@ async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["
       </section>
       {!d.verwijderd_op && d.status !== "open" && <MeldingBlok sleutel={`dossier:${d.id}`} />}
       <PrullenbakBlok sleutel={`dossier:${d.id}`} omschrijving={`${naamVan(d.antwoorden, false) || d.email}, ${d.voertuig.merk} ${d.voertuig.model}`} soort="dossier" verwijderdOp={d.verwijderd_op} verwijderdDoor={d.verwijderd_door} magVerwijderen={g.rechten.includes("aanvragen") && g.rechten.includes("gebruikers")} betaald={d.betaling?.status === "betaald"} />
-    </>
+    </MetLogboek>
   );
 }
 
 export default function Page(props: PageProps<"/beheer/dossiers/[id]">) {
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-12">
-      <Suspense fallback={<p className="text-ink-soft">Laden…</p>}>
-        <Inhoud params={props.params} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<p className="mx-auto max-w-6xl px-5 pt-12 text-ink-soft">Laden…</p>}>
+      <Inhoud params={props.params} />
+    </Suspense>
   );
 }

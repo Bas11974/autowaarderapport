@@ -30,6 +30,8 @@ export type Betaling = {
   /** Er is een kortingscode gebruikt; bedrag is dan de prijs met korting. */
   korting?: boolean;
   betaaldOp?: string | null;
+  /** Heeft Moneybird de factuur gemaild? */
+  gemaild?: boolean;
   handmatig?: boolean;
 };
 
@@ -149,6 +151,7 @@ export async function maakFactuur(d: Dossier, dossierNr: string, opties: { betaa
     factuurNummer: verstuurd?.invoice_id ?? f.invoice_id ?? null,
     url: verstuurd?.payment_url ?? verstuurd?.url ?? f.payment_url ?? f.url ?? null,
     bedrag,
+    gemaild: Boolean(verstuurd),
   };
 }
 

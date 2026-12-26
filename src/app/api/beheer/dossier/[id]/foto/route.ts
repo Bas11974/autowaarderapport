@@ -1,7 +1,8 @@
+import { logDossier } from "@/lib/dossier-log";
 import { leesAdvertentie } from "@/lib/advertentie-lezen";
 import { dossierOpId, fotosVan, slaFotoOp } from "@/lib/opslag";
 import { huidigeEmail, isBeheerder } from "@/lib/sessie";
-import { BEHEER_FOTO_SOORTEN } from "@/lib/vragenlijst";
+import { BEHEER_FOTO_SOORTEN, FOTOS } from "@/lib/vragenlijst";
 
 export const maxDuration = 60;
 
@@ -30,6 +31,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/beheer/dossier/
       slaFotoOp(d.id, soort, data, bestand.type),
       soort === "advertentie" && form?.get("lezen") === "1" ? leesAdvertentie(data, bestand.type) : Promise.resolve(null),
     ]);
+    await logDossier(d.id, "foto", `Afbeelding toegevoegd: ${FOTOS.find((f) => f.id === soort)?.label ?? soort}`);
     return Response.json({ id: foto.id, soort: foto.soort, gelezen });
   } catch {
     return Response.json({ melding: "Uploaden is niet gelukt. Probeer het opnieuw." }, { status: 500 });

@@ -1,5 +1,6 @@
 "use server";
 
+import { logDossier } from "@/lib/dossier-log";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { boekbareDag, totaalPrijs } from "@/lib/afspraak-kalender";
@@ -7,7 +8,7 @@ import { afspraakOpId, maakAfspraak, verwijderAfspraak, werkAfspraakBij, type Af
 import { adressenVan, adresVrij, ALLE_RECHTEN, alleGebruikers, bewaarGebruiker, gebruikerOpEmail, ROLLEN, verwijderGebruiker, vasteBeheerders, type Recht } from "@/lib/gebruikers";
 import { mailAfspraakBevestigd, mailAfspraakIntern, mailFysiekAanvraag } from "@/lib/klantmails";
 import { esc, layout, mailDossierIntern, mailKnop, stuurMail } from "@/lib/mail";
-import { NAAR_STATUS, prullenbak, type AanvraagSoort, type Fase } from "@/lib/overzicht";
+import { FASEN, NAAR_STATUS, prullenbak, type AanvraagSoort, type Fase } from "@/lib/overzicht";
 import { aanbrengerOpId, alleVerzoeken, dossierOpId, maakNotitie, verwijderAanbrenger, verwijderDossier, werkAanbrengerBij, verwijderVerzoek, werkDossierBij, werkVerzoekBij, type DossierStatus, type VerzoekStatus } from "@/lib/opslag";
 import { wachtOpBetaling } from "@/lib/moneybird";
 import { zoekKenteken } from "@/lib/rdw";
@@ -34,13 +35,22 @@ export async function verplaatsAanvraag(sleutel: string, fase: Fase): Promise<Be
     if (status === "bevestigd" && (!a.datum || !a.tijd_van))
       return { status: "fout", melding: "Plan eerst een datum en tijd in en stuur de bevestiging vanuit de afspraak zelf." };
     await werkAfspraakBij(id, { status: status as AfspraakStatus });
-  } else if (soort === "dossier") await werkDossierBij(id, { status: status as DossierStatus });
+  } else if (soort === "dossier") {
+    await werkDossierBij(id, { status: status as DossierStatus });
+    await logDossier(id, "status", `Op het bord verplaatst naar "${FASEN[fase]}"`);
+  }
   else await werkVerzoekBij(id, { status: status as VerzoekStatus, ...(status === "geboekt" ? { geboekt_op: new Date().toISOString() } : {}) });
   revalidatePath("/beheer", "layout");
   return { status: "ok" };
 }
 
 // ---------- prullenbak ----------
+
+/** Logboek: iemand bekijkt dit dossier. Binnen een half uur tellen we dezelfde persoon één keer. */
+export async function logGeopendActie(id: string) {
+  await vereisRecht("rapporten");
+  if (/^[0-9a-f-]{36}$/i.test(String(id))) await logDossier(id, "geopend", "Dossier geopend", { dubbelNa: 30 });
+}
 
 /** Naar de prullenbak, terugzetten of (alleen vanuit de prullenbak) definitief verwijderen. Alleen voor beheerders. */
 export async function prullenbakActie(sleutel: string, actie: "weggooien" | "terugzetten" | "definitief"): Promise<BeheerUitkomst> {
@@ -57,7 +67,10 @@ export async function prullenbakActie(sleutel: string, actie: "weggooien" | "ter
     } else if (actie === "weggooien" || actie === "terugzetten") {
       const w = actie === "weggooien" ? { verwijderd_op: new Date().toISOString(), verwijderd_door: g.email } : { verwijderd_op: null, verwijderd_door: null };
       if (soort === "afspraak") await werkAfspraakBij(id, w);
-      else if (soort === "dossier") await werkDossierBij(id, w);
+      else if (soort === "dossier") {
+        await werkDossierBij(id, w);
+        await logDossier(id, "prullenbak", actie === "weggooien" ? "Naar de prullenbak verplaatst" : "Teruggezet uit de prullenbak");
+      }
       else await werkVerzoekBij(id, w);
     } else return { status: "fout", melding: "Onbekende actie." };
   } catch {
@@ -302,6 +315,8 @@ export async function stuurMeldingActie(_: BeheerUitkomst, fd: FormData): Promis
   const adressen = [...new Set(gebruikers.flatMap(adressenVan))];
   const uit = await Promise.all(adressen.map(async (adres) => ({ adres, r: await stuurMail(adres, m.onderwerp, m.html, m.tekst).catch(() => ({ verstuurd: false })) })));
   const mis = uit.filter((x) => !x.r.verstuurd).map((x) => x.adres);
+  const goed = adressen.filter((x) => !mis.includes(x));
+  if (soort === "dossier" && goed.length) await logDossier(id, "mail", `Interne melding gemaild naar ${goed.join(", ")}`);
   if (mis.length) return { status: "fout", melding: `Niet verstuurd naar ${mis.join(", ")}.${mis.length < adressen.length ? " Naar de andere adressen wel." : ""}` };
   return { status: "ok", melding: `Verstuurd naar ${adressen.join(", ")}.` };
 }
