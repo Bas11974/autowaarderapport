@@ -268,7 +268,8 @@ export function BeoordelingFormulier({
             </span>
           </div>
           <label className="block">
-            <span className="block font-semibold">Naam taxateur</span>
+            <span className="block font-semibold">Naam beoordelaar</span>
+            <span className="block text-sm text-ink-soft">Alleen met de naam van een beëdigde taxateur van MTN heet het rapport &quot;Taxatierapport&quot;. Vul de naam in van wie de beoordeling echt heeft gedaan.</span>
             <input name="taxateur" defaultValue={w("taxateur", taxateur ?? undefined)} className={`${invoer} mt-1`} />
           </label>
 

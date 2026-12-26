@@ -135,7 +135,7 @@ export function mailWaarde(o: {
   if (o.inruil) rijen.push(["Inruilwaarde", euro(o.inruil)]);
   return maakMail(
     "rapport_klaar",
-    { aanhef: o.aanhef ?? "Geachte heer, mevrouw,", auto: o.auto, product: o.product, taxateur: o.taxateur ? `, ${o.taxateur},` : "", toelichting: o.toelichting ?? "" },
+    { aanhef: o.aanhef ?? "Geachte heer, mevrouw,", auto: o.auto, product: o.product, taxateur: o.taxateur ? `, ${o.taxateur},` : "", beoordeeld_door: o.taxateur ? ` door ${o.taxateur}` : "", toelichting: o.toelichting ?? "" },
     { gegevens: tabel(rijen, true), knop: knop(o.url, "Bekijk uw rapport") },
   );
 }

@@ -89,15 +89,15 @@ async function Inhoud({ params, searchParams }: { params: PageProps<"/dossier/[t
         <div role="status" className="mt-8 rounded-lg border border-ok/40 bg-white px-6 py-6">
           <h2 className="font-display text-2xl font-bold">Uw gegevens zijn ingediend</h2>
           <p className="mt-2 text-ink-soft">
-            Ingediend op {d.ingediend_op ? datum.format(new Date(d.ingediend_op)) : "onbekend"}, met {fotos.length} foto&apos;s. De taxateur beoordeelt uw
-            auto. Heeft de taxateur nog een vraag, dan ontvangt u een e-mail of wordt u gebeld.
+            Ingediend op {d.ingediend_op ? datum.format(new Date(d.ingediend_op)) : "onbekend"}, met {fotos.length} foto&apos;s. De beoordelaar beoordeelt uw
+            auto. Heeft de beoordelaar nog een vraag, dan ontvangt u een e-mail of wordt u gebeld.
           </p>
           {onbetaald && (
             <>
               <p className="mt-3 text-ink-soft">
                 {d.betaling?.via === "mollie"
-                  ? "Uw betaling is nog niet binnen. De taxateur gaat aan de slag zodra u heeft betaald; daarna ontvangt u de factuur per e-mail."
-                  : "U heeft de factuur per e-mail ontvangen. Het rapport ontvangt u zodra de taxateur klaar is en uw betaling binnen is. U kunt nu al betalen."}
+                  ? "Uw betaling is nog niet binnen. De beoordelaar gaat aan de slag zodra u heeft betaald; daarna ontvangt u de factuur per e-mail."
+                  : "U heeft de factuur per e-mail ontvangen. Het rapport ontvangt u zodra de beoordelaar klaar is en uw betaling binnen is. U kunt nu al betalen."}
               </p>
               {betaalKnop}
             </>
@@ -109,7 +109,7 @@ async function Inhoud({ params, searchParams }: { params: PageProps<"/dossier/[t
         <div role="status" className="mt-8 rounded-lg border border-ok/40 bg-white px-6 py-6">
           <h2 className="font-display text-2xl font-bold">Uw rapport is klaar</h2>
           <p className="mt-2 text-ink-soft">
-            De taxateur heeft het rapport ondertekend. Zodra uw betaling binnen is, ziet u hier de waarde en ontvangt u het rapport per e-mail. Heeft u al
+            De beoordelaar heeft het rapport ondertekend. Zodra uw betaling binnen is, ziet u hier de waarde en ontvangt u het rapport per e-mail. Heeft u al
             betaald, dan kan het enkele minuten duren voordat dit is verwerkt.
           </p>
           {betaalKnop}

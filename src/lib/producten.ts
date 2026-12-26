@@ -1,6 +1,6 @@
 import { EX_BTW, OP_LOCATIE_VANAF_EX, prijsTekst, UITGEBREID_SPOED_EX } from "@/lib/tarieven";
 import { GRATIS_NAAM, WAARDEMODEL_ACTIEF } from "./gratis-rapport";
-import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
+import { LOCATIE_NODIG, UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 export type ProductId = "gratis" | "basis" | "uitgebreid" | "fysiek";
 
@@ -18,6 +18,8 @@ export type Product = {
   voorWie: string;
   bevat: string[];
   ondertekend: boolean;
+  /** Beperking die de klant vóór het bestellen moet weten. */
+  letop?: string;
 };
 
 export const PRODUCTEN: Product[] = [
@@ -61,6 +63,7 @@ export const PRODUCTEN: Product[] = [
       "Ondertekend door een beëdigd taxateur",
     ],
     ondertekend: true,
+    letop: `Bij ${LOCATIE_NODIG} is een fysieke inspectie op locatie nodig. Kies dan een taxatie op locatie.`,
   },
   {
     id: "fysiek",

@@ -1,6 +1,6 @@
 import { BEELDEN, type Beeld } from "./beelden";
 import { WAARDEMODEL_ACTIEF } from "./gratis-rapport";
-import { bijUitgebreid, UITGEBREID_TE_KOOP } from "@/lib/aanbod";
+import { bijUitgebreid, LOCATIE_NODIG, UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 export type Pagina = {
   pad: string; // zonder leidende slash
@@ -63,6 +63,7 @@ const ALLE_PAGINAS: Pagina[] = [
     beeld: BEELDEN.fotoTelefoon,
     alineas: [
       "U beantwoordt vragen over de staat van uw auto en maakt foto's volgens een duidelijke instructie. Een beëdigd taxateur beoordeelt het rapport, past het waar nodig aan en ondertekent het.",
+      `Niet elke auto is op foto's te beoordelen. Bij ${LOCATIE_NODIG} is een fysieke inspectie nodig: kies dan een [taxatie op locatie](/taxatie/fysiek).`,
       "Het rapport bevat een actuele marktvergelijking van het voertuig. U ontvangt het binnen 3 werkdagen, of de volgende werkdag met spoed.",
     ],
     cta: KENTEKEN_CTA,

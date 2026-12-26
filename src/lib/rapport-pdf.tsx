@@ -3,7 +3,9 @@ import { haalTellerstand } from "@/lib/rdw";
 import type { Tellerstand } from "@/lib/vehicle";
 import { Document, Image, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import { leesFotoBestand, type Dossier, type DossierFoto } from "@/lib/opslag";
-import { ADVERTENTIE, adresVan, FOTOS, naamVan, rapportTekst, type CorrectieVeld } from "@/lib/vragenlijst";
+import { LOCATIE_NODIG } from "@/lib/aanbod";
+import { ervaringVan, isErkendTaxateur, rapportNaam } from "@/lib/beoordelaar";
+import { ADVERTENTIE, adresVan, FOTOS, naamVan, NIET_IN_RAPPORT, rapportTekst, type CorrectieVeld } from "@/lib/vragenlijst";
 import { zegge } from "@/lib/zegge";
 import { LOGO_PDF, LOGO_VERHOUDING } from "@/lib/logo-pdf";
 
@@ -132,6 +134,10 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
   const nummer = dossiernummer(d);
   const uitgebreid = d.product === "uitgebreid";
   const taxateur = d.beoordeeld_door ?? "";
+  const erkend = isErkendTaxateur(taxateur);
+  const ervaring = erkend ? [] : ervaringVan(taxateur);
+  const eigenBeoordeling = uitgebreid && !erkend;
+  const fiscaal = (a.doel ?? "").startsWith("Belastingdienst");
   const peildatum = d.beoordeeld_op ?? d.ingediend_op ?? d.aangemaakt_op;
   const soortWaarde = w?.soortWaarde ?? "Waarde in het economisch verkeer";
   const doel = DOEL_ZIN[a.doel ?? ""] ?? (a.doel_toelichting ? a.doel_toelichting.charAt(0).toLowerCase() + a.doel_toelichting.slice(1) : "");
@@ -142,15 +148,15 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
   const auto = `${d.voertuig.merk} ${d.voertuig.model}`;
 
   return (
-    <Document title={`${uitgebreid ? "Taxatierapport" : "Waarderapport"} ${auto}`} author="AutoWaardeRapport" subject={nummer}>
+    <Document title={`${rapportNaam(d)} ${auto}`} author="AutoWaardeRapport" subject={nummer}>
       {/* Voorblad */}
       <Page size="A4" style={s.pagina}>
         <Kop nummer={nummer} />
         <Voet />
         {voorbeeld && <Text style={{ color: "#a3341f", fontFamily: "Helvetica-Bold" }}>CONCEPT: NOG NIET ONDERTEKEND</Text>}
-        <Text style={s.titel}>{uitgebreid ? "Taxatierapport" : "Waarderapport"}</Text>
+        <Text style={eigenBeoordeling ? [s.titel, { fontSize: 26 }] : s.titel}>{rapportNaam(d)}</Text>
         <Text style={s.ondertitel}>
-          {uitgebreid ? "Opgesteld conform artikel 7:960 BW, op afstand beoordeeld" : "Online waardebepaling op basis van aangeleverde gegevens en foto's"}
+          {uitgebreid ? (erkend ? "Opgesteld conform artikel 7:960 BW, op afstand beoordeeld" : "Op afstand beoordeeld") : "Online waardebepaling op basis van aangeleverde gegevens en foto's"}
         </Text>
         <View style={[s.tweeKol, { marginTop: 28 }]}>
           <View style={s.kol}>
@@ -231,7 +237,7 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
           </>
         ) : null}
 
-        <Text style={s.rubriek}>B. Taxatie ten behoeve van</Text>
+        <Text style={s.rubriek}>B. {eigenBeoordeling ? "Rapport" : "Taxatie"} ten behoeve van</Text>
         <Rij k="Opdrachtgever" w={naam} />
         <Rij k="Adres" w={adresVan(a) || undefined} />
         <Rij k="Doel" w={a.doel} />
@@ -240,6 +246,8 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
         <Text style={s.rubriek}>D. Diverse informatie</Text>
         <Rij k="Onderhoud" w={g("onderhoud")} />
         <Rij k="Documentatie" w={g("documentatie")} />
+        <Rij k="Aankoopnota" w={a.aankoopnota?.startsWith("Ja") ? "Aanwezig volgens opgave" : a.aankoopnota} />
+        <Rij k="Eerder taxatierapport" w={a.eerder_rapport?.startsWith("Ja,") ? (a.eerder_rapport.includes("upload") ? "Ja, rapport aanwezig volgens opgave" : "Ja, rapport niet beschikbaar") : a.eerder_rapport} />
         <Rij k="Aantal sleutels" w={g("sleutels")} />
         <Rij k="Restauratie volgens opgave" w={g("restauratie")} />
         <Rij k="Schadeverleden volgens opgave" w={g("schade")} />
@@ -268,7 +276,7 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
 
         {w?.toelichting ? (
           <>
-            <Text style={s.rubriek}>G. Toelichting op de waardebepaling</Text>
+            <Text style={s.rubriek} minPresenceAhead={60}>G. Toelichting op de waardebepaling</Text>
             <Text style={s.alinea}>{w.toelichting}</Text>
           </>
         ) : null}
@@ -277,7 +285,7 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
           <View wrap={false}>
             <Text style={s.rubriek}>H. Kwaliteitsnorm</Text>
             <Text style={s.alinea}>
-              Volgens de gangbare kwaliteitsnormering voor klassieke voertuigen deelt de taxateur dit voertuig in in <Text style={s.vet}>klasse {w.klasse}</Text>.
+              Volgens de gangbare kwaliteitsnormering voor klassieke voertuigen deelt de {erkend ? "taxateur" : "beoordelaar"} dit voertuig in in <Text style={s.vet}>klasse {w.klasse}</Text>.
             </Text>
             {KLASSEN.map(([k, uitleg]) => (
               <View key={k} style={[s.rij, k.startsWith(w.klasse!) ? { backgroundColor: "#fdf3c4" } : {}]}>
@@ -288,12 +296,42 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
           </View>
         ) : null}
 
+        {eigenBeoordeling ? (
+          <>
+            <View wrap={false}>
+              <Text style={s.rubriek}>{w?.klasse ? "I" : "H"}. Over de beoordelaar en het gebruik van dit rapport</Text>
+              {ervaring.length ? (
+                <>
+                  <Text style={s.alinea}>{taxateur} heeft deze auto op afstand beoordeeld en de waarde bepaald, op basis van ervaring in de autobranche:</Text>
+                  {ervaring.map((e) => (
+                    <View key={e} style={{ flexDirection: "row", marginBottom: 2 }}>
+                      <Text style={{ width: 12 }}>•</Text>
+                      <Text style={{ flex: 1 }}>{e}</Text>
+                    </View>
+                  ))}
+                </>
+              ) : null}
+              <Text style={[s.alinea, { marginTop: 6 }]}>
+                De beoordelaar is geen beëdigd taxateur en staat niet ingeschreven in een taxateursregister, zoals VRT, TMV of RETM. Dit rapport is een onderbouwde
+                waardebepaling en geen taxatie in de zin van artikel 7:960 van het Burgerlijk Wetboek.
+              </Text>
+            </View>
+            <Text style={s.alinea} wrap={false}>
+              <Text style={s.vet}>{fiscaal ? "Gebruik voor de Belastingdienst. " : "Gebruik voor uw verzekeraar of de Belastingdienst. "}</Text>
+              {fiscaal
+                ? "De wet schrijft voor het bepalen van de waarde in het economisch verkeer geen specifieke beroepsgroep voor. In de praktijk vraagt de Belastingdienst meestal om een rapport van een onafhankelijke, erkende registertaxateur. Dit rapport is dat niet en kan bij een controle worden afgewezen. "
+                : "Zij vragen meestal om een rapport van een onafhankelijke, erkende taxateur. Dit rapport is dat niet en kan worden afgewezen. "}
+              Wilt u daarover zekerheid, kies dan een taxatie op locatie door een beëdigd taxateur.
+            </Text>
+          </>
+        ) : null}
+
         {w ? (
           <View style={{ marginTop: 22 }} wrap={false}>
             <Text>{w.ondertekend ? "Aldus naar beste kennis en wetenschap opgemaakt en digitaal ondertekend." : "Concept, nog niet ondertekend."}</Text>
             <View style={[s.tweeKol, { marginTop: 14 }]}>
               <View style={s.kol}>
-                <Text style={s.label}>Taxateur</Text>
+                <Text style={s.label}>{erkend ? "Taxateur" : "Beoordelaar"}</Text>
                 <Text style={s.vet}>{taxateur}</Text>
               </View>
               <View style={s.kol}>
@@ -349,7 +387,8 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
         <Text style={[s.rubriek, w?.vergelijkbaar?.length ? {} : { marginTop: 0 }]}>Nadere voorwaarden van deze rapportage</Text>
         {[
           "Op deze rapportage zijn de algemene voorwaarden van AutoWaardeRapport van toepassing, te vinden op autowaarderapport.nl/voorwaarden.",
-          "De beoordeling vond op afstand plaats, aan de hand van de door de opdrachtgever aangeleverde gegevens en foto's. De taxateur heeft het voertuig niet fysiek opgenomen. De opdrachtgever staat in voor de juistheid en volledigheid van de aangeleverde gegevens.",
+          "De beoordeling vond op afstand plaats, aan de hand van de door de opdrachtgever aangeleverde gegevens en foto's. " + (erkend ? "De taxateur" : "De beoordelaar") + " heeft het voertuig niet fysiek opgenomen. De opdrachtgever staat in voor de juistheid en volledigheid van de aangeleverde gegevens.",
+          ...(uitgebreid ? [`Bij ${LOCATIE_NODIG} is een fysieke inspectie op locatie nodig.`] : []),
           "Deze rapportage is geen technische keuring en kan nooit als zodanig worden uitgelegd.",
           "De vastgestelde waarde geldt op de datum van beoordeling. Zij houdt geen garantie in dat deze waarde bij verkoop of inruil wordt gerealiseerd.",
           "Of een verzekeraar of de Belastingdienst deze rapportage accepteert, bepalen zij zelf. De geldigheidsduur voor verzekeringsdoeleinden volgt uit de polisvoorwaarden; wij adviseren een hertaxatie na uiterlijk 3 jaar.",
@@ -420,6 +459,7 @@ export async function maakRapportPdf(d: Dossier, fotos: DossierFoto[], voorbeeld
   const beelden: Beeld[] = [];
   for (const foto of [...fotos].sort((x, y) => volgorde(x.soort) - volgorde(y.soort))) {
     if (foto.pad.endsWith(".webp")) continue; // niet ondersteund in pdf
+    if (NIET_IN_RAPPORT.includes(foto.soort)) continue; // nota en eerder rapport: wel voor de beoordeling, niet als afbeelding
     const data = await leesFotoBestand(foto.pad);
     if (data) beelden.push({ foto, data });
   }

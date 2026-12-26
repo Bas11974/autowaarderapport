@@ -80,6 +80,7 @@ async function Inhoud({ params }: { params: PageProps<"/bestellen/[token]">["par
           <li key={b}>✓ {b}</li>
         ))}
       </ul>
+      {PRODUCT.letop && <p className="mb-8"><strong>Let op:</strong> {PRODUCT.letop}</p>}
       <BestelKnop token={token} />
       <p className="mt-4 text-sm text-ink-soft">
         Klopt het e-mailadres niet? Vraag het rapport dan aan via de <Link href="/uitgebreid-waarderapport" className="underline">bestelpagina</Link>.

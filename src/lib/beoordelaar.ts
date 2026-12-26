@@ -1,0 +1,24 @@
+/**
+ * Wie het rapport beoordeelt, bepaalt wat erin mag staan.
+ * Alleen een rapport van een beëdigde taxateur van MTN heet "Taxatierapport" en verwijst naar artikel 7:960 BW.
+ * In alle andere gevallen, ook als er nog geen naam is ingevuld, is het een "Uitgebreid autowaarderapport".
+ */
+const ERKEND = /\b(de klerk|van den broek|lambalk|van schoonhoven|verstrate)\b/i;
+export const isErkendTaxateur = (naam?: string | null) => ERKEND.test(naam ?? "");
+
+type Metadossier = { product: string; beoordeeld_door?: string | null };
+export const rapportNaam = (d: Metadossier) =>
+  d.product !== "uitgebreid" ? "Waarderapport" : isErkendTaxateur(d.beoordeeld_door) ? "Taxatierapport" : "Uitgebreid autowaarderapport";
+
+/** Ervaring van de beoordelaar, voor in het rapport. Alleen functies die aantoonbaar zijn. */
+const PROFIELEN: { naam: RegExp; ervaring: string[] }[] = [
+  {
+    naam: /luttikhu[iy]s/i,
+    ervaring: [
+      "10 jaar inkooptaxaties voor een grote autodealer",
+      "2 jaar autodemontage, met schadevoertuigen en voertuigen aan het einde van hun levensduur",
+      "10 jaar bemiddeling en waardebepaling bij ikwilvanmijnautoaf.nl",
+    ],
+  },
+];
+export const ervaringVan = (naam?: string | null) => PROFIELEN.find((p) => p.naam.test(naam ?? ""))?.ervaring ?? [];

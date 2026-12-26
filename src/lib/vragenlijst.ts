@@ -19,7 +19,7 @@ export const ONDERDELEN: Onderdeel[] = [
   {
     id: "klant",
     titel: "Uw gegevens",
-    uitleg: "Uw naam en adres komen op het rapport en op de factuur. Met uw telefoonnummer kan de taxateur u bellen als er iets onduidelijk is.",
+    uitleg: "Uw naam en adres komen op het rapport en op de factuur. Met uw telefoonnummer kan de beoordelaar u bellen als er iets onduidelijk is.",
     vragen: [
       { id: "aanhef", soort: "keuze", vraag: "Aanhef", verplicht: true, opties: ["De heer", "Mevrouw", "Geen voorkeur"] },
       { id: "voorletters", soort: "tekst", vraag: "Voorletters", verplicht: true, hint: "Bijvoorbeeld J.P." },
@@ -34,7 +34,7 @@ export const ONDERDELEN: Onderdeel[] = [
   {
     id: "doel",
     titel: "Waarvoor heeft u het rapport nodig?",
-    uitleg: "Daarmee weet de taxateur welke waarde het belangrijkst is en wat er in het rapport moet staan.",
+    uitleg: "Daarmee weet de beoordelaar welke waarde het belangrijkst is en wat er in het rapport moet staan.",
     vragen: [
       {
         id: "doel",
@@ -70,6 +70,8 @@ export const ONDERDELEN: Onderdeel[] = [
     vragen: [
       { id: "onderhoud", soort: "keuze", vraag: "Wie onderhoudt de auto?", verplicht: true, opties: ["Merkdealer", "Specialist voor dit merk of type", "Algemene garage", "Ik zelf", "Onbekend"] },
       { id: "facturen", soort: "keuze", vraag: "Zijn er facturen of een onderhoudsboekje?", verplicht: true, opties: ["Ja, compleet", "Deels", "Nee"] },
+      { id: "aankoopnota", soort: "keuze", vraag: "Heeft u de aankoopnota van de auto?", opties: ["Ja, ik upload hem bij de foto's", "Nee"], hint: "De aankoopprijs en -datum helpen bij de onderbouwing van de waarde.", alleen: "uitgebreid" },
+      { id: "eerder_rapport", soort: "keuze", vraag: "Is de auto eerder getaxeerd?", opties: ["Ja, ik upload het rapport bij de foto's", "Ja, maar ik heb het rapport niet", "Nee", "Onbekend"], alleen: "uitgebreid" },
       { id: "eigenaren", soort: "tekst", vraag: "Hoeveel eigenaren had de auto, voor zover bekend?", alleen: "uitgebreid" },
       { id: "schade", soort: "keuze", vraag: "Schadeverleden", verplicht: true, opties: ["Geen schade bekend", "Kleine schade, hersteld", "Grote schade, hersteld", "Schade, niet hersteld", "Onbekend"], toelichtingBij: ["Kleine schade, hersteld", "Grote schade, hersteld", "Schade, niet hersteld"] },
       { id: "schade_toelichting", soort: "lang", vraag: "Wat was de schade en hoe is die hersteld?" },
@@ -80,7 +82,7 @@ export const ONDERDELEN: Onderdeel[] = [
   {
     id: "staat",
     titel: "De staat van de auto",
-    uitleg: "Geef een eerlijk beeld. De taxateur ziet het ook op de foto's, en een rapport dat klopt, houdt stand bij uw verzekeraar en de Belastingdienst.",
+    uitleg: "Geef een eerlijk beeld. De beoordelaar ziet het ook op de foto's, en een rapport dat klopt, houdt stand bij uw verzekeraar en de Belastingdienst.",
     vragen: [
       { id: "staat_lak", soort: "keuze", vraag: "Carrosserie en lak", verplicht: true, opties: STAAT },
       { id: "roest", soort: "keuze", vraag: "Roest", verplicht: true, opties: ["Geen", "Oppervlakkig, op een paar plekken", "Doorgeroest op een of meer plekken"], alleen: "uitgebreid" },
@@ -97,12 +99,12 @@ export const ONDERDELEN: Onderdeel[] = [
       { id: "sleutels", soort: "keuze", vraag: "Aantal sleutels", verplicht: true, opties: ["1", "2", "3 of meer"] },
       { id: "originaliteit", soort: "keuze", vraag: "Is de auto origineel?", verplicht: true, opties: ["Volledig origineel", "Licht aangepast", "Sterk aangepast"], toelichtingBij: ["Licht aangepast", "Sterk aangepast"], alleen: "uitgebreid" },
       { id: "aanpassingen", soort: "lang", vraag: "Welke aanpassingen?", alleen: "uitgebreid" },
-      { id: "opmerkingen", soort: "lang", vraag: "Is er nog iets dat de taxateur moet weten?" },
+      { id: "opmerkingen", soort: "lang", vraag: "Is er nog iets dat de beoordelaar moet weten?" },
     ],
   },
 ];
 
-export type FotoSoort = { id: string; label: string; uitleg: string; verplicht: Product[]; meerdere?: boolean };
+export type FotoSoort = { id: string; label: string; uitleg: string; verplicht: Product[]; meerdere?: boolean; alleen?: Product };
 
 export const FOTO_TIPS = [
   "Fotografeer bij daglicht, niet in een donkere garage",
@@ -124,9 +126,14 @@ export const FOTOS: FotoSoort[] = [
   { id: "chassisnummer", label: "Chassisnummer of typeplaatje", uitleg: "Het ingeslagen nummer of het plaatje, scherp en leesbaar.", verplicht: ["uitgebreid"] },
   { id: "onderkant", label: "Onderkant en dorpels", uitleg: "Als dat lukt: dorpels, wielkasten en de onderkant, voor de beoordeling van roest.", verplicht: [] },
   { id: "schade", label: "Schade of gebreken", uitleg: "Van dichtbij, per plek een foto.", verplicht: [], meerdere: true },
-  { id: "documenten", label: "Facturen en documenten", uitleg: "Onderhoudsboekje, belangrijke facturen, eerdere taxatierapporten.", verplicht: [], meerdere: true },
-  { id: "extra", label: "Overige foto's", uitleg: "Alles wat de taxateur verder moet zien.", verplicht: [], meerdere: true },
+  { id: "aankoopnota", label: "Aankoopnota", uitleg: "Een duidelijke foto of schermafbeelding van de nota of het koopcontract, met datum, prijs en kilometerstand.", verplicht: [], meerdere: true, alleen: "uitgebreid" },
+  { id: "taxatierapport", label: "Eerdere taxatierapporten", uitleg: "Foto's of schermafbeeldingen van de pagina's met de waarde, de datum en de toelichting.", verplicht: [], meerdere: true, alleen: "uitgebreid" },
+  { id: "documenten", label: "Facturen en documenten", uitleg: "Onderhoudsboekje en belangrijke facturen.", verplicht: [], meerdere: true },
+  { id: "extra", label: "Overige foto's", uitleg: "Alles wat de beoordelaar verder moet zien.", verplicht: [], meerdere: true },
 ];
+
+/** Wel zichtbaar voor de beoordelaar, maar niet als afbeelding in het rapport (persoonsgegevens van de verkoper). */
+export const NIET_IN_RAPPORT = ["aankoopnota", "taxatierapport"];
 
 /** Schermafbeelding van een vergelijkbare advertentie, alleen door de taxateur toe te voegen. */
 export const ADVERTENTIE = "advertentie";
@@ -150,7 +157,7 @@ export function zichtbaar(vraagId: string, antwoorden: Antwoorden): boolean {
 export const vragenVoor = (product: Product) =>
   ONDERDELEN.map((o) => ({ ...o, vragen: o.vragen.filter((v) => !v.alleen || v.alleen === product) }));
 
-export const fotosVoor = (product: Product) => FOTOS.filter((f) => product === "uitgebreid" || f.verplicht.includes("basis") || f.meerdere || f.id === "onderkant");
+export const fotosVoor = (product: Product) => FOTOS.filter((f) => !f.alleen || f.alleen === product).filter((f) => product === "uitgebreid" || f.verplicht.includes("basis") || f.meerdere || f.id === "onderkant");
 
 export type Antwoorden = Record<string, string>;
 

@@ -1,6 +1,6 @@
 import { EX_BTW, OP_LOCATIE_VANAF_EX, prijsTekst, UITGEBREID_SPOED_EX } from "./tarieven";
 import { GRATIS_LIDWOORD, GRATIS_NAAM_KLEIN, WAARDEMODEL_ACTIEF } from "./gratis-rapport";
-import { bijUitgebreid, UITGEBREID_TE_KOOP } from "@/lib/aanbod";
+import { bijUitgebreid, LOCATIE_NODIG, UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 export type FaqGroep = { titel: string; vragen: [string, string][] };
 
@@ -25,7 +25,7 @@ export const FAQ_GROEPEN: FaqGroep[] = [
   {
     titel: "Taxatie",
     vragen: [
-      ...(UITGEBREID_TE_KOOP ? [["Hoe werkt een online taxatie?", "U beantwoordt vragen over uw auto en uploadt foto's volgens onze instructie. Een taxateur beoordeelt de gegevens en ondertekent het rapport."] as [string, string]] : []),
+      ...(UITGEBREID_TE_KOOP ? [["Hoe werkt een online taxatie?", "U beantwoordt vragen over uw auto en uploadt foto's volgens onze instructie. Een taxateur beoordeelt de gegevens en ondertekent het rapport. " + `Bij ${LOCATIE_NODIG} is een fysieke inspectie op locatie nodig.`] as [string, string]] : []),
       ...(UITGEBREID_TE_KOOP ? [["Welke foto's heb ik nodig?", "Overzichtsfoto's van alle kanten, het interieur, de motorruimte, de kilometerteller, het chassisnummer, de wielen, eventuele schade en het onderhoudsboekje. U krijgt per stap een voorbeeldfoto."] as [string, string]] : []),
       ["Wanneer kies ik een taxatie op locatie?", "Bij een bijzondere of zeer waardevolle auto, als de staat moeilijk op foto's te beoordelen is, of als uw verzekeraar een fysieke inspectie vraagt."],
       ["Hoe lang is een taxatierapport geldig?", "Dat bepaalt uw verzekeraar. De meeste vragen elke twee tot drie jaar een nieuw rapport."],

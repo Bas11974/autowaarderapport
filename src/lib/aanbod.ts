@@ -7,3 +7,6 @@ export const UITGEBREID_TE_KOOP: boolean = false;
 
 /** Kies de tekst of link die past bij het huidige aanbod. */
 export const bijUitgebreid = <T, U>(aan: T, uit: U): T | U => (UITGEBREID_TE_KOOP ? aan : uit);
+
+/** Wanneer een beoordeling op afstand niet genoeg is (besluit Bas 26-12-2026). Past achter "Bij ...". */
+export const LOCATIE_NODIG = "zeldzame auto's, importauto's, gerestaureerde auto's en auto's met meerdere zichtbare schades";

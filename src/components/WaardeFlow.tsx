@@ -381,6 +381,7 @@ function ProductKeuze({
                     ))}
                   </ul>
                 )}
+                {actief && p.letop && <span className="mt-2 block text-[0.95rem]"><strong>Let op:</strong> {p.letop}</span>}
               </span>
               <span className="col-start-2 sm:col-start-3 sm:text-right">
                 <span className="block font-display text-xl font-bold">

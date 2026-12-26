@@ -9,6 +9,7 @@ import { EenheidKeuze } from "@/components/EenheidKeuze";
 import { euroPrecies } from "@/lib/afspraak-kalender";
 import type { Eenheid } from "@/lib/tellerstand";
 import { FOTO_TIPS, foutenInStap, fotosVoor, ontbreekt, vragenVoor, zichtbaar, type Antwoorden, type Product, type Vraag } from "@/lib/vragenlijst";
+import { LOCATIE_NODIG } from "@/lib/aanbod";
 
 type Foto = { id: string; soort: string };
 
@@ -330,7 +331,7 @@ export function DossierFormulier({
     <div>
       {bericht && (
         <div className="mb-6 rounded-lg border border-plate bg-plate/15 px-5 py-4">
-          <p className="font-semibold">De taxateur vraagt u om iets aan te vullen</p>
+          <p className="font-semibold">De beoordelaar vraagt u om iets aan te vullen</p>
           <p className="mt-1 whitespace-pre-line">{bericht}</p>
         </div>
       )}
@@ -350,6 +351,13 @@ export function DossierFormulier({
       <h2 ref={kop} tabIndex={-1} className="mt-1 scroll-mt-6 font-display text-2xl font-bold outline-none">
         {stappen[stap]}
       </h2>
+
+      {product === "uitgebreid" && stap === 0 && (
+        <p className="mt-5 rounded-lg border-2 border-ink bg-white px-5 py-4">
+          <strong>Niet elke auto is op foto&apos;s te beoordelen.</strong> Bij {LOCATIE_NODIG} is een fysieke inspectie op locatie nodig. Geldt dat voor uw auto?{" "}
+          <a href="/taxatie/fysiek" target="_blank" rel="noopener" className="font-semibold text-eu underline underline-offset-4">Kies dan een taxatie op locatie</a>.
+        </p>
+      )}
 
       {onderdeel && (
         <div className="mt-5 space-y-7 rounded-lg border border-line bg-white px-6 py-6">
@@ -419,7 +427,7 @@ export function DossierFormulier({
       {stap === onderdelen.length + 1 && (
         <div className="mt-5 rounded-lg border border-line bg-white px-6 py-6">
           {mist.vragen.length + mist.fotos.length === 0 ? (
-            <p>Alles is compleet. Na het indienen gaat de taxateur aan de slag. U kunt daarna niets meer wijzigen, tenzij de taxateur u om een aanvulling vraagt.</p>
+            <p>Alles is compleet. Na het indienen gaat de beoordelaar aan de slag. U kunt daarna niets meer wijzigen, tenzij de beoordelaar u om een aanvulling vraagt.</p>
           ) : (
             <>
               <p className="font-semibold">Dit ontbreekt nog:</p>
@@ -460,7 +468,7 @@ export function DossierFormulier({
             disabled={bezig || mist.vragen.length + mist.fotos.length > 0}
             className="rounded-md bg-plate px-7 py-3 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep disabled:opacity-60"
           >
-            {bezig ? "Bezig met indienen…" : "Indienen bij de taxateur"}
+            {bezig ? "Bezig met indienen…" : "Indienen bij de beoordelaar"}
           </button>
         )}
       </div>
