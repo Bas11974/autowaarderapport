@@ -12,15 +12,17 @@ const FASEN: Record<Fase, string> = {
   plannen: "Te plannen",
   ingepland: "Ingepland",
   beoordelen: "Te beoordelen",
+  verstuurd: "Rapport verstuurd",
   afgerond: "Afgerond",
   geannuleerd: "Geannuleerd",
 };
-const KOLOMMEN: Fase[] = ["wacht", "plannen", "ingepland", "beoordelen", "afgerond", "geannuleerd"];
+const KOLOMMEN: Fase[] = ["wacht", "plannen", "ingepland", "beoordelen", "verstuurd", "afgerond", "geannuleerd"];
 const FASE_KLEUR: Record<Fase, string> = {
   wacht: "bg-mist text-ink",
   plannen: "bg-plate/40 text-ink",
   ingepland: "bg-blue-100 text-eu",
   beoordelen: "bg-orange-100 text-orange-800",
+  verstuurd: "bg-ok/15 text-ok",
   afgerond: "bg-ok/15 text-ok",
   geannuleerd: "bg-mist text-ink-soft line-through",
 };
@@ -68,7 +70,7 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
     return lokaal.filter((r) => {
       if (soort !== "alle" && r.soort !== soort) return false;
       if (weergave === "lijst") {
-        if (fase === "open" && (r.fase === "afgerond" || r.fase === "geannuleerd")) return false;
+        if (fase === "open" && (r.fase === "verstuurd" || r.fase === "afgerond" || r.fase === "geannuleerd")) return false;
         if (fase !== "open" && fase !== "alle" && r.fase !== fase) return false;
       }
       if (!z) return true;
@@ -101,6 +103,9 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
   }
 
   const kolommen = KOLOMMEN.filter((k) => gesloten || (k !== "afgerond" && k !== "geannuleerd"));
+
+  // Tel alleen wat op het scherm staat: op het bord zijn afgeronde en geannuleerde aanvragen meestal verborgen.
+  const zichtbaar = weergave === "kanban" ? gefilterd.filter((r) => kolommen.includes(r.fase)).length : gefilterd.length;
 
   return (
     <div>
@@ -150,7 +155,7 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
             Afgerond en geannuleerd tonen
           </label>
         )}
-        <span className="ml-auto text-ink-soft">{gefilterd.length} aanvragen</span>
+        <span className="ml-auto text-ink-soft">{zichtbaar} {zichtbaar === 1 ? "aanvraag" : "aanvragen"}</span>
         <input type="search" value={zoek} onChange={(e) => setZoek(e.target.value)} placeholder="Zoeken" aria-label="Zoeken" className="w-full rounded-lg border border-line bg-white px-3 py-2 sm:w-64" />
       </div>
       {melding && (

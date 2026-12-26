@@ -5,6 +5,7 @@ export const FASEN = {
   plannen: "Te plannen",
   ingepland: "Ingepland",
   beoordelen: "Te beoordelen",
+  verstuurd: "Rapport verstuurd",
   afgerond: "Afgerond",
   geannuleerd: "Geannuleerd",
 } as const;

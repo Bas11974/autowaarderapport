@@ -5,6 +5,7 @@ import { FASEN, type AanvraagSoort, type Fase } from "@/lib/fasen";
 export { FASEN, NAAR_STATUS, type AanvraagSoort, type Fase } from "@/lib/fasen";
 import { adresTekst, alleAfspraken, autoVan, locatieVan, type Afspraak, type AfspraakStatus } from "@/lib/afspraken";
 import { alleAanbrengers, alleDossiers, alleVerzoeken, type Dossier, type DossierStatus, type Verzoek, type VerzoekStatus } from "@/lib/opslag";
+import { wachtOpBetaling } from "@/lib/moneybird";
 import { adresVan, naamVan, PRODUCT_NAAM } from "@/lib/vragenlijst";
 
 /**
@@ -38,11 +39,21 @@ export type AanvraagRij = {
 };
 
 const AFSPRAAK_FASE: Record<AfspraakStatus, Fase> = { open: "wacht", aangevraagd: "plannen", bevestigd: "ingepland", uitgevoerd: "afgerond", geannuleerd: "geannuleerd" };
-const DOSSIER_FASE: Record<DossierStatus, Fase> = { open: "wacht", meer_info: "wacht", ingediend: "beoordelen", goedgekeurd: "afgerond", geannuleerd: "geannuleerd" };
+const DOSSIER_FASE: Record<DossierStatus, Fase> = { open: "wacht", meer_info: "wacht", ingediend: "beoordelen", goedgekeurd: "verstuurd", geannuleerd: "geannuleerd" };
 const VERZOEK_FASE: Record<VerzoekStatus, Fase> = { verstuurd: "wacht", geopend: "wacht", geboekt: "plannen", uitgevoerd: "afgerond", geannuleerd: "geannuleerd" };
 
 
 const DAG = 86_400_000;
+/** Zo lang blijft een verstuurd rapport op het bord staan; daarna valt het onder "Afgerond". */
+const DAGEN_VERSTUURD = 30;
+
+/** Ondertekend is pas verstuurd als er is betaald; tot die tijd wachten we op de klant. */
+function faseVanDossier(d: Dossier): Fase {
+  if (d.status !== "goedgekeurd") return DOSSIER_FASE[d.status];
+  if (wachtOpBetaling(d)) return "wacht";
+  const op = Math.max(...[d.beoordeeld_op, d.betaling?.betaaldOp].map((x) => (x ? new Date(x).getTime() : 0)));
+  return Date.now() - op > DAGEN_VERSTUURD * DAG ? "afgerond" : "verstuurd";
+}
 const kort = (datum: string) =>
   new Date(`${datum}T00:00:00Z`).toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 const oud = (iso?: string | null) => !!iso && Date.now() - new Date(iso).getTime() > DAG;
@@ -81,7 +92,7 @@ function vanAfspraak(a: Afspraak): AanvraagRij {
 }
 
 function vanDossier(d: Dossier): AanvraagRij {
-  const fase = DOSSIER_FASE[d.status];
+  const fase = faseVanDossier(d);
   const naam = naamVan(d.antwoorden, false);
   return {
     sleutel: `dossier:${d.id}`,
@@ -96,7 +107,7 @@ function vanDossier(d: Dossier): AanvraagRij {
     voertuig: `${d.voertuig.merk} ${d.voertuig.model}${d.voertuig.kenteken ? ` (${d.voertuig.kenteken})` : ""}`,
     plaats: adresVan(d.antwoorden),
     voertuigen: 1,
-    planning: "",
+    planning: d.status !== "goedgekeurd" ? "" : wachtOpBetaling(d) ? "Ondertekend, wacht op betaling" : d.beoordeeld_op ? `Ondertekend ${kort(d.beoordeeld_op.slice(0, 10))}` : "",
     planningSort: "",
     eigenaar: d.beoordeeld_door ?? "",
     bedrag: d.betaling?.bedrag ?? null,
