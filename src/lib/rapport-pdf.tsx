@@ -1,7 +1,7 @@
 import "server-only";
 import { haalTellerstand } from "@/lib/rdw";
 import type { Tellerstand } from "@/lib/vehicle";
-import { Document, Image, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import { Link, Document, Image, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import { leesFotoBestand, type Dossier, type DossierFoto } from "@/lib/opslag";
 import { LOCATIE_NODIG } from "@/lib/aanbod";
 import { ervaringVan, isErkendTaxateur, omschrijvingVan, rapportNaam } from "@/lib/beoordelaar";
@@ -320,7 +320,11 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
               <Text style={s.vet}>{fiscaal ? "Gebruik voor de Belastingdienst. " : "Gebruik voor uw verzekeraar of de Belastingdienst. "}</Text>
               {fiscaal ? "De wet schrijft voor het bepalen van de waarde in het economisch verkeer geen specifieke beroepsgroep voor. " : ""}
               {omschrijvingVan(taxateur) ? `Dit rapport is opgemaakt door ${omschrijvingVan(taxateur)}. ` : ""}
-              Wilt u zekerheid en een waardebepaling door een erkende registertaxateur, vraag dan een taxatie op locatie aan.
+              Wilt u zekerheid en een waardebepaling door een erkende registertaxateur, vraag dan een{" "}
+              <Link src="https://autowaarderapport.nl/taxatie/fysiek" style={{ color: "#1d4ed8", textDecoration: "underline" }}>
+                taxatie op locatie
+              </Link>{" "}
+              aan.
             </Text>
           </>
         ) : null}
