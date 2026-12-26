@@ -20,6 +20,7 @@ const PROFIELEN: { naam: RegExp; ervaring: string[]; omschrijving: string }[] = 
       "10 jaar inkooptaxaties voor een grote autodealer",
       "1 jaar en 9 maanden inkooptaxatie in de autodemontagebranche voor export-, schade- en demontagevoertuigen bij de Nederlandse marktleider",
       "10 jaar waardebepaling bij ikwilvanmijnautoaf.nl, een van de grootste online voertuigbemiddelaars van Nederland",
+      "Al 40 jaar zelf trotse eigenaar van diverse oldtimers en youngtimers, met restauratieprojecten in eigen beheer uitgevoerd",
     ],
   },
 ];

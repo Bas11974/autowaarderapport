@@ -302,7 +302,7 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
               <Text style={s.rubriek}>{w?.klasse ? "I" : "H"}. Over de beoordelaar en het gebruik van dit rapport</Text>
               {ervaring.length ? (
                 <>
-                  <Text style={s.alinea}>{taxateur} heeft deze auto op afstand beoordeeld en de waarde bepaald, op basis van ervaring in de autobranche, waaronder:</Text>
+                  <Text style={s.alinea}>{taxateur} heeft deze auto op afstand beoordeeld en de waarde bepaald, op basis van ruime ervaring met auto&apos;s, waaronder:</Text>
                   {ervaring.map((e) => (
                     <View key={e} style={{ flexDirection: "row", marginBottom: 2 }}>
                       <Text style={{ width: 12 }}>•</Text>
