@@ -12,7 +12,7 @@ import { esc, layout } from "@/lib/mail";
 export type SjabloonDef = {
   sleutel: string;
   naam: string;
-  groep: "Taxatie op locatie" | "Waarderapporten" | "Intern";
+  groep: "Taxatie op locatie" | "Waarderapporten" | "Nieuwsbrief" | "Intern";
   wanneer: string;
   titel: string; // kop boven in de mail
   onderwerp: string;
@@ -124,6 +124,17 @@ export const SJABLONEN: SjabloonDef[] = [
     blokken: ["gegevens", "knop"],
   },
   {
+    sleutel: "nieuwsbrief_welkom",
+    naam: "Aanmelding nieuwsbrief bevestigd",
+    groep: "Nieuwsbrief",
+    wanneer: "Direct na een nieuwe aanmelding voor de nieuwsbrief, via de site, een aanvraag of de wachtrij. Niet bij een wijziging van de frequentie.",
+    titel: "U bent aangemeld voor de nieuwsbrief",
+    onderwerp: "U bent aangemeld voor de nieuwsbrief",
+    tekst: `Hartelijk dank voor uw aanmelding. U ontvangt {{frequentie}} een overzicht van onze nieuwste berichten over autowaarde, bijtelling en de youngtimerregeling.\n\nHebt u zich niet zelf aangemeld, of wilt u de nieuwsbrief toch niet ontvangen? Dan meldt u zich met de knop hieronder direct af. Afmelden kan ook via de link in elke nieuwsbrief.\n\n{{knop}}\n\nHoe wij met uw gegevens omgaan, leest u in onze [privacyverklaring](/privacy).\n\n${GROET}`,
+    variabelen: ["frequentie"],
+    blokken: ["knop"],
+  },
+  {
     sleutel: "intern_afspraak",
     naam: "Melding: afspraak inplannen",
     groep: "Intern",
@@ -233,4 +244,5 @@ export const VOORBEELD: Record<string, string> = {
   bericht: "Kunt u een foto van de kilometerteller toevoegen?",
   taxateur: ", C. de Klerk,",
   toelichting: "",
+  frequentie: "elke maandag",
 };

@@ -1,6 +1,8 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { mailKnop, stuurMail } from "@/lib/mail";
+import { maakMail } from "@/lib/sjablonen";
 
 export type Frequentie = "week" | "maand";
 
@@ -30,6 +32,24 @@ export function afmeldUrl(email: string) {
  */
 export async function aanmelden(client: SupabaseClient, email: string, bron: string, frequentie: Frequentie = "week") {
   const adres = email.trim().toLowerCase();
+  const { data: bestaand } = await client.from("nieuwsbrief").select("email").eq("email", adres).maybeSingle();
+  const ok = await opslaan(client, adres, bron, frequentie);
+  if (ok && !bestaand) await stuurWelkom(adres, frequentie).catch((e) => console.error("[nieuwsbrief] welkomstmail mislukt", e));
+  return ok;
+}
+
+/** Bevestiging van een nieuwe aanmelding, met een afmeldknop. Geen dubbele opt-in: de aanmelding geldt direct. */
+async function stuurWelkom(adres: string, frequentie: Frequentie) {
+  const link = afmeldUrl(adres);
+  const m = await maakMail(
+    "nieuwsbrief_welkom",
+    { frequentie: frequentie === "week" ? "elke maandag" : "aan het begin van elke maand" },
+    { knop: { html: mailKnop(link, "Afmelden voor de nieuwsbrief"), tekst: `Afmelden: ${link}` } },
+  );
+  await stuurMail(adres, m.onderwerp, m.html, m.tekst, { "List-Unsubscribe": `<${link}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" });
+}
+
+async function opslaan(client: SupabaseClient, adres: string, bron: string, frequentie: Frequentie) {
   // Bewijs van toestemming (art. 7 lid 1 AVG): wanneer, waar en met welke tekst. Kolommen uit supabase/019_toestemming.sql.
   const bewijs = { toestemming_op: new Date().toISOString(), toestemming_tekst: `${TOESTEMMING_TEKST} Frequentie: ${frequentie}.` };
   const { error: e0 } = await client.from("nieuwsbrief").upsert({ email: adres, bron, frequentie, ...bewijs });
