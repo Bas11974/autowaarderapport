@@ -7,7 +7,7 @@ import "server-only";
  */
 export const TOEGESTANE_SITES = [
   "autoscout24.nl", "autoscout24.de", "autoscout24.be", "autoscout24.com", "autoscout24.it", "autoscout24.fr", "autoscout24.at", "autoscout24.es",
-  "mobile.de", "marktplaats.nl", "gaspedaal.nl", "autotrack.nl", "autokopen.nl", "bringatrailer.com", "2dehands.be", "classic-trader.com",
+  "mobile.de", "marktplaats.nl", "gaspedaal.nl", "autotrack.nl", "autokopen.nl", "bringatrailer.com", "2dehands.be", "classic-trader.com", "autowereld.nl",
 ];
 
 export type Opgehaald = {
@@ -32,7 +32,7 @@ export function toegestaneLink(link: string): URL | null {
 
 const BRONNAAM: [RegExp, string][] = [
   [/autoscout24/, "AutoScout24"], [/mobile\.de/, "Mobile.de"], [/marktplaats/, "Marktplaats"], [/gaspedaal/, "Gaspedaal"],
-  [/autotrack/, "AutoTrack"], [/autokopen/, "Autokopen.nl"], [/bringatrailer/, "Bring a Trailer"], [/2dehands/, "2dehands"], [/classic-trader/, "Classic Trader"],
+  [/autotrack/, "AutoTrack"], [/autokopen/, "Autokopen.nl"], [/bringatrailer/, "Bring a Trailer"], [/2dehands/, "2dehands"], [/classic-trader/, "Classic Trader"], [/autowereld/, "AutoWereld"],
 ];
 
 const ontsnap = (s: string) =>
@@ -122,6 +122,23 @@ export async function haalAdvertentieOp(link: string): Promise<{ ok: true; gegev
   return { ok: true, gegevens: leesAdvertentieHtml(html, u.hostname) };
 }
 
+/**
+ * Gegevens uit de zichtbare tekst van de pagina, aan de hand van labels zoals "Kilometerstand 310.000 km"
+ * en "Erstzulassung 05/2011". Vangnet voor sites (zoals AutoScout24) die bouwjaar en tellerstand niet
+ * in de metadata zetten.
+ */
+export function uitLabels(html: string): { km?: string; bouwjaar?: string } {
+  const t = ontsnap(
+    html
+      .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>/gi, " ")
+      .replace(/<[^>]+>/g, " | "),
+  ).replace(/\s+/g, " ");
+  const kmLabel = /(?:Kilometerstand|Tellerstand|Laufleistung|Kilometrage|Kilométrage|Chilometraggio|Mileage|Kilometer)[\s|:]{0,20}([\d.,\s]{1,11})\s?km\b/i;
+  const jaarLabel = /(?:Erstzulassung|Eerste toelating|Eerste inschrijving|Datum eerste toelating|Bouwjaar|Baujahr|First registration|Première immatriculation|Immatricolazione|Matriculación|Year)[\s|:]{0,20}(?:\d{1,2}[/.-])?((?:19|20)\d{2})\b/i;
+  const km = t.match(kmLabel)?.[1].replace(/\D/g, "");
+  return { km: km && Number(km) > 0 && Number(km) < 3_000_000 ? km : undefined, bouwjaar: t.match(jaarLabel)?.[1] };
+}
+
 /** Gegevens uit de html van een advertentiepagina (los te testen). */
 export function leesAdvertentieHtml(html: string, hostname: string): Opgehaald {
   const bron = BRONNAAM.find(([re]) => re.test(hostname))?.[1];
@@ -135,7 +152,8 @@ export function leesAdvertentieHtml(html: string, hostname: string): Opgehaald {
 
   const kmLd = tekst(auto?.mileageFromOdometer);
   const eenheid = auto?.mileageFromOdometer && typeof auto.mileageFromOdometer === "object" ? String((auto.mileageFromOdometer as Ld).unitCode ?? "") : "";
-  let km = cijfers(kmLd) ?? losse.km;
+  const labels = uitLabels(html);
+  let km = cijfers(kmLd) ?? losse.km ?? labels.km;
   if (km && /SMI|mi/i.test(eenheid)) km = String(Math.round(Number(km) * 1.609));
 
   const jaarLd = [auto?.vehicleModelDate, auto?.productionDate, auto?.dateVehicleFirstRegistered, auto?.modelDate].map(tekst).find(Boolean);
@@ -144,8 +162,10 @@ export function leesAdvertentieHtml(html: string, hostname: string): Opgehaald {
   const prijs = prijsLd ? cijfers(prijsLd.replace(/\.\d{1,2}$/, "")) : losse.prijs;
 
   const afb = meta(html, "og:image") ?? (Array.isArray(auto?.image) ? tekst(auto?.image[0]) : tekst(auto?.image));
-  const omschrijving = titel
-    ?.replace(/\s*[|–-]\s*(AutoScout24|mobile\.de|Marktplaats|Gaspedaal|AutoTrack|Autokopen\.nl|Bring a Trailer)[^|]*$/i, "")
+  // AutoScout24 zet in og:title alleen "Land Rover für € 8.990"; de kop van de pagina is dan beter.
+  const kop = ontsnap(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, " ") ?? "").replace(/\s+/g, " ").trim();
+  const omschrijving = (kop && (!titel || /\b(für|voor|for|pour|per)\s*€/i.test(titel)) ? kop : titel)
+    ?.replace(/\s*[|–-]\s*(AutoScout24|mobile\.de|Marktplaats|Gaspedaal|AutoTrack|Autokopen\.nl|Bring a Trailer|AutoWereld)[^|]*$/i, "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 160);
@@ -153,7 +173,7 @@ export function leesAdvertentieHtml(html: string, hostname: string): Opgehaald {
   return {
     omschrijving: omschrijving || undefined,
     bron,
-    bouwjaar: jaarLd?.match(/(19|20)\d{2}/)?.[0] ?? losse.bouwjaar,
+    bouwjaar: jaarLd?.match(/(19|20)\d{2}/)?.[0] ?? losse.bouwjaar ?? labels.bouwjaar,
     km,
     prijs: prijs && munt && munt !== "EUR" ? `${prijs} ${munt}` : prijs,
     afbeelding: afb?.startsWith("https://") ? afb : undefined,
