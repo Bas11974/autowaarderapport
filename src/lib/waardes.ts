@@ -36,9 +36,12 @@ export const normaal = (t: string) =>
     .replace(/[^A-Z0-9]+/g, " ")
     .trim();
 
-/** Kernwoorden van een model, voor matching tussen RDW-namen en advertentietitels. */
-const kern = (model: string) => {
-  const alle = normaal(model).split(" ").filter(Boolean);
+/**
+ * Kernwoorden van een model, voor matching tussen RDW-namen en advertentietitels.
+ * "E-klasse" blijft één woord: anders blijft alleen "KLASSE" over en tellen prijzen van de C-, E-, G- en S-klasse voor elkaar mee.
+ */
+export const kern = (model: string) => {
+  const alle = normaal(model).replace(/\b([A-Z]{1,3}) KLASSE\b/g, "$1KLASSE").split(" ").filter(Boolean);
   const w = alle.filter((x) => x.length > 1 || /\d/.test(x));
   // Modellen van één letter (MG B) houden die letter als kernwoord.
   return w.length ? w : alle;

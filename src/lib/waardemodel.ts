@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "@/lib/db";
 import { WAARDEMODEL_ACTIEF } from "@/lib/gratis-rapport";
-import { normaal } from "@/lib/waardes";
+import { kern, normaal } from "@/lib/waardes";
 import { marktwaardeBeschikbaar, vraagMarktwaarde, type Marktwaarde } from "@/lib/autokopen-marktwaarde";
 
 /**
@@ -62,7 +62,6 @@ export function kmMarge(km: number) {
   return Math.max(20_000, Math.round(km * 0.3));
 }
 
-const kern = (model: string) => normaal(model).split(" ").filter((w) => w.length > 1 || /\d/.test(w));
 const pastModel = (gezocht: string[], m: string) => {
   const w = kern(m);
   const [kort, lang] = w.length <= gezocht.length ? [w, gezocht] : [gezocht, w];
