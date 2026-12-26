@@ -11,9 +11,11 @@ export const rapportNaam = (d: Metadossier) =>
   d.product !== "uitgebreid" ? "Waarderapport" : isErkendTaxateur(d.beoordeeld_door) ? "Taxatierapport" : "Uitgebreid autowaarderapport";
 
 /** Ervaring van de beoordelaar, voor in het rapport. Alleen functies die aantoonbaar zijn. */
-const PROFIELEN: { naam: RegExp; ervaring: string[] }[] = [
+const PROFIELEN: { naam: RegExp; ervaring: string[]; omschrijving: string }[] = [
   {
     naam: /luttikhu[iy]s/i,
+    // Tekst van Bas, 26-12-2026
+    omschrijving: "een ervaren en onafhankelijke autowaardespecialist met 40 jaar ervaring in de autobranche",
     ervaring: [
       "10 jaar inkooptaxaties voor een grote autodealer",
       "2 jaar autodemontage, met schadevoertuigen en voertuigen aan het einde van hun levensduur",
@@ -22,3 +24,4 @@ const PROFIELEN: { naam: RegExp; ervaring: string[] }[] = [
   },
 ];
 export const ervaringVan = (naam?: string | null) => PROFIELEN.find((p) => p.naam.test(naam ?? ""))?.ervaring ?? [];
+export const omschrijvingVan = (naam?: string | null) => PROFIELEN.find((p) => p.naam.test(naam ?? ""))?.omschrijving;

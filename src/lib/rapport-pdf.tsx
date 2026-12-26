@@ -4,7 +4,7 @@ import type { Tellerstand } from "@/lib/vehicle";
 import { Document, Image, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import { leesFotoBestand, type Dossier, type DossierFoto } from "@/lib/opslag";
 import { LOCATIE_NODIG } from "@/lib/aanbod";
-import { ervaringVan, isErkendTaxateur, rapportNaam } from "@/lib/beoordelaar";
+import { ervaringVan, isErkendTaxateur, omschrijvingVan, rapportNaam } from "@/lib/beoordelaar";
 import { ADVERTENTIE, adresVan, FOTOS, naamVan, NIET_IN_RAPPORT, rapportTekst, type CorrectieVeld } from "@/lib/vragenlijst";
 import { zegge } from "@/lib/zegge";
 import { LOGO_PDF, LOGO_VERHOUDING } from "@/lib/logo-pdf";
@@ -302,7 +302,7 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
               <Text style={s.rubriek}>{w?.klasse ? "I" : "H"}. Over de beoordelaar en het gebruik van dit rapport</Text>
               {ervaring.length ? (
                 <>
-                  <Text style={s.alinea}>{taxateur} heeft deze auto op afstand beoordeeld en de waarde bepaald, op basis van ervaring in de autobranche:</Text>
+                  <Text style={s.alinea}>{taxateur} heeft deze auto op afstand beoordeeld en de waarde bepaald, op basis van ervaring in de autobranche, waaronder:</Text>
                   {ervaring.map((e) => (
                     <View key={e} style={{ flexDirection: "row", marginBottom: 2 }}>
                       <Text style={{ width: 12 }}>•</Text>
@@ -318,10 +318,9 @@ function RapportDocument({ d, beelden: alle, voorbeeld, teller }: { d: Dossier; 
             </View>
             <Text style={s.alinea} wrap={false}>
               <Text style={s.vet}>{fiscaal ? "Gebruik voor de Belastingdienst. " : "Gebruik voor uw verzekeraar of de Belastingdienst. "}</Text>
-              {fiscaal
-                ? "De wet schrijft voor het bepalen van de waarde in het economisch verkeer geen specifieke beroepsgroep voor. In de praktijk vraagt de Belastingdienst meestal om een rapport van een onafhankelijke, erkende registertaxateur. Dit rapport is dat niet en kan bij een controle worden afgewezen. "
-                : "Zij vragen meestal om een rapport van een onafhankelijke, erkende taxateur. Dit rapport is dat niet en kan worden afgewezen. "}
-              Wilt u daarover zekerheid, kies dan een taxatie op locatie door een beëdigd taxateur.
+              {fiscaal ? "De wet schrijft voor het bepalen van de waarde in het economisch verkeer geen specifieke beroepsgroep voor. " : ""}
+              {omschrijvingVan(taxateur) ? `Dit rapport is opgemaakt door ${omschrijvingVan(taxateur)}. ` : ""}
+              Wilt u zekerheid en een taxatie door een erkende registertaxateur, vraag dan een taxatie op locatie aan.
             </Text>
           </>
         ) : null}
