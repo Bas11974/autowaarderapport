@@ -127,16 +127,17 @@ export async function haalAdvertentieOp(link: string): Promise<{ ok: true; gegev
  * en "Erstzulassung 05/2011". Vangnet voor sites (zoals AutoScout24) die bouwjaar en tellerstand niet
  * in de metadata zetten.
  */
-export function uitLabels(html: string): { km?: string; bouwjaar?: string } {
+export function uitLabels(html: string): { km?: string; bouwjaar?: string; prijs?: string } {
   const t = ontsnap(
     html
       .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>/gi, " ")
       .replace(/<[^>]+>/g, " | "),
   ).replace(/\s+/g, " ");
   const kmLabel = /(?:Kilometerstand|Tellerstand|Laufleistung|Kilometrage|Kilométrage|Chilometraggio|Mileage|Kilometer)[\s|:]{0,20}([\d.,\s]{1,11})\s?km\b/i;
-  const jaarLabel = /(?:Erstzulassung|Eerste toelating|Eerste inschrijving|Datum eerste toelating|Bouwjaar|Baujahr|First registration|Première immatriculation|Immatricolazione|Matriculación|Year)[\s|:]{0,20}(?:\d{1,2}[/.-])?((?:19|20)\d{2})\b/i;
+  const jaarLabel = /(?:Erstzulassung|Eerste toelating|Eerste inschrijving|Datum eerste toelating|Bouwjaar|Baujahr|First registration|Première immatriculation|Immatricolazione|Matriculación|Year)[\s|:]{0,20}(?:\d{1,2}[/.-]|[A-Za-zéû]{3,10}\.?\s)?((?:19|20)\d{2})\b/i;
   const km = t.match(kmLabel)?.[1].replace(/\D/g, "");
-  return { km: km && Number(km) > 0 && Number(km) < 3_000_000 ? km : undefined, bouwjaar: t.match(jaarLabel)?.[1] };
+  const prijs = t.match(/(?:Prijs|Preis|Price|Prix|Prezzo)[\s|:]{0,20}€\s?([\d.]{3,})(?![\d,])/i)?.[1].replace(/\D/g, "");
+  return { km: km && Number(km) > 0 && Number(km) < 3_000_000 ? km : undefined, bouwjaar: t.match(jaarLabel)?.[1], prijs };
 }
 
 /** Gegevens uit de html van een advertentiepagina (los te testen). */
@@ -159,13 +160,15 @@ export function leesAdvertentieHtml(html: string, hostname: string): Opgehaald {
   const jaarLd = [auto?.vehicleModelDate, auto?.productionDate, auto?.dateVehicleFirstRegistered, auto?.modelDate].map(tekst).find(Boolean);
   const prijsLd = tekst(aanbod?.price) ?? tekst((aanbod?.priceSpecification as Ld | undefined)?.price);
   const munt = tekst(aanbod?.priceCurrency);
-  const prijs = prijsLd ? cijfers(prijsLd.replace(/\.\d{1,2}$/, "")) : losse.prijs;
+  const prijs = prijsLd ? cijfers(prijsLd.replace(/\.\d{1,2}$/, "")) : (losse.prijs ?? labels.prijs);
 
   const afb = meta(html, "og:image") ?? (Array.isArray(auto?.image) ? tekst(auto?.image[0]) : tekst(auto?.image));
   // AutoScout24 zet in og:title alleen "Land Rover für € 8.990"; de kop van de pagina is dan beter.
   const kop = ontsnap(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, " ") ?? "").replace(/\s+/g, " ").trim();
   const omschrijving = (kop && (!titel || /\b(für|voor|for|pour|per)\s*€/i.test(titel)) ? kop : titel)
     ?.replace(/\s*[|–-]\s*(AutoScout24|mobile\.de|Marktplaats|Gaspedaal|AutoTrack|Autokopen\.nl|Bring a Trailer|AutoWereld)[^|]*$/i, "")
+    .replace(/\s*-\s*Occasion te koop op AutoWereld\.nl$/i, "")
+    .replace(/\s+(?:19|20)\d{2}\s+(?:Benzine|Diesel|Elektrisch|Hybride|LPG|CNG)$/i, "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 160);
