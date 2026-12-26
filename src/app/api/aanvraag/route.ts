@@ -1,3 +1,5 @@
+import { herkomstUit } from "@/lib/herkomst";
+import { bewaarHerkomst } from "@/lib/herkomst-opslag";
 import { basisprijsOpLocatie } from "@/lib/tarieven";
 import { bepaalDoelgroep } from "@/lib/doelgroep";
 import { dagwaardeIndicatie } from "@/lib/waardemodel";
@@ -28,6 +30,7 @@ const Aanvraag = z.object({
   naam: z.string().trim().min(2).max(100).optional(),
   telefoon: z.string().trim().regex(/^[+0-9 ()-]{8,20}$/).optional(),
   woonplaats: z.string().trim().min(2).max(80).optional(),
+  herkomst: z.unknown().optional(),
   vehicle: z.object({
     kenteken: z.string().max(10),
     merk: z.string().max(60),
@@ -54,11 +57,13 @@ export async function POST(req: Request) {
   if (d.product === "uitgebreid" && !UITGEBREID_TE_KOOP) return Response.json({ status: "niet_beschikbaar" }, { status: 400 });
   const km = d.kilometerstand === undefined ? undefined : d.eenheid === "mijl" ? Math.round(d.kilometerstand * MIJL) : d.kilometerstand;
   const client = db();
+  const herkomst = herkomstUit(d.herkomst);
   if (client) {
-    const { error } = await client.from("aanvragen").insert({
+    const { data: rij, error } = await client.from("aanvragen").insert({
       product: d.product, email: d.email, nieuwsbrief: d.nieuwsbrief, kilometerstand: km,
       kenteken: d.vehicle.kenteken, merk: d.vehicle.merk, model: d.vehicle.model, bouwjaar: d.vehicle.bouwjaar, bron: d.vehicle.bron,
-    });
+    }).select("id").maybeSingle();
+    if (rij?.id) await bewaarHerkomst("aanvragen", rij.id, herkomst);
     if (d.nieuwsbrief) await aanmelden(client, d.email, `aanvraag_${d.product}`, d.frequentie);
     if (error) {
       console.error("[aanvraag] opslaan mislukt", error.message);
@@ -82,6 +87,7 @@ export async function POST(req: Request) {
         voertuig: { kenteken: d.vehicle.kenteken || undefined, merk: d.vehicle.merk, model: d.vehicle.model, bouwjaar: d.vehicle.bouwjaar, bron: d.vehicle.bron },
       });
       dossierPad = `/dossier/${dossier.token}`;
+      await bewaarHerkomst("dossiers", dossier.id, herkomst);
     } catch {
       return Response.json({ status: "fout" }, { status: 500 });
     }
@@ -102,6 +108,7 @@ export async function POST(req: Request) {
         voertuig: { kenteken: d.vehicle.kenteken || undefined, merk: d.vehicle.merk, model: d.vehicle.model, bouwjaar: d.vehicle.bouwjaar, bron: d.vehicle.bron, basisprijs },
       });
       afspraakPad = `/afspraak/${afspraak.token}`;
+      await bewaarHerkomst("afspraken", afspraak.id, herkomst);
     } catch {
       return Response.json({ status: "fout" }, { status: 500 });
     }

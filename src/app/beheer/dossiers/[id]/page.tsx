@@ -1,3 +1,4 @@
+import { HerkomstRegel } from "@/components/beheer/HerkomstRegel";
 import { MetLogboek } from "@/components/beheer/MetLogboek";
 import { logVan } from "@/lib/dossier-log";
 import type { Metadata } from "next";
@@ -57,6 +58,7 @@ async function Inhoud({ params }: { params: PageProps<"/beheer/dossiers/[id]">["
         )}
       </p>
       {adresVan(d.antwoorden) && <p className="text-ink-soft">{adresVan(d.antwoorden)}</p>}
+      {d.herkomst && <HerkomstRegel h={d.herkomst} />}
       <h1 className="font-display text-[clamp(2rem,4.5vw,3rem)] font-extrabold tracking-tight">
         {d.voertuig.merk} {d.voertuig.model}
       </h1>

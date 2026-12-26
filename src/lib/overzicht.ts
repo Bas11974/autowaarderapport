@@ -31,6 +31,7 @@ export type AanvraagRij = {
   eigenaar: string;
   bedrag: number | null;
   betaald: boolean;
+  kanaal: string;
   verwijderd_op: string | null;
   verwijderd_door: string | null;
   aangemaakt_op: string;
@@ -83,6 +84,7 @@ function vanAfspraak(a: Afspraak): AanvraagRij {
     eigenaar: a.eigenaar ?? "",
     bedrag: a.totaal != null ? Number(a.totaal) : null,
     betaald: false,
+    kanaal: a.herkomst?.kanaal ?? "",
     aangemaakt_op: a.aangemaakt_op,
     href: `/beheer/afspraken/${a.id}`,
     verwijderd_op: a.verwijderd_op ?? null,
@@ -112,6 +114,7 @@ function vanDossier(d: Dossier): AanvraagRij {
     eigenaar: d.beoordeeld_door ?? "",
     bedrag: d.betaling?.bedrag ?? null,
     betaald: d.betaling?.status === "betaald",
+    kanaal: d.herkomst?.kanaal ?? "",
     aangemaakt_op: d.aangemaakt_op,
     href: `/beheer/dossiers/${d.id}`,
     verwijderd_op: d.verwijderd_op ?? null,
@@ -140,6 +143,7 @@ function vanVerzoek(v: Verzoek, via: string): AanvraagRij {
     eigenaar: via,
     bedrag: null,
     betaald: false,
+    kanaal: "Portaal",
     aangemaakt_op: v.aangemaakt_op,
     href: `/beheer/professionals#verzoek-${v.id}`,
     verwijderd_op: v.verwijderd_op ?? null,

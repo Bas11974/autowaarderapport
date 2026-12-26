@@ -1,8 +1,9 @@
 "use client";
+import { meet } from "@/lib/meten";
 import { stapInBeeld } from "@/lib/stap-in-beeld";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { controleerKortingscode, dienDossierIn, slaAntwoordenOp } from "@/app/acties";
 import { verklein } from "@/lib/verklein";
 import { EenheidKeuze } from "@/components/EenheidKeuze";
@@ -282,6 +283,11 @@ export function DossierFormulier({
 
   const mist = ontbreekt(product, antwoorden, fotos.map((f) => f.soort));
 
+  useEffect(() => {
+    if (!bericht) meet("vragenlijst_gestart", { product });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function naar(nieuw: number) {
     setFout(null);
     // Vooruit kan pas als alle verplichte velden van deze stap goed zijn ingevuld.
@@ -291,6 +297,7 @@ export function DossierFormulier({
       setVeldFouten(f);
       const eerste = Object.keys(f)[0];
       if (eerste) {
+        meet("vragenlijst_fout", { product, stap: stap + 1, stapnaam: stappen[stap], veld: eerste });
         requestAnimationFrame(() => {
           const el = document.querySelector<HTMLElement>(`[data-veld="${eerste}"]`);
           el?.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -300,6 +307,7 @@ export function DossierFormulier({
       }
       if (stap === onderdelen.length && mist.fotos.length) {
         setFotoFout(true);
+        meet("vragenlijst_fout", { product, stap: stap + 1, stapnaam: stappen[stap], veld: "fotos" });
         return;
       }
     }
@@ -308,6 +316,7 @@ export function DossierFormulier({
     const r = await slaAntwoordenOp(token, antwoorden).catch(() => ({ status: "fout" as const, melding: "Opslaan is niet gelukt. Controleer uw internetverbinding." }));
     setBezig(false);
     if (r.status === "fout") return setFout(r.melding ?? "Opslaan lukte niet.");
+    if (nieuw > stap) meet("vragenlijst_stap", { product, stap: stap + 1, stapnaam: stappen[stap] });
     setStap(nieuw);
     requestAnimationFrame(() => stapInBeeld(kop.current, kop.current));
   }
@@ -318,7 +327,9 @@ export function DossierFormulier({
     const r = await dienDossierIn(token, antwoorden, korting?.code).catch(() => ({ status: "fout" as const, melding: "Indienen is niet gelukt. Controleer uw internetverbinding." }));
     setBezig(false);
     if (r.status === "fout") return setFout(r.melding ?? "Indienen lukte niet.");
+    meet("dossier_ingediend", { product });
     if (r.naar) {
+      meet("betaling_gestart", { product });
       setBezig(true);
       window.location.href = r.naar;
       return;

@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { meet } from "@/lib/meten";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { vraagAfspraakAan } from "@/app/afspraak/[token]/acties";
 import {
   DAGDEEL_NAAM,
@@ -160,6 +161,7 @@ export function AfspraakPlanner({ token, dagen, woonplaats, voertuig }: { token:
   const [fout, setFout] = useState<string | null>(null);
   const [klaar, setKlaar] = useState(false);
   const [bezig, start] = useTransition();
+  useEffect(() => meet("planner_gestart", { product: "fysiek" }), []);
 
   const dag = dagen.find((d) => d.datum === datum) ?? null;
   const prijs = dag?.prijs != null ? totaalPrijs(dag.prijs, extra.filter((x) => x.kenteken || x.omschrijving).length || extra.length) : null;
@@ -200,6 +202,7 @@ export function AfspraakPlanner({ token, dagen, woonplaats, voertuig }: { token:
         toelichting: toelichting.trim() || undefined,
       }).catch(() => ({ status: "fout" as const, melding: "Versturen lukte niet. Probeer het opnieuw." }));
       if (u.status === "ok") {
+        meet("afspraak_aangevraagd", { product: "fysiek", value: prijs ? Math.round((prijs.totaal / 1.21) * 100) / 100 : 0, currency: "EUR", dagsoort: dag?.soort });
         setKlaar(true);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else setFout(u.melding);
@@ -226,7 +229,10 @@ export function AfspraakPlanner({ token, dagen, woonplaats, voertuig }: { token:
         <h2 className="font-display text-2xl font-bold">1. Kies een datum</h2>
         <p className="mt-1 text-ink-soft">De prijs verschilt per dag. Alle prijzen zijn inclusief btw.</p>
         <div className="mt-4">
-          <Kalender dagen={dagen} gekozen={datum} onKies={setDatum} />
+          <Kalender dagen={dagen} gekozen={datum} onKies={(d) => {
+            meet("datum_gekozen", { product: "fysiek", dagsoort: dagen.find((x) => x.datum === d)?.soort });
+            setDatum(d);
+          }} />
         </div>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           <li>

@@ -17,12 +17,15 @@ const ARTIKELEN: Artikel[] = [
     "Voertuiggegevens: kenteken, kilometerstand, staat van het voertuig en de foto's die u uploadt. Gegevens uit het openbare kentekenregister van de RDW.",
     "Contactgegevens: e-mailadres, en bij een taxatie op locatie ook uw naam, telefoonnummer, adres en postcode.",
     "Betaalgegevens: we ontvangen van onze betaaldienst alleen of en wanneer u heeft betaald, geen volledige rekening- of kaartnummers.",
+    "Herkomst van uw bezoek: de website of campagne waardoor u bij ons kwam en de eerste pagina die u bekeek. Dit onthouden we tijdens uw bezoek zonder cookie en slaan we op bij uw aanvraag.",
     "Gebruiksgegevens: technische gegevens die nodig zijn om de website te laten werken en te beveiligen.",
     "Neemt u contact op via WhatsApp, dan verwerken we uw telefoonnummer en berichten om uw vraag te beantwoorden. WhatsApp is een dienst van Meta, met eigen voorwaarden.",
   ]},
   { titel: "Waarvoor en op welke grondslag", leden: [
     "Om uw rapport te maken, uw taxatie in te plannen en uw abonnement uit te voeren: uitvoering van de overeenkomst.",
     "Om u de nieuwsbrief te sturen, wekelijks of maandelijks zoals u zelf kiest: alleen met uw toestemming. Afmelden kan via de link in elke nieuwsbrief.",
+    "Om u na een afgeronde opdracht één keer om een review te vragen: gerechtvaardigd belang. Wilt u dat niet, laat het ons dan weten.",
+    "Om te zien via welk kanaal aanvragen binnenkomen, zoals een zoekmachine of social media: gerechtvaardigd belang.",
     "Om facturen te bewaren: wettelijke verplichting.",
     "Om de website te beveiligen en te verbeteren: gerechtvaardigd belang.",
   ]},
@@ -62,7 +65,7 @@ export default function Page() {
   return (
     <JuridischePagina
       titel="Privacyverklaring"
-      versie="Versie 22 november 2026"
+      versie="Versie 26 december 2026"
       intro="In deze verklaring leest u welke gegevens AutoWaardeRapport verwerkt, waarom, met wie we ze delen en welke rechten u heeft."
       artikelen={ARTIKELEN}
     />

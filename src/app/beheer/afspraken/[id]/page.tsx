@@ -1,3 +1,4 @@
+import { HerkomstRegel } from "@/components/beheer/HerkomstRegel";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -44,6 +45,7 @@ async function Inhoud({ params, searchParams }: { params: PageProps<"/beheer/afs
       <p className="text-ink-soft">
         {afspraaknummer(a)} · aangemaakt {wanneer(a.aangemaakt_op)}
       </p>
+      {a.herkomst && <HerkomstRegel h={a.herkomst} />}
       <h1 className="font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-extrabold tracking-tight">{a.naam}</h1>
       <p className="text-lg">
         Taxatie op locatie · {autoVan(a)}

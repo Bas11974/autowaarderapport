@@ -1,3 +1,4 @@
+import { stuurReviewVerzoeken } from "@/lib/reviewverzoek";
 import { nederlandseTijd, vandaagInNederland } from "@/lib/afspraak-kalender";
 import { bevestigdeAfspraken, werkAfspraakBij } from "@/lib/afspraken";
 import { mailAfspraakHerinnering } from "@/lib/klantmails";
@@ -41,5 +42,9 @@ export async function GET(req: Request) {
       verstuurd++;
     }
   }
-  return Response.json({ status: "ok", gecontroleerd: afspraken.length, verstuurd });
+  const reviews = await stuurReviewVerzoeken().catch((e) => {
+    console.error("[review] mislukt", e instanceof Error ? e.message : e);
+    return 0;
+  });
+  return Response.json({ status: "ok", gecontroleerd: afspraken.length, verstuurd, reviews });
 }

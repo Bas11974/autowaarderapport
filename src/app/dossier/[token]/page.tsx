@@ -1,3 +1,4 @@
+import { MeetBijTonen } from "@/components/Meting";
 import type { Metadata } from "next";
 import { tellerTekst } from "@/lib/tellerstand";
 import { notFound } from "next/navigation";
@@ -6,7 +7,7 @@ import { Suspense } from "react";
 import { DossierFormulier } from "@/components/DossierFormulier";
 import { euro } from "@/lib/euro";
 import { euroPrecies } from "@/lib/afspraak-kalender";
-import { dossierOpToken, fotosVan } from "@/lib/opslag";
+import { dossiernummer, dossierOpToken, fotosVan } from "@/lib/opslag";
 import { ADVERTENTIE, naamVan, PRODUCT_NAAM } from "@/lib/vragenlijst";
 import { wachtOpBetaling } from "@/lib/moneybird";
 import { haalBetaling, mollieActief } from "@/lib/mollie";
@@ -49,8 +50,17 @@ async function Inhoud({ params, searchParams }: { params: PageProps<"/dossier/[t
     </a>
   ) : null;
 
+  const bedragEx = Math.round(((d.betaling?.bedrag ?? 0) / 1.21) * 100) / 100;
   return (
     <>
+      {sp.betaling === "terug" && d.betaling?.status === "betaald" && (
+        <MeetBijTonen
+          gebeurtenis="purchase"
+          sleutel={dossiernummer(d)}
+          gegevens={{ transaction_id: dossiernummer(d), value: bedragEx, currency: "EUR", product: d.product, items: [{ item_id: d.product, item_name: PRODUCT_NAAM[d.product], price: bedragEx, quantity: 1 }] }}
+        />
+      )}
+      {sp.betaling === "terug" && mollieStatus && ["canceled", "expired", "failed"].includes(mollieStatus) && <MeetBijTonen gebeurtenis="betaling_mislukt" gegevens={{ product: d.product, reden: mollieStatus }} />}
       {sp.betaling === "terug" && d.betaling?.status === "betaald" && (
         <p role="status" className="mb-6 rounded-md border border-ok/40 bg-white px-4 py-3">
           Dank u wel, uw betaling is ontvangen. U ontvangt de factuur per e-mail.

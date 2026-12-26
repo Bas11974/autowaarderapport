@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import { GA4_START } from "@/lib/meten";
 
 // Google Tag Manager-container (GTM-...) of GA4-meet-ID (G-...). Niet geheim.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-GTLB3W0M4J";
@@ -71,15 +72,15 @@ export function CookieToestemming() {
     <>
       {keuze === "ja" && IS_GTM && (
         <Script id="gtm" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${GA_ID}';document.head.appendChild(s);`}
+          {`window.__awrGtm=true;window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${GA_ID}';document.head.appendChild(s);`}
         </Script>
       )}
       {keuze === "ja" && !IS_GTM && (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
           <Script id="ga4" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
+            {GA4_START(GA_ID)}
           </Script>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
         </>
       )}
       {geladen && open && (

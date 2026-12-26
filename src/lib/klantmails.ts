@@ -139,3 +139,10 @@ export function mailWaarde(o: {
     { gegevens: tabel(rijen, true), knop: knop(o.url, "Bekijk uw rapport") },
   );
 }
+
+// ---------- reviews ----------
+
+export const REVIEW_URL = "https://g.page/r/CYIa_FgwsmlnEBM/review";
+export function mailReviewVerzoek(aanhef: string, auto: string) {
+  return maakMail("review_verzoek", { aanhef, auto }, { knop: knop(REVIEW_URL, "Schrijf een Google-review") });
+}

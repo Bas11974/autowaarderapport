@@ -459,6 +459,7 @@ export type Dossier = {
   /** Staat in de prullenbak sinds; leeg als de aanvraag gewoon actief is. */
   verwijderd_op?: string | null;
   verwijderd_door?: string | null;
+  herkomst?: import("@/lib/herkomst").Herkomst | null;
 };
 
 export const dossiernummer = (d: Pick<Dossier, "aangemaakt_op" | "id">) =>

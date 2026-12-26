@@ -12,7 +12,7 @@ import { esc, layout } from "@/lib/mail";
 export type SjabloonDef = {
   sleutel: string;
   naam: string;
-  groep: "Taxatie op locatie" | "Waarderapporten" | "Nieuwsbrief" | "Intern";
+  groep: "Taxatie op locatie" | "Waarderapporten" | "Reviews" | "Nieuwsbrief" | "Intern";
   wanneer: string;
   titel: string; // kop boven in de mail
   onderwerp: string;
@@ -110,6 +110,17 @@ export const SJABLONEN: SjabloonDef[] = [
     onderwerp: "De beoordelaar heeft een vraag over uw {{auto}}",
     tekst: `{{aanhef}}\n\nBij de beoordeling van uw {{auto}} heeft de beoordelaar de volgende vraag:\n\n{{bericht}}\n\nWilt u uw gegevens via de knop aanvullen en opnieuw indienen?\n\n{{knop}}\n\n${GROET}`,
     variabelen: ["aanhef", "auto", "bericht"],
+    blokken: ["knop"],
+  },
+  {
+    sleutel: "review_verzoek",
+    naam: "Verzoek om een Google-review",
+    groep: "Reviews",
+    wanneer: "Eén keer per klant: 4 dagen na een betaald rapport of 7 dagen na een uitgevoerde taxatie op locatie.",
+    titel: "Hoe heeft u onze dienst ervaren?",
+    onderwerp: "Hoe heeft u AutoWaardeRapport ervaren?",
+    tekst: `{{aanhef}}\n\nOnlangs hebben wij de waarde van uw {{auto}} vastgelegd. Wij horen graag hoe u dat heeft ervaren, ook als er iets beter kon.\n\nMet een korte review op Google helpt u andere autobezitters bij hun keuze. Een paar zinnen is genoeg.\n\n{{knop}}\n\nHeeft u nog een vraag of klopt er iets niet? Beantwoord dan deze e-mail, dan kijken wij ernaar.\n\nWij sturen u dit verzoek maar één keer.\n\n${GROET}`,
+    variabelen: ["aanhef", "auto"],
     blokken: ["knop"],
   },
   {

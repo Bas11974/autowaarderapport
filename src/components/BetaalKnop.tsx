@@ -1,5 +1,6 @@
 "use client";
 
+import { meet } from "@/lib/meten";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { startBetaling } from "@/app/acties";
@@ -23,6 +24,7 @@ export function BetaalKnop({ token, label }: { token: string; label: string }) {
             setBezig(false);
             return;
           }
+          if (r.naar) meet("betaling_gestart", { product: "opnieuw" });
           if (r.naar) window.location.href = r.naar;
           else {
             setBezig(false);

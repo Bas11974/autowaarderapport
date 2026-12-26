@@ -74,7 +74,7 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
         if (fase !== "open" && fase !== "alle" && r.fase !== fase) return false;
       }
       if (!z) return true;
-      return [r.naam, r.email, r.telefoon, r.voertuig, r.plaats, r.eigenaar].some((v) => v.toLowerCase().includes(z));
+      return [r.naam, r.email, r.telefoon, r.voertuig, r.plaats, r.eigenaar, r.kanaal].some((v) => v.toLowerCase().includes(z));
     });
   }, [lokaal, zoek, soort, fase, weergave]);
 
@@ -169,7 +169,7 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
           <table className="w-full min-w-[1100px] text-left text-sm">
             <thead className="border-b border-line text-sm">
               <tr>
-                {["Status", "Soort", "Naam", "Voertuig", "Adres", "Voertuigen", "Planning", "Eigenaar", "Aangemaakt op"].map((k) => (
+                {["Status", "Soort", "Naam", "Voertuig", "Adres", "Voertuigen", "Planning", "Kanaal", "Eigenaar", "Aangemaakt op"].map((k) => (
                   <th key={k} className="px-4 py-3 font-semibold">
                     {k}
                   </th>
@@ -194,13 +194,14 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
                   <td className="px-4 py-3 text-sm">{r.plaats}</td>
                   <td className="px-4 py-3 text-center">{r.voertuigen}</td>
                   <td className="whitespace-nowrap px-4 py-3">{r.planning}</td>
+                  <td className="px-4 py-3 text-sm">{r.kanaal}</td>
                   <td className="px-4 py-3 text-sm">{r.eigenaar}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-sm">{datumKort.format(new Date(r.aangemaakt_op))}</td>
                 </tr>
               ))}
               {gefilterd.length === 0 && (
                 <tr>
-                  <td colSpan={9} className="px-4 py-10 text-center text-ink-soft">
+                  <td colSpan={10} className="px-4 py-10 text-center text-ink-soft">
                     Geen aanvragen gevonden.
                   </td>
                 </tr>
@@ -269,7 +270,7 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
                       </p>
                       {r.planning && <p className="mt-1 truncate text-sm">{r.planning}</p>}
                       <div className="mt-2 flex items-center justify-between gap-2 border-t border-mist pt-2 text-xs text-ink-soft">
-                        <span className="min-w-0 truncate">{r.soortNaam}</span>
+                        <span className="min-w-0 truncate">{[r.soortNaam, r.kanaal].filter(Boolean).join(" · ")}</span>
                         {r.bedrag != null && <span className="shrink-0 font-semibold text-ink">{euro(r.bedrag)}</span>}
                       </div>
                       {/* Toetsenbord en mobiel: verplaatsen zonder slepen. */}

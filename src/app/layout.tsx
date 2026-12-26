@@ -1,3 +1,4 @@
+import { MeetContact } from "@/components/Meting";
 import { Analytics } from "@vercel/analytics/next";
 import { GRATIS_NAAM } from "@/lib/gratis-rapport";
 import { CookieInstellingenKnop, CookieToestemming } from "@/components/CookieToestemming";
@@ -172,6 +173,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <KentekenBalk />
         </Suspense>
         <CookieToestemming />
+        <MeetContact />
         <Analytics />
       </body>
     </html>

@@ -44,6 +44,7 @@ export type Afspraak = {
   /** Staat in de prullenbak sinds; leeg als de aanvraag gewoon actief is. */
   verwijderd_op?: string | null;
   verwijderd_door?: string | null;
+  herkomst?: import("@/lib/herkomst").Herkomst | null;
 };
 
 export const AFSPRAAK_STATUS_NAAM: Record<AfspraakStatus, string> = {

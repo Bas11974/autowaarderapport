@@ -1,3 +1,4 @@
+import { aanvragenPerKanaal } from "@/lib/herkomst-opslag";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -41,10 +42,11 @@ async function Inhoud({ searchParams }: { searchParams: PageProps<"/beheer">["se
   const g = await vereisRecht();
   const sp = await searchParams;
   const r = new Set(g.rechten);
-  const [rijen, garage, reviews] = await Promise.all([
+  const [rijen, garage, reviews, kanalen] = await Promise.all([
     r.has("aanvragen") ? alleAanvragen() : Promise.resolve([] as AanvraagRij[]),
     aantalGarageAutos().catch(() => ({ autos: 0, gebruikers: 0 })),
     r.has("instellingen") ? teKeurenReviews().catch(() => []) : Promise.resolve([]),
+    r.has("aanvragen") ? aanvragenPerKanaal().catch(() => null) : Promise.resolve([]),
   ]);
   const [mb, kolom] = r.has("instellingen") && moneybirdActief() ? await Promise.all([controleerMoneybird(), heeftBetalingKolom()]) : [null, true];
   const vandaag = vandaagInNederland();
@@ -93,6 +95,39 @@ async function Inhoud({ searchParams }: { searchParams: PageProps<"/beheer">["se
           <Lijst titel="Komende afspraken" rijen={komend} leeg="Geen afspraken ingepland." meer="/beheer/aanvragen?weergave=kanban" />
           <Lijst titel="Te beoordelen" rijen={rijen.filter((x) => x.fase === "beoordelen")} leeg="Geen rapporten te beoordelen." meer="/beheer/aanvragen" />
         </div>
+      )}
+
+      {r.has("aanvragen") && (
+        <section className="mt-8 rounded-xl border border-line bg-white px-5 py-4">
+          <h2 className="font-display text-lg font-bold">Aanvragen per kanaal, laatste 90 dagen</h2>
+          {kanalen === null ? (
+            <p className="mt-2 text-ink-soft">Nog niet actief. Voer 022_herkomst.sql uit in Supabase.</p>
+          ) : kanalen.length === 0 ? (
+            <p className="mt-2 text-ink-soft">Nog geen aanvragen.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="mt-3 w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-line">
+                    {["Kanaal", "Gratis", "Online", "Uitgebreid", "Op locatie", "Totaal"].map((k, i) => (
+                      <th key={k} className={`py-2 pr-3 font-semibold ${i ? "text-right" : ""}`}>{k}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-mist">
+                  {kanalen.map((k) => (
+                    <tr key={k.kanaal}>
+                      <td className="py-2 pr-3">{k.kanaal}</td>
+                      {[k.gratis, k.online, k.uitgebreid, k.locatie, k.totaal].map((n, i) => (
+                        <td key={i} className="py-2 pr-3 text-right">{n || ""}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       )}
 
       {reviews.length > 0 && (

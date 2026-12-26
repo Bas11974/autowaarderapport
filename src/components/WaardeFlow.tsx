@@ -1,5 +1,6 @@
 "use client";
 
+import { haalHerkomst } from "@/lib/herkomst-browser";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { meet } from "@/lib/meten";
@@ -42,6 +43,7 @@ export function WaardeFlow() {
   const zoekNr = useRef(0);
 
   function naarHandmatig() {
+    meet("zelf_invullen");
     zoekNr.current++;
     setBezig(false);
     setFout(null);
@@ -53,9 +55,10 @@ export function WaardeFlow() {
     await zoekKenteken(kenteken);
   }
 
-  async function zoekKenteken(kenteken: string) {
+  async function zoekKenteken(kenteken: string, bron: "formulier" | "balk_of_link" = "formulier") {
     setFout(null);
     if (!isGeldigKentekenFormaat(kenteken)) {
+      meet("kenteken_fout", { reden: "ongeldig_formaat" });
       setFout("Een Nederlands kenteken heeft 6 letters en cijfers, bijvoorbeeld 12-ABC-3.");
       plaatRef.current?.focus();
       return;
@@ -69,17 +72,20 @@ export function WaardeFlow() {
       if (data.status === "gevonden") {
         setVehicle(data.vehicle);
         setProduct(voorkeur(bepaalDoelgroep(data.vehicle), data.vehicle));
-        meet("kenteken_gezocht", { doelgroep: bepaalDoelgroep(data.vehicle).doelgroep });
+        meet("kenteken_gezocht", { doelgroep: bepaalDoelgroep(data.vehicle).doelgroep, bron });
         setKenteken(data.vehicle.kentekenWeergave);
         setStap("keuze");
       } else if (data.status === "niet_gevonden") {
+        meet("kenteken_fout", { reden: "niet_gevonden" });
         setFout("Dit kenteken staat niet in het register van de RDW. Controleer het, of vul uw auto zelf in.");
       } else if (data.status === "fout") {
+        meet("kenteken_fout", { reden: "storing_rdw" });
         setStap("storing");
       } else {
         setFout(data.melding ?? "Het ophalen lukte niet. Probeer het opnieuw of vul uw auto zelf in.");
       }
     } catch {
+      if (nr === zoekNr.current) meet("kenteken_fout", { reden: "geen_verbinding" });
       if (nr === zoekNr.current) setFout("Geen verbinding. Controleer uw internet en probeer het opnieuw.");
     } finally {
       if (nr === zoekNr.current) setBezig(false);
@@ -104,7 +110,7 @@ export function WaardeFlow() {
       setKenteken(k);
       setStap("kenteken");
       requestAnimationFrame(() => stapInBeeld(blokRef.current));
-      void zoekKenteken(k);
+      void zoekKenteken(k, "balk_of_link");
     };
     const opEvent = (e: Event) => start((e as CustomEvent<string>).detail);
     window.addEventListener("kenteken-start", opEvent);
@@ -478,6 +484,7 @@ function Gegevens({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           product,
+          herkomst: haalHerkomst(),
           email,
           nieuwsbrief: frequentie !== "geen",
           frequentie: frequentie === "geen" ? undefined : frequentie,
