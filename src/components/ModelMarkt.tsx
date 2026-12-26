@@ -19,7 +19,8 @@ async function marktData(sleutel: string, merk: string, model: string, vanaf: nu
       : z
         ? registerVoorModel(z.merk, z.patroon, z.vanaf ?? vanaf, totJaar).catch(() => null)
         : null,
-    waardeVoor(merk, model, undefined, { vanaf, tot }).catch(() => null),
+    // Zelfde bouwjaren als bij de RDW-telling: generaties overlappen (E30 en E36 in 1990-1994) en horen niet in één prijsband.
+    waardeVoor(merk, model, undefined, { vanaf: z?.vanaf ?? vanaf, tot: z?.tot ?? tot }).catch(() => null),
   ]);
   return { register, waarde, vanaf: z?.vanaf ?? vanaf, tot: totJaar };
 }
@@ -50,7 +51,7 @@ export async function ModelMarkt({ g }: { g: Generatie }) {
             , met een middenwaarde van {euro(d.waarde.midden)}.
           </p>
           <p className="mt-2 text-sm text-ink-soft">
-            Gebaseerd op {d.waarde.waarnemingen} advertenties, veilingresultaten en taxaties uit de afgelopen twee jaar. De helft van de prijzen valt binnen deze
+            Gebaseerd op {d.waarde.waarnemingen} prijzen uit de afgelopen twee jaar: vooral vraagprijzen uit advertenties en, waar beschikbaar, veilingresultaten en taxaties. De helft van de prijzen valt binnen deze
             bandbreedte. Staat, historie en uitvoering bepalen waar uw auto valt.
           </p>
         </>
