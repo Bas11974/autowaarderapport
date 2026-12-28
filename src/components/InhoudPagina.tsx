@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Pagina } from "@/lib/paginas";
 import { TekstMetLinks } from "@/components/TekstMetLinks";
+import { FaqBlok } from "./FaqBlok";
 import { StartBlok } from "./StartBlok";
 
 /** Accountpagina's krijgen geen kentekenformulier. */
@@ -31,6 +32,8 @@ export function InhoudPagina({ pagina, children }: { pagina: Pagina; children?: 
           ))}
         </div>
         {!ZONDER_START.includes(pagina.pad) && <StartBlok />}
+        {pagina.html && <div className="taxatie-inhoud mt-10" dangerouslySetInnerHTML={{ __html: pagina.html }} />}
+        {pagina.faq && <FaqBlok faq={pagina.faq} />}
         {(ZONDER_START.includes(pagina.pad) || !pagina.cta.href.startsWith("/#")) && <Link
           href={pagina.cta.href}
           className="mt-8 inline-block rounded-md bg-plate px-7 py-3.5 text-lg font-semibold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-plate-deep"

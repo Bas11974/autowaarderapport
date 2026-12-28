@@ -1,5 +1,7 @@
 import { BEELDEN, type Beeld } from "./beelden";
+import { EX_BTW, prijsTekst } from "./tarieven";
 import { WAARDEMODEL_ACTIEF } from "./gratis-rapport";
+import { YOUNGTIMER_FAQ, YOUNGTIMER_HTML } from "./youngtimerPagina";
 import { bijUitgebreid, LOCATIE_NODIG, UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
 export type Pagina = {
@@ -10,6 +12,12 @@ export type Pagina = {
   beeld: Beeld;
   alineas: string[];
   cta: { label: string; href: string };
+  /** Korte samenvatting voor gedeelde links; zonder excerpt gebruiken we de beschrijving. */
+  excerpt?: string;
+  /** Uitgewerkte inhoud onder het kentekenveld (begint met h2). */
+  html?: string;
+  /** Veelgestelde vragen, ook als FAQPage-schema. */
+  faq?: { q: string; a: string }[];
 };
 
 const KENTEKEN_CTA = { label: "Vul uw kenteken in", href: "/#kenteken" };
@@ -71,16 +79,17 @@ const ALLE_PAGINAS: Pagina[] = [
   },
   {
     pad: "youngtimerregeling",
-    titel: "Youngtimerregeling",
-    metaTitel: "Youngtimerregeling 2026 en 2027: leeftijdsgrens en bijtelling",
-    beschrijving: "Wat is de youngtimerregeling, welke leeftijdsgrens geldt in 2026 en wat verandert er vanaf 2027? Uitleg en actueel nieuws.",
+    titel: "Youngtimerregeling en de WEV van uw auto",
+    metaTitel: "Youngtimerregeling 2027: WEV bepalen en onderbouwen",
+    beschrijving: "Valt uw youngtimer in 2027 onder de regeling en hoe onderbouwt u de WEV? Met tabel per bouwjaar, rekenvoorbeeld en overgangsrecht tot en met 2030.",
+    excerpt: "Bij een youngtimer van de zaak hangt de bijtelling af van de waarde in het economisch verkeer. Zo stelt u die waarde vast en onderbouwt u het bedrag.",
     beeld: BEELDEN.youngtimer,
     alineas: [
-      "Met de youngtimerregeling betaalt u over een oudere auto van de zaak 35% bijtelling over de [waarde in het economisch verkeer](/nieuws/waarde-in-het-economisch-verkeer-onderbouwen), in plaats van over de oorspronkelijke cataloguswaarde. In 2026 geldt de regeling voor auto's van 16 jaar en ouder.",
-      "De Eerste Kamer heeft het Belastingplan 2027 op 15 december 2026 aangenomen. Daarmee is definitief dat de leeftijdsgrens stap voor stap omhooggaat: 17 jaar in 2027, 18 jaar in 2028, 19 jaar in 2029 en 20 jaar vanaf 2030. In 2028 tot en met 2030 gaat de bijtelling wel omhoog van 35% naar 45% van de waarde in het economisch verkeer, en vanaf 2031 wordt die 36%.",
-      "Stond uw auto uiterlijk 31 december 2025 al als youngtimer ter beschikking? Dan kan overgangsrecht gelden. Overleg bij twijfel met uw boekhouder.",
-      "Voor de waarde in het economisch verkeer heeft u een taxatierapport van een onafhankelijk taxateur nodig, zoals " + "een [taxatie op locatie](/taxatie/fysiek)" + ". Lees ook wat de Belastingdienst verwacht bij een [WEV-taxatie](/taxatie/belastingdienst).",
+      "Voor een youngtimer van de zaak berekent u de bijtelling over de waarde in het economisch verkeer (WEV): de prijs die u normaal zou krijgen als u de auto verkoopt. In 2026 geldt dat voor auto's ouder dan 16 jaar, in 2027 voor auto's ouder dan 17 jaar. De bijtelling is in beide jaren 35% van die waarde.",
+      `Hoe hoger de WEV, hoe hoger de bijtelling. Leg daarom vast hoe u aan het bedrag komt. Een beëdigd taxateur doet dat op locatie voor ${prijsTekst(EX_BTW.youngtimerWev)}, in een ondertekend rapport.`,
     ],
+    html: YOUNGTIMER_HTML,
+    faq: YOUNGTIMER_FAQ,
     cta: { label: "Vraag een WEV-rapport aan", href: "/#kenteken" },
   },
   {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { TaxatiePagina } from "@/lib/taxatiePaginas";
+import { FaqBlok } from "./FaqBlok";
 import { StartBlok } from "./StartBlok";
 
 const BASIS = "https://autowaarderapport.nl";
@@ -16,11 +17,6 @@ export function taxatieMetadata(p: TaxatiePagina): Metadata {
 
 /** Situatie- en provinciepagina: hero met fotografenvermelding, h1, intro, html-body en FAQ met FAQPage JSON-LD. */
 export function TaxatieArtikel({ p }: { p: TaxatiePagina }) {
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: p.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
   return (
     <article>
       <figure className="relative">
@@ -40,21 +36,8 @@ export function TaxatieArtikel({ p }: { p: TaxatiePagina }) {
         <p className="mt-6 text-lg leading-relaxed text-ink/85">{p.intro}</p>
         <StartBlok />
         <div className="taxatie-inhoud mt-10" dangerouslySetInnerHTML={{ __html: p.html }} />
-        {p.faq.length > 0 && (
-          <section className="mt-12 border-t border-line pt-8">
-            <h2 className="font-display text-2xl font-bold">Veelgestelde vragen</h2>
-            <div className="mt-4 divide-y divide-line">
-              {p.faq.map((f) => (
-                <details key={f.q} className="group py-3">
-                  <summary className="cursor-pointer font-semibold">{f.q}</summary>
-                  <p className="mt-2 leading-relaxed text-ink/85">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
+        <FaqBlok faq={p.faq} />
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
     </article>
   );
 }
