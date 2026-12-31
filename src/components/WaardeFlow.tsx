@@ -312,9 +312,9 @@ function DoelgroepUitleg({ info, camper }: { info: DoelgroepInfo; camper?: boole
         </ul>
       ) : (
         <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.98rem] leading-relaxed">
-          <li>Rijdt u deze auto zakelijk? Met de youngtimerregeling betaalt u bijtelling over de waarde in het economisch verkeer (WEV), niet over de cataloguswaarde. In 2026 is dat 35% voor auto&apos;s van 16 jaar en ouder.</li>
+          <li>Rijdt u deze auto zakelijk? Met de youngtimerregeling betaalt u bijtelling over de waarde in het economisch verkeer (WEV), niet over de cataloguswaarde. Vanaf 1 januari 2027 geldt dat voor auto&apos;s van 17 jaar en ouder, met 35% bijtelling.</li>
           <li>Die waarde moet u kunnen onderbouwen met een rapport dat is ondertekend door een taxateur. Een indicatie is niet genoeg.</li>
-          <li>Per 2027 gaat de grens naar 17 jaar en daarna stap voor stap naar 20 jaar in 2030. Dat is definitief sinds de Eerste Kamer op 15 december 2026 het Belastingplan 2027 aannam. Reed u de auto uiterlijk 31 december 2025 al zakelijk, dan geldt overgangsrecht.</li>
+          <li>De grens gaat daarna omhoog: 18 jaar in 2028, 19 jaar in 2029 en 20 jaar vanaf 2030. In 2028 tot en met 2030 is de bijtelling 45%. Reed u de auto uiterlijk 31 december 2025 al zakelijk, dan geldt overgangsrecht.</li>
         </ul>
       )}
       <p className="mt-3 text-[0.95rem]">

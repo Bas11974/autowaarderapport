@@ -45,7 +45,7 @@ export const FAQ_GROEPEN: FaqGroep[] = [
   {
     titel: "Belastingdienst en bijtelling",
     vragen: [
-      ["Wat is de youngtimerregeling?", "Voor een auto van de zaak die oud genoeg is, betaalt u 35% bijtelling over de waarde in het economisch verkeer in plaats van over de cataloguswaarde. In 2026 geldt de regeling voor auto's van 16 jaar en ouder."],
+      ["Wat is de youngtimerregeling?", "Voor een auto van de zaak die oud genoeg is, betaalt u 35% bijtelling over de waarde in het economisch verkeer in plaats van over de cataloguswaarde. Vanaf 1 januari 2027 geldt de regeling voor auto's van 17 jaar en ouder. Die grens loopt op tot 20 jaar in 2030, en in 2028 tot en met 2030 is de bijtelling 45%."],
       ["Verandert de youngtimerregeling in 2027?", "Ja. De leeftijdsgrens wordt 17 jaar in 2027 en stijgt jaarlijks tot 20 jaar in 2030. Daar staat tegenover dat de bijtelling in 2028 tot en met 2030 omhooggaat van 35% naar 45% van de waarde in het economisch verkeer, en vanaf 2031 36% wordt. De Eerste Kamer heeft dit op 15 december 2026 definitief gemaakt."],
       ["Wat is de waarde in het economisch verkeer (WEV)?", "Het bedrag dat u redelijkerwijs moet betalen om de auto in die staat te kopen. De Belastingdienst kan om een onderbouwing vragen, bijvoorbeeld met een taxatierapport."],
       ["Wat is de pseudo-eindheffing?", "Vanaf 1 januari 2027 betaalt een werkgever 12% per jaar over de cataloguswaarde van een fossiele auto van de zaak die ook privé wordt gebruikt. De heffing komt bovenop de bijtelling. Bij een auto ouder dan 25 jaar telt de waarde in het economisch verkeer in plaats van de cataloguswaarde."],

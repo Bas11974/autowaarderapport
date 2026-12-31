@@ -301,7 +301,7 @@ ${tabel(`
     html: `
 <h2>Waarom de Belastingdienst een taxatie wil zien</h2>
 <p>Voor een youngtimer geldt de bijtelling niet over de cataloguswaarde, maar over de waarde in het economisch verkeer: wat de auto op de markt waard is. Die waarde moet u kunnen onderbouwen. Daarvoor gebruikt u een taxatierapport van een onafhankelijk taxateur. Bij een controle laat u dat rapport zien.</p>
-<p>In 2026 geldt de regeling voor auto's van 16 jaar en ouder, met 35% bijtelling over de WEV. Lees alles over de regels en de geplande wijzigingen op de pagina <a href="/youngtimerregeling">youngtimerregeling</a>.</p>
+<p>Vanaf 1 januari 2027 geldt de regeling voor auto's van 17 jaar en ouder, met 35% bijtelling over de WEV. Lees alles over de regels, het overgangsrecht en de volgende stappen op de pagina <a href="/youngtimerregeling">youngtimerregeling</a>.</p>
 
 <h2>Wat verandert er vanaf 2027?</h2>
 <p>De Eerste Kamer heeft het Belastingplan 2027 op 15 december 2026 aangenomen. De leeftijdsgrens gaat naar 17 jaar in 2027 en stijgt jaarlijks tot 20 jaar in 2030. In 2028 tot en met 2030 is de bijtelling 45% van de WEV, vanaf 2031 36%. Meer op de pagina <a href="/youngtimerregeling">youngtimerregeling</a>.</p>
@@ -325,7 +325,7 @@ ${bijUitgebreid(`<tr><td style="padding:.5rem"><a href="/uitgebreid-waarderappor
 <p><a class="button" href="/#kenteken">Vraag een WEV-rapport aan</a></p>
 `,
     faq: [
-      { q: "Over welke waarde betaal ik bijtelling voor een youngtimer?", a: "Over de waarde in het economisch verkeer (WEV), niet over de cataloguswaarde. In 2026 is de bijtelling 35% van de WEV." },
+      { q: "Over welke waarde betaal ik bijtelling voor een youngtimer?", a: "Over de waarde in het economisch verkeer (WEV), niet over de cataloguswaarde. In 2027 is de bijtelling 35% van de WEV." },
       { q: "Accepteert de Belastingdienst een online waarderapport?", a: "Een indicatief online rapport is niet genoeg. " + ("Kies een taxatie op locatie, met een rapport dat is ondertekend door een taxateur.") },
       { q: "Wat is de leeftijdsgrens voor een youngtimer in 2027?", a: "17 jaar in 2027, oplopend naar 20 jaar in 2030. Dit is definitief sinds de Eerste Kamer op 15 december 2026 het Belastingplan 2027 aannam." },
     ],
