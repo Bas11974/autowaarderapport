@@ -47,7 +47,7 @@ function Waarschuwing() {
 export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
   const router = useRouter();
   const sp = useSearchParams();
-  const [weergave, setWeergave] = useState<"lijst" | "kanban">(sp.get("weergave") === "kanban" ? "kanban" : "lijst");
+  const [weergave, setWeergave] = useState<"lijst" | "kanban">(sp.get("weergave") === "lijst" ? "lijst" : "kanban");
   const [zoek, setZoek] = useState("");
   const [soort, setSoort] = useState<AanvraagSoort | "alle">("alle");
   const [fase, setFase] = useState<Fase | "open" | "alle">("open");
@@ -257,7 +257,12 @@ export function AanvragenBord({ rijen }: { rijen: AanvraagRij[] }) {
                         setSleep(null);
                         setBoven(null);
                       }}
-                      className={`cursor-grab overflow-hidden rounded-lg border border-line bg-white p-3 shadow-sm hover:border-ink/30 active:cursor-grabbing ${sleep === r.sleutel ? "opacity-50" : ""}`}
+                      onClick={(e) => {
+                        // Klik ergens op de kaart opent de aanvraag; de keuzelijst en de link regelen zichzelf.
+                        if ((e.target as HTMLElement).closest("a, select, label, button")) return;
+                        router.push(r.href);
+                      }}
+                      className={`cursor-pointer overflow-hidden rounded-lg border border-line bg-white p-3 shadow-sm hover:border-ink/30 hover:shadow-md active:cursor-grabbing ${sleep === r.sleutel ? "opacity-50" : ""}`}
                     >
                       <div className="flex items-start gap-2">
                         <Link href={r.href} title={r.naam} className="min-w-0 flex-1 truncate font-semibold hover:text-eu hover:underline">
