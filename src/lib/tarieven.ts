@@ -19,7 +19,7 @@ export const euro = (n: number) =>
 
 export const EX_BTW = {
   basis: exVanIncl(39), // online waarderapport, prijs vastgesteld als € 39 incl. btw
-  online: 100, // uitgebreid waarderapport: vragenlijst en foto's, beoordeeld en ondertekend door een taxateur
+  online: 100, // uitgebreid waarderapport: vragenlijst en foto's, handmatige waardebepaling door een autowaardespecialist (geen taxatie)
   klassieker: 180, // taxatie op locatie, klassieke auto
   youngtimerWev: 200, // WEV-taxatie youngtimer op locatie
   motor: 180, // motor of bromfiets op locatie

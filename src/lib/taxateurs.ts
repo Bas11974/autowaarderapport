@@ -7,7 +7,7 @@ import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
  * De vergelijker is op verzoek van MTN (november 2026) vervallen. De gegevens van andere taxateurs blijven hieronder
  * bewaard, maar zijn inactief: geen pagina, geen vermelding, geen doorverwijzing.
  */
-export const GECONTROLEERD = "2026-12-21";
+export const GECONTROLEERD = "2026-12-31";
 
 export type Dienst = "verzekering" | "wev" | "oldtimer" | "camper" | "motor" | "bpm" | "online";
 
@@ -135,7 +135,7 @@ export const TAXATEURS: Taxateur[] = [
     levertijd: "Afspraak in overleg",
     erkenningen: ["VRT", "RETM", "FEHAC", "Notarieel beëdigd"],
     onderscheidend: [
-      "Vijf taxateurs, met merkspecialisten voor onder meer Porsche, Jaguar en Triumph",
+      "Zes taxateurs, met merkspecialisten voor onder meer Porsche, Jaguar en Triumph",
       "Taxatie op locatie zonder voorrijkosten",
       "Rapporten voor de verzekering en WEV-rapporten voor de Belastingdienst",
       "Ook campers van elk type, van buscamper tot vrachtwagencamper",

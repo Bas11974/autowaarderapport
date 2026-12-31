@@ -55,12 +55,12 @@ export const PRODUCTEN: Product[] = [
     ex: EX_BTW.online,
     levertijd: "Binnen 3 werkdagen",
     spoedEx: UITGEBREID_SPOED_EX,
-    voorWie: "U wilt een uitgebreid onderbouwde waarde, op basis van foto's van uw auto.",
+    voorWie: "U wilt een handmatig bepaalde en onderbouwde waarde, op basis van foto's van uw auto.",
     bevat: [
       "Alles uit het online rapport",
       "Beoordeling op basis van uw foto's",
       "Advertenties en veilingresultaten met bron",
-      "Beoordeeld door een ervaren autowaardespecialist",
+      "Handmatige waardebepaling door een ervaren autowaardespecialist",
     ],
     ondertekend: false, // niet door een beëdigd taxateur
     letop: `Voor uw verzekeraar of de Belastingdienst, en bij ${LOCATIE_NODIG}, kiest u een taxatie op locatie door een beëdigd taxateur.`,

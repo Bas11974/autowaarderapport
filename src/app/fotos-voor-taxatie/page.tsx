@@ -7,7 +7,7 @@ import { UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 export const metadata: Metadata = paginaMetadata(
   "/fotos-voor-taxatie",
   "Foto's maken voor uw uitgebreid waarderapport: instructie met voorbeelden",
-  "Goed voorbereid uw uitgebreid waarderapport aanvragen? Bekijk per foto wat de taxateur nodig heeft, met voorbeeldfoto's van echte auto's en tips om het in één keer goed te doen.",
+  "Goed voorbereid uw uitgebreid waarderapport aanvragen? Bekijk per foto wat de autowaardespecialist nodig heeft, met voorbeeldfoto's van echte auto's en tips om het in één keer goed te doen.",
 );
 
 const MAP = "/fotos-voor-taxatie";
@@ -69,7 +69,7 @@ const INTERIEUR_EN_TECHNIEK: Stap[] = [
     uitleg: "Zet het contact aan, zodat het display oplicht en de kilometerstand goed leesbaar is.",
     tips: [
       "Fotografeer recht van voren, zonder spiegeling in het glas",
-      "Brandt er een waarschuwingslampje terwijl de motor draait? Maak daar een aparte foto van. De taxateur ziet het liever vooraf dan achteraf",
+      "Brandt er een waarschuwingslampje terwijl de motor draait? Maak daar een aparte foto van. De autowaardespecialist ziet het liever vooraf dan achteraf",
     ],
     voorbeelden: [
       v("kilometerteller-contact-aan.webp", 1600, 914, "Instrumentenpaneel met leesbare kilometerstand, contact aan", "Kilometerstand leesbaar, contact aan"),
@@ -116,7 +116,7 @@ const INTERIEUR_EN_TECHNIEK: Stap[] = [
     titel: "Chassisnummer of typeplaatje",
     verplicht: true,
     uitleg:
-      "Het chassisnummer (VIN) zit bij de meeste auto's onder in de voorruit, ingeslagen in de carrosserie of op een plaatje in de deurstijl. De taxateur controleert daarmee of de foto's bij het kenteken horen.",
+      "Het chassisnummer (VIN) zit bij de meeste auto's onder in de voorruit, ingeslagen in de carrosserie of op een plaatje in de deurstijl. De autowaardespecialist controleert daarmee of de foto's bij het kenteken horen.",
     tips: [
       "Alle 17 tekens moeten scherp en leesbaar zijn",
       "Spiegelt de voorruit? Fotografeer iets schuin of houd uw hand boven het glas",
@@ -176,7 +176,7 @@ const AANVULLEND: Stap[] = [
     titel: "Overige foto's: wielen, banden en zijaanzichten",
     verplicht: false,
     uitleg:
-      "Alles wat de taxateur verder moet zien. Denk aan de vier wielen met het bandenprofiel, de auto recht van voren, achter en opzij, en extra's zoals een trekhaak, een tweede set wielen of complete instructieboekjes en sleutels.",
+      "Alles wat de autowaardespecialist verder moet zien. Denk aan de vier wielen met het bandenprofiel, de auto recht van voren, achter en opzij, en extra's zoals een trekhaak, een tweede set wielen of complete instructieboekjes en sleutels.",
     tips: ["Draai bij de voorbanden het stuur iets in, dan ziet u het profiel beter", "Fotografeer elk wiel recht van opzij, zodat merk en maat van de band leesbaar zijn"],
     voorbeelden: [
       staand("bandenprofiel-close-up.webp", "Close-up van het loopvlak van een band met zichtbaar profiel", "Bandenprofiel van dichtbij"),
@@ -194,7 +194,7 @@ const VOORBEREIDING = [
   ["Schone auto", "Was de auto vooraf en ruim het interieur op. Vuil verbergt krassen, en een opgeruimde auto laat de echte staat zien."],
   ["Rustige plek", "Zet de auto vrij op een parkeerplaats of oprit, zodat er geen andere auto's voor of achter staan."],
   ["Liggend voor de overzichtsfoto's", "Houd uw telefoon horizontaal als de hele auto in beeld moet. Voor een wiel, stoel of detail mag staand wel."],
-  ["Geen filters", "Gebruik geen filters, bewerkingen of portretmodus. De taxateur moet de echte kleur en staat zien."],
+  ["Geen filters", "Gebruik geen filters, bewerkingen of portretmodus. De autowaardespecialist moet de echte kleur en staat zien."],
   ["Recent", "Maak de foto's niet langer dan een maand voor uw aanvraag."],
   ["Papieren klaarleggen", "Leg kentekenbewijs, onderhoudsboekje, APK-rapporten en facturen vooraf klaar, dan fotografeert u alles in één keer."],
 ] as const;
@@ -308,7 +308,7 @@ export default function Page() {
           achteraf. Heeft u een rapport nodig voor uw verzekeraar of de Belastingdienst, kies dan een taxatie op locatie.
         </p>
         <p>
-          Op deze pagina ziet u per foto wat de taxateur nodig heeft, met voorbeelden van echte auto&apos;s. Maak de foto&apos;s het liefst vooraf,
+          Op deze pagina ziet u per foto wat de autowaardespecialist nodig heeft, met voorbeelden van echte auto&apos;s. Maak de foto&apos;s het liefst vooraf,
           dan uploadt u ze na uw aanvraag in één keer. Reken op ongeveer twintig minuten.
         </p>
       </div>
@@ -353,7 +353,7 @@ export default function Page() {
       <section className="mt-12">
         <h2 className="font-display text-2xl font-bold">Stap 1: de auto rondom, vanaf vier hoeken</h2>
         <p className="mt-3 text-ink/85">
-          Begin met vier foto&apos;s schuin op de hoeken. Daarop ziet de taxateur de algemene staat, de lak, de panelen en of de auto recht staat.
+          Begin met vier foto&apos;s schuin op de hoeken. Daarop ziet de autowaardespecialist de algemene staat, de lak, de panelen en of de auto recht staat.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {HOEKEN.map((s) => (
@@ -369,7 +369,7 @@ export default function Page() {
 
       <section className="mt-12">
         <h2 className="font-display text-2xl font-bold">Stap 2: teller, interieur, motor en identiteit</h2>
-        <p className="mt-3 text-ink/85">Daarna de binnenkant en de onderdelen waarmee de taxateur de auto identificeert en de kilometerstand controleert.</p>
+        <p className="mt-3 text-ink/85">Daarna de binnenkant en de onderdelen waarmee de autowaardespecialist de auto identificeert en de kilometerstand controleert.</p>
         <ol className="mt-6 space-y-4">
           {INTERIEUR_EN_TECHNIEK.map((s, i) => (
             <StapKaart key={s.id} stap={s} nummer={HOEKEN.length + i + 1} />
