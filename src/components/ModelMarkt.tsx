@@ -26,6 +26,11 @@ async function marktData(sleutel: string, merk: string, model: string, vanaf: nu
   return { register, waarde, vanaf: z?.vanaf ?? vanaf, tot: totJaar };
 }
 
+/** Prijsband voor titel en beschrijving; null als er te weinig waarnemingen zijn. */
+export async function prijsbandVoor(g: Generatie) {
+  return (await marktData(pad(g).join("/"), g.merk, g.model, g.vanaf, g.tot)).waarde;
+}
+
 /** Aantal op kenteken in de kerncijfers bovenaan de pagina. */
 export async function AantalNL({ g }: { g: Generatie }) {
   const d = await marktData(pad(g).join("/"), g.merk, g.model, g.vanaf, g.tot);

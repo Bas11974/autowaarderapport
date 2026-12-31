@@ -2,7 +2,7 @@ import { MODELTEKSTEN } from "@/lib/modelteksten";
 import { MODELINFO } from "@/lib/modelinfo";
 import { ModelInfo } from "@/components/ModelInfo";
 import { Suspense } from "react";
-import { AantalNL, ModelMarkt } from "@/components/ModelMarkt";
+import { AantalNL, ModelMarkt, prijsbandVoor } from "@/components/ModelMarkt";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,6 +12,7 @@ import { EX_BTW, OP_LOCATIE_VANAF_EX, prijsTekst } from "@/lib/tarieven";
 import { StartBlok } from "@/components/StartBlok";
 import { paginaMetadata } from "@/lib/seo";
 import { bijUitgebreid } from "@/lib/aanbod";
+import { euro } from "@/lib/euro";
 
 export function generateStaticParams() {
   const modellen = GENERATIES.map((g) => ({ pad: pad(g) }));
@@ -41,6 +42,14 @@ export async function generateMetadata({ params }: PageProps<"/dagwaarde/[...pad
   if (!g) return {};
   const n = naam(g);
   const url = `/dagwaarde/${p.join("/")}`;
+  // Met een prijsband staat het antwoord al in het zoekresultaat; zelfde cache en cijfers als op de pagina zelf.
+  const prijs = await prijsbandVoor(g);
+  if (prijs)
+    return paginaMetadata(
+      url,
+      `${n} waarde: ${euro(prijs.laag)} tot ${euro(prijs.hoog)}`,
+      `Wat is een ${n} (${g.vanaf}-${g.tot}) waard? Middenwaarde ${euro(prijs.midden)} op basis van ${prijs.waarnemingen} prijzen. Met bouwjaren, aantal in Nederland, uitvoeringen en kooptips.`,
+    );
   if (MODELINFO[p.join("/")])
     return paginaMetadata(
       url,

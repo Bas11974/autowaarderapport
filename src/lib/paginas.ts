@@ -1,6 +1,7 @@
 import { BEELDEN, type Beeld } from "./beelden";
 import { EX_BTW, prijsTekst } from "./tarieven";
 import { WAARDEMODEL_ACTIEF } from "./gratis-rapport";
+import { INRUIL_FAQ, INRUIL_HTML } from "./inruilPagina";
 import { YOUNGTIMER_FAQ, YOUNGTIMER_HTML } from "./youngtimerPagina";
 import { bijUitgebreid, LOCATIE_NODIG, UITGEBREID_TE_KOOP } from "@/lib/aanbod";
 
@@ -59,7 +60,7 @@ const ALLE_PAGINAS: Pagina[] = [
     beeld: BEELDEN.rapporten,
     alineas: [
       "Het online waarderapport vergelijkt uw auto met vergelijkbare auto's die nu te koop staan in Nederland, Duitsland en België. Kilometerstand, onderhoud en staat wegen mee.",
-      "U krijgt een verkoopadviesprijs, een handelsprijs en een inruilprijs, met de auto's waarop de waarde is gebaseerd. Handig als u gaat verkopen, inruilen of onderhandelen.",
+      "U krijgt een verkoopadviesprijs, een handelsprijs en een inruilprijs, met de auto's waarop de waarde is gebaseerd. Handig als u gaat verkopen, [inruilen](/inruilwaarde-auto) of onderhandelen.",
     ],
     cta: KENTEKEN_CTA,
   },
@@ -75,6 +76,21 @@ const ALLE_PAGINAS: Pagina[] = [
       `Niet elke auto is op foto's te beoordelen. Bij ${LOCATIE_NODIG} is een fysieke inspectie nodig: kies dan een [taxatie op locatie](/taxatie/fysiek).`,
       "Het rapport bevat een actuele marktvergelijking van het voertuig. U ontvangt het binnen 3 werkdagen, of de volgende werkdag met spoed.",
     ],
+    cta: KENTEKEN_CTA,
+  },
+  {
+    pad: "inruilwaarde-auto",
+    titel: "Inruilwaarde van uw auto berekenen",
+    metaTitel: "Inruilwaarde auto berekenen: wat is uw auto waard bij inruil?",
+    beschrijving: "Wat krijgt u voor uw auto bij inruil? Zo berekent u de inruilwaarde, vergelijkt u het bod van de dealer en kiest u tussen inruilen en zelf verkopen.",
+    excerpt: "De inruilwaarde is wat een autobedrijf u geeft als u een andere auto koopt. Zo berekent u het bedrag en beoordeelt u of het bod klopt.",
+    beeld: BEELDEN.rapporten,
+    alineas: [
+      "De inruilwaarde is het bedrag dat een autobedrijf u voor uw auto geeft als u daar een andere auto koopt. Dat is meestal minder dan u bij particuliere verkoop krijgt, omdat het bedrijf de auto verkoopklaar maakt, garantie geeft en marge nodig heeft.",
+      `Met een onderbouwde waarde weet u vooraf of een bod redelijk is. Het [online waarderapport](/waarderapport) toont de inruilprijs, de handelsprijs en de verkoopadviesprijs van uw auto, voor ${prijsTekst(EX_BTW.basis)}.`,
+    ],
+    html: INRUIL_HTML,
+    faq: INRUIL_FAQ,
     cta: KENTEKEN_CTA,
   },
   {

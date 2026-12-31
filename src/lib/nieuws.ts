@@ -209,7 +209,7 @@ export const BERICHTEN: Bericht[] = [
     inhoud: [
       { p: "Als u vraagt wat uw auto waard is, zijn er meerdere antwoorden mogelijk. Ze verschillen omdat de koper steeds een andere rol heeft." },
       { ul: ["Verkoopadviesprijs: wat u redelijkerwijs krijgt als u de auto zelf aan een particulier verkoopt", "Handelsprijs: wat een autobedrijf betaalt om de auto door te verkopen; het bedrijf rekent kosten en marge mee", "Inruilprijs: wat u krijgt bij inruil op een andere auto; meestal het laagste bedrag", "Waarde in het economisch verkeer: wat een koper bij een verkoper zou betalen; nodig voor de Belastingdienst"] },
-      { p: "Ons online waarderapport toont de verkoopadviesprijs, de handelsprijs en de inruilprijs naast elkaar, gebaseerd op vergelijkbare auto's die nu te koop staan." },
+      { p: "Ons online waarderapport toont de verkoopadviesprijs, de handelsprijs en de inruilprijs naast elkaar, gebaseerd op vergelijkbare auto's die nu te koop staan. Gaat u inruilen? Lees dan hoe u de [inruilwaarde van uw auto](/inruilwaarde-auto) berekent en het bod van de dealer beoordeelt." },
     ],
     bronnen: [],
   },

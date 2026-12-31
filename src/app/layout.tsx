@@ -108,6 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               links={[
                 ["/dagwaarde-rapport", GRATIS_NAAM],
                 ["/waarderapport", "Online waarderapport"],
+                ["/inruilwaarde-auto", "Inruilwaarde auto"],
                 ...(UITGEBREID_TE_KOOP ? ([["/uitgebreid-waarderapport", "Uitgebreid waarderapport"]] as [string, string][]) : []),
                 ...(UITGEBREID_TE_KOOP ? ([["/fotos-voor-taxatie", "Foto's maken voor uw rapport"]] as [string, string][]) : []),
                 ["/voorbereiding-taxatie", "Voorbereiden op uw taxatie"],

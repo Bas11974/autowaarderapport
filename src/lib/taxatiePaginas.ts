@@ -446,9 +446,9 @@ ${tarieftabel()}
   // 8. BEDRIJFSWAGENS EN WAGENPARK
   {
     slug: "/taxatie/bedrijfswagens",
-    metaTitle: "Bestelauto, vrachtwagen of wagenpark laten taxeren | AutoWaardeRapport",
+    metaTitle: "Bestelauto, vrachtwagen of wagenpark laten taxeren: prijzen",
     metaDescription:
-      "Taxatie van bedrijfswagens bij overname, lease of bedrijfsbeëindiging. Een beëdigd taxateur komt langs en ondertekent het rapport. Bekijk de tarieven.",
+      `Bestelauto € ${EX_BTW.bestelauto}, vrachtwagen € ${EX_BTW.vrachtwagen} excl. btw. Een beëdigd taxateur komt langs en ondertekent het rapport, voor lease, overname of verzekering.`,
     excerpt:
       "Een onderbouwde waarde voor uw bestelauto, vrachtwagen of wagenpark, op locatie vastgesteld door een beëdigd taxateur.",
     h1: "Bedrijfswagen of wagenpark laten taxeren",
@@ -461,6 +461,13 @@ ${tarieftabel()}
       creditUrl: "https://unsplash.com/photos/car-carrier-truck-transporting-vehicles-on-a-road-q36Yp9RpHa0",
     },
     html: `
+<h2>Kort antwoord per situatie</h2>
+${tabel(`
+<tr><th ${TH}>Uw vraag</th><th ${TH}>Antwoord</th></tr>
+<tr><td style="padding:.5rem;vertical-align:top">Mijn leasemaatschappij vraagt een taxatierapport voor een gebruikte vrachtwagen</td><td style="padding:.5rem">Een beëdigd taxateur bekijkt de vrachtwagen op locatie en ondertekent het rapport. Vraag de leasemaatschappij vooraf naar haar eisen.</td></tr>
+<tr><td style="padding:.5rem;vertical-align:top">Ik draag mijn bedrijf over en wil het wagenpark laten waarderen</td><td style="padding:.5rem">De taxateur beoordeelt de voertuigen op één adres. U krijgt per voertuig een onderbouwde waarde.</td></tr>
+<tr><td style="padding:.5rem;vertical-align:top">Ik wil een bestelauto of bestelbus laten taxeren</td><td style="padding:.5rem">Dat kan bij u op de zaak, inclusief beoordeling van laadruimte, opbouw en inrichting.</td></tr>`)}
+
 <h2>Wanneer laat u een bedrijfswagen taxeren?</h2>
 <ul class="checklist">
   <li><strong>Bedrijfsovername:</strong> koper en verkoper willen weten wat de voertuigen op de balans werkelijk waard zijn.</li>
@@ -503,6 +510,7 @@ ${tabel(`
     faq: [
       { q: "Mijn leasemaatschappij vraagt een taxatierapport voor een gebruikte vrachtwagen. Wie maakt dat?", a: `Een beëdigd taxateur van Motorvoertuigentaxaties Nederland taxeert de vrachtwagen op locatie en ondertekent het rapport. De prijs is ${prijsTekst(EX_BTW.vrachtwagen)}. Vraag uw leasemaatschappij vooraf welke eisen zij aan het rapport stelt.` },
       { q: "Welke taxateur stelt de waarde van een wagenpark vast bij een bedrijfsovername?", a: "De taxateurs van Motorvoertuigentaxaties Nederland taxeren meerdere voertuigen op één locatie. U ontvangt per voertuig een onderbouwde waarde. Op elk extra voertuig op hetzelfde adres en dezelfde dag krijgt u 10% korting." },
+      { q: "Wat kost het om een wagenpark te laten taxeren?", a: `U betaalt het gewone tarief voor het eerste voertuig en krijgt 10% korting op elk extra voertuig op hetzelfde adres en dezelfde dag. Vijf bestelauto's kosten dan ${prijsTekst(EX_BTW.bestelauto * 4.6)}. Voor een groter wagenpark hoort u de prijs en de planning vooraf.` },
       { q: "Kan ik een bestelauto online laten taxeren?", a: "Voor een rapport van een bedrijfswagen adviseren wij een taxatie op locatie. De taxateur ziet dan ook de laadruimte, de opbouw en de inrichting." },
     ],
   },
